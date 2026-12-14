@@ -3409,41 +3409,43 @@ function bindSigCanvas(scrEl, stObj){
         </div>
       </div>
 
-      <div class="today-cold-dock v20-cold-dock v76-photo-dock">
+      <div class="today-cold-dock v20-cold-dock v76-photo-dock v78-center-cam-dock">
         <div class="v76-brawl-drawer" id="v76BrawlDrawer" hidden>
           <div class="dock-rail-wrap">
             <div class="dock-rail-scroll">${actionsHtml}</div>
             <div class="dock-rail-fade"><span class="dock-rail-next" role="button" aria-label="查看更多招式">›</span></div>
           </div>
         </div>
-        <div class="v77-cam-callout" data-act="roomgroupphoto">
-          <span class="v77-cc-dot"></span>
-          <span>${allPeers.length}人已就位 · 点我拍 <b>C位趣味拍立得</b></span>
-          <span class="v77-cc-arr">↓</span>
-        </div>
-        <div class="v76-hero-dock-row v77-hero-dock-row">
-          <button type="button" class="v76-photo-hero-cta v77-photo-hero-cta tap" data-act="roomgroupphoto">
-            <span class="v77-shutter-orb" aria-hidden="true">
-              <span class="v77-shutter-ring"></span>
-              <span class="v77-shutter-core">
-                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2.2 2.2 0 012.2-2.2h2.2l1.6-2h5l1.6 2h2.2a2.2 2.2 0 012.2 2.2v9.8a2.2 2.2 0 01-2.2 2.2H5.7a2.2 2.2 0 01-2.2-2.2V8.5z"/><circle cx="12" cy="13.2" r="3.6"/><circle cx="17.3" cy="9.5" r="0.9" fill="currentColor" stroke="none"/></svg>
-              </span>
-            </span>
-            <span class="v76-ph-copy v77-ph-copy">
-              <strong>拍本场合照 <i class="v77-hot-tag">C位</i></strong>
-              <small>5套趣味拍立得 · 1秒直存成品库</small>
-            </span>
-            <span class="v77-mini-pol" aria-hidden="true">
+        <div class="v78-dock-stage">
+          <button type="button" class="v78-side-card tap" data-act="roomgroupphoto" title="查看5套趣味拍立得姿势">
+            <span class="v78-mini-pol">
               <img src="${endedPreviewImg}" alt="" />
               <i></i>
             </span>
+            <span class="v78-side-txt">
+              <strong>5套姿势</strong>
+              <small>${allPeers.length}人就位</small>
+            </span>
           </button>
-          <button type="button" class="v76-brawl-toggle v77-brawl-quiet tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
-            <span class="v76-bt-ico">⚡</span>
-            <span class="v76-bt-txt">打闹</span>
+
+          <button type="button" class="v78-center-shutter tap" data-act="roomgroupphoto" aria-label="拍本场合照">
+            <span class="v78-float-tip"><i></i>点我拍 <b>C位拍立得</b></span>
+            <span class="v78-orb-wrap">
+              <span class="v78-sonar"></span>
+              <span class="v78-orb-ring">
+                <span class="v78-orb-core">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4a2.2 2.2 0 012.2-2.2h2.2l1.6-2h5.6l1.6 2h2.2a2.2 2.2 0 012.2 2.2v9.9a2.2 2.2 0 01-2.2 2.2H5.4a2.2 2.2 0 01-2.2-2.2V8.4z"/><circle cx="12" cy="13.2" r="3.8"/><circle cx="17.5" cy="9.4" r="1" fill="currentColor" stroke="none"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="v78-orb-label">拍本场合照</span>
+          </button>
+
+          <button type="button" class="v78-side-brawl tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
+            <span class="v78-sb-ico">⚡</span>
+            <span class="v78-sb-txt">打闹</span>
           </button>
         </div>
-        <div class="v76-dock-sub">点小人直接看队友主页 · 点「打闹」展开互动小道具</div>
       </div>
 
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->

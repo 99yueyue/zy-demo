@@ -6929,3 +6929,216 @@
 #zyRoomMount #zyPhoneScreen .v76-photo-dock:has(.v76-brawl-drawer:not([hidden])) .v77-cam-callout {
   display: none !important;
 }
+
+/* ============================================================================
+   V20.78 DEAD-CENTER ICONIC CAMERA SHUTTER ORB DOCK
+   ============================================================================ */
+#zyRoomMount #zyPhoneScreen .v78-center-cam-dock {
+  padding: 6px 14px 12px !important;
+  background: linear-gradient(180deg, rgba(8, 12, 10, 0) 0%, rgba(8, 12, 10, 0.84) 28%, rgba(6, 9, 7, 0.98) 100%) !important;
+  border-top: none !important;
+  overflow: visible !important;
+}
+#zyRoomMount #zyPhoneScreen .v78-dock-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  padding-top: 8px;
+}
+#zyRoomMount #zyPhoneScreen .v78-side-card {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+#zyRoomMount #zyPhoneScreen .v78-mini-pol {
+  position: relative;
+  width: 28px;
+  height: 34px;
+  padding: 2px 2px 7px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+#zyRoomMount #zyPhoneScreen .v78-mini-pol img {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+  display: block;
+}
+#zyRoomMount #zyPhoneScreen .v78-mini-pol i {
+  position: absolute;
+  bottom: 2.5px;
+  left: 4px;
+  right: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: #C4D2C9;
+}
+#zyRoomMount #zyPhoneScreen .v78-side-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.15;
+}
+#zyRoomMount #zyPhoneScreen .v78-side-txt strong {
+  font-size: 11px;
+  font-weight: 800;
+  color: #F2FFF7;
+  white-space: nowrap;
+}
+#zyRoomMount #zyPhoneScreen .v78-side-txt small {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(158, 255, 198, 0.78);
+  white-space: nowrap;
+}
+#zyRoomMount #zyPhoneScreen .v78-center-shutter {
+  position: relative;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0 6px;
+  cursor: pointer;
+  margin-top: -34px;
+}
+#zyRoomMount #zyPhoneScreen .v78-float-tip {
+  position: absolute;
+  top: -29px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 22, 15, 0.90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 240, 104, 0.58);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.46), 0 0 12px rgba(0, 224, 94, 0.25);
+  color: #F0FFF5;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: v78TipBob 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+#zyRoomMount #zyPhoneScreen .v78-float-tip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00F068;
+  box-shadow: 0 0 8px #00F068;
+}
+#zyRoomMount #zyPhoneScreen .v78-float-tip b {
+  color: #6EFFA4;
+  font-weight: 900;
+}
+@keyframes v78TipBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-4px); }
+}
+#zyRoomMount #zyPhoneScreen .v78-center-cam-dock:has(.v76-brawl-drawer:not([hidden])) .v78-float-tip {
+  display: none !important;
+}
+#zyRoomMount #zyPhoneScreen .v78-orb-wrap {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#zyRoomMount #zyPhoneScreen .v78-sonar {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 240, 104, 0.80);
+  animation: v78Sonar 2.1s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes v78Sonar {
+  0%   { transform: scale(0.92); opacity: 0.90; }
+  75%  { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+#zyRoomMount #zyPhoneScreen .v78-orb-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  padding: 4px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #FFFFFF 0%, #D9FFE9 100%);
+  box-shadow: 0 10px 28px rgba(0, 224, 94, 0.48), 0 0 0 4px rgba(0, 224, 94, 0.16), 0 6px 16px rgba(0, 0, 0, 0.50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#zyRoomMount #zyPhoneScreen .v78-orb-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1EFF7C 0%, #00CE56 54%, #048C3C 100%);
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.50), inset 0 -4px 8px rgba(3, 52, 22, 0.35);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease;
+}
+#zyRoomMount #zyPhoneScreen .v78-center-shutter:active .v78-orb-core {
+  transform: scale(0.91);
+}
+#zyRoomMount #zyPhoneScreen .v78-orb-label {
+  font-size: 12px;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+  white-space: nowrap;
+}
+#zyRoomMount #zyPhoneScreen .v78-side-brawl {
+  justify-self: end;
+  width: 58px;
+  height: 46px;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.84);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+#zyRoomMount #zyPhoneScreen .v78-side-brawl.active {
+  background: rgba(0, 224, 94, 0.18);
+  border-color: rgba(0, 224, 94, 0.50);
+  color: #7EFFB2;
+}
+#zyRoomMount #zyPhoneScreen .v78-sb-ico { font-size: 14px; line-height: 1; }
+#zyRoomMount #zyPhoneScreen .v78-sb-txt { font-size: 10px; font-weight: 700; line-height: 1; }
