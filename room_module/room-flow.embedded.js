@@ -694,9 +694,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       : lv === 2 ? { suit:"#2E7D5B", trim:"#CFF07A", cape:null, crown:false, sprout:false }
       : lv === 1 ? { suit:"#4E9A6F", trim:"#FFFFFF", cape:null, crown:false, sprout:false }
       : { suit:"#7E9A89", trim:"#DDF59A", cape:null, crown:false, sprout:true };
-    const distinctPack = isMe ? roomSpritePack
-      : (lv >= 4 ? "hotel" : (lv === 3 ? "folk" : (lv === 2 ? "home" : "campus")));
-    return Object.assign(base, { spritePack: distinctPack });
+    return Object.assign(base, { spritePack: roomSpritePack });
   };
 
   let actors = [], particles = [], popups = [], timers = [], livePhotoBoothPose = null;
@@ -2211,6 +2209,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
           disp: a.disp || a.nick,
           lv: a.lv || 1,
           me: !!a.me,
+          spritePack: a.spritePack || roomSpritePack || "chaiqian",
           bodySrc: (sp && sp.img && sp.img.getAttribute("src")) || (sp && sp.img && sp.img.src) || "assets/chibi_chaiqian_idle.png",
           avaSrc: (ava && (ava.getAttribute("src") || ava.src)) || (typeof peerAvaUrl === "function" ? peerAvaUrl(a.nick) : "") || "assets/s14_1408_bjd.jpg"
         };
@@ -3886,8 +3885,7 @@ function bindSigCanvas(scrEl, stObj){
       actors.splice(Math.floor(rawActors.length / 2), 0, meObj);
     }
 
-    // 5 distinct retro/escape-room blind-box outfits so teammates never look copy-pasted!
-    const packOrder = ["hotel", "folk", "chaiqian", "home", "campus"];
+    // Always use the theme-matched costume pack (roomSpritePack); vary dynamic poses & mirror symmetry per actor!
     const spriteUrl = (pack, pose) => `room_module/assets/chibi_sprites_8x4/${pack}_${pose}.webp`;
 
     // Per-pose bespoke choreography: [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spritePose, flipX, scale]
@@ -3932,7 +3930,7 @@ function bindSigCanvas(scrEl, stObj){
 
     const actorLayers = actors.map((a, idx) => {
       const [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spPose, flipX, sc] = choreo[idx] || choreo[0];
-      const pack = a.me ? "chaiqian" : packOrder[idx % packOrder.length];
+      const pack = a.spritePack || "chaiqian";
       const bodySrc = spriteUrl(pack, spPose);
       const isCrown = (idx === 2 && (poseId === "pyramid" || poseId === "lift_vip"));
       const fxHtml = isCrown ? `<span class="v58-ds-crown v79-crown">👑</span>` : "";
