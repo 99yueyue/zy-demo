@@ -21186,7 +21186,7 @@ body {
 <!-- Presentation Topbar -->
 <header class="topbar">
   <div class="topbar-left">
-    <img src="assets/logo_short_lightbg.png" alt="智游" />
+    <img loading="lazy" decoding="async" src="assets/logo_short_lightbg.png" alt="智游" />
     <span class="topbar-sep"></span>
     <span class="topbar-title">用户端 V20.35 · 修图渐进弹出一体流定稿（首屏极美美学精修 × 生成后一次性弹起精修栏）</span>
     <span class="topbar-badge">统一 5 级黑卡 · 冷白电影签协议 · 线性 9 招互动 · 通关归档直达工坊</span>
@@ -21215,8 +21215,8 @@ body {
         <div class="adaptive-header" id="adaptiveHeader">
           <div class="sys-row"><span>15:03</span><span>5G · 100%</span></div>
           <div class="brand-nav-row">
-            <img class="nav-brand-img logo-on-dark" src="assets/logo_short_darkbg.png" alt="智游" />
-            <img class="nav-brand-img logo-on-light" src="assets/logo_short_lightbg.png" alt="智游" />
+            <img loading="lazy" decoding="async" class="nav-brand-img logo-on-dark" src="assets/logo_short_darkbg.png" alt="智游" />
+            <img loading="lazy" decoding="async" class="nav-brand-img logo-on-light" src="assets/logo_short_lightbg.png" alt="智游" />
             <div class="wx-pill"><span>•••</span><i></i><span>◉</span></div>
           </div>
         </div>
@@ -21226,7 +21226,7 @@ body {
           <section class="page active v13-home v134-anchored" id="pg-home">
             <!-- 1. ICONIC 65% FULL-BLEED EDITORIAL HERO + SUBTLE CORNER MINI-FRAME HOOK -->
             <div class="v13-hero-stage v134-hero" id="v13HeroStage" onclick="tryCurrentHeroInStudio()" style="cursor:pointer;">
-              <img class="v13-hero-img" id="v13HeroImg" src="assets/home_ad_jiulong_v24.jpg" alt="九龙肉铺" />
+              <img fetchpriority="high" decoding="async" class="v13-hero-img" id="v13HeroImg" src="assets/home_ad_jiulong_v24.jpg" alt="九龙肉铺" />
               <div class="v13-hero-fade"></div>
               <button class="v13-hero-nav prev" onclick="event.stopPropagation();prevV13HeroSlide()" aria-label="上一张">‹</button>
               <button class="v13-hero-nav next" onclick="event.stopPropagation();nextV13HeroSlide()" aria-label="下一张">›</button>
@@ -21263,7 +21263,7 @@ body {
               <!-- V20.2 Sleek Dark-Glass In-Flow Notice Strip (Zero Hero Overlap for Coupons & Photo Push) -->
               <div class="persona-notice v9-pnotice v21-glass-notice" id="personaNotice">
                 <div class="v21-gn-ico">
-                  <img id="pnImg" src="assets/uu_v13_classic.png" alt="小UU" />
+                  <img loading="lazy" decoding="async" id="pnImg" src="assets/uu_v13_classic.png" alt="小UU" />
                 </div>
                 <div class="pn-txt" id="pnTxt"></div>
                 <button class="pn-btn" id="pnBtn"></button>
@@ -21273,7 +21273,7 @@ body {
               <!-- Tier 1: Single Sleek Wide White Primary Card (修我的通关照) -->
               <div class="v134-wide-card" onclick="enterStudio('sess_jiulong','raw')">
                 <div class="v134-wc-left">
-                  <img class="v134-wc-ico" src="assets/ico_v11_studio.png" alt="修我的通关照" />
+                  <img loading="lazy" decoding="async" class="v134-wc-ico" src="assets/ico_v11_studio.png" alt="修我的通关照" />
                   <div class="v134-wc-txt">
                     <strong>修我的通关照</strong>
                     <span>选风格一键出大片 · 生活碎片拼图</span>
@@ -21285,15 +21285,15 @@ body {
               <!-- Tier 2: 3 Clean White Cards Snug Underneath: 看主题 | 我的旅程 | 吐槽投诉 -->
               <div class="v13-tri-row v13-tri-only v134-tri">
                 <button class="v13-tri-card" onclick="goPage('themes')">
-                  <img class="v13-tri-ico lg" src="assets/ico_v11_themes.png" alt="看主题" />
+                  <img loading="lazy" decoding="async" class="v13-tri-ico lg" src="assets/ico_v11_themes.png" alt="看主题" />
                   <strong>看主题</strong>
                 </button>
                 <button class="v13-tri-card" onclick="goPage('journey')">
-                  <img class="v13-tri-ico lg" src="assets/ico_v16_journey.png" alt="我的旅程" />
+                  <img loading="lazy" decoding="async" class="v13-tri-ico lg" src="assets/ico_v16_journey.png" alt="我的旅程" />
                   <strong>我的旅程</strong>
                 </button>
                 <button class="v13-tri-card" onclick="openFeedbackSheet()">
-                  <img class="v13-tri-ico lg" src="assets/ico_v16_feedback.png" alt="吐槽投诉" />
+                  <img loading="lazy" decoding="async" class="v13-tri-ico lg" src="assets/ico_v16_feedback.png" alt="吐槽投诉" />
                   <strong>吐槽投诉</strong>
                 </button>
               </div>
@@ -21312,7 +21312,7 @@ body {
               </button>
               <div class="studio-top-actions">
                 <button type="button" class="v36-stage1-album-pill" onclick="openWorksLibrary('studio')" title="打开独立成品库">
-                  <img id="v36Stage1AlbumImg" src="assets/s14_jiulong_raw.jpg" alt="" />
+                  <img loading="lazy" decoding="async" id="v36Stage1AlbumImg" src="assets/s14_jiulong_raw.jpg" alt="" />
                   <span>成品库 <b id="v36Stage1AlbumCnt">4</b></span>
                 </button>
                 <button class="studio-save-primary" id="v43TopSaveBtn" onclick="handleV50TopSave()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="v43TopSaveLbl">保存原图</span></button>
@@ -21347,7 +21347,7 @@ body {
               </div>
               <button class="v18-album-entry" onclick="openSessionAlbumSheet()" title="查看本场已修好的成品存放位置">
                 <div class="v18-album-thumb">
-                  <img id="v18AlbumImg" src="assets/s14_jiulong_raw.jpg" alt="已修成品" />
+                  <img loading="lazy" decoding="async" id="v18AlbumImg" src="assets/s14_jiulong_raw.jpg" alt="已修成品" />
                   <span class="v18-album-cnt" id="v18AlbumCnt">1</span>
                 </div>
                 <div class="v18-album-txt">
@@ -21371,17 +21371,17 @@ body {
                 <button type="button" class="canvas-nav-arrow prev" title="上一张照片" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); stepStudioPhoto(-1)">‹</button>
                 <button type="button" class="canvas-nav-arrow next" title="下一张照片" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); stepStudioPhoto(1)">›</button>
                 <div class="canvas-slide-dots" id="canvasSlideDots" onpointerdown="event.stopPropagation()"></div>
-                <img class="uudoor-peek-top" src="assets/uu_peek_real.png" alt="小UU拱门" />
+                <img loading="lazy" decoding="async" class="uudoor-peek-top" src="assets/uu_peek_real.png" alt="小UU拱门" />
                 <div class="studio-frame-top" id="studioFrameTop"></div>
                 <div class="studio-photo-window" id="studioPhotoWindow" onpointerdown="startDiyPhotoDrag(event, 'move')">
-                  <img id="studioCanvasImg" src="assets/s14_jiulong_raw.jpg" alt="本场整场合照" />
+                  <img loading="lazy" decoding="async" id="studioCanvasImg" src="assets/s14_jiulong_raw.jpg" alt="本场整场合照" />
                   <div class="studio-fx-overlay"></div>
                   <div class="ai-theme-scrim" id="aiThemeScrim"></div>
-                  <img class="ai-theme-cover-ov" id="aiThemeCoverOv" src="" alt="" style="display:none" />
+                  <img loading="lazy" decoding="async" class="ai-theme-cover-ov" id="aiThemeCoverOv" src="" alt="" style="display:none" />
                   <div class="v54-custom-cap" id="v54CustomCap"></div>
                   <div class="photo-resize-handle" title="拖拽缩放照片大小" onpointerdown="startDiyPhotoDrag(event, 'resize')">⤢</div>
                 </div>
-                <img class="studio-png-frame-overlay" id="studioPngFrameOverlay" src="" alt="主题边框" />
+                <img loading="lazy" decoding="async" class="studio-png-frame-overlay" id="studioPngFrameOverlay" src="" alt="主题边框" />
                 <div class="dy-cover-overlay" id="dyCoverOverlay"></div>
                 <div class="booth-brand-footer" id="boothBrandFooter"></div>
                 <div class="poster-meta-top" id="posterMetaTop"></div>
@@ -21584,7 +21584,7 @@ body {
                 <button class="result-album-btn" onclick="openSessionAlbumSheet()">
                   <span class="ra-badge" id="albumCountBadge">2</span>
                   <div class="ra-thumb">
-                    <img id="albumThumbImg" src="assets/s14_jiulong_raw.jpg" alt="本场成品" />
+                    <img loading="lazy" decoding="async" id="albumThumbImg" src="assets/s14_jiulong_raw.jpg" alt="本场成品" />
                   </div>
                   <span class="ra-label">本场成品</span>
                 </button>
@@ -21844,7 +21844,7 @@ body {
 
             <div class="checkin-door-card">
               <span class="checkin-quote">怕……但想玩！</span>
-              <img src="assets/uu_scared.png" alt="小UU陪你进场" />
+              <img loading="lazy" decoding="async" src="assets/uu_scared.png" alt="小UU陪你进场" />
               <div style="font-size:17px;font-weight:900;">郑州·无限城店 6F ·《九龙肉铺》14:30 场</div>
               <div style="font-size:11.5px;color:rgba(255,255,255,0.72);margin-top:5px;">签完安全须知，出房后 30 分钟内本场整场合照自动推到你的微信</div>
               <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;">
@@ -21873,27 +21873,27 @@ body {
         <!-- 3-TAB ULTRA-CLEAN SYMMETRIC BOTTOM NAVIGATION (首页 | 居中动态举红包小UU卡包 | 我的) -->
         <nav class="bottom-tabbar v11-dock5" id="mainTabbar">
           <button class="dock-btn active" data-tab="home" onclick="goPage('home')">
-            <span class="v11-ico-box"><img src="assets/ico_v11_home.png" alt="首页" /></span>
+            <span class="v11-ico-box"><img loading="lazy" decoding="async" src="assets/ico_v11_home.png" alt="首页" /></span>
             首页
           </button>
           <button class="dock-btn" data-tab="themes" onclick="goPage('themes')">
-            <span class="v11-ico-box"><img src="assets/ico_v11_themes.png" alt="主题" /></span>
+            <span class="v11-ico-box"><img loading="lazy" decoding="async" src="assets/ico_v11_themes.png" alt="主题" /></span>
             主题
           </button>
           <button class="dock-center v11-uu-center" data-tab="wallet" onclick="goPage('wallet')">
             <div class="v11-uu-orb">
               <div class="v9-jade-glow"></div>
-              <img src="assets/uu_v13_classic.png" alt="官方双触角珠光小UU卡券" />
+              <img loading="lazy" decoding="async" src="assets/uu_v13_classic.png" alt="官方双触角珠光小UU卡券" />
               <i class="v9-count-dot" id="dockWalletBadge">3</i>
             </div>
             <span class="dock-center-txt">卡券</span>
           </button>
           <button class="dock-btn" data-tab="studio" onclick="enterStudio('sess_jiulong','raw')">
-            <span class="v11-ico-box"><img src="assets/ico_v11_studio.png" alt="大片" /></span>
+            <span class="v11-ico-box"><img loading="lazy" decoding="async" src="assets/ico_v11_studio.png" alt="大片" /></span>
             大片
           </button>
           <button class="dock-btn" data-tab="journey" onclick="goPage('journey')">
-            <span class="v11-ico-box"><img src="assets/ico_v13_mine.png" alt="我的" /></span>
+            <span class="v11-ico-box"><img loading="lazy" decoding="async" src="assets/ico_v13_mine.png" alt="我的" /></span>
             我的
           </button>
         </nav>
@@ -21918,9 +21918,9 @@ body {
         <!-- Splash Modal: Zhiyou Open-Door Emerald Slit -->
         <div class="splash-mask" id="splashMask" onclick="closeSplash()">
           <div class="splash-door-frame">
-            <img src="assets/uu_smile.png" alt="小UU" />
+            <img loading="lazy" decoding="async" src="assets/uu_smile.png" alt="小UU" />
           </div>
-          <img src="assets/logo_short_lightbg.png" alt="智游" style="height:26px;margin-bottom:10px;" />
+          <img loading="lazy" decoding="async" src="assets/logo_short_lightbg.png" alt="智游" style="height:26px;margin-bottom:10px;" />
           <div style="font-size:17px;font-weight:900;letter-spacing:0.06em;">玩在一起，怕也一起</div>
           <div class="mono-code" style="color:var(--green-ink);margin-top:8px;">OPEN THE EMERALD DOOR · TAP TO ENTER</div>
         </div>
@@ -22545,7 +22545,7 @@ function renderHomeFeatured() {
     const p = calcPrice(t.price);
     return `
       <div class="ed-poster-card" onclick="openThemeDetail('${t.id}')">
-        <img src="${t.poster}" alt="${t.name}" />
+        <img loading="lazy" decoding="async" src="${t.poster}" alt="${t.name}" />
         <div class="ed-poster-price">${p.hasPromo ? '券后 ' : ''}¥${p.now}</div>
         <div class="ed-poster-meta">
           <strong>${t.name}</strong>
@@ -22612,7 +22612,7 @@ function renderXfLayer(scope) {
              title="${escHtml(it.name)}（点击调整或删除）"
              onpointerdown="startXfDrag(event, '${scope}', '${it.uid}', 'move')">
           <div class="xf-cp-clip">
-            <img src="${it.src}" alt="${escHtml(it.name)}" style="width:${imgW}%;height:${imgH}%;left:${imgL}%;top:${imgT}%;transform:${imgTf};" />
+            <img loading="lazy" decoding="async" src="${it.src}" alt="${escHtml(it.name)}" style="width:${imgW}%;height:${imgH}%;left:${imgL}%;top:${imgT}%;transform:${imgTf};" />
           </div>
           <button class="xf-ctrl xf-del" title="删除此元素" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); deleteXfItem('${scope}','${it.uid}')">×</button>
           <div class="xf-ctrl xf-handle" title="拖拽缩放与旋转" onpointerdown="event.stopPropagation(); startXfDrag(event, '${scope}', '${it.uid}', 'transform')">⤢</div>
@@ -22622,7 +22622,7 @@ function renderXfLayer(scope) {
       <div class="xf-item ${isSel ? 'selected' : ''}" data-scope="${scope}" data-uid="${it.uid}"
            style="left:${it.x}%;top:${it.y}%;width:${it.w}px;opacity:${it.op};transform:${tf};"
            onpointerdown="startXfDrag(event, '${scope}', '${it.uid}', 'move')">
-        <img src="${it.src}" alt="${it.name}" style="transform:${imgTf};" />
+        <img loading="lazy" decoding="async" src="${it.src}" alt="${it.name}" style="transform:${imgTf};" />
         <button class="xf-ctrl xf-del" title="删除" onpointerdown="event.stopPropagation()" onclick="deleteXfItem('${scope}','${it.uid}')">×</button>
         <button class="xf-ctrl xf-flip" title="镜像翻转" onpointerdown="event.stopPropagation()" onclick="flipXfItem('${scope}','${it.uid}')">⇄</button>
         <div class="xf-ctrl xf-handle" title="拖拽缩放与旋转" onpointerdown="startXfDrag(event, '${scope}', '${it.uid}', 'transform')">⤢</div>
@@ -24638,7 +24638,7 @@ function buildStickerShelfHtml(targetScope) {
       ${inlineTuner}
       ${colRows.map(sk => `
         <div class="st-card xt-stk-card" onclick="addXfSticker('collage', COLLAGE_ONLY_STICKERS.find(x => x.id === '${sk.id}'))">
-          <div class="xt-stk-prev"><img src="${sk.src}" alt="${sk.name}" /></div>
+          <div class="xt-stk-prev"><img loading="lazy" decoding="async" src="${sk.src}" alt="${sk.name}" /></div>
           <span>${sk.name}</span>
         </div>`
       ).join('')}`;
@@ -24652,7 +24652,7 @@ function buildStickerShelfHtml(targetScope) {
   const wearAllBar = showWearAll ? `
     <div class="v189-wear-all-bar">
       <div class="v189-wa-left">
-        <div class="v189-wa-ico"><img src="${activeHead.src}" alt="${activeHead.name}" /></div>
+        <div class="v189-wa-ico"><img loading="lazy" decoding="async" src="${activeHead.src}" alt="${activeHead.name}" /></div>
         <div class="v189-wa-txt">
           <strong>当前头饰：${activeHead.name}</strong>
           <span>智能识别本图 ${curAnchorCnt} 人 · 换风格自动跟随</span>
@@ -24676,7 +24676,7 @@ function buildStickerShelfHtml(targetScope) {
     ${wearAllBar}
     ${rows.map(sk => `
       <div class="st-card xt-stk-card ${sk.isHead && sk.id === v189ActiveHeadId ? 'v189-picked' : ''}" onclick="addXfSticker('studio', STUDIO_STICKERS.find(x => x.id === '${sk.id}'))">
-        <div class="xt-stk-prev ${sk.light ? 'light-bg' : ''}"><img src="${sk.src}" alt="${sk.name}" /></div>
+        <div class="xt-stk-prev ${sk.light ? 'light-bg' : ''}"><img loading="lazy" decoding="async" src="${sk.src}" alt="${sk.name}" /></div>
         <span>${sk.name}</span>
       </div>`
     ).join('')}`;
@@ -25160,8 +25160,8 @@ function buildV30CoverDrawerHtml() {
         return `
           <button class="v30-cov-card ${isAct ? 'active' : ''}" onclick="pickV187Cover('${cov.frameId}', true)">
             <div class="v30-cov-thumb">
-              <img class="b" src="${curBaseImg}" alt="${meta.name}" />
-              ${ovImg ? `<img class="o" src="${ovImg}" alt="" />` : ''}
+              <img loading="lazy" decoding="async" class="b" src="${curBaseImg}" alt="${meta.name}" />
+              ${ovImg ? `<img loading="lazy" decoding="async" class="o" src="${ovImg}" alt="" />` : ''}
             </div>
             <div class="v30-cov-name">${meta.name}</div>
           </button>`;
@@ -25356,7 +25356,7 @@ function openV49RawPhotosSheet() {
       <div style="display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;">
         ${origList.map((ph, i) => `
           <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(16,26,20,0.08);background:#F7FAF8;">
-            <img src="${ph.img}" alt="${ph.label || `原图${i+1}`}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
+            <img loading="lazy" decoding="async" src="${ph.img}" alt="${ph.label || `原图${i+1}`}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
             <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;">
               <strong style="font-size:12px;color:#14221A;">${ph.label || `门店实拍原图 ${i + 1}`}</strong>
               <button type="button" class="v48-upload-pill" onclick="showStudioFlowToast('✓ 已免费保存「${ph.label || `原图${i+1}`}」至手机相册')">↓ 免费保存</button>
@@ -25386,14 +25386,14 @@ function openV49PresetPreview(presetId) {
         <span style="font-size:10.5px;font-weight:900;color:${isUnlocked ? '#008A38' : '#4C5E54'};background:${isUnlocked ? '#E6FCEB' : '#F2F5F3'};padding:3px 9px;border-radius:999px;">${isUnlocked ? '本场已解锁 · 免费再出' : `${AI_EDIT_COST} 积分生成`}</span>
       </div>
       <div class="v49-gen-modal-pv">
-        <img class="base" src="${st.demoImg}" alt="${preset.title}" />
-        ${ovImg ? `<img class="cov" src="${ovImg}" alt="" />` : ''}
+        <img loading="lazy" decoding="async" class="base" src="${st.demoImg}" alt="${preset.title}" />
+        ${ovImg ? `<img loading="lazy" decoding="async" class="cov" src="${ovImg}" alt="" />` : ''}
       </div>
       <div style="font-size:11px;font-weight:800;color:#4C5E54;">选本场底片（默认第 1 张，也可点换）：</div>
       <div class="v49-modal-raw-row">
         ${origList.map((ph, idx) => `
           <button type="button" class="v49-mraw-item ${studioOrigIdx === idx ? 'active' : ''}" onclick="selectV49ModalRaw(${idx})">
-            <img src="${ph.img}" alt="${ph.label || `原图${idx+1}`}" />
+            <img loading="lazy" decoding="async" src="${ph.img}" alt="${ph.label || `原图${idx+1}`}" />
             <span>${ph.label || `原图 ${idx + 1}`}</span>
           </button>`).join('')}
       </div>
@@ -25460,8 +25460,8 @@ function generateV49PresetNow(presetId) {
       <div class="v28-sh-badge"><span>✓</span> ${alreadyUnlocked ? '同款大片已生成' : `已生成（-${AI_EDIT_COST}积分 · 余${state.pts}分）`}</div>
       <div class="v28-sh-title">${preset.title}</div>
       <div class="v49-gen-modal-pv" style="margin-bottom:10px;">
-        <img class="base" id="v49ResBaseImg" src="${targetImg}" alt="${preset.title}" />
-        ${ovImg ? `<img class="cov" id="v49ResCovImg" src="${ovImg}" alt="" />` : ''}
+        <img loading="lazy" decoding="async" class="base" id="v49ResBaseImg" src="${targetImg}" alt="${preset.title}" />
+        ${ovImg ? `<img loading="lazy" decoding="async" class="cov" id="v49ResCovImg" src="${ovImg}" alt="" />` : ''}
         <button type="button" class="v48-peek-corner" style="position:absolute;right:8px;top:8px;z-index:5;"
                 onpointerdown="var b=document.getElementById('v49ResBaseImg'),c=document.getElementById('v49ResCovImg');if(b)b.src=window._v49ResultOrig;if(c)c.style.opacity='0';this.classList.add('peeking');"
                 onpointerup="var b=document.getElementById('v49ResBaseImg'),c=document.getElementById('v49ResCovImg');if(b)b.src=window._v49ResultGen;if(c)c.style.opacity='1';this.classList.remove('peeking');"
@@ -25655,8 +25655,8 @@ function openV50WorkLightbox(workId) {
         ${sess ? `<button type="button" class="v50-wks-top-cta" onclick="closeSheet();enterStudio('${sess.id}','raw')">去这场 P 图 ›</button>` : ''}
       </div>
       <div class="v49-gen-modal-pv" style="margin-bottom:12px;">
-        <img class="base" src="${wk.img}" alt="${escHtml(wk.styleName)}" />
-        ${ovImg ? `<img class="cov" src="${ovImg}" alt="" />` : ''}
+        <img loading="lazy" decoding="async" class="base" src="${wk.img}" alt="${escHtml(wk.styleName)}" />
+        ${ovImg ? `<img loading="lazy" decoding="async" class="cov" src="${ovImg}" alt="" />` : ''}
       </div>
       <div class="v48-cta-pair">
         <button type="button" class="v48-btn-sec" onclick="closeSheet();openUnifiedCollage('works', [V50_WORKS.find(w=>w.id==='${wk.id}')].filter(Boolean))">🧩 拿去拼图</button>
@@ -25777,7 +25777,7 @@ function openV52SlotReplaceSheet(slotIdx) {
       <div class="v51-cp-grid">
         ${singles.map(wk => `
           <button type="button" class="v51-cp-item" onclick="replaceV52CollageSlotWith('${wk.id}')">
-            <img src="${wk.img}" alt="${escHtml(wk.styleName)}" />
+            <img loading="lazy" decoding="async" src="${wk.img}" alt="${escHtml(wk.styleName)}" />
             <span>${escHtml(wk.theme.replace(/[《》]/g, ''))}·${escHtml(wk.styleName)}</span>
           </button>
         `).join('')}
@@ -25865,8 +25865,8 @@ function renderV50WorksLibrary() {
       return `
         <article class="v50-wk-card ${isSel ? 'pick-selected' : ''}" onclick="toggleV52WorkPick('${wk.id}')">
           <div class="v50-wk-img-box">
-            <img src="${wk.img}" alt="${escHtml(wk.styleName)}" />
-            ${ovImg ? `<img class="cov" src="${ovImg}" alt="" />` : ''}
+            <img loading="lazy" decoding="async" src="${wk.img}" alt="${escHtml(wk.styleName)}" />
+            ${ovImg ? `<img loading="lazy" decoding="async" class="cov" src="${ovImg}" alt="" />` : ''}
             <span class="v52-seq-badge">${isSel ? (seqIdx + 1) : ''}</span>
           </div>
           <div class="v50-wk-meta">
@@ -25892,11 +25892,11 @@ function renderV50WorksLibrary() {
     const isCol = wk.kind === 'collage';
     const mediaHtml = (isCol && Array.isArray(wk.thumbs) && wk.thumbs.length >= 3)
       ? `<div class="v50-wk-collage-grid">
-           <img class="span2" src="${wk.thumbs[0]}" alt="" />
-           <img src="${wk.thumbs[1]}" alt="" />
-           <img src="${wk.thumbs[2]}" alt="" />
+           <img loading="lazy" decoding="async" class="span2" src="${wk.thumbs[0]}" alt="" />
+           <img loading="lazy" decoding="async" src="${wk.thumbs[1]}" alt="" />
+           <img loading="lazy" decoding="async" src="${wk.thumbs[2]}" alt="" />
          </div>`
-      : `<img src="${wk.img}" alt="${escHtml(wk.styleName)}" />${ovImg ? `<img class="cov" src="${ovImg}" alt="" />` : ''}`;
+      : `<img loading="lazy" decoding="async" src="${wk.img}" alt="${escHtml(wk.styleName)}" />${ovImg ? `<img loading="lazy" decoding="async" class="cov" src="${ovImg}" alt="" />` : ''}`;
     return `
       <article class="v50-wk-card v55-clean-wk-card" onclick="openV50WorkLightbox('${wk.id}')">
         <div class="v50-wk-img-box">
@@ -25973,7 +25973,7 @@ function openV54RawZoomSheet() {
     <div>
       <div style="font-size:15px;font-weight:900;color:#101A14;margin-bottom:8px;">${cur.label || `原图 ${studioOrigIdx + 1}`}</div>
       <div style="border-radius:14px;overflow:hidden;background:#121714;margin-bottom:10px;">
-        <img src="${cur.img}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
+        <img loading="lazy" decoding="async" src="${cur.img}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
       </div>
       <div class="v48-cta-pair">
         <button type="button" class="v48-btn-sec" onclick="closeSheet()">返回</button>
@@ -26353,7 +26353,7 @@ function syncV18UI() {
         <span class="v54-raw-lbl">本场原图</span>
         ${origList.map((ph, idx) => `
           <button type="button" class="v54-mini-th ${!isShowingAnyResult && studioOrigIdx === idx ? 'active' : ''}" onclick="pickSessionRawPhoto(${idx})" title="${ph.label || `原图 ${idx + 1}`}">
-            <img src="${ph.img}" alt="原图${idx + 1}" /><span>${idx + 1}</span>
+            <img loading="lazy" decoding="async" src="${ph.img}" alt="原图${idx + 1}" /><span>${idx + 1}</span>
           </button>
         `).join('')}
       </div>
@@ -26379,7 +26379,7 @@ function syncV18UI() {
               const isAct = isShowingAnyResult && (v50ActiveWorkId === wk.id || v52GeneratedCardId === wk.cardId);
               return `
                 <button type="button" class="v50-sw-th ${isAct ? 'active' : ''}" onclick="selectV50SessionWork('${wk.id}')" title="点击放大查看${escHtml(wk.styleName)}">
-                  <img src="${wk.img}" alt="${escHtml(wk.styleName)}" />
+                  <img loading="lazy" decoding="async" src="${wk.img}" alt="${escHtml(wk.styleName)}" />
                   <span>${escHtml(wk.styleName)}</span>
                 </button>`;
             }).join('')}
@@ -26425,8 +26425,8 @@ function syncV18UI() {
               const isCurGen = !isGenNow && (v52GeneratedCardId === card.id);
               return `
                 <button type="button" class="v55-ed-card ${isCurGen ? 'active' : ''}" data-v52id="${card.id}" onclick="openV68StylePreviewModal('${card.id}')">
-                  <img src="${baseImg}" alt="${card.name}" />
-                  ${ovImg ? `<img class="o" src="${ovImg}" alt="" />` : ''}
+                  <img loading="lazy" decoding="async" src="${baseImg}" alt="${card.name}" />
+                  ${ovImg ? `<img loading="lazy" decoding="async" class="o" src="${ovImg}" alt="" />` : ''}
                   <span class="v53-card-top-r ${hasWork ? 'done' : 'cost'}">${isCardGen ? '生成中…' : (hasWork ? '✓ 已出片' : '30 积分')}</span>
                   <div class="v55-ed-scrim">
                     <span class="v55-ed-name">${card.name}</span>
@@ -26476,7 +26476,7 @@ function syncV18UI() {
           return `
           <button type="button" class="v48-col-tpl-card ${t.active ? 'active' : ''}" onclick="pickV48CollageTemplate('${t.key}')">
             <div class="v48-col-tpl-pv">
-              ${t.img ? `<img src="${bgSample}" alt="" /><img class="o" src="${t.img}" alt="${t.name}" />` : `<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="#6CFFAA" stroke-width="1.6">${t.svg}</svg>`}
+              ${t.img ? `<img loading="lazy" decoding="async" src="${bgSample}" alt="" /><img loading="lazy" decoding="async" class="o" src="${t.img}" alt="${t.name}" />` : `<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="#6CFFAA" stroke-width="1.6">${t.svg}</svg>`}
             </div>
             <span>${t.name}</span>
           </button>`;
@@ -26736,7 +26736,7 @@ function renderStudio() {
         const thumb = (sess.styleMap && sess.styleMap[id]) || sess.cover;
         const stMeta = V187_STYLES.find(s => s.id === id);
         const lbl = id === 'raw' ? '实拍原图' : (stMeta ? stMeta.name : id);
-        return `<button type="button" class="v35-ps-chip ${id === curNavId ? 'active' : ''}" onclick="pickV187Style('${id}')"><img src="${thumb}" alt="" /><span>${lbl}</span></button>`;
+        return `<button type="button" class="v35-ps-chip ${id === curNavId ? 'active' : ''}" onclick="pickV187Style('${id}')"><img loading="lazy" decoding="async" src="${thumb}" alt="" /><span>${lbl}</span></button>`;
       }).join('');
       photoStrip.innerHTML = `<span class="v35-ps-cnt">本场成片 ${curNavPos + 1}/${navIds.length}</span>${chipsHtml}`;
     }
@@ -26836,7 +26836,7 @@ function renderStudio() {
       fBot.innerHTML = `<span class="pol-cap-title">${sess.theme} · 智游密室</span><span class="pol-cap-date">ZY · 2026.${sess.date}</span>`;
     } else if (curF.id.startsWith('diy_dot_')) {
       const isDk = curF.id === 'diy_dot_black';
-      fTop.innerHTML = `<span class="dot-bow-mark"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22140%22%20height%3D%22100%22%20viewBox%3D%220%200%20140%20100%22%3E%3Cg%20transform%3D%22rotate%288%2070%2046%29%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23141A16%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M65%2044%20C36%2018%2C%2016%2030%2C%2022%2050%20C28%2066%2C%2052%2058%2C%2065%2048%20Z%22/%3E%3Cpath%20d%3D%22M75%2044%20C104%2018%2C%20124%2030%2C%20118%2050%20C112%2066%2C%2088%2058%2C%2075%2048%20Z%22/%3E%3Cpath%20d%3D%22M66%2052%20L48%2088%20M74%2052%20L92%2088%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2246%22%20r%3D%227%22/%3E%3C/g%3E%3C/svg%3E" alt="" /></span><span class="dot-mini-en ${isDk ? 'dk' : ''}">Writing my own story</span>`;
+      fTop.innerHTML = `<span class="dot-bow-mark"><img loading="lazy" decoding="async" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22140%22%20height%3D%22100%22%20viewBox%3D%220%200%20140%20100%22%3E%3Cg%20transform%3D%22rotate%288%2070%2046%29%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23141A16%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M65%2044%20C36%2018%2C%2016%2030%2C%2022%2050%20C28%2066%2C%2052%2058%2C%2065%2048%20Z%22/%3E%3Cpath%20d%3D%22M75%2044%20C104%2018%2C%20124%2030%2C%20118%2050%20C112%2066%2C%2088%2058%2C%2075%2048%20Z%22/%3E%3Cpath%20d%3D%22M66%2052%20L48%2088%20M74%2052%20L92%2088%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2246%22%20r%3D%227%22/%3E%3C/g%3E%3C/svg%3E" alt="" /></span><span class="dot-mini-en ${isDk ? 'dk' : ''}">Writing my own story</span>`;
       fBot.innerHTML = `<span class="dot-brand-sig ${isDk ? 'dk' : ''}">ZHIYOU · ${sess.theme}</span><span class="dot-brand-date ${isDk ? 'dk' : ''}">instax · 2026.${sess.date}</span>`;
     } else if (curF.id === 'diy_film_blk') {
       fTop.innerHTML = `<span class="film-brand-top">polaroid · ZHIYOU</span><span class="film-brand-top">35MM</span>`;
@@ -26848,10 +26848,10 @@ function renderStudio() {
       fBot.innerHTML = `<div class="vg-foot"><b>${sess.theme}</b><span>ESCAPE ARCHIVE · ZHENGZHOU</span></div>`;
     } else if (curF.id === 'ed_chain') {
       fTop.innerHTML = `<div class="ch-head"><b>Love ·</b><span class="ch-search">🔍 智游密室 · ${sess.theme}</span></div>`;
-      fBot.innerHTML = `<div class="ch-foot"><img src="assets/stk_deco_camera.png" alt="" /><span>FEEL SPECIAL · ZHIYOU 2026.${sess.date}</span></div>`;
+      fBot.innerHTML = `<div class="ch-foot"><img loading="lazy" decoding="async" src="assets/stk_deco_camera.png" alt="" /><span>FEEL SPECIAL · ZHIYOU 2026.${sess.date}</span></div>`;
     } else if (curF.id === 'ed_timeless') {
       fTop.innerHTML = `<div class="tm-head"><strong>Timeless</strong><span>ZHIYOU ISSUE 03 · ${sess.theme}</span></div>`;
-      fBot.innerHTML = `<div class="tm-foot"><span>Beyond the Limits · 智游密室</span><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%22110%22%20viewBox%3D%220%200%20130%20110%22%3E%3Cg%20transform%3D%22rotate%28-14%2065%2055%29%22%20fill%3D%22%23121614%22%3E%3Cpath%20d%3D%22M64%2052%20C42%2018%2C%2010%2022%2C%2016%2050%20C20%2068%2C%2048%2062%2C%2062%2056%20Z%22/%3E%3Cpath%20d%3D%22M66%2052%20C88%2018%2C%20120%2022%2C%20114%2050%20C110%2068%2C%2082%2062%2C%2068%2056%20Z%22/%3E%3Cpath%20d%3D%22M63%2058%20C44%2064%2C%2024%2082%2C%2034%2094%20C44%20104%2C%2060%2084%2C%2064%2064%20Z%22/%3E%3Cpath%20d%3D%22M67%2058%20C86%2064%2C%20106%2082%2C%2096%2094%20C86%20104%2C%2070%2084%2C%2066%2064%20Z%22/%3E%3Cellipse%20cx%3D%2265%22%20cy%3D%2256%22%20rx%3D%223%22%20ry%3D%2218%22/%3E%3C/g%3E%3C/svg%3E" alt="" /></div>`;
+      fBot.innerHTML = `<div class="tm-foot"><span>Beyond the Limits · 智游密室</span><img loading="lazy" decoding="async" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%22110%22%20viewBox%3D%220%200%20130%20110%22%3E%3Cg%20transform%3D%22rotate%28-14%2065%2055%29%22%20fill%3D%22%23121614%22%3E%3Cpath%20d%3D%22M64%2052%20C42%2018%2C%2010%2022%2C%2016%2050%20C20%2068%2C%2048%2062%2C%2062%2056%20Z%22/%3E%3Cpath%20d%3D%22M66%2052%20C88%2018%2C%20120%2022%2C%20114%2050%20C110%2068%2C%2082%2062%2C%2068%2056%20Z%22/%3E%3Cpath%20d%3D%22M63%2058%20C44%2064%2C%2024%2082%2C%2034%2094%20C44%20104%2C%2060%2084%2C%2064%2064%20Z%22/%3E%3Cpath%20d%3D%22M67%2058%20C86%2064%2C%20106%2082%2C%2096%2094%20C86%20104%2C%2070%2084%2C%2066%2064%20Z%22/%3E%3Cellipse%20cx%3D%2265%22%20cy%3D%2256%22%20rx%3D%223%22%20ry%3D%2218%22/%3E%3C/g%3E%3C/svg%3E" alt="" /></div>`;
     }
   }
 
@@ -26871,7 +26871,7 @@ function renderStudio() {
     : `点击切换对比 · ${state.rawIdx + 1}/${genList.length}`;
   document.getElementById('rawFilmstrip').innerHTML = genList.map((g, i) => `
     <div class="sbg-item ${studioSource === 'gen' && i === state.rawIdx ? 'active' : ''}" onclick="pickRaw(${i})">
-      <img src="${g.img}" alt="${g.style}" />
+      <img loading="lazy" decoding="async" src="${g.img}" alt="${g.style}" />
       <div class="sbg-item-cap">
         <span>${g.style}</span>
         <i>${studioSource === 'gen' && i === state.rawIdx ? '预览中' : '已生成'}</i>
@@ -26948,7 +26948,7 @@ function renderStudio() {
       const thumbSrc = (sess.styleMap && sess.styleMap[s.id]) ? sess.styleMap[s.id] : s.img;
       return `
       <div class="st-card ${s.id === state.styleId ? 'active' : ''}" onclick="pickStyle('${s.id}')">
-        <img src="${thumbSrc}" alt="${s.name}" />
+        <img loading="lazy" decoding="async" src="${thumbSrc}" alt="${s.name}" />
         <i class="st-active-dot"></i>
         <span class="st-label">${s.name}</span>
       </div>`;
@@ -26968,8 +26968,8 @@ function renderStudio() {
           return `
             <button class="xt175-preset-card ${isAct ? 'active' : ''}" onclick="applyXt175Preset('${pr.id}')">
               <div class="xt175-preset-thumb">
-                <img class="p-base" src="${baseImg}" alt="${meta.name}" />
-                ${ovImg ? `<img class="p-ov" src="${ovImg}" alt="" />` : ''}
+                <img loading="lazy" decoding="async" class="p-base" src="${baseImg}" alt="${meta.name}" />
+                ${ovImg ? `<img loading="lazy" decoding="async" class="p-ov" src="${ovImg}" alt="" />` : ''}
               </div>
               <strong>${meta.name}</strong>
               <span>${pr.tag}</span>
@@ -27099,7 +27099,7 @@ function runGenerate() {
 function openSessionPicker() {
   const rows = Object.values(SESSIONS).map(s => `
     <div class="sess-row ${s.id === state.sessionId ? 'active' : ''}" onclick="selectSession('${s.id}')">
-      <img src="${s.cover}" alt="${s.theme}" />
+      <img loading="lazy" decoding="async" src="${s.cover}" alt="${s.theme}" />
       <div>
         <strong>${s.theme} · ${s.date}</strong>
         <span>${s.store} · 共 ${s.raws.length} 张整场合照原片</span>
@@ -27132,7 +27132,7 @@ function openSessionAlbumSheet() {
   ];
   const imgs = list.map(g => `
     <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(12,16,14,0.08);cursor:pointer;" onclick="closeSheet();${g.id === 'raw' ? 'restoreStudioRaw()' : `applyV19StyleImmediate('${g.id}', false)`}">
-      <img src="${g.img}" style="width:100%;height:102px;object-fit:cover;display:block;" />
+      <img loading="lazy" decoding="async" src="${g.img}" style="width:100%;height:102px;object-fit:cover;display:block;" />
       <div style="padding:6px 8px;font-size:11px;font-weight:800;">${g.style}</div>
     </div>
   `).join('');
@@ -27234,7 +27234,7 @@ function renderThemes() {
     return `
       <article class="v53-th-card" onclick="openThemeDetail('${t.id}')">
         <div class="v53-th-poster">
-          <img src="${t.poster}" alt="${t.name}" />
+          <img loading="lazy" decoding="async" src="${t.poster}" alt="${t.name}" />
           <span class="v53-th-fear">${fm.txt}</span>
         </div>
         <div class="v53-th-body">
@@ -27290,7 +27290,7 @@ function renderThemeDetail() {
 
   el.innerHTML = `
     <div class="td-hero">
-      <img id="tdHeroImg" src="${mediaList[state.detailMediaIdx]}" alt="${t.name}" />
+      <img loading="lazy" decoding="async" id="tdHeroImg" src="${mediaList[state.detailMediaIdx]}" alt="${t.name}" />
       <div class="td-nav-overlay">
         <button class="td-circle-btn" onclick="goPage('themes')">‹</button>
       </div>
@@ -27334,9 +27334,9 @@ function renderThemeDetail() {
         ${t.highlights.map(h => `<div class="td-hl-item">${h}</div>`).join('')}
       </div>
       <div class="td-gallery-row">
-        <img src="${t.poster}" alt="" />
-        <img src="${t.shot}" alt="" />
-        <img src="${t.mood}" alt="" />
+        <img loading="lazy" decoding="async" src="${t.poster}" alt="" />
+        <img loading="lazy" decoding="async" src="${t.shot}" alt="" />
+        <img loading="lazy" decoding="async" src="${t.mood}" alt="" />
       </div>
     </div>
 
@@ -27521,9 +27521,9 @@ function renderV53VipFullPage() {
         <div class="v53-vc-name">${lv.name}</div>
         <div class="v53-vc-sub">${subTxt}</div>
       </div>
-      <img class="v53-vc-uu" src="${lv.art}" alt="${lv.name}小UU" />
+      <img loading="lazy" decoding="async" class="v53-vc-uu" src="${lv.art}" alt="${lv.name}小UU" />
       <div class="v53-vc-foot">
-        <img src="${lv.light ? 'assets/logo_short_lightbg.png' : 'assets/logo_full_darkbg.png'}" alt="智游" />
+        <img fetchpriority="high" decoding="async" src="${lv.light ? 'assets/logo_short_lightbg.png' : 'assets/logo_full_darkbg.png'}" alt="智游" />
         <span class="v53-vc-no">ZY 0927 1608</span>
       </div>
     </div>`;
@@ -27560,7 +27560,7 @@ function renderV53VipFullPage() {
     <div class="v53-vp-growth">
       <div class="v53-vg-top">
         <div class="v53-vg-user">
-          <img src="assets/s14_jiulong_bjd.jpg" alt="小月" />
+          <img loading="lazy" decoding="async" src="assets/s14_jiulong_bjd.jpg" alt="小月" />
           <div>
             <strong>小月</strong>
             <span>LV.3 · 智游挚友</span>
@@ -27774,7 +27774,7 @@ function onProfileCardTap(slotKey, label, imgSrc, title) {
     <div style="text-align:center;">
       <div class="mono-code" style="color:var(--green-ink);margin-bottom:4px;">MY JOURNEY GALLERY</div>
       <div style="font-size:15.5px;font-weight:900;margin-bottom:10px;">${escHtml(title || label)}</div>
-      <img src="${imgSrc}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;" />
+      <img loading="lazy" decoding="async" src="${imgSrc}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="v-btn" onclick="closeSheet();openProfilePhotoPicker('${slotKey}','${escHtml(label)}')">更换这张图</button>
         <button class="v-btn solid" onclick="closeSheet()">完成浏览</button>
@@ -27807,7 +27807,7 @@ function openProfilePhotoPicker(slotKey, label) {
         ${pool.map(item => `
           <button style="border:1.5px solid rgba(16,26,20,0.10);background:#F7FAF8;border-radius:12px;padding:5px;cursor:pointer;text-align:left;"
                   onclick="applyProfilePhoto('${slotKey}','${item.img}','${item.name}')">
-            <img src="${item.img}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;" />
+            <img loading="lazy" decoding="async" src="${item.img}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;" />
             <div style="font-size:11px;font-weight:800;color:#141A16;margin-top:4px;padding:0 2px;">${item.name}</div>
           </button>
         `).join('')}
@@ -27865,7 +27865,7 @@ function renderMyUuDiyCard() {
           ${window.V17_NPC_COLLECTION.filter(x => x.unlocked).map(n => `
             <button style="border:1.5px solid ${n.id === window.activeNpcId ? '#00C853' : 'rgba(16,26,20,0.10)'};background:${n.id === window.activeNpcId ? '#F1FDF5' : '#F8FAF9'};border-radius:14px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;"
                     onclick="selectProfileNpc('${n.id}');closeSheet();">
-              <img src="${n.img}" style="height:82px;width:auto;object-fit:contain;display:block;" alt="${n.role}" />
+              <img loading="lazy" decoding="async" src="${n.img}" style="height:82px;width:auto;object-fit:contain;display:block;" alt="${n.role}" />
               <strong style="font-size:11.5px;color:#141A16;">${n.role}</strong>
               <span style="font-size:9.5px;color:#009B42;font-weight:700;">${n.theme}</span>
             </button>
@@ -27883,7 +27883,7 @@ function renderMyUuDiyCard() {
           <div class="aw-npc-left">
             <div class="aw-npc-user-row">
               <div class="aw-npc-ava" onclick="onProfileCardTap('avatar','个人头像','${journeyCustom.avatar}','小月个人头像')">
-                <img src="${journeyCustom.avatar}" alt="小月" />
+                <img loading="lazy" decoding="async" src="${journeyCustom.avatar}" alt="小月" />
                 <span class="aw-ava-edit-badge"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
               </div>
               <div style="min-width:0;flex:1;">
@@ -27916,13 +27916,13 @@ function renderMyUuDiyCard() {
                 'assets/npc_3d_sit_qingchuan.png': { neckY: 33, neckX: 51, legY: 64, splitX: 49, lkX: 41, lkY: 65, rkX: 57, rkY: 65 }
               };
               const rg = rigs[curNpc.img];
-              if (!rg) return `<img class="aw-npc-figurine" src="${curNpc.img}" alt="${curNpc.role}" />`;
+              if (!rg) return `<img loading="lazy" decoding="async" class="aw-npc-figurine" src="${curNpc.img}" alt="${curNpc.role}" />`;
               return `
                 <div class="aw-npc-rig" aria-label="${curNpc.role}">
-                  <img class="rig-part rig-leg-l" src="${curNpc.img}" alt="" style="clip-path:polygon(0 ${rg.legY}%, ${rg.splitX}% ${rg.legY}%, ${rg.splitX}% 100%, 0 100%);transform-origin:${rg.lkX}% ${rg.lkY}%;" />
-                  <img class="rig-part rig-leg-r" src="${curNpc.img}" alt="" style="clip-path:polygon(${rg.splitX}% ${rg.legY}%, 100% ${rg.legY}%, 100% 100%, ${rg.splitX}% 100%);transform-origin:${rg.rkX}% ${rg.rkY}%;" />
-                  <img class="rig-part rig-torso" src="${curNpc.img}" alt="" style="clip-path:polygon(0 ${rg.neckY - 2}%, 100% ${rg.neckY - 2}%, 100% ${rg.legY + 3}%, 0 ${rg.legY + 3}%);" />
-                  <img class="rig-part rig-head"  src="${curNpc.img}" alt="${curNpc.role}" style="clip-path:polygon(0 0, 100% 0, 100% ${rg.neckY + 1}%, 0 ${rg.neckY + 1}%);transform-origin:${rg.neckX}% ${rg.neckY}%;" />
+                  <img loading="lazy" decoding="async" class="rig-part rig-leg-l" src="${curNpc.img}" alt="" style="clip-path:polygon(0 ${rg.legY}%, ${rg.splitX}% ${rg.legY}%, ${rg.splitX}% 100%, 0 100%);transform-origin:${rg.lkX}% ${rg.lkY}%;" />
+                  <img loading="lazy" decoding="async" class="rig-part rig-leg-r" src="${curNpc.img}" alt="" style="clip-path:polygon(${rg.splitX}% ${rg.legY}%, 100% ${rg.legY}%, 100% 100%, ${rg.splitX}% 100%);transform-origin:${rg.rkX}% ${rg.rkY}%;" />
+                  <img loading="lazy" decoding="async" class="rig-part rig-torso" src="${curNpc.img}" alt="" style="clip-path:polygon(0 ${rg.neckY - 2}%, 100% ${rg.neckY - 2}%, 100% ${rg.legY + 3}%, 0 ${rg.legY + 3}%);" />
+                  <img loading="lazy" decoding="async" class="rig-part rig-head"  src="${curNpc.img}" alt="${curNpc.role}" style="clip-path:polygon(0 0, 100% 0, 100% ${rg.neckY + 1}%, 0 ${rg.neckY + 1}%);transform-origin:${rg.neckX}% ${rg.neckY}%;" />
                 </div>`;
             })()}
           </div>
@@ -27975,7 +27975,7 @@ function openUuAvatarDiySheet() {
         ${list.map(n => `
           <button style="border:1.5px solid ${n.id === window.activeNpcId ? '#00C853' : 'rgba(16,26,20,0.10)'};background:${n.id === window.activeNpcId ? '#F1FDF5' : '#F8FAF9'};border-radius:14px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;"
                   onclick="selectProfileNpc('${n.id}');openUuAvatarDiySheet();">
-            <img src="${n.img}" style="height:74px;width:auto;object-fit:contain;display:block;" alt="${n.role}" />
+            <img loading="lazy" decoding="async" src="${n.img}" style="height:74px;width:auto;object-fit:contain;display:block;" alt="${n.role}" />
             <strong style="font-size:11.5px;color:#141A16;">${n.role}</strong>
             <span style="font-size:9.5px;color:#009B42;font-weight:700;">${n.theme}</span>
           </button>
@@ -28030,7 +28030,7 @@ function escHtml(s) {
 }
 
 function makeUuPeekImg() {
-  return `<img class="uu-peek-png" src="assets/uu_peek_real.png" alt="探头小UU" />`;
+  return `<img loading="lazy" decoding="async" class="uu-peek-png" src="assets/uu_peek_real.png" alt="探头小UU" />`;
 }
 
 function makeUuHollowSvg(color, extraStyle) {
@@ -28114,7 +28114,7 @@ function renderJourneyDiyDock() {
       <div class="jdd-shelf">
         ${STUDIO_STICKERS.map(sk => `
           <div class="st-card sticker-visual ${sk.kind === 'title' ? 'title-art' : ''} ${sk.unlocked ? '' : 'locked'}" style="width:76px;height:68px;" onclick="${sk.unlocked ? `tapJourneySticker('${sk.id}')` : `tapStudioSticker('${sk.id}')`}">
-            <img src="${sk.src}" alt="${sk.name}" style="height:38px;${sk.unlocked ? '' : 'border-radius:6px;object-fit:cover;'}" />
+            <img loading="lazy" decoding="async" src="${sk.src}" alt="${sk.name}" style="height:38px;${sk.unlocked ? '' : 'border-radius:6px;object-fit:cover;'}" />
             <span class="sv-name">${sk.unlocked ? '+ ' + sk.name : '🔒 暗河'}</span>
           </div>
         `).join('')}
@@ -28192,17 +28192,17 @@ function renderTickets() {
       </div>
       <div class="mg-grid">
         <div class="mg-panel mg-hero" onclick="${isEdit ? `cycleTicketCover('${s0.id}')` : `enterStudio('${s0.id}','movie')`}">
-          <img src="${s0.cover}" alt="${s0.theme}" />
+          <img loading="lazy" decoding="async" src="${s0.cover}" alt="${s0.theme}" />
           <span class="mg-sfx-bubble">${s0.bubble || '全员通关!'}</span>
           <div class="mg-cap-bar"><strong>${s0.theme}</strong><span>${s0.store.replace('郑州·','')} · ${s0.date}</span></div>
         </div>
         <div class="mg-panel mg-sub" onclick="${isEdit ? `cycleTicketCover('${s1.id}')` : `enterStudio('${s1.id}','movie')`}">
-          <img src="${s1.cover}" alt="${s1.theme}" />
+          <img loading="lazy" decoding="async" src="${s1.cover}" alt="${s1.theme}" />
           <span class="mg-sfx-bubble sm">${s1.bubble || '吓死了!'}</span>
           <div class="mg-cap-bar"><strong>${s1.theme}</strong><span>${s1.date}</span></div>
         </div>
         <div class="mg-panel mg-sub" onclick="${isEdit ? `cycleTicketCover('${s2.id}')` : `enterStudio('${s2.id}','movie')`}">
-          <img src="${s2.cover}" alt="${s2.theme}" />
+          <img loading="lazy" decoding="async" src="${s2.cover}" alt="${s2.theme}" />
           <span class="mg-sfx-bubble sm green">${s2.bubble || '夯爆了!'}</span>
           <div class="mg-cap-bar"><strong>${s2.theme}</strong><span>${s2.date}</span></div>
         </div>
@@ -28223,7 +28223,7 @@ function renderTickets() {
       <div class="tk-stub-list">
         ${sessions.map((s, idx) => `
           <article class="tk-stub" onclick="${isEdit ? `cycleTicketCover('${s.id}')` : `enterStudio('${s.id}','movie')`}">
-            <div class="tk-thumb"><img src="${s.cover}" alt="${s.theme}" /><span>0${idx + 1}</span></div>
+            <div class="tk-thumb"><img loading="lazy" decoding="async" src="${s.cover}" alt="${s.theme}" /><span>0${idx + 1}</span></div>
             <div class="tk-mid">
               <div class="tk-mid-top"><strong>${s.theme}</strong><em>${s.date}</em></div>
               <div class="tk-store">${s.store}</div>
@@ -28243,7 +28243,7 @@ function renderTickets() {
       <article class="xp-polaroid ${extraCls}">
         ${idx === 0 ? '<div class="xp-mint-tape"></div>' : ''}
         <div class="xp-pol-img" onclick="${isEdit ? `cycleTicketCover('${s.id}')` : `enterStudio('${s.id}','movie')`}" style="cursor:pointer;">
-          <img src="${s.cover}" alt="${s.theme}" />
+          <img loading="lazy" decoding="async" src="${s.cover}" alt="${s.theme}" />
           <span class="xp-pol-num">0${idx + 1} · ${s.store.replace('郑州·','')}</span>
           ${journeyDiy.syncedId === s.id ? '<span class="sync-new-pill">✓ 刚从工坊同步</span>' : ''}
         </div>
@@ -28310,9 +28310,9 @@ function openSharePosterSheet(kind, sessId) {
     try { if (colDoodleCv && collageDoodleStrokes && collageDoodleStrokes.length) colDoodleUrl = colDoodleCv.toDataURL('image/png'); } catch (e) {}
     previewHtml = `
       <div class="v47-save-composite" style="width:210px !important;aspect-ratio:auto !important;margin:0 auto 10px !important;">
-        ${colSnap || `<img src="${s.cover}" style="width:100%;display:block;" />`}
+        ${colSnap || `<img loading="lazy" decoding="async" src="${s.cover}" style="width:100%;display:block;" />`}
         ${colStkHtml ? `<div class="xf-layer" style="pointer-events:none;">${colStkHtml}</div>` : ''}
-        ${colDoodleUrl ? `<img class="v47-save-doodle-img" src="${colDoodleUrl}" alt="" />` : ''}
+        ${colDoodleUrl ? `<img loading="lazy" decoding="async" class="v47-save-doodle-img" src="${colDoodleUrl}" alt="" />` : ''}
       </div>`;
   } else {
     const liveFrame = document.getElementById('studioCanvasFrame');
@@ -28340,7 +28340,7 @@ function openSharePosterSheet(kind, sessId) {
       const curSrc = (curCanvasEl && curCanvasEl.getAttribute('src')) || s.cover;
       previewHtml = `
         <div class="v47-save-composite" style="background:#141A16;">
-          <img src="${curSrc}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img loading="lazy" decoding="async" src="${curSrc}" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>`;
     }
   }
@@ -28439,7 +28439,7 @@ function openTicketPoster(id, mode) {
           </div>
         </div>
         <div class="nf-photo-window">
-          <img src="${s.cover}" alt="${s.theme}横版多人合照" />
+          <img loading="lazy" decoding="async" src="${s.cover}" alt="${s.theme}横版多人合照" />
           <span class="nf-stamp">顺利通关 ✓</span>
         </div>
         <div class="nf-cols">
@@ -28462,7 +28462,7 @@ function openTicketPoster(id, mode) {
     frameBody = `
       <div class="travel-ticket-card" style="text-align:left;box-shadow:0 8px 20px rgba(12,16,14,0.12);">
         <div class="tt-photo-box">
-          <img src="${s.cover}" alt="${s.theme}" />
+          <img loading="lazy" decoding="async" src="${s.cover}" alt="${s.theme}" />
           <span class="tt-photo-badge">${s.no} · ZHIYOU</span>
         </div>
         <div class="tt-tear"></div>
@@ -28483,7 +28483,7 @@ function openTicketPoster(id, mode) {
   } else {
     frameBody = `
       <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(12,16,14,0.08);">
-        <img src="${s.cover}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
+        <img loading="lazy" decoding="async" src="${s.cover}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
       </div>`;
   }
 
@@ -28543,7 +28543,7 @@ function renderWallet() {
   if (isEmpty && walletTab !== 'history') {
     list.innerHTML = `
       <div class="zy-acrylic-card empty-uu-box">
-        <img src="assets/uu_sleep.png" alt="小UU休息中" />
+        <img loading="lazy" decoding="async" src="assets/uu_sleep.png" alt="小UU休息中" />
         <div style="font-size:15px;font-weight:900;">卡包空空，小UU先打个盹</div>
         <div style="font-size:11.5px;color:var(--ink-2);margin-top:5px;line-height:1.5;">当前暂无待用优惠券，去逛逛郑州 11 店热门主题吧。</div>
         <button class="v-btn solid" style="margin-top:14px;padding:0 22px;" onclick="goPage('themes')">去看看热门主题</button>
@@ -28824,7 +28824,7 @@ function openVerifySheet(name) {
             if (!t) return '';
             const pr = calcPrice(t.price);
             return `<div class="dqb-rec" onclick="closeSheet();openThemeDetail('${t.id}')">
-              <img src="${t.poster}" alt="${t.name}" />
+              <img loading="lazy" decoding="async" src="${t.poster}" alt="${t.name}" />
               <div><strong>《${t.name}》</strong><span>${pr.hasPromo ? '券后 ¥' + pr.now : '标准价 ¥' + t.price}</span></div>
             </div>`;
           }).join('')}
@@ -28878,7 +28878,7 @@ function openJourneyPhotoSlotSheet() {
           <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;">
             ${pool.map(p => `
               <button class="slot-pick-btn ${s.cover === p.img ? 'active' : ''}" onclick="setJourneySlotPhoto('${s.id}','${p.img}')">
-                <img src="${p.img}" alt="${p.label}" />
+                <img loading="lazy" decoding="async" src="${p.img}" alt="${p.label}" />
                 <span>${p.label}</span>
               </button>
             `).join('')}
@@ -29091,9 +29091,9 @@ function renderHomeRecipes() {
       <article class="rcp-card" onclick="applyHomeRecipe('${r.id}')">
         <div class="rcp-visual ${polCls}">
           <div class="rcp-img-box">
-            <img class="rcp-photo" src="${r.photo}" alt="${r.title}" />
-            ${r.frameOverlay ? `<img class="rcp-frame-ov" src="${r.frameOverlay}" alt="" />` : ''}
-            <img class="rcp-mini-stk" src="${r.badgeSticker}" alt="" />
+            <img loading="lazy" decoding="async" class="rcp-photo" src="${r.photo}" alt="${r.title}" />
+            ${r.frameOverlay ? `<img loading="lazy" decoding="async" class="rcp-frame-ov" src="${r.frameOverlay}" alt="" />` : ''}
+            <img loading="lazy" decoding="async" class="rcp-mini-stk" src="${r.badgeSticker}" alt="" />
           </div>
           ${isPol ? `<div class="rcp-pol-chin"><span>${r.frameId === 'pol_black' ? 'ZHIYOU · 暗夜' : '智游密室 · 拍立得'}</span><i>2026</i></div>` : ''}
         </div>
@@ -29153,12 +29153,12 @@ function renderJourneyTicketTimeline() {
     <div class="v55-jr-lower-sheet">
       <div class="v55-jr-tools">
         <button type="button" class="v55-jr-tile" onclick="openWorksLibrary('journey')">
-          <span class="v55-jt-stack"><img src="${_w1}" alt="" /><img src="${_w0}" alt="" /></span>
+          <span class="v55-jt-stack"><img loading="lazy" decoding="async" src="${_w1}" alt="" /><img loading="lazy" decoding="async" src="${_w0}" alt="" /></span>
           <span><b>成品库</b><small>已存 ${typeof V50_WORKS !== 'undefined' ? V50_WORKS.length : 8} 张</small></span>
           ${_chev}
         </button>
         <button type="button" class="v55-jr-tile" onclick="openV56XingtuPicker('journey')">
-          <span class="v55-jt-mini"><img src="assets/s14_1408_cinema.jpg" alt="" /><img src="assets/s14_shaonian_bjd.jpg" alt="" /><img src="assets/s14_anhe_cinema.jpg" alt="" /></span>
+          <span class="v55-jt-mini"><img loading="lazy" decoding="async" src="assets/s14_1408_cinema.jpg" alt="" /><img loading="lazy" decoding="async" src="assets/s14_shaonian_bjd.jpg" alt="" /><img loading="lazy" decoding="async" src="assets/s14_anhe_cinema.jpg" alt="" /></span>
           <span><b>旅途拼图</b><small>多图自由拼</small></span>
           ${_chev}
         </button>
@@ -29366,8 +29366,8 @@ function renderStudioCollage(shelf) {
         ${JPS_TEMPLATES.map(t => `
           <button class="col-tpl-v165-card ${jpsState.tpl === t.id ? 'active' : ''}" onclick="pickJpsTemplate('${t.id}')">
             <div class="col-tpl-v165-thumb">
-              <img class="t-bg" src="${pvImg}" alt="" />
-              <img class="t-ov" src="${t.img}" alt="${t.name}" />
+              <img loading="lazy" decoding="async" class="t-bg" src="${pvImg}" alt="" />
+              <img loading="lazy" decoding="async" class="t-ov" src="${t.img}" alt="${t.name}" />
             </div>
             <strong>${t.name}</strong>
             <span>${t.sub}</span>
@@ -29381,7 +29381,7 @@ function renderStudioCollage(shelf) {
       <div class="col-photo-grid">
         ${JPS_PHOTO_POOL.map((ph, idx) => `
           <div class="col-photo-card" onclick="assignPoolToSlot(${idx}, jpsSelectedSlot !== null ? jpsSelectedSlot : 0)">
-            <img src="${ph.img}" alt="${ph.label}" />
+            <img loading="lazy" decoding="async" src="${ph.img}" alt="${ph.label}" />
             <span>${ph.theme}</span>
           </div>
         `).join('')}
@@ -29460,12 +29460,12 @@ function renderJpsPoster(targetId) {
       <div class="diy-col-card" style="--col-bg:${colDiy.bg};--col-ink:${ink};--col-pad:${colDiy.pad}px;--col-gap:${colDiy.gap}px;--col-rad:${colDiy.rad}px;">
         <div class="diy-col-head">
           <span class="diy-col-title">${escHtml(colDiy.title || '智游密室拼图')}</span>
-          <img class="diy-col-logo" src="${logoSrc}" alt="智游密室" />
+          <img loading="lazy" decoding="async" class="diy-col-logo" src="${logoSrc}" alt="智游密室" />
         </div>
         <div class="diy-col-grid l-${layObj.id} ${layObj.cnt >= 5 ? 'dense-grid' : ''}">
           ${useSlots.map((sl, i) => `
             <div class="diy-col-slot ${i === 0 ? 'first' : ''} ${selCls(i)}" ${dragAttrs(i)}>
-              <img src="${sl.img}" alt="${sl.theme}" />
+              <img loading="lazy" decoding="async" src="${sl.img}" alt="${sl.theme}" />
               <span class="diy-col-cap">${sl.theme} · ${sl.date}</span>
             </div>
           `).join('')}
@@ -29485,10 +29485,10 @@ function renderJpsPoster(targetId) {
           const l = Math.max(0, w[0] - 0.8), t = Math.max(0, w[1] - 0.8);
           const ww = Math.min(100 - l, w[2] + 1.6), hh = Math.min(100 - t, w[3] + 1.6);
           return `<div class="col-sun-slot jps-slot ${selCls(idx)}" style="left:${l}%;top:${t}%;width:${ww}%;height:${hh}%;" ${dragAttrs(idx)}>
-            <img src="${sl.img}" alt="${sl.theme}" />
+            <img loading="lazy" decoding="async" src="${sl.img}" alt="${sl.theme}" />
           </div>`;
         }).join('')}
-        <img class="col-sun-overlay" src="${tplObj.img}" alt="${tplObj.name}" />
+        <img loading="lazy" decoding="async" class="col-sun-overlay" src="${tplObj.img}" alt="${tplObj.name}" />
       </div>`;
   } else if (jpsState.tpl === 'swiss_black') {
     body = `
@@ -29506,15 +29506,15 @@ function renderJpsPoster(targetId) {
           </div>
           <div class="j15-sw-grid">
             <div class="j15-sw-card big jps-slot ${selCls(0)}" ${dragAttrs(0)}>
-              <div class="j15-sw-img"><img src="${s0.img}" alt="" /><div class="j15-sw-idx acc jps-v15-mono">01</div></div>
+              <div class="j15-sw-img"><img loading="lazy" decoding="async" src="${s0.img}" alt="" /><div class="j15-sw-idx acc jps-v15-mono">01</div></div>
               <div class="j15-sw-cap"><b>${s0.theme}</b><em>${s0.store}</em></div>
             </div>
             <div class="j15-sw-card jps-slot ${selCls(1)}" ${dragAttrs(1)}>
-              <div class="j15-sw-img"><img src="${s1.img}" alt="" /><div class="j15-sw-idx jps-v15-mono">02</div></div>
+              <div class="j15-sw-img"><img loading="lazy" decoding="async" src="${s1.img}" alt="" /><div class="j15-sw-idx jps-v15-mono">02</div></div>
               <div class="j15-sw-cap"><b>${s1.theme}</b><em>${s1.store}</em></div>
             </div>
             <div class="j15-sw-card jps-slot ${selCls(2)}" ${dragAttrs(2)}>
-              <div class="j15-sw-img"><img src="${s2.img}" alt="" /><div class="j15-sw-idx jps-v15-mono">03</div></div>
+              <div class="j15-sw-img"><img loading="lazy" decoding="async" src="${s2.img}" alt="" /><div class="j15-sw-idx jps-v15-mono">03</div></div>
               <div class="j15-sw-cap"><b>${s2.theme}</b><em>${s2.store}</em></div>
             </div>
           </div>
@@ -29566,7 +29566,7 @@ function renderJpsPoster(targetId) {
             <div class="j15-kd-frames">
               ${acts.map(a => `
                 <div class="j15-kd-f jps-slot ${selCls(a.idx)}" ${dragAttrs(a.idx)}>
-                  <img src="${a.s.img}" alt="" />
+                  <img loading="lazy" decoding="async" src="${a.s.img}" alt="" />
                   <div class="j15-kd-code jps-v15-mono">${a.rom} · 24FPS</div>
                   <div class="j15-kd-tc jps-v15-mono">${a.tc}</div>
                   <div class="j15-kd-cap">
@@ -29592,16 +29592,16 @@ function renderJpsPoster(targetId) {
             <div class="j15-mg-hd"><span class="j15-mg-star">★</span><span class="j15-mg-title">智游通关中</span><span class="j15-mg-star">★</span></div>
             <div class="j15-mg-panels">
               <div class="j15-mg-p slant1 jps-slot ${selCls(0)}" ${dragAttrs(0)}>
-                <img src="${s0.img}" alt="" />
+                <img loading="lazy" decoding="async" src="${s0.img}" alt="" />
                 <div class="j15-mg-tag left blk"><em>01</em>${s0.theme}</div>
               </div>
               <div class="j15-mg-p slant2 jps-slot ${selCls(1)}" ${dragAttrs(1)}>
-                <img src="${s1.img}" alt="" />
+                <img loading="lazy" decoding="async" src="${s1.img}" alt="" />
                 <div class="j15-mg-wow">WOW!</div>
                 <div class="j15-mg-tag left blk"><em>02</em>${s1.theme}</div>
               </div>
               <div class="j15-mg-p jps-slot ${selCls(2)}" ${dragAttrs(2)}>
-                <img src="${s2.img}" alt="" />
+                <img loading="lazy" decoding="async" src="${s2.img}" alt="" />
                 <div class="j15-mg-tag left blk"><em>03</em>${s2.theme}</div>
               </div>
             </div>
@@ -29632,16 +29632,16 @@ function renderJpsPoster(targetId) {
             </div>
             <div class="j15-mg-panels">
               <div class="j15-mg-p slant1 jps-slot ${selCls(0)}" ${dragAttrs(0)}>
-                <img src="${s0.img}" alt="" />
+                <img loading="lazy" decoding="async" src="${s0.img}" alt="" />
                 <div class="j15-mg-tag">${s0.theme} · ${s0.store.replace('郑州','')}</div>
               </div>
               <div class="j15-mg-p slant2 jps-slot ${selCls(1)}" ${dragAttrs(1)}>
-                <img src="${s1.img}" alt="" />
+                <img loading="lazy" decoding="async" src="${s1.img}" alt="" />
                 <div class="j15-mg-wow">WOW!</div>
                 <div class="j15-mg-tag">${s1.theme}</div>
               </div>
               <div class="j15-mg-p jps-slot ${selCls(2)}" ${dragAttrs(2)}>
-                <img src="${s2.img}" alt="" />
+                <img loading="lazy" decoding="async" src="${s2.img}" alt="" />
                 <div class="j15-mg-tag left">${s2.theme}</div>
               </div>
             </div>
@@ -29668,15 +29668,15 @@ function renderJpsPoster(targetId) {
             <div class="j15-sp-awning"></div>
             <div class="j15-sp-slots" style="padding-top:8px;">
               <div class="j15-sp-slot-box jps-slot ${selCls(0)}" ${dragAttrs(0)}>
-                <div class="j15-sp-img"><img src="${s0.img}" alt="" /></div>
+                <div class="j15-sp-img"><img loading="lazy" decoding="async" src="${s0.img}" alt="" /></div>
                 <div class="j15-sp-cap pill">01 ${s0.theme}</div>
               </div>
               <div class="j15-sp-slot-box jps-slot ${selCls(1)}" ${dragAttrs(1)}>
-                <div class="j15-sp-img"><img src="${s1.img}" alt="" /></div>
+                <div class="j15-sp-img"><img loading="lazy" decoding="async" src="${s1.img}" alt="" /></div>
                 <div class="j15-sp-cap pill">02 ${s1.theme}</div>
               </div>
               <div class="j15-sp-slot-box jps-slot ${selCls(2)}" ${dragAttrs(2)}>
-                <div class="j15-sp-img"><img src="${s2.img}" alt="" /></div>
+                <div class="j15-sp-img"><img loading="lazy" decoding="async" src="${s2.img}" alt="" /></div>
                 <div class="j15-sp-cap pill">03 ${s2.theme}</div>
               </div>
             </div>
@@ -29720,15 +29720,15 @@ function renderJpsPoster(targetId) {
             </div>
             <div class="j15-sp-slots">
               <div class="j15-sp-slot-box jps-slot ${selCls(0)}" ${dragAttrs(0)}>
-                <div class="j15-sp-img"><img src="${s0.img}" alt="" /></div>
+                <div class="j15-sp-img"><img loading="lazy" decoding="async" src="${s0.img}" alt="" /></div>
                 <div class="j15-sp-cap">01 ${s0.theme} · ${s0.store.replace('郑州','')}</div>
               </div>
               <div class="j15-sp-slot-box jps-slot ${selCls(1)}" ${dragAttrs(1)}>
-                <div class="j15-sp-img"><img src="${s1.img}" alt="" /></div>
+                <div class="j15-sp-img"><img loading="lazy" decoding="async" src="${s1.img}" alt="" /></div>
                 <div class="j15-sp-cap">02 ${s1.theme} · ${s1.store.replace('郑州','')}</div>
               </div>
               <div class="j15-sp-slot-box jps-slot ${selCls(2)}" ${dragAttrs(2)}>
-                <div class="j15-sp-img"><img src="${s2.img}" alt="" /></div>
+                <div class="j15-sp-img"><img loading="lazy" decoding="async" src="${s2.img}" alt="" /></div>
                 <div class="j15-sp-cap">03 ${s2.theme} · ${s2.store.replace('郑州','')}</div>
               </div>
             </div>
@@ -29743,7 +29743,7 @@ function renderJpsPoster(targetId) {
   }
 
   const stickerOverlay = jpsState.stickers.map(st =>
-    `<img class="jps-float-stk pos-${st.pos}" src="${st.src}" alt="" />`
+    `<img loading="lazy" decoding="async" class="jps-float-stk pos-${st.pos}" src="${st.src}" alt="" />`
   ).join('');
 
   wrap.innerHTML = `<div class="jps-canvas-frame">${body}${stickerOverlay}</div>`;
@@ -29761,7 +29761,7 @@ function renderJpsShelf() {
   } else if (jpsState.tab === 'photos') {
     shelf.innerHTML = JPS_PHOTO_POOL.map((p, idx) => `
       <div class="jps-pool-card" draggable="true" ondragstart="onJpsPoolDragStart(event,${idx})" onclick="assignPoolToSlot(${idx}, jpsSelectedSlot !== null ? jpsSelectedSlot : 0)">
-        <img src="${p.img}" alt="${p.label}" />
+        <img loading="lazy" decoding="async" src="${p.img}" alt="${p.label}" />
         <span>${p.label}</span>
       </div>
     `).join('');
@@ -29780,7 +29780,7 @@ function renderJpsShelf() {
       const on = jpsState.stickers.some(x => x.src === s.src);
       return `
         <button class="jps-stk-card ${on ? 'active' : ''}" onclick="toggleJpsSticker('${s.src}')">
-          <img src="${s.src}" alt="${s.name}" />
+          <img loading="lazy" decoding="async" src="${s.src}" alt="${s.name}" />
           <span>${s.name}</span>
         </button>
       `;
@@ -30230,7 +30230,7 @@ window.addEventListener('DOMContentLoaded', () => {
         <div class="v52-rp-scroll">
           <div class="v52-rp-hero">
             <div class="v52-rp-top-row">
-              <img class="v52-rp-ava" src="${avaSrc}" alt="${escHtml(nick)}" />
+              <img loading="lazy" decoding="async" class="v52-rp-ava" src="${avaSrc}" alt="${escHtml(nick)}" />
               <div style="min-width:0;">
                 <div class="v52-rp-name">
                   <span>${escHtml(nick)}</span>
@@ -30255,7 +30255,7 @@ window.addEventListener('DOMContentLoaded', () => {
             <div class="v52-rp-photos">
               ${photos.map(p => `
                 <div class="v52-rp-photo">
-                  <img src="${p.img}" alt="${escHtml(p.label)}" />
+                  <img loading="lazy" decoding="async" src="${p.img}" alt="${escHtml(p.label)}" />
                   <span>《${escHtml(p.label)}》</span>
                 </div>`).join("")}
             </div>
@@ -30270,7 +30270,7 @@ window.addEventListener('DOMContentLoaded', () => {
               ${visibleSessions.map(s => `
                 <div class="v52-rp-row">
                   <div class="v52-rp-row-l">
-                    <img src="${(s.styleMap && s.styleMap.real_cinema) || s.cover}" alt="" />
+                    <img loading="lazy" decoding="async" src="${(s.styleMap && s.styleMap.real_cinema) || s.cover}" alt="" />
                     <div style="min-width:0;">
                       <strong>${escHtml(s.theme)}</strong>
                       <span>${escHtml(s.store)} · ${escHtml(s.date)}</span>
@@ -30738,14 +30738,14 @@ window.addEventListener('DOMContentLoaded', () => {
     tabsEl.innerHTML = tabs.map((t, i) => `<button type="button" class="v55-col-tab ${col.tab === i ? 'selected' : ''}" onclick="setV55ColTab(${i})">${t.svg}<span>${t.label}</span></button>`).join('');
     if (col.tab === 0) {
       benchEl.innerHTML = `<div class="v55-layout-rail">${V55_LAYOUTS.map((l, idx) => {
-        const tiles = l.slots.map(([x, y, w, h], k) => `<span style="left:${x/7.68}%;top:${y/11.52}%;width:${w/7.68}%;height:${h/11.52}%"><img src="${col.photos[k % Math.max(1, col.photos.length)] || 'assets/s14_shaonian_bjd.jpg'}" alt="" /></span>`).join('');
-        return `<button type="button" class="v55-layout-btn ${idx === col.layoutIdx ? 'selected' : ''}" onclick="selectV55ColLayout(${idx})"><span class="v55-layout-tile" style="background:${l.color};">${tiles}${l.src ? `<img class="v55-lt-ov" src="${l.src}" alt="" />` : ''}</span><span>${l.name}</span></button>`;
+        const tiles = l.slots.map(([x, y, w, h], k) => `<span style="left:${x/7.68}%;top:${y/11.52}%;width:${w/7.68}%;height:${h/11.52}%"><img loading="lazy" decoding="async" src="${col.photos[k % Math.max(1, col.photos.length)] || 'assets/s14_shaonian_bjd.jpg'}" alt="" /></span>`).join('');
+        return `<button type="button" class="v55-layout-btn ${idx === col.layoutIdx ? 'selected' : ''}" onclick="selectV55ColLayout(${idx})"><span class="v55-layout-tile" style="background:${l.color};">${tiles}${l.src ? `<img loading="lazy" decoding="async" class="v55-lt-ov" src="${l.src}" alt="" />` : ''}</span><span>${l.name}</span></button>`;
       }).join('')}</div>`;
     } else if (col.tab === 1) {
       const pool = _pool(), cur = col.photos[col.selectedSlot];
-      benchEl.innerHTML = `<div class="v55-photo-head"><span>已选第 <b>${col.selectedSlot + 1}</b> 格 · 点下方照片立即替换</span><button type="button" class="v55-phone-up-btn" onclick="triggerV55ColPhoneUpload()">+ 手机照</button></div><div class="v55-pool-rail">${pool.map((u, i) => `<button type="button" class="v55-pool-item ${u === cur ? 'active' : ''}" onclick="putV55ColPhoto(${i})"><img src="${u}" alt="" /></button>`).join('')}</div>`;
+      benchEl.innerHTML = `<div class="v55-photo-head"><span>已选第 <b>${col.selectedSlot + 1}</b> 格 · 点下方照片立即替换</span><button type="button" class="v55-phone-up-btn" onclick="triggerV55ColPhoneUpload()">+ 手机照</button></div><div class="v55-pool-rail">${pool.map((u, i) => `<button type="button" class="v55-pool-item ${u === cur ? 'active' : ''}" onclick="putV55ColPhoto(${i})"><img loading="lazy" decoding="async" src="${u}" alt="" /></button>`).join('')}</div>`;
     } else if (col.tab === 2) {
-      benchEl.innerHTML = `<div class="v55-photo-head"><span>点贴纸贴到画布 · 拖动调整位置</span>${col.stickers.length ? `<button type="button" class="v55-phone-up-btn" onclick="clearV55ColStickers()">清空 (${col.stickers.length})</button>` : ''}</div><div class="v55-pool-rail">${V55_STICKERS.map((st, i) => `<button type="button" class="v55-stk-item" onclick="addV55ColSticker(${i})"><img src="${st.src}" alt="${st.name}" /><span>${st.name}</span></button>`).join('')}</div>`;
+      benchEl.innerHTML = `<div class="v55-photo-head"><span>点贴纸贴到画布 · 拖动调整位置</span>${col.stickers.length ? `<button type="button" class="v55-phone-up-btn" onclick="clearV55ColStickers()">清空 (${col.stickers.length})</button>` : ''}</div><div class="v55-pool-rail">${V55_STICKERS.map((st, i) => `<button type="button" class="v55-stk-item" onclick="addV55ColSticker(${i})"><img loading="lazy" decoding="async" src="${st.src}" alt="${st.name}" /><span>${st.name}</span></button>`).join('')}</div>`;
     } else {
       benchEl.innerHTML = `<div class="v55-doodle-bar"><div class="v55-swatch-row"><div class="v55-swatches">${V55_SWATCHES.map((c, i) => `<button type="button" class="v55-sw-btn ${col.colorIdx === i ? 'active' : ''}" style="background:${c};" onclick="setV55ColColor(${i})"></button>`).join('')}</div><div class="v55-doodle-acts"><button type="button" class="v55-d-act" onclick="undoV55ColLine()">撤销</button><button type="button" class="v55-d-act" onclick="clearV55ColLines()">清空</button></div></div><div class="v55-doodle-tip"><span>在上方拼图画布直接手绘涂鸦</span><span>共 ${col.lines.length} 笔</span></div></div>`;
     }
@@ -30802,7 +30802,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const cv = document.getElementById('v55ColCanvas'); if (!cv) return;
     const pt = col.tab; col.tab = 0; renderV55ColCanvas();
     const u = cv.toDataURL('image/jpeg', 0.90); col.tab = pt; renderV55ColCanvas();
-    openSheetHtml(`<div style="text-align:center;"><div style="font-size:14.5px;font-weight:800;color:#101A14;margin-bottom:10px;">拼图成片预览</div><img src="${u}" style="max-height:56vh;width:auto;max-width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.16);display:block;margin:0 auto 12px;" /><button type="button" class="v48-btn-pri" style="width:100%;" onclick="closeSheet();saveV55CollageToWorks()">保存拼图到成品库</button></div>`);
+    openSheetHtml(`<div style="text-align:center;"><div style="font-size:14.5px;font-weight:800;color:#101A14;margin-bottom:10px;">拼图成片预览</div><img loading="lazy" decoding="async" src="${u}" style="max-height:56vh;width:auto;max-width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.16);display:block;margin:0 auto 12px;" /><button type="button" class="v48-btn-pri" style="width:100%;" onclick="closeSheet();saveV55CollageToWorks()">保存拼图到成品库</button></div>`);
   };
   window.saveV55CollageToWorks = () => {
     const cv = document.getElementById('v55ColCanvas'), l = V55_LAYOUTS[col.layoutIdx] || V55_LAYOUTS[0];
@@ -31338,7 +31338,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const isPicked = idx >= 0;
       return `
         <button type="button" class="v56-pk-cell ${isPicked ? 'picked' : ''}" onclick="toggleV56XingtuImg('${encodeURIComponent(it.img)}','${encodeURIComponent(it.label)}')">
-          <img src="${it.img}" alt="${escHtml(it.label)}" />
+          <img loading="lazy" decoding="async" src="${it.img}" alt="${escHtml(it.label)}" />
           <span class="v56-pk-badge">${isPicked ? (idx + 1) : ''}</span>
           <span class="v56-pk-tag">${escHtml(it.label)}</span>
         </button>`;
@@ -31351,7 +31351,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stripEl.innerHTML = n
         ? xingtu.picked.map((p, i) => `
             <div class="v56-pk-sel-item">
-              <img src="${p.img}" alt="" />
+              <img loading="lazy" decoding="async" src="${p.img}" alt="" />
               <button type="button" class="v56-pk-sel-x" onclick="removeV56XingtuIdx(${i})" aria-label="移除">×</button>
             </div>`).join('')
         : `<span class="v56-pk-strip-empty">选中的照片会排在这里，像醒图一样直观调整顺序</span>`;
@@ -31484,14 +31484,14 @@ window.addEventListener('DOMContentLoaded', () => {
         const ps = wk.poseShot;
         box.innerHTML = `
           <div class="v56-mini-pose-shot">
-            <img class="v56-mps-bg" src="${ps.bg}" alt="" />
+            <img loading="lazy" decoding="async" class="v56-mps-bg" src="${ps.bg}" alt="" />
             <div class="v56-mps-row">
               ${(ps.actors || []).slice(0, 5).map((a, idx) => {
                 const lift = ps.poseId === 'jump' ? (10 + (idx === 2 ? 5 : 0)) : 0;
                 return `<div class="v56-mps-p">
                   <div style="display:flex;flex-direction:column;align-items:center;transform:translateY(-${lift}px);">
-                    ${a.avaSrc ? `<img class="v56-mps-ava" src="${a.avaSrc}" alt="" />` : ''}
-                    ${a.bodySrc ? `<img class="v56-mps-body" src="${a.bodySrc}" alt="" />` : ''}
+                    ${a.avaSrc ? `<img loading="lazy" decoding="async" class="v56-mps-ava" src="${a.avaSrc}" alt="" />` : ''}
+                    ${a.bodySrc ? `<img loading="lazy" decoding="async" class="v56-mps-body" src="${a.bodySrc}" alt="" />` : ''}
                   </div>
                   <span class="v56-mps-sh"></span>
                 </div>`;
@@ -31555,7 +31555,7 @@ window.addEventListener('DOMContentLoaded', () => {
             <div class="aw-npc-hero-grid">
               <div class="aw-npc-left">
                 <div class="aw-npc-user-row">
-                  <div class="aw-npc-ava"><img src="${avaSrc}" alt="${escHtml(nick)}" /></div>
+                  <div class="aw-npc-ava"><img loading="lazy" decoding="async" src="${avaSrc}" alt="${escHtml(nick)}" /></div>
                   <div style="min-width:0;flex:1;">
                     <div class="aw-npc-uname">${escHtml(nick)}</div>
                     <span class="aw-npc-lv-badge">✦ LV.${lv} ${lvTitle}</span>
@@ -31576,7 +31576,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 <div class="aw-npc-window-frame" style="background:${curNpc.nicheBg || '#1E0A0D'} !important;">
                   <div class="aw-npc-window-glow"></div>
                 </div>
-                <img class="aw-npc-figurine" src="${curNpc.img}" alt="${curNpc.role}" style="position:relative;z-index:2;width:100%;height:100%;object-fit:contain;" />
+                <img loading="lazy" decoding="async" class="aw-npc-figurine" src="${curNpc.img}" alt="${curNpc.role}" style="position:relative;z-index:2;width:100%;height:100%;object-fit:contain;" />
               </div>
             </div>
           </div>
@@ -31586,12 +31586,12 @@ window.addEventListener('DOMContentLoaded', () => {
             ${isMe
               ? `<div class="v55-jr-tools">
                    <button type="button" class="v55-jr-tile" onclick="closeV52RoomProfileModal();openWorksLibrary('journey')">
-                     <span class="v55-jt-stack"><img src="${_w1}" alt="" /><img src="${_w0}" alt="" /></span>
+                     <span class="v55-jt-stack"><img loading="lazy" decoding="async" src="${_w1}" alt="" /><img loading="lazy" decoding="async" src="${_w0}" alt="" /></span>
                      <span><b>成品库</b><small>已存 ${V50_WORKS.length} 张</small></span>
                      ${_chev}
                    </button>
                    <button type="button" class="v55-jr-tile" onclick="closeV52RoomProfileModal();openV56XingtuPicker('journey')">
-                     <span class="v55-jt-mini"><img src="assets/s14_1408_cinema.jpg" alt="" /><img src="assets/s14_shaonian_bjd.jpg" alt="" /><img src="assets/s14_anhe_cinema.jpg" alt="" /></span>
+                     <span class="v55-jt-mini"><img loading="lazy" decoding="async" src="assets/s14_1408_cinema.jpg" alt="" /><img loading="lazy" decoding="async" src="assets/s14_shaonian_bjd.jpg" alt="" /><img loading="lazy" decoding="async" src="assets/s14_anhe_cinema.jpg" alt="" /></span>
                      <span><b>旅途拼图</b><small>多图自由拼</small></span>
                      ${_chev}
                    </button>
@@ -31620,7 +31620,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="v53-tl-ticket">
                       <div class="v53-tt-main">
-                        <img class="v53-tt-img" src="${(s.styleMap && (s.styleMap.real_cinema || s.styleMap.bjd_chibi)) || s.cover}" alt="${escHtml(cleanName)}" />
+                        <img loading="lazy" decoding="async" class="v53-tt-img" src="${(s.styleMap && (s.styleMap.real_cinema || s.styleMap.bjd_chibi)) || s.cover}" alt="${escHtml(cleanName)}" />
                         <div class="v53-tt-info">
                           <strong>${escHtml(cleanName)}</strong>
                           <span>${escHtml(shortStore)} · ${times[idx % times.length]}</span>
@@ -31963,14 +31963,14 @@ window.addEventListener('DOMContentLoaded', () => {
       const bAdj = pid === 'pyramid' && idx >= 3 ? 32 : (pid === 'lift_vip' && idx === 2 ? 34 : Math.min(botPct, 8));
       return `<div style="position:absolute;left:${leftPct}%;bottom:${bAdj}%;height:${hPct}%;transform:translateX(-50%) rotate(${rot}deg);z-index:${zIdx};display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;">
         ${crown}
-        <img src="${a.avaSrc}" alt="" style="height:44%;aspect-ratio:1;width:auto;border-radius:50%;object-fit:cover;border:${compact ? 1.2 : 1.8}px solid ${a.me ? '#00E05E' : '#FFFFFF'};margin-bottom:-14%;z-index:2;box-shadow:0 2px 5px rgba(0,0,0,0.45);flex-shrink:0;" />
-        <img src="${a.bodySrc}" alt="" style="height:64%;width:auto;object-fit:contain;display:block;flex-shrink:0;" />
+        <img loading="lazy" decoding="async" src="${a.avaSrc}" alt="" style="height:44%;aspect-ratio:1;width:auto;border-radius:50%;object-fit:cover;border:${compact ? 1.2 : 1.8}px solid ${a.me ? '#00E05E' : '#FFFFFF'};margin-bottom:-14%;z-index:2;box-shadow:0 2px 5px rgba(0,0,0,0.45);flex-shrink:0;" />
+        <img loading="lazy" decoding="async" src="${a.bodySrc}" alt="" style="height:64%;width:auto;object-fit:contain;display:block;flex-shrink:0;" />
       </div>`;
     }).join('');
     const floorSrc = ps.roomBg || 'room_module/assets/themes/17_九龙肉铺/04_2.5D房间内景.webp';
     return `
       <div class="v56-mini-pose-shot" style="width:100%;height:100%;position:relative;overflow:hidden;background:#16110E;">
-        <img class="v56-mps-bg" src="${floorSrc}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;filter:brightness(0.95);" />
+        <img loading="lazy" decoding="async" class="v56-mps-bg" src="${floorSrc}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;filter:brightness(0.95);" />
         <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,8,0.10) 0%,transparent 40%,rgba(14,10,8,0.48) 100%);pointer-events:none;"></div>
         ${slots}
       </div>`;
@@ -32084,7 +32084,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const isPicked = pIdx >= 0;
       const media = it.poseShot
         ? _v57RenderPoseDomMini(it.poseShot, true)
-        : `<img src="${it.img}" alt="${escHtml(it.label)}" />`;
+        : `<img loading="lazy" decoding="async" src="${it.img}" alt="${escHtml(it.label)}" />`;
       const delBtn = it.srcType === 'phone'
         ? `<span role="button" class="v66-pk-del" title="删除此手机照" onclick="event.stopPropagation();deleteV66PhonePhoto('${it.id}')">×</span>`
         : '';
@@ -32105,7 +32105,7 @@ window.addEventListener('DOMContentLoaded', () => {
       stripEl.innerHTML = n
         ? x57.picked.map((p, i) => `
             <div class="v56-pk-sel-item">
-              ${p.poseShot ? `<div style="width:48px;height:48px;border-radius:8px;overflow:hidden;border:1.5px solid rgba(255,255,255,0.28);">${_v57RenderPoseDomMini(p.poseShot, true)}</div>` : `<img src="${p.img}" alt="" />`}
+              ${p.poseShot ? `<div style="width:48px;height:48px;border-radius:8px;overflow:hidden;border:1.5px solid rgba(255,255,255,0.28);">${_v57RenderPoseDomMini(p.poseShot, true)}</div>` : `<img loading="lazy" decoding="async" src="${p.img}" alt="" />`}
               <button type="button" class="v56-pk-sel-x" onclick="removeV56XingtuIdx(${i})" aria-label="移除">×</button>
             </div>`).join('')
         : `<span class="v56-pk-strip-empty">选中的照片会排在这里，支持房内合影＋优化大片混拼</span>`;
@@ -32434,7 +32434,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const tf = _v66ImgTransform(idx);
         const media = it.poseShot
           ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf}">${_v57RenderPoseDomMini(it.poseShot, false)}</div>`
-          : `<img class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
+          : `<img loading="lazy" decoding="async" class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
         return `<div class="v57-col-slot ${c57.tab === 1 && c57.selectedSlot === idx ? 'active-slot' : ''}" ${_v66SlotAttrs(idx)}
                      style="left:${x / 10}%;top:${y / 10}%;width:${w / 10}%;height:${h / 10}%;padding:${gPx / 2}px;box-sizing:border-box;background:transparent;">
                   <div style="width:100%;height:100%;overflow:hidden;border-radius:${rad}px;position:relative;">${media}</div>
@@ -32447,8 +32447,8 @@ window.addEventListener('DOMContentLoaded', () => {
     } else if (lay.special === 'polaroid2') {
       const i0 = getItem(0), i1 = getItem(1);
       const tf0 = _v66ImgTransform(0), tf1 = _v66ImgTransform(1);
-      const m0 = i0.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf0}">${_v57RenderPoseDomMini(i0.poseShot, false)}</div>` : `<img class="v66-pan-target" src="${i0.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf0}" />`;
-      const m1 = i1.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf1}">${_v57RenderPoseDomMini(i1.poseShot, false)}</div>` : `<img class="v66-pan-target" src="${i1.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf1}" />`;
+      const m0 = i0.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf0}">${_v57RenderPoseDomMini(i0.poseShot, false)}</div>` : `<img loading="lazy" decoding="async" class="v66-pan-target" src="${i0.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf0}" />`;
+      const m1 = i1.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf1}">${_v57RenderPoseDomMini(i1.poseShot, false)}</div>` : `<img loading="lazy" decoding="async" class="v66-pan-target" src="${i1.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf1}" />`;
       html = `
         <div style="position:absolute;inset:0;background:${bgCol};overflow:hidden;">
           <div class="v57-col-slot ${c57.tab === 1 && c57.selectedSlot === 0 ? 'active-slot' : ''}" ${_v66SlotAttrs(0)}
@@ -32471,7 +32471,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const cards = pPos.map(([l, t, w, h, rot, z], idx) => {
         const it = getItem(idx);
         const tf = _v66ImgTransform(idx);
-        const m = it.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf}">${_v57RenderPoseDomMini(it.poseShot, true)}</div>` : `<img class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
+        const m = it.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf}">${_v57RenderPoseDomMini(it.poseShot, true)}</div>` : `<img loading="lazy" decoding="async" class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
         return `<div class="v57-col-slot ${c57.tab === 1 && c57.selectedSlot === idx ? 'active-slot' : ''}" ${_v66SlotAttrs(idx)}
                      style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;background:#FFF;padding:5px 5px 18px;border-radius:3px;box-shadow:0 10px 22px rgba(0,0,0,0.16);transform:rotate(${rot}deg);z-index:${z};">
                   <div style="width:100%;height:100%;overflow:hidden;border-radius:1.5px;position:relative;">${m}</div>
@@ -32490,21 +32490,21 @@ window.addEventListener('DOMContentLoaded', () => {
         const tf = _v66ImgTransform(idx);
         const media = it.poseShot
           ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf}">${_v57RenderPoseDomMini(it.poseShot, false)}</div>`
-          : `<img class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
+          : `<img loading="lazy" decoding="async" class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
         return `<div class="v57-col-slot ${c57.tab === 1 && c57.selectedSlot === idx ? 'active-slot' : ''}" ${_v66SlotAttrs(idx)}
                      style="left:${(x / bw) * 100}%;top:${(y / bh) * 100}%;width:${(w / bw) * 100}%;height:${(h / bh) * 100}%;overflow:hidden;">${media}</div>`;
       }).join('');
       html = `
         <div style="position:absolute;inset:0;background:${bgCol};">
           ${slotsHtml}
-          <img class="v57-col-frame-ov" src="${lay.src}" alt="" />
+          <img loading="lazy" decoding="async" class="v57-col-frame-ov" src="${lay.src}" alt="" />
         </div>`;
     } else {
       // 7-9 photo themed card fallback
       const slotsHtml = lay.slots.map(([x, y, w, h], idx) => {
         const it = getItem(idx);
         const tf = _v66ImgTransform(idx);
-        const media = it.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf}">${_v57RenderPoseDomMini(it.poseShot, true)}</div>` : `<img class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
+        const media = it.poseShot ? `<div class="v66-pan-target" style="width:100%;height:100%;${tf}">${_v57RenderPoseDomMini(it.poseShot, true)}</div>` : `<img loading="lazy" decoding="async" class="v66-pan-target" src="${it.img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;${tf}" />`;
         return `<div class="v57-col-slot ${c57.tab === 1 && c57.selectedSlot === idx ? 'active-slot' : ''}" ${_v66SlotAttrs(idx)}
                      style="left:${x / 10}%;top:${y / 10}%;width:${w / 10}%;height:${h / 10}%;padding:3px;box-sizing:border-box;"><div style="width:100%;height:100%;overflow:hidden;border-radius:4px;position:relative;">${media}</div></div>`;
       }).join('');
@@ -32516,7 +32516,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const stksHtml = c57.stickers.map((st) =>
-      `<img class="v57-col-stk-el" src="${st.src}" style="left:${st.x}%;top:${st.y}%;width:${st.w}%;" alt="" />`
+      `<img loading="lazy" decoding="async" class="v57-col-stk-el" src="${st.src}" style="left:${st.x}%;top:${st.y}%;width:${st.w}%;" alt="" />`
     ).join('');
     board.innerHTML = html + stksHtml;
     _c57RenderDoodleCanvas();
@@ -32595,18 +32595,18 @@ window.addEventListener('DOMContentLoaded', () => {
           const tiles = l.slots.map(([x, y, w, h], k) => {
             const it = c57.items[k % Math.max(1, c57.items.length)] || { img: 'assets/s14_shaonian_bjd.jpg' };
             const tSrc = (it.poseShot && it.poseShot.roomBg) || it.img;
-            return `<span style="left:${(x / bw) * 100}%;top:${(y / bh) * 100}%;width:${(w / bw) * 100}%;height:${(h / bh) * 100}%;overflow:hidden;"><img src="${tSrc}" alt="" /></span>`;
+            return `<span style="left:${(x / bw) * 100}%;top:${(y / bh) * 100}%;width:${(w / bw) * 100}%;height:${(h / bh) * 100}%;overflow:hidden;"><img loading="lazy" decoding="async" src="${tSrc}" alt="" /></span>`;
           }).join('');
           return `<button type="button" class="v55-layout-btn ${isSel ? 'selected' : ''}" style="width:58px;" onclick="selectV55ColLayout(${idx})">
-            <span class="v55-layout-tile" style="width:52px;height:74px;background:${l.color};border-radius:8px;">${tiles}<img class="v55-lt-ov" src="${l.src}" alt="" /></span>
+            <span class="v55-layout-tile" style="width:52px;height:74px;background:${l.color};border-radius:8px;">${tiles}<img loading="lazy" decoding="async" class="v55-lt-ov" src="${l.src}" alt="" /></span>
             <span>${l.name}</span>
           </button>`;
         }
         // Polaroid / themed card thumbnail
         const pThumb = l.special === 'polaroid2' || l.special === 'polaroid4'
           ? `<span class="v55-layout-tile" style="width:52px;height:74px;background:#F4EFE6;border-radius:8px;padding:6px;box-sizing:border-box;">
-               <span style="left:10%;top:12%;width:72%;height:34%;background:#FFF;padding:2px 2px 6px;border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,0.16);transform:rotate(-5deg);"><img src="${(c57.items[0] && ((c57.items[0].poseShot && c57.items[0].poseShot.roomBg) || c57.items[0].img)) || 'assets/s14_jiulong_cinema.jpg'}" alt="" /></span>
-               <span style="left:18%;top:50%;width:72%;height:34%;background:#FFF;padding:2px 2px 6px;border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,0.18);transform:rotate(4deg);"><img src="${(c57.items[1] && ((c57.items[1].poseShot && c57.items[1].poseShot.roomBg) || c57.items[1].img)) || 'assets/s14_shaonian_bjd.jpg'}" alt="" /></span>
+               <span style="left:10%;top:12%;width:72%;height:34%;background:#FFF;padding:2px 2px 6px;border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,0.16);transform:rotate(-5deg);"><img loading="lazy" decoding="async" src="${(c57.items[0] && ((c57.items[0].poseShot && c57.items[0].poseShot.roomBg) || c57.items[0].img)) || 'assets/s14_jiulong_cinema.jpg'}" alt="" /></span>
+               <span style="left:18%;top:50%;width:72%;height:34%;background:#FFF;padding:2px 2px 6px;border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,0.18);transform:rotate(4deg);"><img loading="lazy" decoding="async" src="${(c57.items[1] && ((c57.items[1].poseShot && c57.items[1].poseShot.roomBg) || c57.items[1].img)) || 'assets/s14_shaonian_bjd.jpg'}" alt="" /></span>
              </span>`
           : _renderV63GridWireframeIcon(l, isSel);
         return `<button type="button" class="v55-layout-btn ${isSel ? 'selected' : ''}" style="width:58px;" onclick="selectV55ColLayout(${idx})">
@@ -32633,13 +32633,13 @@ window.addEventListener('DOMContentLoaded', () => {
         <div class="v55-pool-rail">${pool.map((it, i) => `
           <div class="v68-pool-wrap">
             <button type="button" class="v55-pool-item ${cur && cur.id === it.id ? 'active' : ''}" onclick="putV57ColPhoto(${i})">
-              ${it.poseShot ? _v57RenderPoseDomMini(it.poseShot, true) : `<img src="${it.img}" alt="" />`}
+              ${it.poseShot ? _v57RenderPoseDomMini(it.poseShot, true) : `<img loading="lazy" decoding="async" src="${it.img}" alt="" />`}
             </button>
             ${it.srcType === 'phone' ? `<button type="button" class="v68-pool-del" title="删除手机照" onclick="event.stopPropagation();deleteV66PhonePhoto('${it.id}')">×</button>` : ''}
           </div>`).join('')}</div>`;
     } else if (c57.tab === 2) {
       benchEl.innerHTML = `<div class="v55-photo-head"><span>点贴纸贴到画布</span>${c57.stickers.length ? `<button type="button" class="v55-phone-up-btn" onclick="clearV55ColStickers()">清空 (${c57.stickers.length})</button>` : ''}</div>
-        <div class="v55-pool-rail">${V57_STICKERS.map((st, i) => `<button type="button" class="v55-stk-item" onclick="addV55ColSticker(${i})"><img src="${st.src}" alt="${st.name}" /><span>${st.name}</span></button>`).join('')}</div>`;
+        <div class="v55-pool-rail">${V57_STICKERS.map((st, i) => `<button type="button" class="v55-stk-item" onclick="addV55ColSticker(${i})"><img loading="lazy" decoding="async" src="${st.src}" alt="${st.name}" /><span>${st.name}</span></button>`).join('')}</div>`;
     } else {
       benchEl.innerHTML = `<div class="v55-doodle-bar"><div class="v55-swatch-row"><div class="v55-swatches">${V57_SWATCHES.map((c, i) => `<button type="button" class="v55-sw-btn ${c57.colorIdx === i ? 'active' : ''}" style="background:${c};" onclick="setV55ColColor(${i})"></button>`).join('')}</div><div class="v55-doodle-acts"><button type="button" class="v55-d-act" onclick="undoV55ColLine()">撤销</button><button type="button" class="v55-d-act" onclick="clearV55ColLines()">清空</button></div></div><div class="v55-doodle-tip"><span>在上方画布直接手绘涂鸦</span><span>共 ${c57.lines.length} 笔</span></div></div>`;
     }
@@ -32712,7 +32712,7 @@ window.addEventListener('DOMContentLoaded', () => {
           ghostEl = document.createElement('div');
           ghostEl.id = 'v68DragGhost';
           const thumbSrc = (srcItem && ((srcItem.poseShot && srcItem.poseShot.roomBg) || srcItem.img)) || '';
-          ghostEl.innerHTML = thumbSrc ? `<img src="${thumbSrc}" alt="" /><span>拖到目标格松手互换</span>` : `<span>松手互换</span>`;
+          ghostEl.innerHTML = thumbSrc ? `<img loading="lazy" decoding="async" src="${thumbSrc}" alt="" /><span>拖到目标格松手互换</span>` : `<span>松手互换</span>`;
           document.body.appendChild(ghostEl);
         }
         if (ghostEl) {
@@ -33086,7 +33086,7 @@ window.addEventListener('DOMContentLoaded', () => {
       return `<div class="v59-tt-thumb-wrap">${window._v57RenderPoseDomMini(custom.poseShot, true)}<span class="v59-tt-swap-chip">换封面</span></div>`;
     }
     const imgUrl = (custom && custom.img) || (s.styleMap && (s.styleMap.real_cinema || s.styleMap.bjd_chibi)) || s.cover;
-    return `<div class="v59-tt-thumb-wrap"><img src="${imgUrl}" alt="${escHtml(cleanName)}" /><span class="v59-tt-swap-chip">换封面</span></div>`;
+    return `<div class="v59-tt-thumb-wrap"><img loading="lazy" decoding="async" src="${imgUrl}" alt="${escHtml(cleanName)}" /><span class="v59-tt-swap-chip">换封面</span></div>`;
   };
 
   function _collectSessionCoverCandidates(sessionId) {
@@ -33140,7 +33140,7 @@ window.addEventListener('DOMContentLoaded', () => {
               : (!c.poseShot && c.img === curImg);
             const media = (c.poseShot && typeof window._v57RenderPoseDomMini === 'function')
               ? window._v57RenderPoseDomMini(c.poseShot, true)
-              : `<img src="${c.img}" alt="${escHtml(c.label)}" />`;
+              : `<img loading="lazy" decoding="async" src="${c.img}" alt="${escHtml(c.label)}" />`;
             return `
               <button type="button" class="v59-cs-card ${isCur ? 'is-cover' : ''}" onclick="setV59TicketCover('${sessionId}', ${idx})">
                 <div class="v59-cs-img">
@@ -33522,8 +33522,8 @@ window.addEventListener('DOMContentLoaded', () => {
       <div class="v68-sm-card">
         <div class="v68-sm-media" id="v70SmMedia">
           <div class="v70-zoom-stage" id="v70ZoomStage">
-            <img class="main-pv" src="${baseImg}" alt="${escHtml(card.name)}" />
-            ${ovImg ? `<img class="ov" src="${ovImg}" alt="" />` : ''}
+            <img loading="lazy" decoding="async" class="main-pv" src="${baseImg}" alt="${escHtml(card.name)}" />
+            ${ovImg ? `<img loading="lazy" decoding="async" class="ov" src="${ovImg}" alt="" />` : ''}
           </div>
           <button type="button" class="v68-sm-close" onclick="closeV68StylePreviewModal()" aria-label="关闭">×</button>
         </div>
