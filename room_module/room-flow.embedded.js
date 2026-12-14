@@ -694,7 +694,9 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       : lv === 2 ? { suit:"#2E7D5B", trim:"#CFF07A", cape:null, crown:false, sprout:false }
       : lv === 1 ? { suit:"#4E9A6F", trim:"#FFFFFF", cape:null, crown:false, sprout:false }
       : { suit:"#7E9A89", trim:"#DDF59A", cape:null, crown:false, sprout:true };
-    return Object.assign(base, { spritePack: roomSpritePack });
+    const distinctPack = isMe ? roomSpritePack
+      : (lv >= 4 ? "hotel" : (lv === 3 ? "folk" : (lv === 2 ? "home" : "campus")));
+    return Object.assign(base, { spritePack: distinctPack });
   };
 
   let actors = [], particles = [], popups = [], timers = [], livePhotoBoothPose = null;
@@ -3883,73 +3885,113 @@ function bindSigCanvas(scrEl, stObj){
       actors = others.slice();
       actors.splice(Math.floor(rawActors.length / 2), 0, meObj);
     }
+
+    // 5 distinct retro/escape-room blind-box outfits so teammates never look copy-pasted!
+    const packOrder = ["hotel", "folk", "chaiqian", "home", "campus"];
+    const spriteUrl = (pack, pose) => `room_module/assets/chibi_sprites_8x4/${pack}_${pose}.webp`;
+
+    // Per-pose bespoke choreography: [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spritePose, flipX, scale]
+    const choreoMap = {
+      pyramid: [
+        [15,  5,  0,  7, 2, true,  "run",   false, 0.96],
+        [34,  5,  0,  5, 3, true,  "react", false, 0.98],
+        [50, 24,  2,  0, 8, false, "react", false, 1.12],
+        [66,  5,  0, -5, 3, true,  "react", true,  0.98],
+        [85,  5,  0, -7, 2, true,  "run",   true,  0.96],
+      ],
+      lift_vip: [
+        [16,  5,  0,  9, 2, true,  "react", false, 0.95],
+        [34,  6,  2,  5, 3, true,  "react", false, 0.98],
+        [50, 26,  4,  0, 8, false, "react", false, 1.14],
+        [66,  6,  2, -5, 3, true,  "react", true,  0.98],
+        [84,  5,  0, -9, 2, true,  "react", true,  0.95],
+      ],
+      cheek_lean: [
+        [17,  6,  0, 12, 2, true,  "idle",  false, 0.97],
+        [33,  6,  0,  7, 4, true,  "idle",  false, 1.00],
+        [50,  7,  2,  0, 8, true,  "react", false, 1.10],
+        [67,  6,  0, -7, 4, true,  "idle",  true,  1.00],
+        [83,  6,  0, -12,2, true,  "idle",  true,  0.97],
+      ],
+      silly_face: [
+        [14,  8,  6, -12, 3, true, "run",   true,  0.98],
+        [32,  6,  2,  10, 4, true, "kick",  false, 1.00],
+        [50, 14, 10,  -8, 8, true, "react", false, 1.12],
+        [68,  6,  2, -10, 4, true, "kick",  true,  1.00],
+        [86,  8,  6,  12, 3, true, "run",   false, 0.98],
+      ],
+      victory: [
+        [15,  9, 10, -7, 2, true,  "kick",  false, 0.96],
+        [32, 12, 14, -4, 4, true,  "react", false, 1.00],
+        [50, 17, 18,  0, 8, true,  "react", false, 1.14],
+        [68, 12, 14,  4, 4, true,  "react", true,  1.00],
+        [85,  9, 10,  7, 2, true,  "kick",  true,  0.96],
+      ]
+    };
+    const choreo = choreoMap[poseId] || choreoMap.pyramid;
+
     const actorLayers = actors.map((a, idx) => {
-      let leftPct = 14 + idx * 18, botPct = 22, liftPx = 0, rotDeg = 0, zIdx = 2, fxHtml = "", showShadow = true;
-      if (poseId === "pyramid") {
-        // 4 symmetric teammates base + '我' (idx === 2) dead-center top C位!
-        const coords = [[20, 7, 0, -5, 2, true], [38, 7, 0, -2, 3, true], [50, 26, 0, 0, 7, false], [62, 7, 0, 2, 3, true], [80, 7, 0, 5, 2, true]];
-        [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow] = coords[idx] || coords[0];
-      } else if (poseId === "lift_vip") {
-        const coords = [[22, 7, 0, 7, 2, true], [38, 7, 0, 3, 2, true], [50, 25, 0, 0, 7, false], [62, 7, 0, -3, 2, true], [78, 7, 0, -7, 2, true]];
-        [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow] = coords[idx] || coords[0];
-        if (idx === 2) fxHtml = `<span class="v58-ds-crown">👑</span>`;
-      } else if (poseId === "cheek_lean") {
-        leftPct = 22 + idx * 14; botPct = 8; rotDeg = (2 - idx) * 7; zIdx = idx === 2 ? 6 : 2;
-      } else if (poseId === "silly_face") {
-        const coords = [[16, 10, 14, -18, 3, true], [33, 7, 0, 12, 2, true], [50, 12, 18, -6, 6, true], [67, 8, 4, 18, 3, true], [84, 10, 10, -14, 2, true]];
-        [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow] = coords[idx] || coords[0];
-      } else {
-        leftPct = 15 + idx * 17.5; botPct = 9; liftPx = 12 + (idx === 2 ? 12 : (idx % 2) * 6); rotDeg = idx === 2 ? 0 : (idx % 2 === 0 ? -5 : 5); zIdx = idx === 2 ? 6 : 2;
-      }
+      const [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spPose, flipX, sc] = choreo[idx] || choreo[0];
+      const pack = a.me ? "chaiqian" : packOrder[idx % packOrder.length];
+      const bodySrc = spriteUrl(pack, spPose);
+      const isCrown = (idx === 2 && (poseId === "pyramid" || poseId === "lift_vip"));
+      const fxHtml = isCrown ? `<span class="v58-ds-crown v79-crown">👑</span>` : "";
       const shScale = Math.max(0.46, 1 - liftPx / 75).toFixed(2);
+      const bodyFlipStyle = flipX ? ' style="transform:scaleX(-1);"' : '';
       return `
-        <div class="v56-ds-actor" style="left:${leftPct}%;bottom:${botPct}%;z-index:${zIdx};">
-          <div class="v56-ds-body-wrap" style="transform:translateY(-${liftPx}px) rotate(${rotDeg}deg);">
+        <div class="v56-ds-actor v79-actor ${a.me ? "is-me" : ""}" style="left:${leftPct}%;bottom:${botPct}%;z-index:${zIdx};">
+          <div class="v56-ds-body-wrap v79-body-wrap" style="transform:translateY(-${liftPx}px) rotate(${rotDeg}deg) scale(${sc});">
             ${fxHtml}
-            <div class="v56-ds-head ${a.me ? "me" : (a.lv >= 4 ? "gold" : "")}">
+            <div class="v56-ds-head v79-head ${a.me ? "me" : (a.lv >= 4 ? "gold" : "")}">
               <img src="${a.avaSrc}" alt="${a.disp}" />
             </div>
-            <img class="v56-ds-body" src="${a.bodySrc}" alt="" />
+            <img class="v56-ds-body v79-body"${bodyFlipStyle} src="${bodySrc}" alt="" />
           </div>
           ${showShadow ? `<span class="v56-ds-shadow" style="transform:scale(${shScale});"></span>` : ''}
-          <span class="v56-ds-nick ${a.me ? "me" : ""}">${a.disp}</span>
+          <span class="v56-ds-nick v79-nick ${a.me ? "me" : ""}">${a.disp}</span>
         </div>`;
     }).join("");
 
     const posterSrc = shot.poster || shot.bg;
     const roomFloorSrc = shot.roomBg || "room_module/assets/themes/17_九龙肉铺/04_2.5D房间内景.webp";
+    const tName = shot.theme || "";
+    const mascotSrc = tName.includes("1408")
+      ? "assets/npc_3d_sit_1408.png"
+      : (tName.includes("青川") ? "assets/npc_3d_sit_qingchuan.png"
+        : (tName.includes("九龙") ? "assets/npc_3d_sit_jiulong.png" : "assets/uu_peek_real.png"));
     const poseIcons = { pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
     const poseIco = poseIcons[poseId] || "✨";
+    // STRICT UPPER SKY SAFE ZONE (top 11%..26%): NEVER overlaps any chibi face!
     const poseSceneFx = {
       pyramid: `
         <div class="v76-pol-spot warm"></div>
-        <span class="v76-pol-sticker st-gold" style="top:18%;left:50%;transform:translateX(-50%) rotate(-3deg);">✨ 稳坐 C 位</span>
-        <span class="v76-pol-sticker st-dark" style="bottom:36%;left:11%;transform:rotate(-8deg);">💧 顶住别晃!</span>
-        <span class="v76-pol-float" style="top:24%;right:14%;">✦</span>
-        <span class="v76-pol-float" style="top:34%;left:18%;font-size:13px;">✧</span>`,
+        <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">💧 顶住别晃!</span>
+        <span class="v76-pol-sticker st-gold" style="top:13%;right:4%;transform:rotate(5deg);">✨ 稳坐 C 位</span>
+        <span class="v76-pol-float" style="top:25%;left:13%;font-size:13px;">✧</span>
+        <span class="v76-pol-float" style="top:25%;right:13%;font-size:14px;">✦</span>`,
       lift_vip: `
         <div class="v76-pol-beam"></div>
-        <span class="v76-pol-sticker st-gold" style="top:16%;left:50%;transform:translateX(-50%);">👑 今日全场 MVP</span>
-        <span class="v76-pol-sticker st-mint" style="bottom:36%;right:8%;transform:rotate(7deg);">大佬带飞!</span>
-        <span class="v76-pol-float" style="top:26%;left:16%;">✦</span>
-        <span class="v76-pol-float" style="top:28%;right:16%;">★</span>`,
+        <span class="v76-pol-sticker st-mint" style="top:13%;left:4%;transform:rotate(-5deg);">🙌 大佬带飞!</span>
+        <span class="v76-pol-sticker st-gold" style="top:13%;right:4%;transform:rotate(5deg);">👑 全场 MVP</span>
+        <span class="v76-pol-float" style="top:26%;left:14%;font-size:14px;">✦</span>
+        <span class="v76-pol-float" style="top:26%;right:14%;font-size:15px;">★</span>`,
       cheek_lean: `
         <div class="v76-pol-spot pink"></div>
-        <span class="v76-pol-sticker st-pink" style="top:22%;left:50%;transform:translateX(-50%) rotate(-4deg);">💕 贴贴~ ♡</span>
-        <span class="v76-pol-float" style="bottom:40%;left:14%;font-size:17px;">🩷</span>
-        <span class="v76-pol-float" style="bottom:43%;right:15%;font-size:16px;">💕</span>
-        <span class="v76-pol-float" style="top:31%;right:22%;font-size:13px;">✦</span>`,
+        <span class="v76-pol-sticker st-pink" style="top:13%;left:4%;transform:rotate(-5deg);">💕 贴贴~ ♡</span>
+        <span class="v76-pol-float" style="top:14%;right:8%;font-size:17px;">🩷</span>
+        <span class="v76-pol-float" style="top:25%;left:16%;font-size:14px;">💕</span>
+        <span class="v76-pol-float" style="top:25%;right:16%;font-size:13px;">✦</span>`,
       silly_face: `
         <div class="v76-pol-spot eerie"></div>
-        <span class="v76-pol-sticker st-dark" style="top:19%;left:12%;transform:rotate(-7deg);">👻 救命!! 别拍我</span>
-        <span class="v76-pol-float" style="top:24%;right:13%;font-size:20px;">👻</span>
-        <span class="v76-pol-float" style="bottom:44%;left:10%;font-size:16px;">⚡</span>
-        <span class="v76-pol-float" style="bottom:46%;right:11%;font-size:15px;">💢</span>`,
+        <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">👻 救命!! 别拍我</span>
+        <span class="v76-pol-float" style="top:13%;right:7%;font-size:20px;">👻</span>
+        <span class="v76-pol-float" style="top:25%;left:12%;font-size:15px;">⚡</span>
+        <span class="v76-pol-float" style="top:25%;right:14%;font-size:14px;">💢</span>`,
       victory: `
         <div class="v76-pol-spot mint"></div>
         <div class="v76-pol-confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="v76-pol-stamp">PASS · 完美通关</span>
-        <span class="v76-pol-sticker st-mint" style="top:21%;left:12%;transform:rotate(-6deg);">🎉 一次通关!</span>`
+        <span class="v76-pol-sticker st-mint" style="top:13%;left:4%;transform:rotate(-5deg);">🎉 一次通关!</span>
+        <span class="v76-pol-stamp" style="top:13%;right:4%;">PASS · 完美通关</span>`
     }[poseId] || "";
     return `
       <div class="v56-dom-shot v63-polaroid-card v76-pol-card">
@@ -3957,6 +3999,7 @@ function bindSigCanvas(scrEl, stObj){
           <img class="v63-pol-floor" src="${roomFloorSrc}" alt="${shot.theme}" />
           <div class="v63-pol-floor-vig"></div>
           ${poseSceneFx}
+          <img class="v79-pol-mascot" src="${mascotSrc}" alt="" />
           <div class="v76-pol-hud" aria-hidden="true">
             <span class="v76-pol-brand">ZHIYOU · 智游实景</span>
             <span class="v76-pol-date">'26 12 14</span>
@@ -3968,7 +4011,7 @@ function bindSigCanvas(scrEl, stObj){
             <img class="v63-pol-mini-poster" src="${posterSrc}" alt="${shot.theme} 海报" />
             <div class="v63-pol-cap-l">
               <strong>${shot.theme}</strong>
-              <span>智游密室 · ${shot.store} · ${shot.time}场</span>
+              <span>${shot.store} · ${shot.time}场</span>
             </div>
           </div>
           <div class="v76-pol-cap-r">

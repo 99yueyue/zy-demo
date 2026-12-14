@@ -7142,3 +7142,80 @@
 }
 #zyRoomMount #zyPhoneScreen .v78-sb-ico { font-size: 14px; line-height: 1; }
 #zyRoomMount #zyPhoneScreen .v78-sb-txt { font-size: 10px; font-weight: 700; line-height: 1; }
+
+/* ============================================================================
+   V20.79 BLIND-BOX CHIBI POLISH + 3D COUNTER MASCOT PHOTOBOMB + ZERO-OVERLAP
+   ============================================================================ */
+#zyRoomMount .v79-pol-mascot {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px !important;
+  height: auto !important;
+  max-height: 108px !important;
+  object-fit: contain !important;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.58));
+  pointer-events: none;
+}
+#zyRoomMount .v79-actor {
+  width: 64px !important;
+}
+#zyRoomMount .v79-body-wrap {
+  filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.85)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.52));
+}
+#zyRoomMount .v79-head {
+  width: 37px !important;
+  height: 37px !important;
+  border: 2.4px solid #FFFFFF !important;
+  margin-bottom: -8px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.48) !important;
+}
+#zyRoomMount .v79-head.me {
+  width: 42px !important;
+  height: 42px !important;
+  border: 2.6px solid #00F068 !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.90), 0 4px 14px rgba(0, 224, 94, 0.50) !important;
+}
+#zyRoomMount .v79-body {
+  width: 56px !important;
+  height: 58px !important;
+  object-fit: contain !important;
+}
+#zyRoomMount .v79-crown {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  font-size: 16px;
+  z-index: 9;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+#zyRoomMount .v79-nick {
+  margin-top: 2px !important;
+  padding: 1.5px 7px !important;
+  font-size: 9.5px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+#zyRoomMount .v79-actor.is-me .v79-nick {
+  margin-top: 3px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 8px rgba(0, 176, 76, 0.55);
+}
+#zyRoomMount .v76-pol-caption {
+  gap: 10px !important;
+}
+#zyRoomMount .v76-pol-caption .v63-pol-cap-meta {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+#zyRoomMount .v76-pol-caption .v63-pol-cap-l {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+#zyRoomMount .v76-pol-caption .v63-pol-cap-l span {
+  font-size: 10px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
