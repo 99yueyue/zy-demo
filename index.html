@@ -33574,12 +33574,15 @@ window.addEventListener('DOMContentLoaded', () => {
 }
 #zyMobSafeStrip {
   display:none; position:fixed; left:0; right:0; bottom:0; height:60px; z-index:9990;
-  background:#0F1412; align-items:center; padding:0 16px; box-sizing:border-box;
-  font-family:-apple-system,"PingFang SC",sans-serif; font-size:11px; color:rgba(255,255,255,0.45);
-  pointer-events:none;
+  background:#0F1412; align-items:center; padding:0 14px; box-sizing:border-box;
+  font-family:-apple-system,"PingFang SC",sans-serif;
 }
-#zyMobNavFab { display:flex!important; }
+#zyMobStripBtn {
+  display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px;
+  border:1px solid rgba(0,224,94,0.45); background:rgba(0,224,94,0.14); color:#C9FFE0;
+  font-size:12px; font-weight:700; cursor:pointer;
 }
+#zyMobStripBtn .dot { width:6px; height:6px; border-radius:50%; background:#00E05E; box-shadow:0 0 6px #00E05E; }
 #zyMobNavFab {
   display:none; position:fixed; top:calc(10px + env(safe-area-inset-top, 0px)); left:50%; transform:translateX(-50%);
   z-index:99990; align-items:center; gap:5px; padding:5px 11px; border-radius:999px;
@@ -33607,7 +33610,7 @@ window.addEventListener('DOMContentLoaded', () => {
 .zy-mob-sub { margin-top:12px; padding-top:10px; border-top:1px solid #EEF3F0; display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .zy-mob-hide { border:none; background:transparent; color:#7C8E82; font-size:12px; cursor:pointer; padding:4px 0; }
 </style>
-<div id="zyMobSafeStrip">智游密室 · 交互预览</div>
+<div id="zyMobSafeStrip"><button type="button" id="zyMobStripBtn"><span class="dot"></span><span>签协议 / 进房导览 ▴</span></button></div>
 <button type="button" id="zyMobNavFab"><span class="dot"></span><span>体验导览</span></button>
 <div id="zyMobNavSheet">
   <div class="zy-mob-card">
@@ -33627,19 +33630,21 @@ window.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="zy-mob-sub">
       <span style="font-size:11px;color:#6E8074;">也可按正常小程序底部栏自由点击体验</span>
-      <button type="button" class="zy-mob-hide" id="zyMobNavHide">隐藏浮钮</button>
+      <button type="button" class="zy-mob-hide" id="zyMobNavHide">隐藏顶部浮钮</button>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var fab=document.getElementById("zyMobNavFab"), sheet=document.getElementById("zyMobNavSheet");
-  if(!fab||!sheet) return;
+  var fab=document.getElementById("zyMobNavFab"), stripBtn=document.getElementById("zyMobStripBtn"), sheet=document.getElementById("zyMobNavSheet");
+  if(!sheet) return;
+  function open(){ sheet.classList.add("open"); }
   function close(){ sheet.classList.remove("open"); }
-  fab.addEventListener("click", function(){ sheet.classList.add("open"); });
+  if(fab) fab.addEventListener("click", open);
+  if(stripBtn) stripBtn.addEventListener("click", open);
   document.getElementById("zyMobNavClose").addEventListener("click", close);
   sheet.addEventListener("click", function(e){ if(e.target===sheet) close(); });
-  document.getElementById("zyMobNavHide").addEventListener("click", function(){ close(); fab.style.setProperty("display","none","important"); });
+  document.getElementById("zyMobNavHide").addEventListener("click", function(){ close(); if(fab) fab.style.setProperty("display","none","important"); });
   sheet.querySelectorAll("[data-zy-jump]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var act=btn.getAttribute("data-zy-jump"); close();
