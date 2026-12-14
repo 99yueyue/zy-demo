@@ -3369,25 +3369,16 @@ function bindSigCanvas(scrEl, stObj){
           <div class="today-imm-vig"></div>
         </div>
 
-        <div class="room-float-bar v20-float-bar">
-          <button type="button" class="v70-top-photo-cta tap" data-act="roomgroupphoto">
-            <span class="v70-tp-ico">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2.2l1.6-2h4.4l1.6 2H18a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.4"/></svg>
-            </span>
-            <span class="v70-tp-txt">
-              <strong>拍本场合照</strong>
-              <small>C位摆拍 ›</small>
-            </span>
-          </button>
-          <div class="rf-title-pill v20-rf-title">
+        <div class="room-float-bar v20-float-bar v76-full-topbar">
+          <div class="rf-title-pill v20-rf-title v76-rf-full">
             <div class="v73-rf-main">
               <div class="rf-r1">
-                <span class="rf-name">${t.name}</span>
+                <span class="rf-name">《${t.name}》</span>
                 <span class="rf-cnt tap" data-act="peersheet" title="查看本场队友">${allPeers.length}人›</span>
               </div>
               <div class="rf-r2">
-                <span>${sess.time} · ${st.short}</span>
-                <span class="tap rf-proto" data-act="protolook">协议›</span>
+                <span>${sess.time}场 · ${st.short}</span>
+                <span class="tap rf-proto" data-act="protolook">协议已签›</span>
               </div>
             </div>
             <button type="button" class="v74-rf-npc-btn tap" data-act="npcview:0" title="查看本场 NPC：${npcShort}">
@@ -3402,6 +3393,12 @@ function bindSigCanvas(scrEl, stObj){
 
         <div class="room-ball-stage immersive">
           <div class="ball-flash"></div>
+          <div class="v76-viewfinder" aria-hidden="true">
+            <span class="v76-vf-c tl"></span><span class="v76-vf-c tr"></span>
+            <span class="v76-vf-c bl"></span><span class="v76-vf-c br"></span>
+            <span class="v76-vf-rec"><i></i>LIVE · 我站 C 位</span>
+            <span class="v76-vf-cnt">${allPeers.length}人同框</span>
+          </div>
           <div class="ball-ticker v20-ticker">
             <div class="ball-ticker-pill ${tickCls}">
               <span class="ball-ticker-ava">${peerAvaMarkup(tickWho)}</span>
@@ -3412,15 +3409,30 @@ function bindSigCanvas(scrEl, stObj){
         </div>
       </div>
 
-      <div class="today-cold-dock v20-cold-dock">
-        <div class="dock-rail-wrap">
-          <div class="dock-rail-scroll">${actionsHtml}</div>
-          <div class="dock-rail-fade"><span class="dock-rail-next" role="button" aria-label="查看更多招式">›</span></div>
+      <div class="today-cold-dock v20-cold-dock v76-photo-dock">
+        <div class="v76-brawl-drawer" id="v76BrawlDrawer" hidden>
+          <div class="dock-rail-wrap">
+            <div class="dock-rail-scroll">${actionsHtml}</div>
+            <div class="dock-rail-fade"><span class="dock-rail-next" role="button" aria-label="查看更多招式">›</span></div>
+          </div>
         </div>
-        <div class="dock-rail-meta">
-          <div class="dock-rail-track"><div class="dock-rail-thumb"></div></div>
-          <div class="dock-rail-hint v55-muted-hint">点左上角「拍本场合照」C位摆拍 · 点小人直接看主页</div>
+        <div class="v76-hero-dock-row">
+          <button type="button" class="v76-photo-hero-cta tap" data-act="roomgroupphoto">
+            <span class="v76-ph-lens">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2.2l1.6-2h4.4l1.6 2H18a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </span>
+            <span class="v76-ph-copy">
+              <strong>拍本场合照 <i class="v76-ph-badge">C位摆拍</i></strong>
+              <small>${allPeers.length}人就位 · 5套密室趣味姿势 · 直存成品库</small>
+            </span>
+            <span class="v76-ph-go">去拍 ›</span>
+          </button>
+          <button type="button" class="v76-brawl-toggle tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
+            <span class="v76-bt-ico">⚡</span>
+            <span class="v76-bt-txt">打闹</span>
+          </button>
         </div>
+        <div class="v76-dock-sub">点小人直接看队友主页 · 点「打闹」展开互动小道具</div>
       </div>
 
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->
@@ -3430,11 +3442,11 @@ function bindSigCanvas(scrEl, stObj){
       </div>
       <div class="v56-pb-dock" id="v56PbDock" hidden>
         <div class="v56-pb-pose-rail">
-          <button type="button" class="v56-pb-pose active tap" data-act="pbpose:pyramid">叠罗汉</button>
-          <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">C位托举</button>
-          <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">歪头贴贴</button>
-          <button type="button" class="v56-pb-pose tap" data-act="pbpose:silly_face">鬼脸搞怪</button>
-          <button type="button" class="v56-pb-pose tap" data-act="pbpose:victory">通关比耶</button>
+          <button type="button" class="v56-pb-pose active tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
+          <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">👑 C位托举</button>
+          <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">💕 歪头贴贴</button>
+          <button type="button" class="v56-pb-pose tap" data-act="pbpose:silly_face">👻 鬼脸搞怪</button>
+          <button type="button" class="v56-pb-pose tap" data-act="pbpose:victory">🎉 通关比耶</button>
         </div>
         <div class="v56-pb-shutter-row">
           <button type="button" class="v56-pb-cancel tap" data-act="exitphotobooth">取消</button>
@@ -3893,14 +3905,52 @@ function bindSigCanvas(scrEl, stObj){
 
     const posterSrc = shot.poster || shot.bg;
     const roomFloorSrc = shot.roomBg || "room_module/assets/themes/17_九龙肉铺/04_2.5D房间内景.webp";
+    const poseIcons = { pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
+    const poseIco = poseIcons[poseId] || "✨";
+    const poseSceneFx = {
+      pyramid: `
+        <div class="v76-pol-spot warm"></div>
+        <span class="v76-pol-sticker st-gold" style="top:18%;left:50%;transform:translateX(-50%) rotate(-3deg);">✨ 稳坐 C 位</span>
+        <span class="v76-pol-sticker st-dark" style="bottom:36%;left:11%;transform:rotate(-8deg);">💧 顶住别晃!</span>
+        <span class="v76-pol-float" style="top:24%;right:14%;">✦</span>
+        <span class="v76-pol-float" style="top:34%;left:18%;font-size:13px;">✧</span>`,
+      lift_vip: `
+        <div class="v76-pol-beam"></div>
+        <span class="v76-pol-sticker st-gold" style="top:16%;left:50%;transform:translateX(-50%);">👑 今日全场 MVP</span>
+        <span class="v76-pol-sticker st-mint" style="bottom:36%;right:8%;transform:rotate(7deg);">大佬带飞!</span>
+        <span class="v76-pol-float" style="top:26%;left:16%;">✦</span>
+        <span class="v76-pol-float" style="top:28%;right:16%;">★</span>`,
+      cheek_lean: `
+        <div class="v76-pol-spot pink"></div>
+        <span class="v76-pol-sticker st-pink" style="top:22%;left:50%;transform:translateX(-50%) rotate(-4deg);">💕 贴贴~ ♡</span>
+        <span class="v76-pol-float" style="bottom:40%;left:14%;font-size:17px;">🩷</span>
+        <span class="v76-pol-float" style="bottom:43%;right:15%;font-size:16px;">💕</span>
+        <span class="v76-pol-float" style="top:31%;right:22%;font-size:13px;">✦</span>`,
+      silly_face: `
+        <div class="v76-pol-spot eerie"></div>
+        <span class="v76-pol-sticker st-dark" style="top:19%;left:12%;transform:rotate(-7deg);">👻 救命!! 别拍我</span>
+        <span class="v76-pol-float" style="top:24%;right:13%;font-size:20px;">👻</span>
+        <span class="v76-pol-float" style="bottom:44%;left:10%;font-size:16px;">⚡</span>
+        <span class="v76-pol-float" style="bottom:46%;right:11%;font-size:15px;">💢</span>`,
+      victory: `
+        <div class="v76-pol-spot mint"></div>
+        <div class="v76-pol-confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="v76-pol-stamp">PASS · 完美通关</span>
+        <span class="v76-pol-sticker st-mint" style="top:21%;left:12%;transform:rotate(-6deg);">🎉 一次通关!</span>`
+    }[poseId] || "";
     return `
-      <div class="v56-dom-shot v63-polaroid-card">
-        <div class="v63-pol-photo">
+      <div class="v56-dom-shot v63-polaroid-card v76-pol-card">
+        <div class="v63-pol-photo v76-pol-photo">
           <img class="v63-pol-floor" src="${roomFloorSrc}" alt="${shot.theme}" />
           <div class="v63-pol-floor-vig"></div>
+          ${poseSceneFx}
+          <div class="v76-pol-hud" aria-hidden="true">
+            <span class="v76-pol-brand">ZHIYOU · 智游实景</span>
+            <span class="v76-pol-date">'26 12 14</span>
+          </div>
           <div class="v56-ds-stage v63-pol-stage">${actorLayers}</div>
         </div>
-        <div class="v63-pol-caption">
+        <div class="v63-pol-caption v76-pol-caption">
           <div class="v63-pol-cap-meta">
             <img class="v63-pol-mini-poster" src="${posterSrc}" alt="${shot.theme} 海报" />
             <div class="v63-pol-cap-l">
@@ -3908,7 +3958,10 @@ function bindSigCanvas(scrEl, stObj){
               <span>智游密室 · ${shot.store} · ${shot.time}场</span>
             </div>
           </div>
-          <span class="v63-pol-tag">${shot.poseName}</span>
+          <div class="v76-pol-cap-r">
+            <span class="v63-pol-tag">${poseIco} ${shot.poseName}</span>
+            <span class="v76-pol-no">COLLECTOR · NO.01</span>
+          </div>
         </div>
       </div>`;
   }
@@ -4058,6 +4111,17 @@ function bindSigCanvas(scrEl, stObj){
     }
     if (k === "roomgroupphoto") {
       enterV56LivePhotoBooth();
+      return;
+    }
+    if (k === "togglebrawl") {
+      const scrEl = getScreenEl();
+      const dr = scrEl && scrEl.querySelector("#v76BrawlDrawer");
+      const tg = scrEl && scrEl.querySelector("#v76BrawlToggle");
+      if (dr) {
+        const opening = dr.hidden;
+        dr.hidden = !opening;
+        if (tg) tg.classList.toggle("active", opening);
+      }
       return;
     }
     if (k === "exitphotobooth") {
