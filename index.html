@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>智游密室用户端小程序 · V20.74 交互体验版</title>
-<link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
+<link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.2" />
 <style>
 :root {
   --bg-page: #EEF2F0;
@@ -33560,15 +33560,25 @@ window.addEventListener('DOMContentLoaded', () => {
   html, body { margin:0!important; padding:0!important; overflow:hidden!important; height:100dvh!important; width:100vw!important; background:#0F1412!important; }
   .topbar, .stage-single > :not(.phone-col), .stage-board, .island, .sys-row, #zyRoomMount .sbar { display:none!important; }
   .stage-single, .phone-col { padding:0!important; margin:0!important; width:100%!important; max-width:100%!important; display:block!important; position:static!important; }
-  .phone-device { width:100%!important; height:100dvh!important; border-radius:0!important; padding:0!important; box-shadow:none!important; background:transparent!important; }
-  .phone-viewport { width:100%!important; border-radius:0!important; height:100%!important; }
+  .phone-device { width:100%!important; height:calc(100dvh - 60px)!important; border-radius:0 0 18px 18px!important; padding:0!important; box-shadow:none!important; background:transparent!important; overflow:hidden!important; }
+  .phone-viewport { width:100%!important; border-radius:0 0 18px 18px!important; height:100%!important; }
   .adaptive-header { height:calc(52px + env(safe-area-inset-top, 0px))!important; padding:calc(8px + env(safe-area-inset-top, 0px)) 14px 6px!important; justify-content:flex-end!important; }
   #zyRoomMount .nav { padding-top:calc(10px + env(safe-area-inset-top, 0px))!important; }
-  .bottom-nav, .v13-tabbar { padding-bottom:max(8px, env(safe-area-inset-bottom, 0px))!important; }
+  .bottom-nav, .v13-tabbar { padding-bottom:6px!important; }
+  .v50-wks-dock { bottom:72px!important; }
   #pg-studio { padding-top:calc(54px + env(safe-area-inset-top, 0px))!important; }
-  .v13-hero-stage.v134-hero { height:calc(100dvh - 268px)!important; min-height:340px!important; }
-  .v13-home.has-room-bar .v13-hero-stage.v134-hero { height:calc(100dvh - 332px)!important; min-height:280px!important; }
+  .v13-hero-stage.v134-hero { height:calc(100dvh - 328px)!important; min-height:290px!important; }
+  .v13-home.has-room-bar .v13-hero-stage.v134-hero { height:calc(100dvh - 392px)!important; min-height:240px!important; }
   #zyMobNavFab { display:flex!important; }
+  #zyMobSafeStrip { display:flex!important; }
+}
+#zyMobSafeStrip {
+  display:none; position:fixed; left:0; right:0; bottom:0; height:60px; z-index:9990;
+  background:#0F1412; align-items:center; padding:0 16px; box-sizing:border-box;
+  font-family:-apple-system,"PingFang SC",sans-serif; font-size:11px; color:rgba(255,255,255,0.45);
+  pointer-events:none;
+}
+#zyMobNavFab { display:flex!important; }
 }
 #zyMobNavFab {
   display:none; position:fixed; top:calc(10px + env(safe-area-inset-top, 0px)); left:50%; transform:translateX(-50%);
@@ -33597,6 +33607,7 @@ window.addEventListener('DOMContentLoaded', () => {
 .zy-mob-sub { margin-top:12px; padding-top:10px; border-top:1px solid #EEF3F0; display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .zy-mob-hide { border:none; background:transparent; color:#7C8E82; font-size:12px; cursor:pointer; padding:4px 0; }
 </style>
+<div id="zyMobSafeStrip">智游密室 · 交互预览</div>
 <button type="button" id="zyMobNavFab"><span class="dot"></span><span>体验导览</span></button>
 <div id="zyMobNavSheet">
   <div class="zy-mob-card">

@@ -6355,3 +6355,34 @@
     top: 114px !important;
   }
 }
+
+/* V20.75 iOS WebKit Polaroid Fix: prevent aspect-ratio + max-height from clipping .v63-pol-caption */
+#zyRoomMount #zyPhoneScreen .v53-gp-frame.v56-dom-frame,
+#zyRoomMount .v56-dom-frame {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+}
+#zyRoomMount .v56-dom-shot.v63-polaroid-card {
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#zyRoomMount .v63-pol-photo {
+  flex: none !important;
+  width: 100% !important;
+  aspect-ratio: 10 / 10.2 !important;
+  max-height: 330px !important;
+  min-height: 250px !important;
+}
+#zyRoomMount .v63-pol-caption {
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 48px !important;
+}
