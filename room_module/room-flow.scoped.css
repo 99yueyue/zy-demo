@@ -6401,13 +6401,30 @@
   height: 50px !important;
 }
 #zyRoomMount #zyPhoneScreen .v76-photo-dock {
-  position: relative !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 30 !important;
   padding: 10px 12px 10px !important;
-  background: linear-gradient(180deg, rgba(12, 16, 14, 0.92) 0%, #0A0E0C 100%) !important;
+  background: linear-gradient(180deg, rgba(10, 14, 12, 0.90) 0%, #080B09 100%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  display: flex !important;
+  display: flex;
   flex-direction: column !important;
   gap: 7px !important;
+}
+#zyRoomMount #zyPhoneScreen .v76-photo-dock[hidden],
+#zyRoomMount #zyPhoneScreen.v61-pb-mode .v76-photo-dock {
+  display: none !important;
+}
+#zyRoomMount #zyPhoneScreen .v56-pb-pose {
+  padding: 6px 9px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+#zyRoomMount .v76-pol-caption .v63-pol-cap-l span {
+  white-space: nowrap !important;
+  font-size: 9.8px !important;
 }
 #zyRoomMount #zyPhoneScreen .v76-brawl-drawer {
   padding-bottom: 6px;
