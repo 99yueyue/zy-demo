@@ -3416,18 +3416,29 @@ function bindSigCanvas(scrEl, stObj){
             <div class="dock-rail-fade"><span class="dock-rail-next" role="button" aria-label="查看更多招式">›</span></div>
           </div>
         </div>
-        <div class="v76-hero-dock-row">
-          <button type="button" class="v76-photo-hero-cta tap" data-act="roomgroupphoto">
-            <span class="v76-ph-lens">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2.2l1.6-2h4.4l1.6 2H18a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <div class="v77-cam-callout" data-act="roomgroupphoto">
+          <span class="v77-cc-dot"></span>
+          <span>${allPeers.length}人已就位 · 点我拍 <b>C位趣味拍立得</b></span>
+          <span class="v77-cc-arr">↓</span>
+        </div>
+        <div class="v76-hero-dock-row v77-hero-dock-row">
+          <button type="button" class="v76-photo-hero-cta v77-photo-hero-cta tap" data-act="roomgroupphoto">
+            <span class="v77-shutter-orb" aria-hidden="true">
+              <span class="v77-shutter-ring"></span>
+              <span class="v77-shutter-core">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2.2 2.2 0 012.2-2.2h2.2l1.6-2h5l1.6 2h2.2a2.2 2.2 0 012.2 2.2v9.8a2.2 2.2 0 01-2.2 2.2H5.7a2.2 2.2 0 01-2.2-2.2V8.5z"/><circle cx="12" cy="13.2" r="3.6"/><circle cx="17.3" cy="9.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+              </span>
             </span>
-            <span class="v76-ph-copy">
-              <strong>拍本场合照 <i class="v76-ph-badge">C位摆拍</i></strong>
-              <small>${allPeers.length}人就位 · 5套密室趣味姿势 · 直存成品库</small>
+            <span class="v76-ph-copy v77-ph-copy">
+              <strong>拍本场合照 <i class="v77-hot-tag">C位</i></strong>
+              <small>5套趣味拍立得 · 1秒直存成品库</small>
             </span>
-            <span class="v76-ph-go">去拍 ›</span>
+            <span class="v77-mini-pol" aria-hidden="true">
+              <img src="${endedPreviewImg}" alt="" />
+              <i></i>
+            </span>
           </button>
-          <button type="button" class="v76-brawl-toggle tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
+          <button type="button" class="v76-brawl-toggle v77-brawl-quiet tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
             <span class="v76-bt-ico">⚡</span>
             <span class="v76-bt-txt">打闹</span>
           </button>

@@ -6767,3 +6767,165 @@
   color: #9CA6A0;
   letter-spacing: 0.08em;
 }
+
+/* ============================================================================
+   V20.77 IRRESISTIBLE FLOATING SHUTTER ORB + POLAROID PREVIEW CALLOUT
+   ============================================================================ */
+#zyRoomMount #zyPhoneScreen .v76-photo-dock {
+  overflow: visible !important;
+  padding: 12px 12px 10px !important;
+}
+#zyRoomMount #zyPhoneScreen .v77-cam-callout {
+  position: absolute;
+  top: -30px;
+  left: 16px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px 4px 9px;
+  border-radius: 999px;
+  background: rgba(11, 22, 16, 0.90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 240, 104, 0.58);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.44), 0 0 14px rgba(0, 224, 94, 0.24);
+  color: #EFFFF5;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  animation: v77Bob 2.2s ease-in-out infinite;
+}
+#zyRoomMount #zyPhoneScreen .v77-cam-callout b {
+  color: #6BFF9E;
+  font-weight: 900;
+}
+#zyRoomMount #zyPhoneScreen .v77-cc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00F068;
+  box-shadow: 0 0 8px #00F068;
+}
+#zyRoomMount #zyPhoneScreen .v77-cc-arr {
+  color: #6BFF9E;
+  font-weight: 900;
+  font-size: 11px;
+  margin-left: 1px;
+}
+@keyframes v77Bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+#zyRoomMount #zyPhoneScreen .v77-hero-dock-row {
+  align-items: center !important;
+  gap: 9px !important;
+}
+#zyRoomMount #zyPhoneScreen .v77-photo-hero-cta {
+  height: 62px !important;
+  padding: 0 11px 0 8px !important;
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(158, 255, 198, 0.72) !important;
+  background: linear-gradient(135deg, #1BFF7A 0%, #00D95F 48%, #04A84B 100%) !important;
+  box-shadow: 0 10px 28px rgba(0, 224, 94, 0.44), 0 0 0 3px rgba(0, 224, 94, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.55) !important;
+  overflow: visible !important;
+  gap: 10px !important;
+}
+#zyRoomMount #zyPhoneScreen .v77-photo-hero-cta::after {
+  border-radius: 20px;
+}
+#zyRoomMount #zyPhoneScreen .v77-shutter-orb {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-top: -12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#zyRoomMount #zyPhoneScreen .v77-shutter-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(130, 255, 182, 0.85);
+  animation: v77Pulse 2.0s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes v77Pulse {
+  0%   { transform: scale(0.92); opacity: 0.9; }
+  75%  { transform: scale(1.24); opacity: 0; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+#zyRoomMount #zyPhoneScreen .v77-shutter-core {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFFFFF 0%, #E7FFF0 100%);
+  border: 3px solid #072915;
+  box-shadow: 0 6px 16px rgba(4, 28, 14, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  color: #066E32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#zyRoomMount #zyPhoneScreen .v77-ph-copy strong {
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  color: #041E0F !important;
+  letter-spacing: 0.02em;
+}
+#zyRoomMount #zyPhoneScreen .v77-hot-tag {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: #062513;
+  color: #6EFFA4;
+  letter-spacing: 0.03em;
+}
+#zyRoomMount #zyPhoneScreen .v77-ph-copy small {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: rgba(4, 30, 15, 0.82) !important;
+}
+#zyRoomMount #zyPhoneScreen .v77-mini-pol {
+  position: relative;
+  width: 38px;
+  height: 46px;
+  padding: 3px 3px 9px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(4, 26, 13, 0.34);
+  transform: rotate(7deg);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+#zyRoomMount #zyPhoneScreen .v77-mini-pol img {
+  width: 100%;
+  height: 100%;
+  border-radius: 2.5px;
+  object-fit: cover;
+  display: block;
+}
+#zyRoomMount #zyPhoneScreen .v77-mini-pol i {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
+  right: 9px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #C5D4CA;
+}
+#zyRoomMount #zyPhoneScreen .v77-brawl-quiet {
+  width: 48px !important;
+  height: 54px !important;
+  opacity: 0.78;
+}
+#zyRoomMount #zyPhoneScreen .v76-photo-dock:has(.v76-brawl-drawer:not([hidden])) .v77-cam-callout {
+  display: none !important;
+}
