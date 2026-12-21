@@ -1,0 +1,274 @@
+{
+  "chaiqian": {
+    "idle": {
+      "file": "chaiqian_idle.webp",
+      "w": 137,
+      "h": 192,
+      "nx": 0.498,
+      "ny": 0.0,
+      "bytes": 10652
+    },
+    "run": {
+      "file": "chaiqian_run.webp",
+      "w": 183,
+      "h": 192,
+      "nx": 0.56,
+      "ny": 0.01,
+      "bytes": 11878
+    },
+    "kick": {
+      "file": "chaiqian_kick.webp",
+      "w": 192,
+      "h": 186,
+      "nx": 0.41,
+      "ny": 0.14,
+      "bytes": 9842
+    },
+    "react": {
+      "file": "chaiqian_react.webp",
+      "w": 172,
+      "h": 192,
+      "nx": 0.497,
+      "ny": 0.172,
+      "bytes": 12194
+    }
+  },
+  "campus": {
+    "idle": {
+      "file": "campus_idle.webp",
+      "w": 128,
+      "h": 192,
+      "nx": 0.495,
+      "ny": 0.005,
+      "bytes": 11270
+    },
+    "run": {
+      "file": "campus_run.webp",
+      "w": 192,
+      "h": 187,
+      "nx": 0.62,
+      "ny": 0.03,
+      "bytes": 12850
+    },
+    "kick": {
+      "file": "campus_kick.webp",
+      "w": 189,
+      "h": 192,
+      "nx": 0.33,
+      "ny": 0.09,
+      "bytes": 11350
+    },
+    "react": {
+      "file": "campus_react.webp",
+      "w": 166,
+      "h": 192,
+      "nx": 0.486,
+      "ny": 0.229,
+      "bytes": 12812
+    }
+  },
+  "folk": {
+    "idle": {
+      "file": "folk_idle.webp",
+      "w": 143,
+      "h": 192,
+      "nx": 0.5,
+      "ny": 0.005,
+      "bytes": 10862
+    },
+    "run": {
+      "file": "folk_run.webp",
+      "w": 181,
+      "h": 192,
+      "nx": 0.546,
+      "ny": 0.01,
+      "bytes": 12144
+    },
+    "kick": {
+      "file": "folk_kick.webp",
+      "w": 192,
+      "h": 172,
+      "nx": 0.45,
+      "ny": 0.006,
+      "bytes": 10006
+    },
+    "react": {
+      "file": "folk_react.webp",
+      "w": 163,
+      "h": 192,
+      "nx": 0.493,
+      "ny": 0.182,
+      "bytes": 12844
+    }
+  },
+  "hotel": {
+    "idle": {
+      "file": "hotel_idle.webp",
+      "w": 135,
+      "h": 192,
+      "nx": 0.502,
+      "ny": 0.005,
+      "bytes": 9532
+    },
+    "run": {
+      "file": "hotel_run.webp",
+      "w": 179,
+      "h": 192,
+      "nx": 0.541,
+      "ny": 0.005,
+      "bytes": 11474
+    },
+    "kick": {
+      "file": "hotel_kick.webp",
+      "w": 192,
+      "h": 176,
+      "nx": 0.43,
+      "ny": 0.017,
+      "bytes": 8974
+    },
+    "react": {
+      "file": "hotel_react.webp",
+      "w": 164,
+      "h": 192,
+      "nx": 0.498,
+      "ny": 0.141,
+      "bytes": 11242
+    }
+  },
+  "hospital": {
+    "idle": {
+      "file": "hospital_idle.webp",
+      "w": 135,
+      "h": 192,
+      "nx": 0.494,
+      "ny": 0.005,
+      "bytes": 10480
+    },
+    "run": {
+      "file": "hospital_run.webp",
+      "w": 182,
+      "h": 192,
+      "nx": 0.471,
+      "ny": 0.01,
+      "bytes": 11576
+    },
+    "kick": {
+      "file": "hospital_kick.webp",
+      "w": 192,
+      "h": 190,
+      "nx": 0.37,
+      "ny": 0.17,
+      "bytes": 10262
+    },
+    "react": {
+      "file": "hospital_react.webp",
+      "w": 152,
+      "h": 192,
+      "nx": 0.5,
+      "ny": 0.208,
+      "bytes": 11016
+    }
+  },
+  "magic": {
+    "idle": {
+      "file": "magic_idle.webp",
+      "w": 117,
+      "h": 192,
+      "nx": 0.492,
+      "ny": 0.0,
+      "bytes": 10826
+    },
+    "run": {
+      "file": "magic_run.webp",
+      "w": 168,
+      "h": 192,
+      "nx": 0.525,
+      "ny": 0.0,
+      "bytes": 12264
+    },
+    "kick": {
+      "file": "magic_kick.webp",
+      "w": 184,
+      "h": 192,
+      "nx": 0.45,
+      "ny": 0.057,
+      "bytes": 11386
+    },
+    "react": {
+      "file": "magic_react.webp",
+      "w": 153,
+      "h": 192,
+      "nx": 0.503,
+      "ny": 0.146,
+      "bytes": 13294
+    }
+  },
+  "xianxia": {
+    "idle": {
+      "file": "xianxia_idle.webp",
+      "w": 131,
+      "h": 192,
+      "nx": 0.492,
+      "ny": 0.005,
+      "bytes": 11346
+    },
+    "run": {
+      "file": "xianxia_run.webp",
+      "w": 187,
+      "h": 192,
+      "nx": 0.514,
+      "ny": 0.005,
+      "bytes": 14316
+    },
+    "kick": {
+      "file": "xianxia_kick.webp",
+      "w": 192,
+      "h": 191,
+      "nx": 0.42,
+      "ny": 0.021,
+      "bytes": 11746
+    },
+    "react": {
+      "file": "xianxia_react.webp",
+      "w": 171,
+      "h": 192,
+      "nx": 0.498,
+      "ny": 0.214,
+      "bytes": 14148
+    }
+  },
+  "home": {
+    "idle": {
+      "file": "home_idle.webp",
+      "w": 128,
+      "h": 192,
+      "nx": 0.493,
+      "ny": 0.0,
+      "bytes": 10552
+    },
+    "run": {
+      "file": "home_run.webp",
+      "w": 192,
+      "h": 191,
+      "nx": 0.555,
+      "ny": 0.005,
+      "bytes": 13486
+    },
+    "kick": {
+      "file": "home_kick.webp",
+      "w": 192,
+      "h": 177,
+      "nx": 0.38,
+      "ny": 0.15,
+      "bytes": 10532
+    },
+    "react": {
+      "file": "home_react.webp",
+      "w": 192,
+      "h": 185,
+      "nx": 0.506,
+      "ny": 0.151,
+      "bytes": 13304
+    }
+  }
+}

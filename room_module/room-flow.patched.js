@@ -79,6 +79,41 @@
       city: "郑州"
     };
   }
+  const XMAS_ROOM_IMGS = {};
+  (function preloadXmasRoomAssets() {
+    const map = {
+      hat: "assets/deco_chibi_hat.png",
+      scarf: "assets/deco_chibi_scarf.png",
+      apple: "assets/stk_xmas_03_apple.png",
+      sleigh: "assets/deco_room_santa_sleigh.png",
+      stocking: "assets/deco_room_stocking.png"
+    };
+    Object.keys(map).forEach(k => {
+      const im = new Image();
+      im.src = map[k];
+      XMAS_ROOM_IMGS[k] = im;
+    });
+  })();
+
+  function drawXmasSnowflakeShape(ctx, x, y, r, rot, alpha, col) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    ctx.strokeStyle = col || "#FFFFFF";
+    ctx.lineWidth = Math.max(1.0, r * 0.23); ctx.lineCap = "round";
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+      if (r >= 4.5) {
+        const b = r * 0.56, t = r * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(b, 0); ctx.lineTo(b + t, -t); ctx.moveTo(b, 0); ctx.lineTo(b + t, t);
+        ctx.moveTo(-b, 0); ctx.lineTo(-b - t, -t); ctx.moveTo(-b, 0); ctx.lineTo(-b - t, t);
+        ctx.stroke();
+      }
+      ctx.rotate(Math.PI / 3);
+    }
+    ctx.restore();
+  }
+
   function getChibiSprite(pack, pose) {
     const p = CHIBI_SPRITES[pack] || CHIBI_SPRITES.chaiqian || {};
     const spec = p[pose] || p.idle;
@@ -379,6 +414,96 @@ function playRoomSfx(kind) {
     const ctx = _roomSfxCtx, now = ctx.currentTime;
     const osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.connect(gain); gain.connect(ctx.destination);
+    if (kind === "jingle") {
+      if (window.__zyXmasJingleUntil && now < window.__zyXmasJingleUntil) return;
+      const runJingle = () => {
+        const tBase = ctx.currentTime + 0.02;
+        const beat = 0.195;
+        // 完整 32 拍《Jingle Bells 铃儿响叮当》双段连奏（约 6.4 秒，精准匹配圣诞老人 2 趟弧形穿屏！）
+        const melody = [
+          // 第1句：Jingle bells, jingle bells, jingle all the way!
+          [659.25, 0.0, 0.9], [659.25, 1.0, 0.9], [659.25, 2.0, 1.8],
+          [659.25, 4.0, 0.9], [659.25, 5.0, 0.9], [659.25, 6.0, 1.8],
+          [659.25, 8.0, 0.9], [783.99, 9.0, 0.9], [523.25, 10.0, 1.35], [587.33, 11.4, 0.55], [659.25, 12.0, 3.2],
+          // 第2句：Oh what fun it is to ride in a one-horse open sleigh!
+          [698.46, 16.0, 0.9], [698.46, 17.0, 0.9], [698.46, 18.0, 1.25], [698.46, 19.3, 0.65],
+          [698.46, 20.0, 0.9], [659.25, 21.0, 0.9], [659.25, 22.0, 0.9], [659.25, 23.0, 0.45], [659.25, 23.5, 0.45],
+          [783.99, 24.0, 0.9], [783.99, 25.0, 0.9], [698.46, 26.0, 0.9], [587.33, 27.0, 0.9], [523.25, 28.0, 3.2]
+        ];
+        const chords = [
+          [[261.63, 329.63], 0.0, 3.6],
+          [[261.63, 329.63], 4.0, 3.6],
+          [[261.63, 392.00], 8.0, 3.6],
+          [[261.63, 329.63], 12.0, 3.6],
+          [[349.23, 440.00], 16.0, 3.6],
+          [[261.63, 329.63], 20.0, 3.6],
+          [[293.66, 369.99], 24.0, 3.6],
+          [[261.63, 392.00], 28.0, 3.8]
+        ];
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.92, tBase);
+        master.connect(ctx.destination);
+
+        melody.forEach(([freq, bStart, bDur]) => {
+          const t0 = tBase + bStart * beat, dur = Math.max(0.15, bDur * beat);
+          const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+          o1.type = "sine"; o1.frequency.setValueAtTime(freq, t0);
+          o2.type = "triangle"; o2.frequency.setValueAtTime(freq * 2, t0);
+          const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.24, t0);
+          o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.078, t0 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur + 0.15);
+          o1.start(t0); o2.start(t0);
+          o1.stop(t0 + dur + 0.17); o2.stop(t0 + dur + 0.17);
+        });
+
+        chords.forEach(([freqs, bStart, bDur]) => {
+          const t0 = tBase + bStart * beat, dur = bDur * beat;
+          freqs.forEach(freq => {
+            const oc = ctx.createOscillator(), gc = ctx.createGain();
+            oc.type = "triangle"; oc.frequency.setValueAtTime(freq, t0);
+            oc.connect(gc); gc.connect(master);
+            gc.gain.setValueAtTime(0.0001, t0);
+            gc.gain.linearRampToValueAtTime(0.022, t0 + 0.035);
+            gc.gain.exponentialRampToValueAtTime(0.0006, t0 + dur);
+            oc.start(t0); oc.stop(t0 + dur + 0.03);
+          });
+        });
+
+        try {
+          const sr = ctx.sampleRate, len = Math.floor(sr * 0.06);
+          const buf = ctx.createBuffer(1, len, sr), ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.34));
+          for (let b = 0; b < 48; b += 2) {
+            const t0 = tBase + b * beat;
+            const src = ctx.createBufferSource(); src.buffer = buf;
+            const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.setValueAtTime(7000, t0); flt.Q.setValueAtTime(4.5, t0);
+            const gs = ctx.createGain(); gs.gain.setValueAtTime(b % 4 === 0 ? 0.042 : 0.024, t0);
+            src.connect(flt); flt.connect(gs); gs.connect(master);
+            src.start(t0);
+          }
+        } catch(e) {}
+        window.__zyXmasJingleUntil = tBase + 49.0 * beat;
+      };
+      if (ctx.state === "suspended") {
+        ctx.resume().then(runJingle).catch(()=>{});
+      } else {
+        runJingle();
+      }
+      return;
+    }
+    if (kind === "snowpop") {
+      [880, 1318.5, 1760, 2093].forEach((freq, idx) => {
+        const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.connect(g2); g2.connect(ctx.destination);
+        o2.type = "triangle"; o2.frequency.setValueAtTime(freq, now + idx * 0.03);
+        g2.gain.setValueAtTime(0.04, now + idx * 0.03);
+        g2.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.03 + 0.28);
+        o2.start(now + idx * 0.03); o2.stop(now + idx * 0.03 + 0.30);
+      });
+      return;
+    }
     if (kind === "door") {
       osc.type = "triangle"; osc.frequency.setValueAtTime(150, now); osc.frequency.exponentialRampToValueAtTime(92, now + 0.20);
       gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
@@ -698,7 +823,118 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
   };
 
   let actors = [], particles = [], popups = [], timers = [], livePhotoBoothPose = null;
+  window.__ZY_GET_SNAP_FOCUS = () => {
+    const nowSec = performance.now() / 1000;
+    if (!actors || !actors.length) return null;
+    const isHot = a => (
+      a.state === "hammer" || a.state === "dropkick" || a.state === "punch" ||
+      a.state === "chase_hit" || a.state === "apple" || a.dizzyUntil > nowSec || a.talismanUntil > nowSec ||
+      a.scaredUntil > nowSec || (a.state === "hit" && a.stateUntil > nowSec)
+    );
+    const active = actors.filter(isHot);
+    const src = active.length >= 2 ? active : actors;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    src.forEach(a => {
+      const ay = a.y - (a.z || 0);
+      minX = Math.min(minX, a.x - 46);
+      maxX = Math.max(maxX, a.x + 46);
+      minY = Math.min(minY, ay - 96);
+      maxY = Math.max(maxY, ay + 28);
+    });
+    return {
+      W, H, minX, maxX, minY, maxY,
+      fx: (minX + maxX) / 2,
+      fy: (minY + maxY) / 2,
+      isAction: active.length >= 2,
+      count: src.length
+    };
+  };
   let projectiles = [], paperRain = [], soulGhosts = [], skidDust = [];
+    let xmasSnowBursts = [];
+    let xmasRoomSnow = [];
+    for (let si = 0; si < 44; si++) {
+      const depth = Math.random();
+      const isCrystal = depth > 0.60;
+      xmasRoomSnow.push({
+        isCrystal,
+        x: Math.random() * 400, y: Math.random() * 760,
+        r: isCrystal ? (3.0 + Math.random() * 2.8) : (1.3 + depth * 2.5),
+        vy: 15 + depth * 28,
+        vx: -5 + Math.random() * 10,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 1.2,
+        alpha: 0.42 + depth * 0.48
+      });
+    }
+    const xmasSleigh = {
+      active: false, leg: 0, legT: 0, pauseT: 0, dir: -1, tilt: 0, scale: 0.84,
+      x: 520, y: 240, nextAt: 1.4, trail: []
+    };
+    // 小月定稿两段式 U 形弧度穿屏（不再跑第 3 趟！）：
+    // 第1趟：左上进 → 右上优雅飞出；第2趟：右中折返 → 左中弧形飞出
+    const XMAS_SLEIGH_LEGS = [
+      { dir:  1, y0: 0.35, y1: 0.37, scale: 0.88, dur: 3.05 },
+      { dir: -1, y0: 0.50, y1: 0.53, scale: 0.98, dur: 3.05 }
+    ];
+    function getSleighSockPos(nowSecVal) {
+      const sc = xmasSleigh.scale || 0.96;
+      const t = typeof nowSecVal === "number" ? nowSecVal : (performance.now() / 1000);
+      return {
+        x: xmasSleigh.x - xmasSleigh.dir * (122 * sc),
+        y: xmasSleigh.y + 8 * sc + Math.sin(t * 6.4 - 0.85) * 6.0,
+        sc
+      };
+    }
+    function startSleighLeg(idx) {
+      const lg = XMAS_SLEIGH_LEGS[idx];
+      xmasSleigh.leg = idx;
+      xmasSleigh.legT = 0;
+      xmasSleigh.pauseT = 0;
+      xmasSleigh.dir = lg.dir;
+      xmasSleigh.scale = lg.scale;
+      const pad = 195 * lg.scale;
+      xmasSleigh.x = lg.dir === -1 ? (W + pad) : -pad;
+      xmasSleigh.y = lg.y0 * H;
+      xmasSleigh.tilt = (lg.y1 - lg.y0) * 0.45;
+    }
+    const XMAS_APPLE_QUOTES = [
+      "收到平安果啦！圣诞快乐🍎❄️",
+      "哇！平安果炸出满屏雪花好浪漫！",
+      "谢谢送平安果，这局我走第一个！",
+      "平安夜吃苹果，鬼怪退退退❄️"
+    ];
+    function spawnAppleSnowExplosion(cx, cy, count) {
+      const n = count || 36;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+        const spd = 42 + Math.random() * 135;
+        xmasSnowBursts.push({
+          x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 36,
+          r: 4.5 + Math.random() * 6.8, rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 6.5, born: performance.now() / 1000,
+          life: 1.05 + Math.random() * 0.65,
+          col: i % 5 === 0 ? "#FFE8A3" : (i % 3 === 0 ? "#CBEFFF" : "#FFFFFF")
+        });
+      }
+    }
+    window.__zyTriggerXmasSleighNow = function(legIdx, legFrac) {
+      xmasSleigh.active = true;
+      xmasSleigh.trail = [];
+      const li = typeof legIdx === "number" ? Math.max(0, Math.min(XMAS_SLEIGH_LEGS.length - 1, Math.floor(legIdx))) : 0;
+      startSleighLeg(li);
+      if (typeof legFrac === "number") {
+        const lg = XMAS_SLEIGH_LEGS[li];
+        const f = Math.max(0, Math.min(0.95, legFrac));
+        xmasSleigh.legT = f * lg.dur;
+        const pad = 195 * lg.scale;
+        const sx = lg.dir === -1 ? (W + pad) : -pad;
+        const ex = lg.dir === -1 ? -pad : (W + pad);
+        xmasSleigh.x = sx + (ex - sx) * f;
+        xmasSleigh.y = (lg.y0 + (lg.y1 - lg.y0) * f) * H;
+      }
+      playRoomSfx("jingle");
+    };
   let doorOpenProg = 0, smokeCloud = null, tetherLink = null, hugThighLink = null, shieldLink = null, peaceMode = false;
   let flagIdx = 0;
   const FLAG_QUOTES = [
@@ -824,6 +1060,18 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
   if (!isStatic) {
     // V20.67 Fun Escape-Room Overhead Danmaku Pool (crisp 8-14 chars, zero awkward truncation)
     const V67_FUN_DANMAKU = [
+      "平安夜谁先喊妈谁请奶茶！",
+      "圣诞老人今晚别钻密室了！",
+      "把鬼吓哭算我送的圣诞礼",
+      "今晚平安果归全队坦克！",
+      "圣诞夜通关必须拍公仔大片",
+      "谁尖叫谁负责领圣诞平安果",
+      "圣诞树下不许把我留殿后！",
+      "趁圣诞妆没花快先合张影！",
+      "解谜归你们，尖叫过圣诞归我",
+      "平安夜组队不许丢下任何人",
+      "这把通关今年圣诞就圆满了",
+      "圣诞限定合照我要站正中C位",
       "谁先喊妈散场请奶茶！",
       "我负责尖叫和垫后！",
       "今晚谁走第一谁是哥",
@@ -1033,6 +1281,17 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     if (cmd === "punch" || cmd === "hammer" || cmd === "kick" || cmd === "talisman") {
       hugThighLink = null; shieldLink = null;
       if (nearest) launchAttack(me, nearest, cmd, false);
+    } else if (cmd === "apple") {
+      if (!others.length) return;
+      const target = others[Math.floor(Math.random() * others.length)];
+      me.facing = target.x >= me.x ? 1 : -1;
+      me.squashX = 1.16; me.squashY = 0.88;
+      projectiles.push({
+        kind: "apple", fromX: me.x, fromY: me.y - 30,
+        target, attacker: me, born: nowSec, dur: 0.56
+      });
+      playRoomSfx("morph");
+      updateTicker(me.disp, `向 ${target.disp} 抛出一颗圣诞平安果 🍎✨`, "gl");
     } else if (cmd === "slipper") {
       if (!others.length) return;
       const target = others[Math.floor(Math.random() * others.length)];
@@ -1457,6 +1716,15 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     ctx.lineWidth = p.me ? 2.4 : 1.9;
     ctx.beginPath(); ctx.arc(hx, hy, rHead, 0, Math.PI * 2); ctx.stroke();
 
+    const hatIm = XMAS_ROOM_IMGS.hat;
+    if (hatIm && hatIm.complete && hatIm.naturalWidth > 0) {
+      const hw = rHead * 2.42, hh = hw * (hatIm.naturalHeight / hatIm.naturalWidth);
+      ctx.save(); ctx.translate(hx + 1.2, hy - rHead + 2.8);
+      ctx.rotate(0.08 + Math.sin(nowSec * 2.6 + p.seed) * 0.03);
+      ctx.drawImage(hatIm, -hw * 0.46, -hh * 0.88, hw, hh);
+      ctx.restore();
+    }
+
     if (p.crown) {
       ctx.fillStyle = "#F5C451"; ctx.strokeStyle = "#5C3D00"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(hx - 6, hy - rHead + 1); ctx.lineTo(hx - 8, hy - rHead - 6); ctx.lineTo(hx - 2.8, hy - rHead - 2.6);
@@ -1597,21 +1865,122 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
 
     projectiles = projectiles.filter(pr => {
       const u = Math.min(1, (nowSec - pr.born) / pr.dur);
+      if ((pr.kind === "apple" || pr.kind === "snowball") && u < 1 && Math.random() < 0.6) {
+        const tx = pr.target.x, ty = pr.target.y - 34;
+        const ax = pr.fromX + (tx - pr.fromX) * u;
+        const ay = pr.fromY + (ty - pr.fromY) * u - Math.sin(u * Math.PI) * (pr.kind === "snowball" ? 72 : 98);
+        xmasSnowBursts.push({
+          x: ax + (Math.random() - 0.5) * 6, y: ay + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 18, vy: 8 + Math.random() * 14,
+          r: 2.4 + Math.random() * 2.2, rot: Math.random() * 6, vrot: 3,
+          born: nowSec, life: 0.38, col: pr.kind === "snowball" ? "#E8F7FF" : (Math.random() < 0.5 ? "#FFE6A0" : "#FFFFFF")
+        });
+      }
       if (u >= 1) {
         const t = pr.target;
         if (t) {
-          t.vz = 125; t.z = 3; t.dizzyUntil = nowSec + 1.25;
-          t.squashX = 1.32; t.squashY = 0.68;
-          t.tilt = (Math.random() < 0.5 ? 1 : -1) * 0.55;
-          addBurst(t.x, t.y - 24, pr.kind === "brick" ? "#FF6B81" : "#9FE112", 14);
-          addPop(t.x, t.y - 76, pr.kind === "brick" ? "🧱 哐当正中脑门!" : "🩴 啪叽！拖鞋暴击!", "#FFE066");
-          setSpeech(t, pr.kind === "brick" ? "谁拿板砖砸我脑门！" : "谁的43码拖鞋飞我脸上了！", 2.4, true);
-          playRoomSfx("bonk"); shakeStage(false);
+          if (pr.kind === "snowball") {
+            t.squashX = 1.14; t.squashY = 0.88;
+            for (let k = 0; k < 5; k++) {
+              const ang = (Math.PI * 2 * k) / 5 + Math.random() * 0.4;
+              const spd = 28 + Math.random() * 44;
+              xmasSnowBursts.push({
+                x: t.x, y: t.y - 44, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 20,
+                r: 2.2 + Math.random() * 2.0, rot: Math.random() * 6, vrot: 4,
+                born: nowSec, life: 0.48, col: k % 2 === 0 ? "#FFFFFF" : "#D6F1FF"
+              });
+            }
+            addBurst(t.x, t.y - 44, "#FFFFFF", 5);
+          } else if (pr.kind === "apple") {
+            t.vz = 112; t.z = 4; t.squashX = 1.24; t.squashY = 0.80;
+            spawnAppleSnowExplosion(t.x, t.y - 36, 36);
+            addBurst(t.x, t.y - 36, "#FFFFFF", 18);
+            addPop(t.x, t.y - 84, "🍎 嘣！平安果炸雪花啦❄️", "#FFF4C2");
+            const q = XMAS_APPLE_QUOTES[Math.floor(Math.random() * XMAS_APPLE_QUOTES.length)];
+            setSpeech(t, q, 3.0, true);
+            updateTicker(pr.attacker ? pr.attacker.disp : "我", `送给 ${t.disp} 的平安果嘣地炸出满天雪花！❄️`, "gl");
+            playRoomSfx("snowpop");
+          } else {
+            t.vz = 125; t.z = 3; t.dizzyUntil = nowSec + 1.25;
+            t.squashX = 1.32; t.squashY = 0.68;
+            t.tilt = (Math.random() < 0.5 ? 1 : -1) * 0.55;
+            addBurst(t.x, t.y - 24, pr.kind === "brick" ? "#FF6B81" : "#9FE112", 14);
+            addPop(t.x, t.y - 76, pr.kind === "brick" ? "🧱 哐当正中脑门!" : "🩴 啪叽！拖鞋暴击!", "#FFE066");
+            setSpeech(t, pr.kind === "brick" ? "谁拿板砖砸我脑门！" : "谁的43码拖鞋飞我脸上了！", 2.4, true);
+            playRoomSfx("bonk"); shakeStage(false);
+          }
         }
         return false;
       }
       return true;
     });
+
+    xmasSnowBursts = xmasSnowBursts.filter(sf => {
+      const age = nowSec - sf.born;
+      if (age >= sf.life) return false;
+      sf.x += sf.vx * dt; sf.y += sf.vy * dt;
+      sf.vx *= (1 - 1.9 * dt); sf.vy = sf.vy * (1 - 1.4 * dt) + 52 * dt;
+      sf.rot += sf.vrot * dt;
+      return true;
+    });
+
+    xmasRoomSnow.forEach(f => {
+      f.y += f.vy * dt;
+      f.x += (f.vx + Math.sin(nowSec * 1.25 + f.phase) * 12) * dt;
+      f.rot += f.vrot * dt;
+      if (f.y > H + 18) { f.y = -14; f.x = Math.random() * W; }
+      if (f.x < -16) f.x = W + 14;
+      if (f.x > W + 16) f.x = -14;
+    });
+
+    if (!xmasSleigh.active) {
+      xmasSleigh.nextAt -= dt;
+      if (xmasSleigh.nextAt <= 0 && !livePhotoBoothPose) {
+        xmasSleigh.active = true;
+        xmasSleigh.trail = [];
+        startSleighLeg(0);
+        playRoomSfx("jingle");
+      }
+    } else {
+      if (xmasSleigh.pauseT > 0) {
+        // 屏幕外静默掉头并切入下一层高度，完全不在屏幕内露转弯
+        xmasSleigh.pauseT -= dt;
+        if (xmasSleigh.pauseT <= 0) {
+          startSleighLeg(xmasSleigh.leg + 1);
+        }
+      } else {
+        const lg = XMAS_SLEIGH_LEGS[xmasSleigh.leg];
+        xmasSleigh.legT += dt;
+        const u = Math.min(1, xmasSleigh.legT / lg.dur);
+        const pad = 195 * lg.scale;
+        const sx = lg.dir === -1 ? (W + pad) : -pad;
+        const ex = lg.dir === -1 ? -pad : (W + pad);
+        xmasSleigh.x = sx + (ex - sx) * u;
+        xmasSleigh.y = (lg.y0 + (lg.y1 - lg.y0) * u) * H + Math.sin(nowSec * 5.2) * 5.5;
+        const sockPt = getSleighSockPos(nowSec);
+        if (sockPt.x > -50 && sockPt.x < W + 50 && Math.random() < 0.82) {
+          xmasSleigh.trail.push({
+            x: sockPt.x - lg.dir * (18 * lg.scale) + (Math.random() - 0.5) * 14,
+            y: sockPt.y + 6 + (Math.random() - 0.5) * 12,
+            r: 2.2 + Math.random() * 3.8, rot: Math.random() * 6,
+            born: nowSec, life: 1.15, col: Math.random() < 0.55 ? "#FFE599" : "#FFFFFF"
+          });
+        }
+        if (u >= 1) {
+          if (xmasSleigh.leg < XMAS_SLEIGH_LEGS.length - 1) {
+            xmasSleigh.pauseT = 0.22;
+          } else {
+            xmasSleigh.active = false;
+            xmasSleigh.nextAt = 6.5 + Math.random() * 2.5;
+            if (!window.__zyXmasAutoDropNotified && !window.__zyXmas66Opened) {
+              window.__zyXmasAutoDropNotified = true;
+              if (typeof toast === "function") toast("🎄 圣诞老人已把 6.6 折下场券悄悄放进你的卡券包啦");
+            }
+          }
+        }
+      }
+      xmasSleigh.trail = xmasSleigh.trail.filter(tr => (nowSec - tr.born) < tr.life);
+    }
 
     paperRain = paperRain.filter(p => {
       if ((nowSec - p.born) >= p.life) return false;
@@ -1794,7 +2163,26 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         p.vx = 0; p.vy = 0; p.walkTo = null; p.state = "idle";
         p.facing = ratio < 0.5 ? 1 : -1;
 
-        if (livePhotoBoothPose === "pyramid") {
+        if (livePhotoBoothPose === "snowfight") {
+          // 圣诞限定打雪仗：左右分队对攻，中间「我」C位跃起抛大雪球！
+          const xs = [0.14, 0.31, 0.50, 0.69, 0.86];
+          tx = W * (xs[idx] || 0.5);
+          ty = baseY + (idx === 2 ? -6 : (idx % 2 === 0 ? 4 : -4));
+          p.facing = idx < 2 ? 1 : (idx > 2 ? -1 : (Math.sin(nowSec * 2.2) >= 0 ? 1 : -1));
+          targetTilt = (idx < 2 ? 0.16 : (idx > 2 ? -0.16 : Math.sin(nowSec * 6) * 0.14)) + Math.sin(nowSec * 7 + idx * 1.3) * 0.08;
+          if (p.z <= 0.5 && nowSec - (p._pbFxTs || 0) > (1.25 + (idx % 3) * 0.42)) {
+            p._pbFxTs = nowSec;
+            p.vz = idx === 2 ? 122 : (68 + (idx % 2) * 28);
+            const foes = list.filter((_, j) => idx < 2 ? j >= 2 : (idx > 2 ? j <= 2 : j !== 2));
+            if (foes.length) {
+              const target = foes[Math.floor(Math.random() * foes.length)];
+              projectiles.push({
+                kind: "snowball", fromX: p.x + p.facing * 12, fromY: p.y - 38,
+                target, attacker: p, born: nowSec, dur: 0.48
+              });
+            }
+          }
+        } else if (livePhotoBoothPose === "pyramid") {
           // 4 teammates form symmetric base while '我' (idx === 2) crowns dead-center C位 on top!
           const xs = [0.20, 0.38, 0.50, 0.62, 0.80];
           tx = W * (xs[idx] || 0.5);
@@ -1927,13 +2315,31 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
 
     projectiles.forEach(pr => {
       const u = Math.min(1, (nowSec - pr.born) / pr.dur);
-      const tx = pr.target.x, ty = pr.target.y - 28;
+      const tx = pr.target.x, ty = pr.target.y - (pr.kind === "apple" || pr.kind === "snowball" ? 34 : 28);
       const x = pr.fromX + (tx - pr.fromX) * u;
-      const y = pr.fromY + (ty - pr.fromY) * u - Math.sin(u * Math.PI) * 76;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(u * Math.PI * 6);
-      if (pr.kind === "brick") {
+      const y = pr.fromY + (ty - pr.fromY) * u - Math.sin(u * Math.PI) * (pr.kind === "apple" ? 98 : (pr.kind === "snowball" ? 72 : 76));
+      ctx.save(); ctx.translate(x, y);
+      if (pr.kind === "snowball") {
+        const sc = 0.88 + Math.sin(u * Math.PI) * 0.35;
+        ctx.scale(sc, sc);
+        const grad = ctx.createRadialGradient(-3, -3, 1.5, 0, 0, 9.5);
+        grad.addColorStop(0, "#FFFFFF"); grad.addColorStop(0.65, "#EDF8FF"); grad.addColorStop(1, "#B8DCF2");
+        ctx.shadowColor = "rgba(180, 230, 255, 0.85)"; ctx.shadowBlur = 8;
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, 9.2, 0, Math.PI * 2); ctx.fill();
+      } else if (pr.kind === "apple") {
+        ctx.rotate(u * Math.PI * 3.5);
+        const sc = 0.85 + Math.sin(u * Math.PI) * 0.42;
+        ctx.scale(sc, sc);
+        const apIm = XMAS_ROOM_IMGS.apple;
+        if (apIm && apIm.complete && apIm.naturalWidth > 0) {
+          ctx.shadowColor = "rgba(255, 224, 140, 0.85)"; ctx.shadowBlur = 10;
+          ctx.drawImage(apIm, -16, -16, 32, 32);
+        } else {
+          ctx.fillStyle = "#E62E3D"; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (pr.kind === "brick") {
+        ctx.rotate(u * Math.PI * 6);
         ctx.fillStyle = "#D94E3B"; ctx.strokeStyle = "#2A0D08"; ctx.lineWidth = 1.6;
         rRectPath(ctx, -10, -6, 20, 12, 2); ctx.fill(); ctx.stroke();
       } else {
@@ -2057,6 +2463,119 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       ctx.strokeText(pp.text, pp.x, py); ctx.fillStyle = pp.col; ctx.fillText(pp.text, pp.x, py);
       ctx.restore();
     });
+
+    if (xmasSleigh.active && !livePhotoBoothPose) {
+      xmasSleigh.trail.forEach(tr => {
+        const p = (nowSec - tr.born) / tr.life;
+        drawXmasSnowflakeShape(ctx, tr.x, tr.y + p * 10, tr.r * (1 - p * 0.35), tr.rot + p * 3, (1 - p) * 0.92, tr.col);
+      });
+      if (xmasSleigh.pauseT <= 0) {
+        const sc = xmasSleigh.scale || 0.96;
+        const sock = getSleighSockPos(nowSec);
+        // 1) 雪橇尾部到圣诞袜的闪金丝带牵引绳
+        const tailX = xmasSleigh.x - xmasSleigh.dir * (60 * sc);
+        const tailY = xmasSleigh.y + 4 * sc;
+        const loopX = sock.x + xmasSleigh.dir * (14 * sc);
+        const loopY = sock.y - 18 * sc;
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 224, 136, 0.92)";
+        ctx.lineWidth = Math.max(1.6, 2.2 * sc);
+        ctx.shadowColor = "rgba(255, 210, 100, 0.75)"; ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.quadraticCurveTo((tailX + loopX) * 0.5, Math.max(tailY, loopY) + 12 * sc, loopX, loopY);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2) 雪橇后面拖着的 3D 圣诞大红袜（带暖金微光 + 随风轻摆）
+        const sockIm = XMAS_ROOM_IMGS.stocking;
+        if (sockIm && sockIm.complete && sockIm.naturalWidth > 0) {
+          const skW = 54 * sc, skH = skW * (sockIm.naturalHeight / sockIm.naturalWidth);
+          ctx.save();
+          ctx.translate(sock.x, sock.y);
+          ctx.scale(-xmasSleigh.dir, 1);
+          ctx.rotate(-0.18 + Math.sin(nowSec * 6.4) * 0.14);
+          ctx.shadowColor = "rgba(255, 214, 110, 0.85)"; ctx.shadowBlur = 14;
+          ctx.drawImage(sockIm, -skW * 0.5, -skH * 0.5, skW, skH);
+          ctx.restore();
+        }
+
+        // 3) 圣诞老人与麋鹿雪橇主体
+        const slIm = XMAS_ROOM_IMGS.sleigh;
+        if (slIm && slIm.complete && slIm.naturalWidth > 0) {
+          const slW = 152 * sc, slH = slW * (slIm.naturalHeight / slIm.naturalWidth);
+          ctx.save(); ctx.translate(xmasSleigh.x, xmasSleigh.y);
+          ctx.scale(xmasSleigh.dir, 1); ctx.rotate((xmasSleigh.tilt || 0) + Math.cos(nowSec * 5.2) * 0.045);
+          ctx.shadowColor = "rgba(255, 226, 150, 0.58)"; ctx.shadowBlur = 14;
+          ctx.drawImage(slIm, -slW * 0.5, -slH * 0.5, slW, slH);
+          ctx.restore();
+        }
+        // 只在雪橇处于屏幕可视范围内时显示「叮叮当」小气泡
+        if (xmasSleigh.x > -40 && xmasSleigh.x < W + 40) {
+          ctx.save();
+          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "🔔 叮叮当~ 叮叮当~" : "♪ 圣诞老人送礼物~";
+          ctx.font = "800 10px -apple-system, 'PingFang SC', sans-serif";
+          const nw = ctx.measureText(noteTxt).width + 14;
+          const nx = Math.max(10, Math.min(W - nw - 10, xmasSleigh.x - nw * 0.5));
+          const ny = xmasSleigh.y - 52 * sc + Math.sin(nowSec * 7) * 2.5;
+          ctx.fillStyle = "rgba(18, 28, 22, 0.82)"; ctx.strokeStyle = "rgba(229, 197, 133, 0.82)"; ctx.lineWidth = 1.05;
+          rRectPath(ctx, nx, ny, nw, 20, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFF2C9"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(noteTxt, nx + nw * 0.5, ny + 10);
+          ctx.restore();
+        }
+
+        // 4) 圣诞袜正上方醒目红金脉冲提示气泡（置于最上层，绝不被雪橇挡住！）：「🎁 领圣诞礼物」
+        if (sock.x > -30 && sock.x < W + 30) {
+          ctx.save();
+          const claimed = !!window.__zyXmasGiftClaimed;
+          const gTxt = claimed ? "✅ 已领6.6折礼" : "🎁 领圣诞礼物";
+          ctx.font = "900 10.5px -apple-system, 'PingFang SC', sans-serif";
+          const gw = ctx.measureText(gTxt).width + 16;
+          const pulse = claimed ? 1 : (1 + Math.sin(nowSec * 7.5) * 0.045);
+          const gx = Math.max(8, Math.min(W - gw - 8, sock.x - gw * 0.5));
+          const gy = sock.y - 52 * sc + Math.sin(nowSec * 6.4) * 2.5;
+          ctx.translate(gx + gw * 0.5, gy + 11);
+          ctx.scale(pulse, pulse);
+          const bgGrad = ctx.createLinearGradient(-gw * 0.5, -11, gw * 0.5, 11);
+          if (claimed) {
+            bgGrad.addColorStop(0, "#0FB858"); bgGrad.addColorStop(1, "#09803B");
+          } else {
+            bgGrad.addColorStop(0, "#F03242"); bgGrad.addColorStop(1, "#B51020");
+          }
+          ctx.fillStyle = bgGrad;
+          ctx.strokeStyle = "#FFE6A0"; ctx.lineWidth = 1.25;
+          ctx.shadowColor = claimed ? "rgba(0, 200, 83, 0.45)" : "rgba(235, 40, 56, 0.65)";
+          ctx.shadowBlur = 10;
+          rRectPath(ctx, -gw * 0.5, -11, gw, 22, 11); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-4, 11); ctx.lineTo(4, 11); ctx.lineTo(0, 15.5); ctx.closePath();
+          ctx.fillStyle = claimed ? "#09803B" : "#C41424"; ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#FFF9EC"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(gTxt, 0, 0.5);
+          ctx.restore();
+        }
+      }
+    }
+
+    xmasSnowBursts.forEach(sf => {
+      const prog = (nowSec - sf.born) / sf.life;
+      const alpha = prog < 0.2 ? (prog / 0.2) : Math.max(0, 1 - (prog - 0.2) / 0.8);
+      drawXmasSnowflakeShape(ctx, sf.x, sf.y, sf.r * (0.7 + Math.sin(Math.min(1, prog * 2.2) * Math.PI * 0.5) * 0.45), sf.rot, alpha, sf.col);
+    });
+
+    // 房内纯净飘雪（柔雪点 + 六角晶雪）
+    xmasRoomSnow.forEach(f => {
+      if (f.isCrystal) {
+        drawXmasSnowflakeShape(ctx, f.x, f.y, f.r, f.rot, f.alpha, "#FFFFFF");
+      } else {
+        ctx.save(); ctx.globalAlpha = f.alpha; ctx.fillStyle = "#FFFFFF";
+        ctx.shadowColor = "rgba(210, 240, 255, 0.8)"; ctx.shadowBlur = 4;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    });
+
     ctx.restore();
   };
 
@@ -2076,7 +2595,23 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       const r = cv.getBoundingClientRect();
       return { x: (e.clientX - r.left) * (W / (r.width || W)), y: (e.clientY - r.top) * (H / (r.height || H)) };
     };
+    const checkSleighClick = pt => {
+      if (xmasSleigh.active && xmasSleigh.pauseT <= 0 && !livePhotoBoothPose) {
+        const sock = getSleighSockPos();
+        const hitSock = Math.hypot(pt.x - sock.x, pt.y - (sock.y - 12)) < 68;
+        const hitSleigh = Math.hypot(pt.x - xmasSleigh.x, pt.y - xmasSleigh.y) < 74;
+        if (hitSock || hitSleigh) {
+          spawnAppleSnowExplosion(sock.x, sock.y, 38);
+          addPop(sock.x, sock.y - 40, "🎁 拆开圣诞袜！6.6折惊喜券❄️", "#FFE9A8");
+          playRoomSfx("snowpop");
+          if (window.__zyOpenXmasGiftModal) window.__zyOpenXmasGiftModal();
+          return true;
+        }
+      }
+      return false;
+    };
     const pickAt = pt => {
+      if (checkSleighClick(pt)) return null;
       let best = null;
       let bestDist = Infinity;
       for (let i = actors.length - 1; i >= 0; i--) {
@@ -2170,6 +2705,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     if (!list.length) return;
     const mid = list[Math.min(2, list.length - 1)];
     const lines = {
+      snowfight:  "看招！圣诞雪球满天飞 ⛄❄️",
       pyramid:    "顶住别晃！叠罗汉合影啦",
       lift_vip:   "哇！今天全员托举我当 C 位",
       cheek_lean: "歪头贴贴～微笑看镜头",
@@ -2191,7 +2727,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       if (poseId) performGroupPose(poseId);
     },
     getActorsDomSnapshot: (poseId) => {
-      const spKey = (poseId === "victory" || poseId === "lift_vip") ? "react" : (poseId === "silly_face" ? "kick" : "idle");
+      const spKey = (poseId === "snowfight" || poseId === "victory" || poseId === "lift_vip") ? "react" : (poseId === "silly_face" ? "kick" : "idle");
       const src = actors.slice(0, 5);
       const meIdx = src.findIndex(a => a && a.me);
       let ordered = src;
@@ -3100,6 +3636,7 @@ function bindSigCanvas(scrEl, stObj){
     hammer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4-3 3-4-4 3-3z"/><path d="M13 11l-7.5 7.5a1.4 1.4 0 0 1-2-2L11 9"/><path d="M16.5 3.5l4 4"/></svg>',
     money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h5M9.5 13h5M12 8.5v7.5"/><path d="M9.5 7.5L12 10l2.5-2.5"/></svg>',
     hugthigh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14c0-3 2.2-5 5-5s5 2 5 5"/><path d="M9 19v-5M15 19v-5"/><circle cx="12" cy="5.5" r="2.2"/><path d="M5 14.5l3 1.5M19 14.5l-3 1.5"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c-2.8-2.2-6.8-.5-6.8 4.2 0 4.2 2.8 7.8 5.2 7.8 1 0 1.2-.5 1.6-.5s.6.5 1.6.5c2.4 0 5.2-3.6 5.2-7.8 0-4.7-4-6.4-6.8-4.2z"/><path d="M12 7.2c.2-2.2 1.6-3.7 3.4-4.1"/><path d="M11.8 4.8c-1.5-.3-2.6-1.1-3.1-2.2"/></svg>',
     slipper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14.5c0-4 2.4-8.5 5.5-8.5s5.5 4.5 5.5 8.5c0 2.8-2 4.5-5.5 4.5s-5.5-1.7-5.5-4.5z"/><path d="M7.5 12.5c2.2-1.8 6.8-1.8 9 0"/></svg>',
     talisman: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="10" height="17" rx="1.8"/><path d="M10 8h4M12 6.5v11M9.5 12.5h5M10.5 16h3"/></svg>',
     scare: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-7a6 6 0 0 1 12 0v7l-2.5-1.8L13.5 19 12 17.5 10.5 19l-2-1.8L6 19z"/><circle cx="10" cy="11.5" r="0.9" fill="currentColor"/><circle cx="14" cy="11.5" r="0.9" fill="currentColor"/></svg>',
@@ -3108,6 +3645,7 @@ function bindSigCanvas(scrEl, stObj){
   };
 
   const V20_ACTION_LABELS = {
+    apple: "赠平安果",
     kick: "一脚踹飞",
     hammer: "大锤暴击",
     money: "撒钱暴富",
@@ -3356,7 +3894,8 @@ function bindSigCanvas(scrEl, stObj){
     const actionsHtml = (DATA.waitingRoom9Actions || []).map(act => {
       const svg = V20_ACTION_SVGS[act.id] || V20_ACTION_SVGS.kick;
       const lbl = V20_ACTION_LABELS[act.id] || act.label;
-      return `<span class="dock-skill-btn v20-linear-skill v55-muted-brawl" data-act="roombrawl:${act.id}"><span class="dock-skill-ico v20-svg-ico">${svg}</span><span>${lbl}</span></span>`;
+      const extraCls = act.id === "apple" ? " xmas-apple-skill" : "";
+      return `<span class="dock-skill-btn v20-linear-skill v55-muted-brawl${extraCls}" data-act="roombrawl:${act.id}"><span class="dock-skill-ico v20-svg-ico">${svg}</span><span>${lbl}</span></span>`;
     }).join("");
 
     const waitingHtml = `
@@ -3424,8 +3963,8 @@ function bindSigCanvas(scrEl, stObj){
               <i></i>
             </span>
             <span class="v78-side-txt">
-              <strong>5套姿势</strong>
-              <small>${allPeers.length}人就位</small>
+              <strong>6套姿势</strong>
+              <small>含⛄打雪仗</small>
             </span>
           </button>
 
@@ -3442,21 +3981,25 @@ function bindSigCanvas(scrEl, stObj){
             <span class="v78-orb-label">拍本场合照</span>
           </button>
 
-          <button type="button" class="v78-side-brawl tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
-            <span class="v78-sb-ico">⚡</span>
-            <span class="v78-sb-txt">打闹</span>
-          </button>
+          <div class="xmas-brawl-wrap" id="xmasBrawlWrap">
+            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">🍎 圣诞限定 · 赠平安果</span>
+            <button type="button" class="v78-side-brawl tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
+              <span class="v78-sb-ico">⚡</span>
+              <span class="v78-sb-txt">打闹</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->
       <div class="v56-pb-topbar" id="v56PbTopbar" hidden>
         <button type="button" class="v56-pb-exit tap" data-act="exitphotobooth">‹ 退出合影</button>
-        <span class="v56-pb-status" id="v56PbStatus">✦ 叠罗汉 · 3+2 潮玩叠叠乐</span>
+        <span class="v56-pb-status" id="v56PbStatus">⛄ 圣诞打雪仗 · 圣诞限定互丢雪球！</span>
       </div>
       <div class="v56-pb-dock" id="v56PbDock" hidden>
         <div class="v56-pb-pose-rail">
-          <button type="button" class="v56-pb-pose active tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
+          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">⛄ 打雪仗·圣诞</button>
+          <button type="button" class="v56-pb-pose tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">👑 C位托举</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">💕 歪头贴贴</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:silly_face">👻 鬼脸搞怪</button>
@@ -3813,18 +4356,19 @@ function bindSigCanvas(scrEl, stObj){
 
 
   const V56_GROUP_POSES = [
+    { id: "snowfight",  name: "圣诞打雪仗", desc: "圣诞限定 · 互丢雪球" },
     { id: "pyramid",    name: "叠罗汉",   desc: "3+2 叠叠乐合影 · 顶住别晃！" },
     { id: "lift_vip",   name: "C位托举",  desc: "全员托举主角 · 今天你最闪耀" },
     { id: "cheek_lean", name: "歪头贴贴", desc: "肩并肩歪头杀 · 软萌治愈系" },
     { id: "silly_face", name: "鬼脸搞怪", desc: "全员放飞抓拍 · 绝不正常站" },
     { id: "victory",    name: "通关比耶", desc: "全员起跳庆祝 · 智游通关大吉" }
   ];
-  let _v56ActivePbPose = "pyramid";
+  let _v56ActivePbPose = "snowfight";
 
   function enterV56LivePhotoBooth() {
     const scrEl = getScreenEl();
     if (!scrEl) return;
-    _v56ActivePbPose = "pyramid";
+    _v56ActivePbPose = "snowfight";
     const normDock = scrEl.querySelector(".today-cold-dock");
     const floatBar = scrEl.querySelector(".room-float-bar");
     const ticker = scrEl.querySelector(".ball-ticker");
@@ -3838,7 +4382,7 @@ function bindSigCanvas(scrEl, stObj){
     scrEl.classList.add("v61-pb-mode");
     if (pbTop) pbTop.hidden = false;
     if (pbDock) pbDock.hidden = false;
-    setV56PhotoBoothPose("pyramid");
+    setV56PhotoBoothPose("snowfight");
   }
 
   function exitV56LivePhotoBooth() {
@@ -3890,6 +4434,13 @@ function bindSigCanvas(scrEl, stObj){
 
     // Per-pose bespoke choreography: [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spritePose, flipX, scale]
     const choreoMap = {
+      snowfight: [
+        [14,  7,  4,  11, 3, true,  "kick",  false, 0.98],
+        [31,  5,  0,  -9, 4, true,  "run",   false, 1.00],
+        [50, 14, 14,   4, 8, true,  "react", false, 1.14],
+        [69,  5,  0,   9, 4, true,  "run",   true,  1.00],
+        [86,  7,  4, -11, 3, true,  "kick",  true,  0.98],
+      ],
       pyramid: [
         [15,  5,  0,  7, 2, true,  "run",   false, 0.96],
         [34,  5,  0,  5, 3, true,  "react", false, 0.98],
@@ -3940,6 +4491,7 @@ function bindSigCanvas(scrEl, stObj){
         <div class="v56-ds-actor v79-actor ${a.me ? "is-me" : ""}" style="left:${leftPct}%;bottom:${botPct}%;z-index:${zIdx};">
           <div class="v56-ds-body-wrap v79-body-wrap" style="transform:translateY(-${liftPx}px) rotate(${rotDeg}deg) scale(${sc});">
             ${fxHtml}
+            <img class="xmas-pol-hat" src="assets/deco_chibi_hat.png" alt="" />
             <div class="v56-ds-head v79-head ${a.me ? "me" : (a.lv >= 4 ? "gold" : "")}">
               <img src="${a.avaSrc}" alt="${a.disp}" />
             </div>
@@ -3957,10 +4509,21 @@ function bindSigCanvas(scrEl, stObj){
       ? "assets/npc_3d_sit_1408.png"
       : (tName.includes("青川") ? "assets/npc_3d_sit_qingchuan.png"
         : (tName.includes("九龙") ? "assets/npc_3d_sit_jiulong.png" : "assets/uu_peek_real.png"));
-    const poseIcons = { pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
+    const poseIcons = { snowfight: "⛄", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
     const poseIco = poseIcons[poseId] || "✨";
     // STRICT UPPER SKY SAFE ZONE (top 11%..26%): NEVER overlaps any chibi face!
     const poseSceneFx = {
+      snowfight: `
+        <div class="v76-pol-spot xmas-snow-spot"></div>
+        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">⛄ 圣诞打雪仗!</span>
+        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">❄️ 圣诞限定</span>
+        <span class="xmas-pol-snowball sb-l" style="top:29%;left:24%;width:15px;height:15px;transform:rotate(-16deg);"></span>
+        <span class="xmas-pol-snowball sb-r" style="top:27%;right:22%;width:17px;height:17px;transform:rotate(14deg);"></span>
+        <span class="xmas-pol-snowball sb-l" style="top:41%;left:39%;width:12px;height:12px;transform:rotate(-8deg);"></span>
+        <span class="xmas-pol-snowball sb-r" style="top:42%;right:36%;width:13px;height:13px;transform:rotate(12deg);"></span>
+        <span class="xmas-pol-burst" style="top:25%;left:50%;font-size:15px;">❄️</span>
+        <span class="xmas-pol-burst" style="top:35%;left:12%;font-size:13px;">❅</span>
+        <span class="xmas-pol-burst" style="top:34%;right:11%;font-size:14px;">❆</span>`,
       pyramid: `
         <div class="v76-pol-spot warm"></div>
         <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">💧 顶住别晃!</span>
@@ -4000,7 +4563,7 @@ function bindSigCanvas(scrEl, stObj){
           <img class="v79-pol-mascot" src="${mascotSrc}" alt="" />
           <div class="v76-pol-hud" aria-hidden="true">
             <span class="v76-pol-brand">ZHIYOU · 智游实景</span>
-            <span class="v76-pol-date">'26 12 14</span>
+            <span class="v76-pol-date">'26 12 24</span>
           </div>
           <div class="v56-ds-stage v63-pol-stage">${actorLayers}</div>
         </div>
@@ -4175,6 +4738,8 @@ function bindSigCanvas(scrEl, stObj){
         const opening = dr.hidden;
         dr.hidden = !opening;
         if (tg) tg.classList.toggle("active", opening);
+        const bw = scrEl && scrEl.querySelector("#xmasBrawlWrap");
+        if (bw) bw.classList.toggle("drawer-open", opening);
       }
       return;
     }
