@@ -96,17 +96,16 @@
   })();
 
   function drawXmasSnowflakeShape(ctx, x, y, r, rot, alpha, col) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot * 0.4);
-    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-    ctx.fillStyle = col || "#FFE49E";
-    ctx.beginPath();
-    for (let k = 0; k < 4; k++) {
-      ctx.rotate(Math.PI / 2);
-      ctx.moveTo(0, -r * 1.15);
-      ctx.quadraticCurveTo(r * 0.22, -r * 0.22, r * 1.15, 0);
-      ctx.quadraticCurveTo(r * 0.22, r * 0.22, 0, r * 1.15);
-    }
-    ctx.fill();
+    // 2.5D 房内仅留极细烟花火花余烬（零雪花、零星星）
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha * 0.72));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(1.8, r * 0.85));
+    g.addColorStop(0, "#FFF4D2");
+    g.addColorStop(0.5, col || "#FFBA52");
+    g.addColorStop(1, "rgba(255,160,60,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(1.8, r * 0.85), 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
@@ -290,7 +289,7 @@ const STAR12 = "20,1.5 23.8,6 29.2,4 29.9,9.8 35.8,10.9 33.4,16.3 38.2,20 33.4,2
 function star(size=32, text="", kind="gold"){
   const pal = {
     gold: ["#DDF59A","#8FD65A","#2F7A22"],
-    red:  ["#E12D39","#9E1226","#FFE49E"],
+    red:  ["#E12D39","#9E1226","#FFFFFF"],
     silv: ["#E6E9E7","#78827C","#020703"],
     brz:  ["#EDF9C8","#B5E08A","#2F7A22"],
     dim:  ["#E6E6E6","#9B9898","#56635B"]
@@ -415,7 +414,6 @@ function playRoomSfx(kind) {
       const runJingle = () => {
         const tBase = ctx.currentTime + 0.02;
         const beat = 0.195;
-        // 完整 32 拍《新年好 Happy New Year》欢快星铃八音盒
         const melody = [
           [523.25, 0.0, 0.9], [523.25, 1.0, 0.9], [523.25, 2.0, 1.8], [392.00, 4.0, 1.8],
           [659.25, 6.0, 0.9], [659.25, 7.0, 0.9], [659.25, 8.0, 1.8], [523.25, 10.0, 1.8],
@@ -811,7 +809,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       : lv === 4 ? { suit:isMe?"#0D4F22":"#1E3A2A", trim:isMe?"#9FE112":"#F5C451", cape:isMe?"#00C853":"#E0A014", crown:false, sprout:false }
       : lv === 3 ? { suit:"#176B2C", trim:"#9FE112", cape:null, crown:false, sprout:false }
       : lv === 2 ? { suit:"#2E7D5B", trim:"#CFF07A", cape:null, crown:false, sprout:false }
-      : lv === 1 ? { suit:"#4E9A6F", trim:"#FFE49E", cape:null, crown:false, sprout:false }
+      : lv === 1 ? { suit:"#4E9A6F", trim:"#FFFFFF", cape:null, crown:false, sprout:false }
       : { suit:"#7E9A89", trim:"#DDF59A", cape:null, crown:false, sprout:true };
     return Object.assign(base, { spritePack: roomSpritePack });
   };
@@ -893,10 +891,10 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       xmasSleigh.tilt = (lg.y1 - lg.y0) * 0.45;
     }
     const XMAS_APPLE_QUOTES = [
-      "礼花炸开啦！2027元旦快乐✦",
-      "哇！跨年礼花炸出满屏金星好浪漫！",
+      "礼花炸开啦！2027元旦快乐！",
+      "哇！跨年礼花炸出满屏烟花好浪漫！",
       "谢谢送2027好运，这局我打头阵！",
-      "跨年放礼花，鬼怪退退退✦"
+      "跨年放礼花，鬼怪退退退！"
     ];
     function spawnAppleSnowExplosion(cx, cy, count) {
       const n = count || 36;
@@ -908,7 +906,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
           r: 4.5 + Math.random() * 6.8, rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 6.5, born: performance.now() / 1000,
           life: 1.05 + Math.random() * 0.65,
-          col: i % 5 === 0 ? "#FFE8A3" : (i % 3 === 0 ? "#CBEFFF" : "#FFE49E")
+          col: i % 5 === 0 ? "#FFE8A3" : (i % 3 === 0 ? "#CBEFFF" : "#FFFFFF")
         });
       }
     }
@@ -1285,7 +1283,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         target, attacker: me, born: nowSec, dur: 0.56
       });
       playRoomSfx("morph");
-      updateTicker(me.disp, `向 ${target.disp} 放出一筒 2027 跨年礼花 ✦`, "gl");
+      updateTicker(me.disp, `向 ${target.disp} 放出一筒 2027 跨年礼花！`, "gl");
     } else if (cmd === "slipper") {
       if (!others.length) return;
       const target = others[Math.floor(Math.random() * others.length)];
@@ -1444,7 +1442,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     ctx.beginPath(); ctx.arc(-0.8, -5.2, 3.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "rgba(255,255,255,0.42)";
     ctx.beginPath(); ctx.ellipse(4.2, -2.5, 2.4, 1.4, -0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FFE49E"; ctx.strokeStyle = "#020703"; ctx.lineWidth = 1.1;
+    ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#020703"; ctx.lineWidth = 1.1;
     ctx.fillRect(-6.2, -3.6, 4.2, 7.2); ctx.strokeRect(-6.2, -3.6, 4.2, 7.2);
     ctx.restore();
   };
@@ -1695,7 +1693,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       const rx = 5.2 + legSw * 0.52,  ry = 1 - Math.max(0, -legSw * 0.42);
       ctx.strokeStyle = "#22382C"; ctx.lineWidth = 4.8; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(-4.6, -10); ctx.lineTo(lx, ly); ctx.moveTo(4.6, -10); ctx.lineTo(rx, ry); ctx.stroke();
-      ctx.fillStyle = p.me ? "#BEEA58" : "#FFE49E"; ctx.strokeStyle = "#020703"; ctx.lineWidth = 1.2;
+      ctx.fillStyle = p.me ? "#BEEA58" : "#FFFFFF"; ctx.strokeStyle = "#020703"; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.ellipse(lx + dir, ly + 1, 4.2, 2.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(rx + dir, ry + 1, 4.2, 2.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = p.suit; ctx.strokeStyle = "#020703"; ctx.lineWidth = 1.5;
@@ -1703,10 +1701,10 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       ctx.fillStyle = p.trim; rRectPath(ctx, -4.8, -21.5, 9.6, 3.8, 2); ctx.fill();
     }
 
-    ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, rHead, 0, Math.PI * 2); ctx.fillStyle = "#FFE49E"; ctx.fill(); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, rHead, 0, Math.PI * 2); ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.clip();
     if (avaImg && avaImg.complete && avaImg.naturalWidth > 0) ctx.drawImage(avaImg, hx - rHead, hy - rHead, rHead * 2, rHead * 2);
     ctx.restore();
-    ctx.strokeStyle = p.me ? "#00E05E" : (p.lv >= 4 ? "#F5C451" : "#FFE49E");
+    ctx.strokeStyle = p.me ? "#00E05E" : (p.lv >= 4 ? "#F5C451" : "#FFFFFF");
     ctx.lineWidth = p.me ? 2.4 : 1.9;
     ctx.beginPath(); ctx.arc(hx, hy, rHead, 0, Math.PI * 2); ctx.stroke();
 
@@ -1734,7 +1732,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
 
     if (p.me) {
       ctx.fillStyle = "#020703"; rRectPath(ctx, hx - rHead - 4, hy - rHead - 2, 14, 10.5, 5); ctx.fill();
-      ctx.strokeStyle = "#FFE49E"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 1; ctx.stroke();
       ctx.fillStyle = "#BEEA58"; ctx.font = "900 7px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("我", hx - rHead + 3, hy - rHead + 3.3);
     }
@@ -1867,7 +1865,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
           x: ax + (Math.random() - 0.5) * 6, y: ay + (Math.random() - 0.5) * 6,
           vx: (Math.random() - 0.5) * 18, vy: 8 + Math.random() * 14,
           r: 2.4 + Math.random() * 2.2, rot: Math.random() * 6, vrot: 3,
-          born: nowSec, life: 0.38, col: pr.kind === "snowball" ? "#FFE49E" : (Math.random() < 0.5 ? "#FB7185" : "#FFE49E")
+          born: nowSec, life: 0.38, col: pr.kind === "snowball" ? "#FFD27D" : (Math.random() < 0.5 ? "#FB7185" : "#FFD27D")
         });
       }
       if (u >= 1) {
@@ -1881,18 +1879,18 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
               xmasSnowBursts.push({
                 x: t.x, y: t.y - 44, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 20,
                 r: 2.2 + Math.random() * 2.0, rot: Math.random() * 6, vrot: 4,
-                born: nowSec, life: 0.48, col: k % 2 === 0 ? "#FFE49E" : "#D6F1FF"
+                born: nowSec, life: 0.48, col: k % 2 === 0 ? "#FFE29A" : "#FB7185"
               });
             }
-            addBurst(t.x, t.y - 44, "#FFE49E", 5);
+            addBurst(t.x, t.y - 44, "#FFD27D", 5);
           } else if (pr.kind === "apple") {
             t.vz = 112; t.z = 4; t.squashX = 1.24; t.squashY = 0.80;
             spawnAppleSnowExplosion(t.x, t.y - 36, 36);
-            addBurst(t.x, t.y - 36, "#FFE49E", 18);
-            addPop(t.x, t.y - 84, "✦ 砰！2027 礼花炸金星啦", "#FFF4C2");
+            addBurst(t.x, t.y - 36, "#FFD27D", 18);
+            addPop(t.x, t.y - 84, "砰！2027 礼花炸烟花啦", "#FFF4C2");
             const q = XMAS_APPLE_QUOTES[Math.floor(Math.random() * XMAS_APPLE_QUOTES.length)];
             setSpeech(t, q, 3.0, true);
-            updateTicker(pr.attacker ? pr.attacker.disp : "我", `送给 ${t.disp} 的跨年礼花砰地炸出满天金星！`, "gl");
+            updateTicker(pr.attacker ? pr.attacker.disp : "我", `送给 ${t.disp} 的跨年礼花砰地炸出满天烟花！`, "gl");
             playRoomSfx("snowpop");
           } else {
             t.vz = 125; t.z = 3; t.dizzyUntil = nowSec + 1.25;
@@ -1957,7 +1955,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
             x: sockPt.x - lg.dir * (18 * lg.scale) + (Math.random() - 0.5) * 14,
             y: sockPt.y + 6 + (Math.random() - 0.5) * 12,
             r: 2.2 + Math.random() * 3.8, rot: Math.random() * 6,
-            born: nowSec, life: 1.15, col: Math.random() < 0.55 ? "#FFE599" : "#FFE49E"
+            born: nowSec, life: 1.15, col: Math.random() < 0.55 ? "#FFE599" : "#FFFFFF"
           });
         }
         if (u >= 1) {
@@ -1968,7 +1966,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
             xmasSleigh.nextAt = 6.5 + Math.random() * 2.5;
             if (!window.__zyXmasAutoDropNotified && !window.__zyXmas66Opened) {
               window.__zyXmasAutoDropNotified = true;
-              if (typeof toast === "function") toast("✦ 跨年小UU已把 6.6 折下场券悄悄放进你的卡券包啦");
+              if (typeof toast === "function") toast("跨年小UU已把 6.6 折下场券悄悄放进你的卡券包啦");
             }
           }
         }
@@ -2317,7 +2315,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         const sc = 0.88 + Math.sin(u * Math.PI) * 0.35;
         ctx.scale(sc, sc);
         const grad = ctx.createRadialGradient(-3, -3, 1.5, 0, 0, 9.5);
-        grad.addColorStop(0, "#FFE49E"); grad.addColorStop(0.65, "#EDF8FF"); grad.addColorStop(1, "#B8DCF2");
+        grad.addColorStop(0, "#FFFFFF"); grad.addColorStop(0.65, "#EDF8FF"); grad.addColorStop(1, "#B8DCF2");
         ctx.shadowColor = "rgba(180, 230, 255, 0.85)"; ctx.shadowBlur = 8;
         ctx.fillStyle = grad;
         ctx.beginPath(); ctx.arc(0, 0, 9.2, 0, Math.PI * 2); ctx.fill();
@@ -2506,7 +2504,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         // 只在雪橇处于屏幕可视范围内时显示「叮叮当」小气泡
         if (xmasSleigh.x > -40 && xmasSleigh.x < W + 40) {
           ctx.save();
-          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "✦ 2027 元旦好运派送中~" : "✦ 轻点福袋拆 6.6 折~";
+          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "2027 元旦好运派送中~" : "轻点福袋拆 6.6 折~";
           ctx.font = "800 10px -apple-system, 'PingFang SC', sans-serif";
           const nw = ctx.measureText(noteTxt).width + 14;
           const nx = Math.max(10, Math.min(W - nw - 10, xmasSleigh.x - nw * 0.5));
@@ -2560,9 +2558,9 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     // 房内纯净飘雪（柔雪点 + 六角晶雪）
     xmasRoomSnow.forEach(f => {
       if (f.isCrystal) {
-        drawXmasSnowflakeShape(ctx, f.x, f.y, f.r, f.rot, f.alpha, "#FFE49E");
+        // 2027 跨年无飘雪无飘星
       } else {
-        ctx.save(); ctx.globalAlpha = f.alpha; ctx.fillStyle = "#FFE49E";
+        ctx.save(); ctx.globalAlpha = 0; ctx.fillStyle = "#FFFFFF";
         ctx.shadowColor = "rgba(210, 240, 255, 0.8)"; ctx.shadowBlur = 4;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
@@ -2595,7 +2593,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         const hitSleigh = Math.hypot(pt.x - xmasSleigh.x, pt.y - xmasSleigh.y) < 74;
         if (hitSock || hitSleigh) {
           spawnAppleSnowExplosion(sock.x, sock.y, 38);
-          addPop(sock.x, sock.y - 40, "✦ 拆开2027福袋！6.6折惊喜券", "#FFE9A8");
+          addPop(sock.x, sock.y - 40, "拆开2027福袋！6.6折惊喜券", "#FFE9A8");
           playRoomSfx("snowpop");
           if (window.__zyOpenXmasGiftModal) window.__zyOpenXmasGiftModal();
           return true;
@@ -2698,7 +2696,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     if (!list.length) return;
     const mid = list[Math.min(2, list.length - 1)];
     const lines = {
-      snowfight:  "干杯！2027跨年烟花满天飞 ✦",
+      snowfight:  "干杯！2027跨年烟花满天飞！",
       pyramid:    "顶住别晃！叠罗汉合影啦",
       lift_vip:   "哇！今天全员托举我当 C 位",
       cheek_lean: "歪头贴贴～微笑看镜头",
@@ -2922,7 +2920,7 @@ function runV62CinemaEntrance(hostEl, tierMeta, opts={}) {
       const ex = em.x + Math.sin(ts * 2.2 + em.ph) * em.sway;
       const rr = em.r * 3.2;
       const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, rr);
-      g.addColorStop(0, "#FFE49E"); g.addColorStop(0.35, em.col); g.addColorStop(1, "rgba(0,0,0,0)");
+      g.addColorStop(0, "#FFFFFF"); g.addColorStop(0.35, em.col); g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.globalAlpha = ea * (0.35 + 0.45 * Math.sin(ts * 5 + em.ph));
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(ex, ey, rr, 0, Math.PI * 2); ctx.fill();
@@ -2974,7 +2972,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
     <svg width="132" height="132" viewBox="0 0 132 132" fill="none">
       <defs>
         <linearGradient id="zyAurG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFE49E"/><stop offset="48%" stop-color="#CFF07A"/><stop offset="100%" stop-color="#00E05E"/>
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#CFF07A"/><stop offset="100%" stop-color="#00E05E"/>
         </linearGradient>
       </defs>
       <circle cx="66" cy="66" r="56" stroke="url(#zyAurG)" stroke-width="2" stroke-dasharray="10 6" opacity=".88"/>
@@ -3000,7 +2998,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
     <svg width="248" height="248" viewBox="0 0 248 248" fill="none">
       <defs>
         <linearGradient id="zyVorG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFE49E"/><stop offset="40%" stop-color="#CFF07A"/><stop offset="100%" stop-color="#00E05E" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#CFF07A"/><stop offset="100%" stop-color="#00E05E" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <g class="fx-spin-fast" style="transform-origin:124px 124px">
@@ -3047,7 +3045,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
           <stop offset="100%" stop-color="#00E05E"/>
         </linearGradient>
         <linearGradient id="stagGoldG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFE49E"/>
+          <stop offset="0%" stop-color="#FFFFFF"/>
           <stop offset="45%" stop-color="#FFE699"/>
           <stop offset="100%" stop-color="#F5C451"/>
         </linearGradient>
@@ -3097,7 +3095,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
       <circle cx="148" cy="110" r="2.8" fill="#FFF8D6"/>
       <circle cx="164" cy="106" r="2.2" fill="#F5C451"/>
       <circle cx="176" cy="114" r="2.5" fill="#FFF8D6"/>
-      <circle cx="190" cy="106" r="2" fill="#FFE49E"/>
+      <circle cx="190" cy="106" r="2" fill="#FFFFFF"/>
       <circle cx="76" cy="10" r="3" fill="#FFF8D6"/>
       <circle cx="128" cy="14" r="2.8" fill="#F5C451"/>
     </svg>`;
@@ -3117,8 +3115,8 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
       <path d="M132 104 C98 64, 48 36, 10 34 C34 58, 60 76, 94 92 C56 84, 24 80, 6 88 C38 106, 72 114, 114 116 C76 122, 48 132, 30 144 C64 148, 100 136, 132 124 Z" fill="url(#wingGoldG)" stroke="#FFF8D6" stroke-width="1.3"/>
       <path d="M196 104 C230 64, 280 36, 318 34 C294 58, 268 76, 234 92 C272 84, 304 80, 322 88 C290 106, 256 114, 214 116 C252 122, 280 132, 298 144 C264 148, 228 136, 196 124 Z" fill="url(#wingGoldG)" stroke="#FFF8D6" stroke-width="1.3"/>
       <!-- 顶部至尊金皇冠 -->
-      <path d="M130 56 L138 22 L154 40 L164 12 L174 40 L190 22 L198 56 Z" fill="url(#wingGoldG)" stroke="#FFE49E" stroke-width="1.6"/>
-      <circle cx="164" cy="12" r="4" fill="#FFE49E"/>
+      <path d="M130 56 L138 22 L154 40 L164 12 L174 40 L190 22 L198 56 Z" fill="url(#wingGoldG)" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="164" cy="12" r="4" fill="#FFFFFF"/>
       <circle cx="138" cy="22" r="3.2" fill="#FFF8D6"/>
       <circle cx="190" cy="22" r="3.2" fill="#FFF8D6"/>
       <!-- 中央黑金菱形圣徽（刻入 Lv.5） -->
@@ -3214,7 +3212,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
   const ctx = cvs ? cvs.getContext("2d") : null;
   const W = 750, H = 1624;
   const parts = [];
-  const palette = tierMeta.colors || ["#00E05E","#9FE112","#FFE49E"];
+  const palette = tierMeta.colors || ["#00E05E","#9FE112","#FFFFFF"];
   const rand = (a,b) => a + Math.random() * (b - a);
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   function clamp(v, mn, mx){ return Math.max(mn, Math.min(mx, v)); }
@@ -3350,7 +3348,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
           ctx.lineTo(p.trail[k].x, p.trail[k].y);
           ctx.stroke();
         }
-        ctx.fillStyle = "#FFE49E";
+        ctx.fillStyle = "#FFFFFF";
         ctx.globalAlpha = 1;
         ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI*2); ctx.fill();
         ctx.restore();
@@ -3369,7 +3367,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
         ctx.globalCompositeOperation = "lighter";
         ctx.globalAlpha = Math.max(0, p.life * 0.68);
         const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        grd.addColorStop(0, "#FFE49E");
+        grd.addColorStop(0, "#FFFFFF");
         grd.addColorStop(0.35, p.c);
         grd.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = grd;
@@ -3416,7 +3414,7 @@ function triggerEntryFx(hostEl, tierMeta, opts={}){
           }
         }
         ctx.globalAlpha = alphaBase;
-        ctx.fillStyle = p.kind === "star" ? "#FFE49E" : p.c;
+        ctx.fillStyle = p.kind === "star" ? "#FFFFFF" : p.c;
         ctx.translate(p.x, p.y);
         ctx.beginPath();
         ctx.moveTo(0, -p.sz);
@@ -3629,7 +3627,7 @@ function bindSigCanvas(scrEl, stObj){
     hammer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4-3 3-4-4 3-3z"/><path d="M13 11l-7.5 7.5a1.4 1.4 0 0 1-2-2L11 9"/><path d="M16.5 3.5l4 4"/></svg>',
     money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h5M9.5 13h5M12 8.5v7.5"/><path d="M9.5 7.5L12 10l2.5-2.5"/></svg>',
     hugthigh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14c0-3 2.2-5 5-5s5 2 5 5"/><path d="M9 19v-5M15 19v-5"/><circle cx="12" cy="5.5" r="2.2"/><path d="M5 14.5l3 1.5M19 14.5l-3 1.5"/></svg>',
-    apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M12 17v5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M2 12h5M17 12h5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/></svg>',
     slipper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14.5c0-4 2.4-8.5 5.5-8.5s5.5 4.5 5.5 8.5c0 2.8-2 4.5-5.5 4.5s-5.5-1.7-5.5-4.5z"/><path d="M7.5 12.5c2.2-1.8 6.8-1.8 9 0"/></svg>',
     talisman: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="10" height="17" rx="1.8"/><path d="M10 8h4M12 6.5v11M9.5 12.5h5M10.5 16h3"/></svg>',
     scare: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-7a6 6 0 0 1 12 0v7l-2.5-1.8L13.5 19 12 17.5 10.5 19l-2-1.8L6 19z"/><circle cx="10" cy="11.5" r="0.9" fill="currentColor"/><circle cx="14" cy="11.5" r="0.9" fill="currentColor"/></svg>',
@@ -3781,7 +3779,7 @@ function bindSigCanvas(scrEl, stObj){
       </div>
 
       ${sbar()}
-      ${nav("", {clear:true, back:false, left:`<span class="tap v20-back-pill" data-act="gohome">${ic("back",14,2.3,"#FFE49E")}<span>返回首页</span></span>`})}
+      ${nav("", {clear:true, back:false, left:`<span class="tap v20-back-pill" data-act="gohome">${ic("back",14,2.3,"#FFFFFF")}<span>返回首页</span></span>`})}
 
       <div class="v24-stage">
         <!-- Dual Stacked Glossy Postcard Photos Header -->
@@ -3975,7 +3973,7 @@ function bindSigCanvas(scrEl, stObj){
           </button>
 
           <div class="xmas-brawl-wrap" id="xmasBrawlWrap">
-            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">✦ 跨年限定 · 放礼花</span>
+            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">跨年限定 · 放礼花</span>
             <button type="button" class="v78-side-brawl tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
               <span class="v78-sb-ico">⚡</span>
               <span class="v78-sb-txt">打闹</span>
@@ -3987,11 +3985,11 @@ function bindSigCanvas(scrEl, stObj){
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->
       <div class="v56-pb-topbar" id="v56PbTopbar" hidden>
         <button type="button" class="v56-pb-exit tap" data-act="exitphotobooth">‹ 退出合影</button>
-        <span class="v56-pb-status" id="v56PbStatus">✦ 2027 跨年放烟花 · 元旦星光合影！</span>
+        <span class="v56-pb-status" id="v56PbStatus">2027 跨年放烟花 · 元旦合影！</span>
       </div>
       <div class="v56-pb-dock" id="v56PbDock" hidden>
         <div class="v56-pb-pose-rail">
-          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">✦ 放烟花·跨年</button>
+          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">放烟花·跨年</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">👑 C位托举</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">💕 歪头贴贴</button>
@@ -4032,7 +4030,7 @@ function bindSigCanvas(scrEl, stObj){
     `;
 
     const finalNav = stg === "waiting"
-      ? nav("", {clear:true, back:false, left:`<span class="tap v20-back-pill" data-act="gohome">${ic("back",14,2.3,"#FFE49E")}<span>返回首页</span></span>`})
+      ? nav("", {clear:true, back:false, left:`<span class="tap v20-back-pill" data-act="gohome">${ic("back",14,2.3,"#FFFFFF")}<span>返回首页</span></span>`})
       : nav("本场通关档案", {clear:false, back:false, left:`<span class="tap v20-back-pill-light" data-act="gohome">${ic("back",14,2.3,"#101613")}<span>首页</span></span>`});
 
     return `<div class="scr ${stg==='waiting'?'scr-today-wait':'v20-ended-scr'}">
@@ -4502,21 +4500,21 @@ function bindSigCanvas(scrEl, stObj){
       ? "assets/npc_3d_sit_1408.png"
       : (tName.includes("青川") ? "assets/npc_3d_sit_qingchuan.png"
         : (tName.includes("九龙") ? "assets/npc_3d_sit_jiulong.png" : "assets/uu_peek_real.png"));
-    const poseIcons = { snowfight: "✦", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
+    const poseIcons = { snowfight: "🎆", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
     const poseIco = poseIcons[poseId] || "✨";
     // STRICT UPPER SKY SAFE ZONE (top 11%..26%): NEVER overlaps any chibi face!
     const poseSceneFx = {
       snowfight: `
         <div class="v76-pol-spot xmas-snow-spot"></div>
-        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">✦ 2027元旦快乐!</span>
-        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">✦ 跨年限定</span>
+        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">2027元旦快乐!</span>
+        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">跨年限定</span>
         <span class="xmas-pol-snowball sb-l" style="top:29%;left:24%;width:15px;height:15px;transform:rotate(-16deg);"></span>
         <span class="xmas-pol-snowball sb-r" style="top:27%;right:22%;width:17px;height:17px;transform:rotate(14deg);"></span>
         <span class="xmas-pol-snowball sb-l" style="top:41%;left:39%;width:12px;height:12px;transform:rotate(-8deg);"></span>
         <span class="xmas-pol-snowball sb-r" style="top:42%;right:36%;width:13px;height:13px;transform:rotate(12deg);"></span>
-        <span class="xmas-pol-burst" style="top:25%;left:50%;font-size:15px;">✦</span>
-        <span class="xmas-pol-burst" style="top:35%;left:12%;font-size:13px;">✧</span>
-        <span class="xmas-pol-burst" style="top:34%;right:11%;font-size:14px;">✦</span>`,
+        <span class="xmas-pol-burst" style="top:25%;left:50%;font-size:15px;"></span>
+        <span class="xmas-pol-burst" style="top:35%;left:12%;font-size:13px;"></span>
+        <span class="xmas-pol-burst" style="top:34%;right:11%;font-size:14px;"></span>`,
       pyramid: `
         <div class="v76-pol-spot warm"></div>
         <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">💧 顶住别晃!</span>

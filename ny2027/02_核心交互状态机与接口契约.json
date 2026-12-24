@@ -1,0 +1,8 @@
+{
+  "version": "V21.40",
+  "campaign": "ny2027",
+  "base_version": "V21.00",
+  "preserve_native_base_colors": true,
+  "falling_stars_disabled": true,
+  "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
+}
