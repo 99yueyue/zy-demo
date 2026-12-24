@@ -1,22 +1,21 @@
 {
-  "version": "V22.30",
-  "campaign": "ny2027_full_experience_final",
-  "image_model": "gpt-image-2.6-sunburst",
+  "version": "V22.40",
+  "release_status": "production_final",
+  "campaign": "ny2027_production_final",
   "base_version": "V21.00",
   "carousel_exact_single_cycle_ms": 6450,
   "animation_loop_sec": 6.4,
-  "sheep_balloons": [
-    "assets/balloon_sheep_xi_240.png",
-    "assets/balloon_sheep_mei_240.png",
-    "assets/balloon_sheep_lan_240.png"
-  ],
-  "studio_bgm_tracks": [
-    "assets/bgm_ny_hype_128.m4a",
-    "assets/bgm_ny_guochao_120.m4a",
-    "assets/bgm_ny_cinema_96.m4a"
-  ],
-  "room_sparkler_sfx": "assets/sfx_room_sparkler_ny2027.m4a",
+  "interactive_fortune_draw": {
+    "trigger": "home_slide_4_click",
+    "slips_count": 6,
+    "supports_redraw": true,
+    "supports_png_export": true
+  },
+  "video_editor_included": false,
+  "floating_balloons_enabled": false,
   "room_continuous_ambient_fireworks": true,
+  "room_sparkler_sfx": "assets/sfx_room_sparkler_ny2027.m4a",
+  "room_real_scene_one_shot_photo": true,
   "santa_leftovers_purged": true,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }

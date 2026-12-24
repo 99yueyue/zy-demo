@@ -869,7 +869,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       });
     }
     
-  // V22.30: Continuous slow realistic weeping-willow fireworks in upper room sky!
+  // V22.40: Continuous slow realistic weeping-willow fireworks in upper room sky
   const nySkyShells = [];
   const nySkySparks = [];
   const nySkyFlashes = [];
@@ -942,7 +942,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       xmasSleigh.tilt = (lg.y1 - lg.y0) * 0.45;
     }
     const XMAS_APPLE_QUOTES = [
-      "2027 喜气洋洋来财啦！🎆",
+      "2027 暴富来财啦！🎆",
       "哇！平安果炸出满屏雪花好浪漫！",
       "谢谢送平安果，这局我走第一个！",
       "平安夜吃苹果，鬼怪退退退❄️"
@@ -2059,7 +2059,6 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     });
 
     
-    // Update continuous slow realistic room fireworks
     nySkyNextAt -= dt;
     if (nySkyNextAt <= 0 && !livePhotoBoothPose) {
       launchNySkyFirework();
@@ -2624,7 +2623,6 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     });
 
     
-    // V22.30: Render continuous slow realistic weeping-willow fireworks in upper sky
     if (nySkyShells.length || nySkySparks.length || nySkyFlashes.length) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
