@@ -920,7 +920,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       }
     }
     let nySparklerPartyUntil = 0;
-    window.__zyTriggerXmasSleighNow = function() { return; /* V21.60 跨年不跑东西 */ };
+    window.__zyTriggerXmasSleighNow = function() { return; /* V21.70 跨年不跑东西 */ };
     const __unusedSleighTrigger = function(legIdx, legFrac) {
       xmasSleigh.active = false;
       xmasSleigh.trail = [];
@@ -1063,7 +1063,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
   if (!isStatic) {
     // V20.67 Fun Escape-Room Overhead Danmaku Pool (crisp 8-14 chars, zero awkward truncation)
     const V67_FUN_DANMAKU = [
-      "跨年夜谁先喊妈谁请喜茶！",
+      "跨年夜谁先喊妈谁请奶茶！",
       "2027第一把必须一把通关！",
       "把鬼吓哭算我送的元旦礼",
       "点下面一起举起手拿仙女棒！",
@@ -1285,7 +1285,6 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       hugThighLink = null; shieldLink = null;
       if (nearest) launchAttack(me, nearest, cmd, false);
     } else if (cmd === "apple") {
-      // V21.60：全员小人手拿仙女棒烟花聚拢一起点亮 → 1.95s 自动快门闪光直接弹出喜茶风拍立得出片弹窗！
       nySparklerPartyUntil = nowSec + 4.4;
       const scrNow = getScreenEl();
       if (scrNow) {
@@ -2645,7 +2644,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     // 房内纯净飘雪（柔雪点 + 六角晶雪）
     xmasRoomSnow.forEach(f => {
       if (f.isCrystal) {
-        // V21.60 房内零飘雪零星星
+        // V21.70 房内零飘雪零星星
       } else {
         ctx.save(); ctx.globalAlpha = 0; ctx.fillStyle = "#FFFFFF";
         ctx.shadowColor = "rgba(210, 240, 255, 0.8)"; ctx.shadowBlur = 4;
