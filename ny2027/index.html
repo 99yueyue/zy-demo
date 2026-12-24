@@ -38975,7 +38975,25 @@ button.dock-center span.dock-center-txt,
       // Account for phone viewport CSS transform scale when computing exact CSS px below header
       const cssScale = (stage.offsetWidth && sRect.width) ? (sRect.width / stage.offsetWidth) : 1;
       const safeTop = Math.max(60, Math.round((hRect.bottom - sRect.top) / cssScale) + 6);
+      stage.style.setProperty("box-sizing", "border-box", "important");
       stage.style.setProperty("padding-top", safeTop + "px", "important");
+      stage.style.setProperty("padding-bottom", "20px", "important");
+      stage.style.setProperty("background", "#ECEBE5", "important");
+      const hi = document.getElementById("v13HeroImg");
+      if (hi) {
+        hi.style.setProperty("position", "relative", "important");
+        hi.style.setProperty("inset", "auto", "important");
+        hi.style.setProperty("top", "auto", "important");
+        hi.style.setProperty("left", "auto", "important");
+        hi.style.setProperty("right", "auto", "important");
+        hi.style.setProperty("bottom", "auto", "important");
+        hi.style.setProperty("display", "block", "important");
+        hi.style.setProperty("width", "100%", "important");
+        hi.style.setProperty("height", "100%", "important");
+        hi.style.setProperty("object-fit", "contain", "important");
+        hi.style.setProperty("object-position", "center center", "important");
+        hi.style.setProperty("background", "#ECEBE5", "important");
+      }
       ov.style.top = safeTop + "px";
     }
     window.addEventListener("resize", syncHeaderSafePadding);
