@@ -39118,17 +39118,17 @@ button.dock-center span.dock-center-txt,
     const ov = document.createElement("div");
     ov.id = "ny2027CountdownOverlay";
     ov.innerHTML = [
-      '<div class="htf-tags"><span class="htf-tag r">点鞭炮放烟花</span><span class="htf-tag g" id="nycdCityTag">二七跨年</span><span class="htf-tag k">2027来财</span></div>',
-      '<div class="htf-sub" id="nycdSub">距离踹飞 2026 还剩</div>',
+      '<div class="htf-tags"><span class="htf-tag r">2027 跨年</span><span class="htf-tag g" id="nycdCityTag">郑州二七</span><span class="htf-tag k">24h不打烊</span></div>',
+      '<div class="htf-sub" id="nycdSub">距离 2027 还有</div>',
       '<div class="htf-cd-box">',
       '  <span class="htf-cell"><span class="htf-n" id="nycdDays">06</span><span class="htf-u">天</span></span><span class="htf-sep">:</span>',
       '  <span class="htf-cell"><span class="htf-n" id="nycdH">23</span><span class="htf-u">时</span></span><span class="htf-sep">:</span>',
       '  <span class="htf-cell"><span class="htf-n" id="nycdM">00</span><span class="htf-u">分</span></span><span class="htf-sep">:</span>',
       '  <span class="htf-cell"><span class="htf-n sec" id="nycdS">00</span><span class="htf-u">秒</span></span>',
       '</div>',
-      '<div class="htf-foot">大卫城 · 无限城 24h 通宵不睡 · biu~ biu~ 迎 2027</div>',
+      '<div class="htf-foot">大卫城 · 无限城 跨年夜通宵营业</div>',
       '<div class="nycd-big10" id="nycdBig10">10</div>',
-      '<div class="nycd-zero"><div class="nycd-zero-t">2027 来财冲鸭!!</div><div class="nycd-zero-s">2026 霉运已踹飞 · 元旦快乐</div></div>'
+      '<div class="nycd-zero"><div class="nycd-zero-t">2027 元旦快乐 ✨</div><div class="nycd-zero-s">今年只接好事 · 智游密室</div></div>'
     ].join("");
     stage.appendChild(ov);
 
@@ -39272,47 +39272,17 @@ button.dock-center span.dock-center-txt,
     };
   }
 
-  // ==================== 「我的」界面 (#pg-journey) 2027 跨年元旦动态增强 ====================
+  // ==================== 「我的」界面 (#pg-journey) 克制高级的 2027 跨年元旦氛围 ====================
+  // 只保留红金烟花灯笼暗纹背景、鎏金画框、小羊气球与红金票根氛围；不额外塞「2027 限定」红标和中间视频横幅！
   function enhanceMinePage2027() {
     const jPg = document.getElementById("pg-journey");
     if (!jPg) return;
-    // 1. Add 2027 跨年玩家 badge right below LV.3 badge
     const lvBadge = jPg.querySelector(".aw-npc-lv-badge");
     if (lvBadge && !jPg.querySelector(".ny-mine-2027-pill")) {
       const b = document.createElement("div");
       b.className = "ny-mine-2027-pill";
       b.textContent = "🎆 2027 跨年玩家";
       lvBadge.parentNode.appendChild(b);
-    }
-    // 2. Add 2027 限定 ribbon & JAN.01 stamp on right 3D figurine showcase frame
-    const winWrap = jPg.querySelector(".aw-npc-window-wrap");
-    if (winWrap && !winWrap.querySelector(".ny-mine-frame-ribbon")) {
-      const rib = document.createElement("span");
-      rib.className = "ny-mine-frame-ribbon";
-      rib.textContent = "2027 限定";
-      winWrap.appendChild(rib);
-      const stp = document.createElement("span");
-      stp.className = "ny-mine-frame-stamp";
-      stp.textContent = "JAN.01 · 跨年珍藏";
-      winWrap.appendChild(stp);
-    }
-    // 3. Insert sleek 2026->2027 音乐卡点年度视频 VIP card right before 通关票根
-    const tl = document.getElementById("journeyTicketTimeline");
-    if (tl && !jPg.querySelector(".ny-mine-reel-card")) {
-      const card = document.createElement("div");
-      card.className = "ny-mine-reel-card";
-      card.innerHTML = [
-        '<div class="ny-mrc-l">',
-        '  <div class="ny-mrc-ico">🎬</div>',
-        '  <div class="ny-mrc-txt">',
-        '    <strong>2026→2027 卡点年度大片</strong>',
-        '    <span>3 套模板 · 立体声 BGM · 传照一键出同款</span>',
-        '  </div>',
-        '</div>',
-        '<button type="button" class="ny-mrc-btn">去做同款 ›</button>'
-      ].join("");
-      card.onclick = () => { if (window.__zyOpenAnnualReel) window.__zyOpenAnnualReel(); };
-      tl.parentNode.insertBefore(card, tl);
     }
   }
 
