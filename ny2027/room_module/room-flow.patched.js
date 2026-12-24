@@ -868,7 +868,49 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         alpha: 0.42 + depth * 0.48
       });
     }
-    const xmasSleigh = {
+    
+  // V22.30: Continuous slow realistic weeping-willow fireworks in upper room sky!
+  const nySkyShells = [];
+  const nySkySparks = [];
+  const nySkyFlashes = [];
+  let nySkyNextAt = 0.45;
+  const NY_FW_PALETTES = [
+    ["#FFE78A", "#FFB830", "#FFF9DC"],
+    ["#FF6B6B", "#FFD166", "#FFF0F0"],
+    ["#7CFFB2", "#FFE066", "#E8FFF1"],
+    ["#FF9F43", "#FF4757", "#FFF3D1"]
+  ];
+  function launchNySkyFirework(forcedX, forcedY) {
+    const startX = forcedX != null ? forcedX : (W * (0.18 + Math.random() * 0.64));
+    const targetY = forcedY != null ? forcedY : (H * (0.20 + Math.random() * 0.22));
+    const pal = NY_FW_PALETTES[Math.floor(Math.random() * NY_FW_PALETTES.length)];
+    nySkyShells.push({
+      x: startX, y: H * 0.54,
+      vx: (Math.random() - 0.5) * 16,
+      vy: -(H * 0.54 - targetY) / 0.72,
+      targetY, pal, trail: []
+    });
+  }
+  function burstNySkyShell(sh) {
+    const cnt = 44 + Math.floor(Math.random() * 14);
+    nySkyFlashes.push({ x: sh.x, y: sh.y, col: sh.pal[0], age: 0, life: 0.42 });
+    for (let i = 0; i < cnt; i++) {
+      const ang = (i / cnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+      const spd = 34 + Math.random() * 68;
+      nySkySparks.push({
+        x: sh.x, y: sh.y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 10,
+        col: sh.pal[i % sh.pal.length],
+        life: 1.65 + Math.random() * 0.85,
+        age: 0,
+        r: 1.8 + Math.random() * 1.6,
+        twinkle: Math.random() * 10
+      });
+    }
+  }
+
+  const xmasSleigh = {
       active: false, leg: 0, legT: 0, pauseT: 0, dir: -1, tilt: 0, scale: 0.84,
       x: 520, y: 240, nextAt: 1.4, trail: []
     };
@@ -900,7 +942,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       xmasSleigh.tilt = (lg.y1 - lg.y0) * 0.45;
     }
     const XMAS_APPLE_QUOTES = [
-      "收到平安果啦！圣诞快乐🍎❄️",
+      "2027 喜气洋洋来财啦！🎆",
       "哇！平安果炸出满屏雪花好浪漫！",
       "谢谢送平安果，这局我走第一个！",
       "平安夜吃苹果，鬼怪退退退❄️"
@@ -1323,6 +1365,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         }
       });
 
+      launchNySkyFirework(W * 0.24, H * 0.16); later(() => launchNySkyFirework(W * 0.76, H * 0.14), 320); later(() => launchNySkyFirework(W * 0.50, H * 0.12), 680);
       if (window.__zyPlayNYChime) window.__zyPlayNYChime();
       else playRoomSfx("morph");
       updateTicker(me.disp, "点亮了 2027 手拿烟花，全员挥舞仙女棒迎新年！", "gl");
@@ -2015,6 +2058,40 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       if (f.x > W + 16) f.x = -14;
     });
 
+    
+    // Update continuous slow realistic room fireworks
+    nySkyNextAt -= dt;
+    if (nySkyNextAt <= 0 && !livePhotoBoothPose) {
+      launchNySkyFirework();
+      nySkyNextAt = 2.1 + Math.random() * 1.3;
+    }
+    for (let i = nySkyShells.length - 1; i >= 0; i--) {
+      const sh = nySkyShells[i];
+      sh.trail.push({ x: sh.x, y: sh.y });
+      if (sh.trail.length > 7) sh.trail.shift();
+      sh.x += sh.vx * dt;
+      sh.y += sh.vy * dt;
+      sh.vy *= (1 - 0.45 * dt);
+      if (sh.y <= sh.targetY || sh.vy > -18) {
+        burstNySkyShell(sh);
+        nySkyShells.splice(i, 1);
+      }
+    }
+    for (let i = nySkyFlashes.length - 1; i >= 0; i--) {
+      nySkyFlashes[i].age += dt;
+      if (nySkyFlashes[i].age >= nySkyFlashes[i].life) nySkyFlashes.splice(i, 1);
+    }
+    for (let i = nySkySparks.length - 1; i >= 0; i--) {
+      const sp = nySkySparks[i];
+      sp.age += dt;
+      if (sp.age >= sp.life) { nySkySparks.splice(i, 1); continue; }
+      sp.px = sp.x; sp.py = sp.y;
+      sp.vx *= Math.pow(0.28, dt);
+      sp.vy = sp.vy * Math.pow(0.32, dt) + 26 * dt;
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+    }
+
     if (false && !xmasSleigh.active) {
       xmasSleigh.nextAt -= dt;
       if (xmasSleigh.nextAt <= 0 && !livePhotoBoothPose) {
@@ -2056,7 +2133,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
             xmasSleigh.nextAt = 6.5 + Math.random() * 2.5;
             if (!window.__zyXmasAutoDropNotified && !window.__zyXmas66Opened) {
               window.__zyXmasAutoDropNotified = true;
-              if (typeof toast === "function") toast("🎄 圣诞老人已把 6.6 折下场券悄悄放进你的卡券包啦");
+              if (typeof toast === "function") toast("🎆 2027 跨年 6.6 折锦鲤券已放进你的卡券包啦");
             }
           }
         }
@@ -2546,6 +2623,50 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       ctx.restore();
     });
 
+    
+    // V22.30: Render continuous slow realistic weeping-willow fireworks in upper sky
+    if (nySkyShells.length || nySkySparks.length || nySkyFlashes.length) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      nySkyFlashes.forEach(fl => {
+        const p = fl.age / fl.life;
+        const rad = 22 + p * 70;
+        const g = ctx.createRadialGradient(fl.x, fl.y, 2, fl.x, fl.y, rad);
+        g.addColorStop(0, "rgba(255,250,210," + ((1 - p) * 0.65).toFixed(2) + ")");
+        g.addColorStop(0.45, "rgba(255,190,70," + ((1 - p) * 0.26).toFixed(2) + ")");
+        g.addColorStop(1, "rgba(255,120,40,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(fl.x, fl.y, rad, 0, Math.PI * 2); ctx.fill();
+      });
+      nySkyShells.forEach(sh => {
+        for (let k = 0; k < sh.trail.length; k++) {
+          const pt = sh.trail[k];
+          const a = (k + 1) / (sh.trail.length + 1);
+          ctx.fillStyle = sh.pal[0];
+          ctx.globalAlpha = a * 0.65;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 1.4 + a * 1.4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = "#FFFBE6";
+        ctx.beginPath(); ctx.arc(sh.x, sh.y, 2.8, 0, Math.PI * 2); ctx.fill();
+      });
+      nySkySparks.forEach(sp => {
+        const prog = sp.age / sp.life;
+        const fade = prog < 0.6 ? 1 : Math.max(0, (1 - prog) / 0.4);
+        const twk = 0.68 + 0.32 * Math.sin(nowSec * 22 + sp.twinkle);
+        ctx.globalAlpha = fade * twk * 0.88;
+        ctx.strokeStyle = sp.col;
+        ctx.lineWidth = Math.max(0.8, sp.r * (1 - prog * 0.45));
+        ctx.lineCap = "round";
+        if (sp.px != null) {
+          ctx.beginPath(); ctx.moveTo(sp.px, sp.py); ctx.lineTo(sp.x, sp.y); ctx.stroke();
+        }
+        ctx.fillStyle = "#FFFDF2";
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r * (1 - prog * 0.5) * 0.72, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+
     if (false && xmasSleigh.active && !livePhotoBoothPose) {
       xmasSleigh.trail.forEach(tr => {
         const p = (nowSec - tr.born) / tr.life;
@@ -2595,7 +2716,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         // 只在雪橇处于屏幕可视范围内时显示「叮叮当」小气泡
         if (xmasSleigh.x > -40 && xmasSleigh.x < W + 40) {
           ctx.save();
-          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "🔔 叮叮当~ 叮叮当~" : "♪ 圣诞老人送礼物~";
+          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "🔔 叮叮当~ 叮叮当~" : "♪ 2027 跨年锦鲤送好礼~";
           ctx.font = "800 10px -apple-system, 'PingFang SC', sans-serif";
           const nw = ctx.measureText(noteTxt).width + 14;
           const nx = Math.max(10, Math.min(W - nw - 10, xmasSleigh.x - nw * 0.5));
@@ -2607,11 +2728,11 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
           ctx.restore();
         }
 
-        // 4) 圣诞袜正上方醒目红金脉冲提示气泡（置于最上层，绝不被雪橇挡住！）：「🎁 领圣诞礼物」
+        // 4) 圣诞袜正上方醒目红金脉冲提示气泡（置于最上层，绝不被雪橇挡住！）：「🧧 领 2027 跨年礼」
         if (sock.x > -30 && sock.x < W + 30) {
           ctx.save();
           const claimed = !!window.__zyXmasGiftClaimed;
-          const gTxt = claimed ? "✅ 已领6.6折礼" : "🎁 领圣诞礼物";
+          const gTxt = claimed ? "✅ 已领6.6折礼" : "🧧 领 2027 跨年礼";
           ctx.font = "900 10.5px -apple-system, 'PingFang SC', sans-serif";
           const gw = ctx.measureText(gTxt).width + 16;
           const pulse = claimed ? 1 : (1 + Math.sin(nowSec * 7.5) * 0.045);
@@ -2684,7 +2805,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         const hitSleigh = Math.hypot(pt.x - xmasSleigh.x, pt.y - xmasSleigh.y) < 74;
         if (hitSock || hitSleigh) {
           spawnAppleSnowExplosion(sock.x, sock.y, 38);
-          addPop(sock.x, sock.y - 40, "🎁 拆开圣诞袜！6.6折惊喜券❄️", "#FFE9A8");
+          addPop(sock.x, sock.y - 40, "🧧 拆开2027锦鲤福袋！6.6折券✨", "#FFE9A8");
           playRoomSfx("snowpop");
           if (window.__zyOpenXmasGiftModal) window.__zyOpenXmasGiftModal();
           return true;
@@ -4597,8 +4718,8 @@ function bindSigCanvas(scrEl, stObj){
     const poseSceneFx = {
       snowfight: `
         <div class="v76-pol-spot xmas-snow-spot"></div>
-        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">⛄ 圣诞打雪仗!</span>
-        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">❄️ 圣诞限定</span>
+        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">🎆 2027 跨年狂欢!</span>
+        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">✨ 2027限定</span>
         <span class="xmas-pol-snowball sb-l" style="top:29%;left:24%;width:15px;height:15px;transform:rotate(-16deg);"></span>
         <span class="xmas-pol-snowball sb-r" style="top:27%;right:22%;width:17px;height:17px;transform:rotate(14deg);"></span>
         <span class="xmas-pol-snowball sb-l" style="top:41%;left:39%;width:12px;height:12px;transform:rotate(-8deg);"></span>

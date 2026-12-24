@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦喜茶拙趣动图版（V22.20）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦终版（V22.30）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21303,8 +21303,8 @@ body {
               </div>
             
               <div class="xmas-home-dock-deco ny2027-home-dock-deco" aria-hidden="true">
-                <img class="xmas-hd-snowman ny-hd-left" src="assets/balloon_heytea_watercolor.png" alt="2027气球" />
-                <span class="xmas-hd-wish ny-hd-wish"><i class="ht-pill-red">2027</i> 踹飞霉运来财 · 智游密室</span>
+                <img class="xmas-hd-snowman ny-hd-left" src="assets/balloon_sheep_xi_240.png" alt="喜羊羊气球" />
+                <span class="xmas-hd-wish ny-hd-wish"><i class="ht-pill-red">2027</i> 喜气洋洋来财 · 智游密室</span>
                 <img class="xmas-hd-cabin ny-hd-right" src="assets/deco_ny_right_twin_erqi_380.png" alt="二七双塔" />
               </div>
 </div>
@@ -21706,8 +21706,8 @@ body {
             <div id="journeyTicketTimeline"></div>
             <div class="xmas-journey-footer-deco ny2027-journey-footer-deco" aria-hidden="true">
               <div class="xmas-snow-bank"></div>
-              <img class="xjf-left" src="assets/balloon_heytea_watercolor.png" alt="2027气球" />
-              <div class="xjf-pill"><i class="ht-pill-red">2027</i> 元旦通关留念 · 2027 我们要来财</div>
+              <img class="xjf-left" src="assets/balloon_sheep_mei_240.png" alt="美羊羊气球" />
+              <div class="xjf-pill"><i class="ht-pill-red">2027</i> 元旦通关留念 · 喜气洋洋要来财</div>
               <img class="xjf-cabin" src="assets/deco_ny_right_twin_erqi_380.png" alt="二七双塔" />
             </div>
             <div id="xhsJourneyCanvas" style="display:none;"></div>
@@ -23720,10 +23720,10 @@ const XINGTU_SVGS = {
 
 const STUDIO_STICKERS = [
   /* Tab 1: 圣诞元旦限定 (8 - 圣诞+2027元旦双节主推，帽子/鹿角支持一键全员佩戴) */
-  { id: 'xt_x_hat',     cat: 'festive', isHead: true,  light: false, name: '圣诞小红帽', w: 38, src: XINGTU_SVGS.hdXmasHat },
-  { id: 'xt_x_antler',  cat: 'festive', isHead: true,  light: false, name: '圣诞麋鹿角', w: 42, src: XINGTU_SVGS.hdAntlers },
+  { id: 'xt_x_hat',     cat: 'festive', isHead: true,  light: false, name: '2027红礼帽', w: 38, src: XINGTU_SVGS.hdXmasHat },
+  { id: 'xt_x_antler',  cat: 'festive', isHead: true,  light: false, name: '2027小羊角', w: 42, src: XINGTU_SVGS.hdAntlers },
   { id: 'xt_x_scarf',   cat: 'festive', isHead: false, light: false, name: '冬日红围巾', w: 46, src: XINGTU_SVGS.hdRedScarf },
-  { id: 'xt_x_tree',    cat: 'festive', isHead: false, light: false, name: '发光圣诞树', w: 62, src: XINGTU_SVGS.xmasTreeGlow },
+  { id: 'xt_x_tree',    cat: 'festive', isHead: false, light: false, name: '2027烟花星', w: 62, src: XINGTU_SVGS.xmasTreeGlow },
   { id: 'xt_ny_2027',   cat: 'festive', isHead: false, light: false, name: '2027跨年标', w: 94, src: XINGTU_SVGS.ny2027Badge },
   { id: 'xt_ny_fw',     cat: 'festive', isHead: false, light: false, name: '元旦烟花星', w: 66, src: XINGTU_SVGS.nyFirework },
   { id: 'xt_ny_lantern',cat: 'festive', isHead: false, light: false, name: '红金小灯笼', w: 54, src: XINGTU_SVGS.nyLantern },
@@ -23736,8 +23736,8 @@ const STUDIO_STICKERS = [
   { id: 'xt_h_halo',   cat: 'head', isHead: true, light: false, name: '天使光环',   w: 38, src: XINGTU_SVGS.hdAngelHalo },
   { id: 'xt_h_bow',    cat: 'head', isHead: true, light: false, name: '蝴蝶结发卡', w: 34, src: XINGTU_SVGS.hdCuteBow },
   { id: 'xt_h_crown',  cat: 'head', isHead: true, light: false, name: '珍珠小皇冠', w: 34, src: XINGTU_SVGS.hdPearlCrown },
-  { id: 'xt_h_xmas',   cat: 'head', isHead: true, light: false, name: '圣诞小红帽', w: 38, src: XINGTU_SVGS.hdXmasHat },
-  { id: 'xt_h_antler', cat: 'head', isHead: true, light: false, name: '圣诞麋鹿角', w: 42, src: XINGTU_SVGS.hdAntlers },
+  { id: 'xt_h_xmas',   cat: 'head', isHead: true, light: false, name: '2027红礼帽', w: 38, src: XINGTU_SVGS.hdXmasHat },
+  { id: 'xt_h_antler', cat: 'head', isHead: true, light: false, name: '2027小羊角', w: 42, src: XINGTU_SVGS.hdAntlers },
 
   /* Tab 3: 遮脸打码 (6 - 社恐/闭眼遮脸日常刚需) */
   { id: 'xt_m_shades', cat: 'mask', light: false, name: '像素酷墨镜', w: 58, src: XINGTU_SVGS.pixelShades },
@@ -23930,7 +23930,7 @@ const DOODLE_BASIC_BRUSHES = [
 
 const DOODLE_MATERIAL_CATS = [
   { id: 'all',    name: '全部' },
-  { id: 'xmas',   name: '🎄圣诞' },
+  { id: 'xmas',   name: '🎆跨年' },
   { id: 'y2027',  name: '🎆元旦2027' },
   { id: 'winter', name: '❄️冬日' },
   { id: 'cute',   name: '可爱' },
@@ -23939,9 +23939,9 @@ const DOODLE_MATERIAL_CATS = [
 
 const DOODLE_MATERIAL_BRUSHES = [
   { id: 'snow_xmas',     cats: ['all','xmas','winter'], name: '冬日飘雪', bg: 'linear-gradient(135deg,#476494,#89B4E6)', badge: '❄️' },
-  { id: 'fairylight',    cats: ['all','xmas','vibe'],   name: '圣诞彩灯', bg: 'linear-gradient(135deg,#232328,#4A3928)', badge: '💡' },
-  { id: 'xmas_tree',     cats: ['all','xmas','winter'], name: '圣诞树林', bg: 'linear-gradient(135deg,#123C27,#256E46)', badge: '🎄' },
-  { id: 'xmas_holly',    cats: ['all','xmas','cute'],   name: '圣诞红果', bg: 'linear-gradient(135deg,#5E1820,#A82E38)', badge: '🍒' },
+  { id: 'fairylight',    cats: ['all','xmas','vibe'],   name: '跨年暖灯', bg: 'linear-gradient(135deg,#232328,#4A3928)', badge: '💡' },
+  { id: 'xmas_tree',     cats: ['all','xmas','winter'], name: '红金烟花', bg: 'linear-gradient(135deg,#123C27,#256E46)', badge: '🎄' },
+  { id: 'xmas_holly',    cats: ['all','xmas','cute'],   name: '新年红果', bg: 'linear-gradient(135deg,#5E1820,#A82E38)', badge: '🍒' },
   { id: 'firework_2027', cats: ['all','y2027','vibe'],  name: '2027烟花', bg: 'linear-gradient(135deg,#1C1333,#592B68)', badge: '🎆' },
   { id: 'ny_confetti',   cats: ['all','y2027','cute'],  name: '元旦金彩', bg: 'linear-gradient(135deg,#661D22,#C88A38)', badge: '🎊' },
   { id: 'ny_sparkle',    cats: ['all','y2027','vibe'],  name: '跨年金星', bg: 'linear-gradient(135deg,#2B2214,#6E5228)', badge: '✨' },
@@ -24487,11 +24487,11 @@ function initCollageDoodleCanvas() {
 
 function buildDoodleShelfHtml() {
   const v1Brushes = [
-    { id: 'xmas_tree',    name: '圣诞树',   bg: 'linear-gradient(135deg,#132A1C,#1E422C)', kind: 'xmas_tree' },
+    { id: 'xmas_tree',    name: '跨年烟花',   bg: 'linear-gradient(135deg,#132A1C,#1E422C)', kind: 'xmas_tree' },
     { id: 'firework_2027',name: '2027烟花', bg: 'linear-gradient(135deg,#1D162C,#3A2146)', kind: 'firework' },
     { id: 'snow_xmas',    name: '冬日雪花', bg: 'linear-gradient(135deg,#132234,#223C59)', kind: 'snow' },
     { id: 'ny_confetti',  name: '新年彩屑', bg: 'linear-gradient(135deg,#311418,#542024)', kind: 'ny_confetti' },
-    { id: 'xmas_holly',   name: '圣诞冬青', bg: 'linear-gradient(135deg,#16281E,#2C3B26)', kind: 'holly' },
+    { id: 'xmas_holly',   name: '新年金叶', bg: 'linear-gradient(135deg,#16281E,#2C3B26)', kind: 'holly' },
     { id: 'solid',        name: '奶油实线', bg: 'linear-gradient(135deg,#1A221E,#2C3832)', kind: 'solid' },
     { id: 'cream_double', name: '双层描边', bg: 'linear-gradient(135deg,#1D2520,#324038)', kind: 'double' },
     { id: 'dashed',       name: '韩系虚线', bg: 'linear-gradient(135deg,#1B231F,#2D3A33)', kind: 'dashed' },
@@ -24696,7 +24696,7 @@ function buildStickerShelfHtml(targetScope) {
   return `
     <div class="xt-stk-subbar">
       <div class="xt-stk-tabs">
-        <button class="xt-stk-tab ${xtStickerCat === 'festive' ? 'active' : ''}" onclick="switchXtStickerCat('festive')">🎄圣诞元旦(8)</button>
+        <button class="xt-stk-tab ${xtStickerCat === 'festive' ? 'active' : ''}" onclick="switchXtStickerCat('festive')">🎆2027跨年(8)</button>
         <button class="xt-stk-tab ${xtStickerCat === 'head' ? 'active' : ''}" onclick="switchXtStickerCat('head')">头饰配饰(8)</button>
         <button class="xt-stk-tab ${xtStickerCat === 'mask' ? 'active' : ''}" onclick="switchXtStickerCat('mask')">遮脸打码(6)</button>
         <button class="xt-stk-tab ${xtStickerCat === 'deco' ? 'active' : ''}" onclick="switchXtStickerCat('deco')">日常氛围(8)</button>
@@ -25545,7 +25545,7 @@ const V50_WORKS = [
   { id: 'wk_init_1', sessionId: 'sess_shaonian',  theme: '《少年》',        cardId: 'p_cinema', styleId: 'real_cinema', styleName: '真人电影', img: 'assets/ny_tpl_shaonian_cinema.jpg',  coverId: 'none', date: '12.21', kind: 'ai' },
   { id: 'wk_init_2', sessionId: 'sess_shaonian',  theme: '《少年》',        cardId: 'p_qver',   styleId: 'qcartoon',    styleName: '软萌 Q 版', img: 'assets/ny_tpl_shaonian_q.jpg',       coverId: 'none', date: '12.21', kind: 'ai' },
   { id: 'wk_init_3', sessionId: 'sess_qingchuan', theme: '《青川鬼校2.0》', cardId: 'p_cinema', styleId: 'real_cinema', styleName: '真人电影', img: 'assets/ny_tpl_qingchuan_cinema.jpg', coverId: 'none', date: '12.20', kind: 'ai' },
-  { id: 'wk_init_col2', sessionId: 'sess_1408',   theme: '郑州圣诞通关三联', cardId: 'collage', styleId: 'collage', styleName: '胶片三幕拼图', img: 'assets/ny_tpl_1408_cinema.jpg', thumbs: ['assets/ny_tpl_1408_cinema.jpg', 'assets/ny_tpl_qingchuan_cinema.jpg', 'assets/ny_tpl_anhe_bjd.jpg'], coverId: 'none', date: '12.20', kind: 'collage' },
+  { id: 'wk_init_col2', sessionId: 'sess_1408',   theme: '郑州跨年通关三联', cardId: 'collage', styleId: 'collage', styleName: '胶片三幕拼图', img: 'assets/ny_tpl_1408_cinema.jpg', thumbs: ['assets/ny_tpl_1408_cinema.jpg', 'assets/ny_tpl_qingchuan_cinema.jpg', 'assets/ny_tpl_anhe_bjd.jpg'], coverId: 'none', date: '12.20', kind: 'collage' },
   { id: 'wk_init_4', sessionId: 'sess_1408',      theme: '《HOTEL 1408》',  cardId: 'p_cinema', styleId: 'real_cinema', styleName: '真人电影', img: 'assets/ny_tpl_1408_cinema.jpg',      coverId: 'none', date: '12.19', kind: 'ai' },
   { id: 'wk_init_5', sessionId: 'sess_1408',      theme: '《HOTEL 1408》',  cardId: 'p_comic',  styleId: 'y2k_3d',      styleName: '唯美漫改', img: 'assets/ny_tpl_1408_y2k.jpg',         coverId: 'none', date: '12.19', kind: 'ai' },
   { id: 'wk_init_6', sessionId: 'sess_anhe',      theme: '《安和医院》',    cardId: 'p_bjd',    styleId: 'bjd_chibi',   styleName: '立体公仔', img: 'assets/ny_tpl_anhe_bjd.jpg',         coverId: 'none', date: '12.18', kind: 'ai' }
@@ -29228,7 +29228,7 @@ function renderJourneyTicketTimeline() {
   const _w1 = (typeof V50_WORKS !== 'undefined' && V50_WORKS[1]) ? (V50_WORKS[1].collageDataUrl || V50_WORKS[1].img) : 'assets/s14_1408_cinema.jpg';
   const _chev = '<svg class="v55-jt-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
   box.innerHTML = `
-    <div class="v55-jr-lower-sheet xmas-jr-snow-sheet"><img class="xmas-jr-ledge-cabin ny-jr-twin-ledge" src="assets/deco_ny_right_twin_erqi_380.png" alt="郑州二七双塔" aria-hidden="true" />
+    <div class="v55-jr-lower-sheet xmas-jr-snow-sheet"><img class="xmas-jr-ledge-pine" src="assets/deco_home_pine_right.png" alt="" aria-hidden="true" /><img class="xmas-jr-ledge-cabin" src="assets/deco_home_cabin.png" alt="" aria-hidden="true" />
       <div class="v55-jr-tools">
         <button type="button" class="v55-jr-tile" onclick="openWorksLibrary('journey')">
           <span class="v55-jt-stack"><img src="${_w1}" alt="" /><img src="${_w0}" alt="" /></span>
@@ -29852,7 +29852,7 @@ function renderJpsShelf() {
       { src: XINGTU_SVGS.emTuiruanHand, name: '手写·腿软' },
       { src: XINGTU_SVGS.faceSmile, name: '柔光微笑' },
       { src: XINGTU_SVGS.heartDot, name: '虚线点点心' },
-      { src: XINGTU_SVGS.hdXmasHat, name: '圣诞小红帽' }
+      { src: XINGTU_SVGS.hdXmasHat, name: '2027红礼帽' }
     ];
     shelf.innerHTML = stkOpts.map(s => {
       const on = jpsState.stickers.some(x => x.src === s.src);
@@ -29926,8 +29926,8 @@ var v13AutoTimer = null;
 function resetV13AutoTimer() {
   if (v13AutoTimer) clearInterval(v13AutoTimer);
   v13AutoTimer = setInterval(() => {
-    if (state.page === 'home') setV13HeroSlide(v13SlideIdx + 1, true);
-  }, 10500);
+    if (false && state.page === 'home') setV13HeroSlide(v13SlideIdx + 1, true);
+  }, 60000);
 }
 
 function openCurrentRoomSheet() {
@@ -30081,7 +30081,7 @@ window.addEventListener('DOMContentLoaded', () => {
 <script>
 if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions)) {
   if (!window.ZY_ROOM_DATA.waitingRoom9Actions.some(a => a.id === 'apple')) {
-    window.ZY_ROOM_DATA.waitingRoom9Actions.unshift({ id: 'apple', emoji: '🎇', label: '手拿烟花', row: 1, xmas: true });
+    window.ZY_ROOM_DATA.waitingRoom9Actions.unshift({ id: 'apple', emoji: '🍎', label: '赠平安果', row: 1, xmas: true });
   }
 }
 </script>
@@ -30753,10 +30753,10 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
     { id: 'quad',    name: '四格生活', src: '',                           color: '#FAFAFA', slots: [[42,140,334,420],[392,140,334,420],[42,580,334,420],[392,580,334,420]] }
   ];
   const V55_STICKERS = [
-    { name: '抽象UU', src: 'assets/reel_doodle_uu.png' },
+    { name: '喜羊羊球', src: 'assets/balloon_sheep_xi_240.png' },
+    { name: '美羊羊球', src: 'assets/balloon_sheep_mei_240.png' },
+    { name: '懒羊羊球', src: 'assets/balloon_sheep_lan_240.png' },
     { name: '来财元宝', src: 'assets/reel_doodle_yuanbao.png' },
-    { name: '飞踹UU', src: 'assets/reel_doodle_kick.png' },
-    { name: '社会摇', src: 'assets/reel_doodle_shy.png' },
     { name: '仙女棒', src: 'assets/prop_ny_hand_sparkler.png' },
     { name: '2027球', src: 'assets/stk_ny2027_03_2027_gold.png' },
     { name: '01.01印', src: 'assets/stk_ny2027_06_wax_stamp.png' },
@@ -33518,10 +33518,10 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
 <script id="v68-style-preview-modal-script">
 (function() {
   const STYLE_VIBE_DESC = {
-    real_cinema: '2027 跨年限定模板：100% 保留真人原脸与主题门头，融入红金灯笼、暖金烟花火星与 NEW YEAR 2027 电影质感。',
-    bjd_chibi: '2027 元旦限定模板：盲盒 3D 立体公仔风，配 2027 发箍、红金祥云围巾、仙女棒、元宝与主题收藏铭牌。',
-    y2k_3d: '2027 跨年限定模板：院线宽银幕唯美漫改，全员手拿仙女棒置身跨年烟花街景，发圈壁纸绝佳。',
-    qcartoon: '2027 元旦限定模板：暖调水彩绘本 Q 版群像，2027 横幅、红灯笼、福字红包与小烟花齐上阵。'
+    real_cinema: '🎄 圣诞限定模板：100% 保留真人原脸，融入实景暗恐电影光影、圣诞树与冬夜飘雪，发朋友圈高级不尴尬。',
+    bjd_chibi: '🎄 圣诞限定模板：热门盲盒 3D 立体公仔风，全员配齐圣诞围巾/礼帽与专属主题铭牌，萌趣出片率最高。',
+    y2k_3d: '🎄 圣诞限定模板：日系唯美二次元漫改，手捧星灯与雪夜圣诞树氛围拉满，超适合发圈与做壁纸。',
+    qcartoon: '🎄 圣诞限定模板：暖冬软萌 Q 版手绘插画，圣诞帽、鹿角与热可可齐上阵，多人合照百搭款。'
   };
 
   window.closeV68StylePreviewModal = function() {
@@ -34921,7 +34921,7 @@ button.dock-center span.dock-center-txt,
   box-shadow: 0 4px 14px rgba(180, 22, 38, 0.48) !important;
 }
 #zyRoomMount #zyPhoneScreen .dock-skill-btn.xmas-apple-skill::after {
-  content: "圣诞";
+  content: "跨年";
   position: absolute;
   top: -6px;
   right: 4px;
@@ -37633,7 +37633,7 @@ button.dock-center span.dock-center-txt,
             <img class="zy66-mini-sock" src="assets/deco_room_ny2027_fudai.png" alt="2027跨年锦鲤福袋" />
           </div>
           <div class="zy66-inner">
-            <div class="zy66-eyebrow">2027 跨年元旦进房礼 · 已自动放进卡券包</div>
+            <div class="zy66-eyebrow">🎆 2027 跨年锦鲤进房礼 · 已自动放进卡券包</div>
             <div class="zy66-offer">
               <div class="zy66-num">6.6<small>折</small></div>
               <div class="zy66-stack">
@@ -38473,7 +38473,7 @@ button.dock-center span.dock-center-txt,
 
     const inWaitRoom = scr.querySelector('.today-imm-stage');
     if (inWaitRoom) {
-      /* 圣诞期间只保留「圣诞老人大红袜捉袜领 6.6 折」，不再于 1.5s 重复硬弹，避免双重触发与遮挡雪橇入场！ */
+      /* 2027跨年：点击房内左上「2027锦鲤福袋 6.6折」随时开启跨年进房礼，不强行弹遮挡视线 */
       ensureRoomPhotoEntry(scr);
       const camBtn = scr.querySelector('.v78-center-shutter');
       if (camBtn && !camBtn.dataset.zySnapBound) {
@@ -38535,7 +38535,7 @@ button.dock-center span.dock-center-txt,
 })();
 </script>
 
-<style id="zy-ny2027-v2220-css">
+<style id="zy-ny2027-v2230-css">
   #pg-home .v134-wide-card::before,
   #pg-home .v13-tri-card.xmas-tri-a::before,
   #pg-home .v13-tri-card.xmas-tri-b::before,
@@ -38557,8 +38557,6 @@ button.dock-center span.dock-center-txt,
   html body #pg-home.v134-anchored,
   html body .phone-viewport.mode-home-ambient { background: #ECEBE5 !important; }
 
-  /* 关键修复 #1：给 #v13HeroStage 独立 padding-top 物理隔离顶部 ZY 智游 LOGO 与胶囊，
-     哪怕「正在房间中」绿条出现，动图大字也绝不可能与 LOGO 重叠，且视觉占比大而通透！ */
   html body #pg-home #v13HeroStage,
   html body #pg-home .v134-hero {
     background: #ECEBE5 !important;
@@ -38586,16 +38584,13 @@ button.dock-center span.dock-center-txt,
   html body #pg-home #v13HeroImg {
     position: relative !important;
     inset: auto !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
+    top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
     display: block !important;
-    width: 100% !important;
-    height: 100% !important;
+    width: 100% !important; height: 100% !important;
     object-fit: contain !important;
     object-position: center center !important;
     background: #ECEBE5 !important;
+    transition: opacity 0.22s ease;
   }
   html body #pg-home .v13-hero-dots { bottom: 4px !important; }
   html body #pg-home .v13-hero-fade,
@@ -38634,22 +38629,21 @@ button.dock-center span.dock-center-txt,
   #pg-home .v134-wide-card strong,
   #pg-home .v13-tri-card strong { color: #161616 !important; }
 
-  /* 修图工坊顶栏内嵌「卡点视频」按钮（不占首页位置！） */
   .zy-studio-reel-pill {
     margin-left: 6px; padding: 4px 10px; border-radius: 999px;
-    background: #FFF36E; color: #181818; border: 1.5px solid #181818;
+    background: linear-gradient(135deg, #FFE866, #FFB800); color: #181818; border: 1.5px solid #181818;
     font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    box-shadow: 1.5px 1.5px 0 #181818;
   }
 
-  /* 底部印章条 */
   .ht-pill-red {
     display: inline-flex; align-items: center; justify-content: center;
     font-style: normal; font-size: 9.5px; font-weight: 900; letter-spacing: 0.04em;
     color: #fff; background: #E53226; border: 1.5px solid #181818;
     padding: 0.5px 6px; border-radius: 999px; margin-right: 5px;
   }
-  .ny2027-home-dock-deco { height: 40px !important; margin: 2px -2px 2px !important; }
-  .ny2027-home-dock-deco .ny-hd-left { width: 36px !important; left: 8px !important; bottom: 0 !important; animation: none !important; }
+  .ny2027-home-dock-deco { height: 42px !important; margin: 2px -2px 2px !important; }
+  .ny2027-home-dock-deco .ny-hd-left { width: 42px !important; left: 6px !important; bottom: 0 !important; animation: none !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.14)); }
   .ny2027-home-dock-deco .ny-hd-right { width: 34px !important; right: 8px !important; bottom: 0 !important; }
   .ny2027-home-dock-deco .ny-hd-wish {
     font-size: 10.5px !important; font-weight: 800 !important; color: #181818 !important;
@@ -38657,290 +38651,461 @@ button.dock-center span.dock-center-txt,
     border-radius: 999px !important; padding: 3px 11px !important;
     margin-bottom: 5px !important; opacity: 1 !important; box-shadow: 2px 2px 0 #181818 !important;
   }
-  #pg-journey .ny-jr-twin-ledge { width: 44px !important; right: 10px !important; top: -42px !important; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.20)) !important; }
+
+  /* ==================== 「我的」界面 (#pg-journey) 2027 跨年元旦红金烟花尊享皮肤 ==================== */
+  #pg-journey {
+    background: linear-gradient(180deg, #2A0812 0%, #FFF9F4 36%, #FAF5EF 100%) !important;
+  }
+  #pg-journey .aw-npc-hero-card {
+    background: linear-gradient(155deg, #2A0710 0%, #561020 52%, #240710 100%) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-bottom: 2px solid rgba(255, 215, 130, 0.35) !important;
+  }
+  #pg-journey .aw-npc-hero-card::before {
+    content: "" !important;
+    position: absolute !important; inset: 0 !important;
+    background: url("assets/mine_ny2027_hero_bg.jpg") center top / cover no-repeat !important;
+    opacity: 0.92 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+  #pg-journey .aw-npc-hero-card::after {
+    content: "" !important;
+    position: absolute !important; inset: 0 !important;
+    background: linear-gradient(90deg, rgba(28, 6, 12, 0.56) 0%, rgba(28, 6, 12, 0.18) 55%, rgba(28, 6, 12, 0.25) 100%) !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+  #pg-journey .aw-npc-hero-bg { opacity: 0.14 !important; mix-blend-mode: screen !important; }
+  #pg-journey .aw-npc-hero-grid,
+  #pg-journey .aw-npc-actions,
+  #pg-journey .aw-v188-foot { position: relative !important; z-index: 2 !important; }
+
+  /* 头像红金光环 + 2027 跨年限定玩家徽章 */
+  #pg-journey .aw-npc-ava {
+    border: 2.5px solid #FFD875 !important;
+    box-shadow: 0 0 0 3px rgba(229, 43, 60, 0.42), 0 4px 14px rgba(255, 200, 80, 0.36) !important;
+  }
+  #pg-journey .aw-npc-lv-badge {
+    background: linear-gradient(135deg, #FFE49E 0%, #F5B945 100%) !important;
+    color: #3D1700 !important;
+    box-shadow: 0 2px 10px rgba(255, 202, 85, 0.35) !important;
+  }
+  .ny-mine-2027-pill {
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    margin-top: 4px; padding: 2px 8px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.02em;
+    color: #FFF7D6;
+    background: linear-gradient(135deg, rgba(229, 43, 60, 0.90), rgba(168, 18, 34, 0.94));
+    border: 1px solid rgba(255, 220, 130, 0.72);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+
+  /* 右侧 3D 人物展示框升级鎏金跨年相框 + 2027 限定印章 */
+  #pg-journey .aw-npc-window-wrap { position: relative !important; }
+  #pg-journey .aw-npc-window-frame {
+    border: 2.5px solid #FFD97D !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(255, 215, 120, 0.22), inset 0 0 22px rgba(255, 180, 80, 0.24) !important;
+  }
+  .ny-mine-frame-ribbon {
+    position: absolute; top: 8px; left: 8px; z-index: 9;
+    padding: 2.5px 9px; border-radius: 999px;
+    background: linear-gradient(135deg, #F0362C, #B6131E);
+    color: #FFF6D6; border: 1.5px solid #FFE296;
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.04em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.36);
+    pointer-events: none;
+  }
+  .ny-mine-frame-stamp { display: none !important; }
+
+  /* 我的页中段双卡 + 全新 2026->2027 音乐卡点年度视频专属横幅 */
+  #pg-journey .v55-jr-tile {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%) !important;
+    border: 1px solid rgba(217, 152, 58, 0.28) !important;
+    box-shadow: 0 6px 18px -10px rgba(120, 32, 32, 0.18) !important;
+  }
+  .ny-mine-reel-card {
+    margin: 10px 14px 4px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2D0914 0%, #6D1426 55%, #3B0B17 100%);
+    border: 1.5px solid rgba(255, 215, 130, 0.58);
+    box-shadow: 0 10px 24px -10px rgba(90, 12, 24, 0.55);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .ny-mine-reel-card::after {
+    content: ""; position: absolute; right: -22px; top: -22px; width: 96px; height: 96px;
+    background: radial-gradient(circle, rgba(255, 214, 102, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ny-mrc-l { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; z-index: 1; }
+  .ny-mrc-ico {
+    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, #FFE484, #F5A623);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 4px 12px rgba(245, 166, 35, 0.42);
+  }
+  .ny-mrc-txt { min-width: 0; }
+  .ny-mrc-txt strong {
+    display: block; font-size: 13.5px; font-weight: 900; color: #FFF8E6;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ny-mrc-txt span {
+    display: block; font-size: 10.5px; font-weight: 600; color: rgba(255, 232, 184, 0.85); margin-top: 2px;
+  }
+  .ny-mrc-btn {
+    flex-shrink: 0; padding: 6px 12px; border-radius: 999px; position: relative; z-index: 1;
+    background: linear-gradient(135deg, #FFE87C, #FFB800); color: #2B0912;
+    font-size: 11px; font-weight: 900; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+  }
+
+  /* 通关票根升级红金跨年珍藏感 */
+  #pg-journey .v53-tl-ticket {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%) !important;
+    border: 1px solid rgba(217, 152, 58, 0.28) !important;
+    box-shadow: 0 8px 20px -12px rgba(100, 24, 24, 0.22) !important;
+    position: relative !important;
+  }
+  #pg-journey .v53-tt-stub { border-left: 1.5px dashed rgba(217, 152, 58, 0.55) !important; }
+  #pg-journey .v53-pass-seal {
+    border-color: #D93025 !important; color: #C92318 !important;
+    background: rgba(255, 240, 236, 0.65) !important;
+  }
+  #pg-journey .ny-jr-twin-ledge { width: 44px !important; right: 10px !important; top: -42px !important; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28)) !important; }
   .ny2027-journey-footer-deco .xmas-snow-bank { display: none !important; }
   .ny2027-journey-footer-deco .xjf-pill {
-    color: #181818 !important; background: #FFFFFF !important;
-    border: 1.5px solid #181818 !important; border-radius: 999px !important;
-    box-shadow: 2px 2px 0 #181818 !important; font-weight: 800 !important;
+    color: #561020 !important; background: #FFFDF8 !important;
+    border: 1.5px solid #D98A00 !important; border-radius: 999px !important;
+    box-shadow: 2px 2px 0 rgba(217, 138, 0, 0.35) !important; font-weight: 800 !important;
   }
-  .ny2027-journey-footer-deco .xjf-left { width: 66px !important; left: 8px !important; bottom: 0 !important; }
-  .ny2027-journey-footer-deco .xjf-cabin { width: 66px !important; right: 8px !important; bottom: 0 !important; }
+  .ny2027-journey-footer-deco .xjf-left { width: 58px !important; left: 8px !important; bottom: 0 !important; }
 
-  /* 首页第 1 帧倒计时（严格落于 padding-top 下方，与 LOGO 零接触！） */
+  /* 6.6折弹窗背景升级为 2027 红金烟花质感 */
+  .zy66-card {
+    border: 1.5px solid rgba(255, 215, 130, 0.72) !important;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75), 0 0 36px rgba(229, 43, 60, 0.32) !important;
+  }
+  .zy66-eyebrow {
+    color: #FFF4C8 !important;
+    background: rgba(229, 43, 60, 0.78) !important;
+    border: 1px solid rgba(255, 218, 128, 0.68) !important;
+  }
+
+  /* 房间左上 2027 锦鲤福袋 6.6折悬浮领礼入口 */
+  .ny-room-66-fudai-btn {
+    position: absolute; left: 12px; top: 156px; z-index: 42;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: transparent; border: none; padding: 0; cursor: pointer;
+    animation: nyFudaiBob 2.6s ease-in-out infinite;
+  }
+  .ny-room-66-fudai-btn img {
+    width: 48px; height: 48px; object-fit: contain;
+    filter: drop-shadow(0 5px 12px rgba(255, 180, 40, 0.55));
+  }
+  .ny-room-66-fudai-btn span {
+    padding: 1.5px 7px; border-radius: 999px;
+    background: linear-gradient(135deg, #E52B3C, #A81422);
+    color: #FFF6D6; border: 1px solid #FFE08A;
+    font-size: 9px; font-weight: 900; white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.42);
+  }
+  @keyframes nyFudaiBob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
+  }
+
+  /* 第一幕顶部极简倒计时 */
   #ny2027CountdownOverlay {
-    position: absolute; top: 96px; left: 12px; right: 12px;
-    z-index: 9; text-align: center; pointer-events: none;
-    transition: opacity 0.24s ease, transform 0.24s ease; color: #161616;
+    position: absolute; left: 0; right: 0; top: 94px;
+    z-index: 26; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 12px; transition: opacity 0.22s ease;
   }
-  #ny2027CountdownOverlay.ny-hidden { opacity: 0 !important; transform: translateY(-6px); }
-  .htf-tags { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 5px; }
+  #ny2027CountdownOverlay.ny-hidden { opacity: 0; pointer-events: none; }
+  .htf-tags { display: inline-flex; gap: 6px; margin-bottom: 5px; }
   .htf-tag {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 1.5px 8px; border-radius: 999px; font-size: 10px; font-weight: 900; background: #FFFFFF;
+    padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 900;
+    background: #FFFFFF; border: 1.8px solid #181818; color: #181818;
+    box-shadow: 1.5px 1.5px 0 #181818; white-space: nowrap;
   }
-  .htf-tag.r { color: #E53226; border: 1.8px solid #E53226; box-shadow: 2px 2px 0 #E53226; transform: rotate(-2deg); }
-  .htf-tag.g { color: #0B8F3E; border: 1.8px solid #10B954; box-shadow: 2px 2px 0 #10B954; transform: rotate(1.5deg); }
-  .htf-tag.k { color: #FFFFFF; background: #181818; border: 1.8px solid #181818; box-shadow: 2px 2px 0 #10B954; transform: rotate(-1.5deg); }
-  .htf-sub { font-size: 11.5px; font-weight: 900; letter-spacing: 0.08em; color: #181818; margin-bottom: 5px; }
+  .htf-tag.r { border-color: #E53226; color: #E53226; box-shadow: 1.5px 1.5px 0 #E53226; }
+  .htf-tag.g { border-color: #10B954; color: #0B8F3E; box-shadow: 1.5px 1.5px 0 #10B954; }
+  .htf-tag.k { background: #181818; color: #FFF36E; border-color: #181818; box-shadow: 1.5px 1.5px 0 #10B954; }
+  .htf-sub { font-size: 11px; font-weight: 900; color: #181818; letter-spacing: 0.05em; margin-bottom: 4px; }
   .htf-cd-box {
-    display: inline-flex; align-items: baseline; justify-content: center; gap: 2px;
-    background: #FFFFFF; border: 2.2px solid #181818; border-radius: 14px;
-    padding: 5px 11px 6px; box-shadow: 3.5px 3.5px 0 #181818; white-space: nowrap;
+    display: inline-flex; align-items: baseline; justify-content: center; gap: 5px;
+    padding: 6px 15px 7px; border-radius: 15px;
+    background: #FFFFFF; border: 2.2px solid #181818; box-shadow: 3px 3px 0 #181818;
   }
-  .htf-cell { display: inline-flex; align-items: baseline; gap: 2px; padding: 0 4px; }
-  .htf-sep { font-weight: 900; font-size: 16px; color: #181818; opacity: 0.35; }
+  .htf-cell { display: inline-flex; align-items: baseline; gap: 1.5px; }
   .htf-n {
-    font-family: "DIN Alternate", "Arial Black", -apple-system, sans-serif; font-variant-numeric: tabular-nums;
-    font-size: 26px; font-weight: 900; line-height: 1; color: #161616;
-    display: inline-block; min-width: 30px; text-align: center;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 24px; font-weight: 900; line-height: 1; color: #181818;
+    font-variant-numeric: tabular-nums; min-width: 28px; text-align: center;
   }
-  .htf-n.sec { color: #E53226; }
-  .htf-n.tick { transform: translateY(-3px) scale(1.12) rotate(-3deg); }
-  .htf-u { font-size: 10px; font-weight: 800; color: #555; }
-  .htf-foot { margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: #4A4A46; }
-  .nycd-big10 {
-    display: none; font-family: "Arial Black", -apple-system, sans-serif; font-variant-numeric: tabular-nums;
-    font-size: 80px; font-weight: 900; line-height: 0.96; color: #E53226; text-shadow: 4px 4px 0 #181818;
-    animation: nyPop10 0.9s steps(4) infinite;
-  }
-  @keyframes nyPop10 { 0%{transform:scale(1.16) rotate(-4deg)} 50%{transform:scale(1) rotate(3deg)} 100%{transform:scale(1.06) rotate(-2deg)} }
-  .nycd-zero { display: none; padding: 6px 0; }
-  .nycd-zero-t {
-    display: inline-block; background: #181818; color: #FFF36E; border: 3px solid #181818;
-    border-radius: 14px; padding: 5px 14px; box-shadow: 4px 4px 0 #10B954; font-size: 25px; font-weight: 900;
-  }
-  .nycd-zero-s { font-size: 11px; color: #E53226; letter-spacing: 0.10em; margin-top: 5px; font-weight: 900; }
+  .htf-n.sec { color: #E53226; transition: transform 0.16s ease; }
+  .htf-n.sec.tick { transform: scale(1.16); }
+  .htf-u { font-size: 10.5px; font-weight: 800; color: #444; }
+  .htf-sep { font-size: 13px; font-weight: 900; color: rgba(24,24,24,0.3); }
+  .htf-foot { margin-top: 5px; font-size: 10px; font-weight: 800; color: #444; }
+  .nycd-big10 { display: none; font-size: 62px; font-weight: 900; line-height: 1; color: #E53226; text-shadow: 3px 3px 0 #181818; }
   #ny2027CountdownOverlay.ny-final10 .htf-cd-box,
   #ny2027CountdownOverlay.ny-final10 .htf-foot { display: none; }
   #ny2027CountdownOverlay.ny-final10 .nycd-big10 { display: block; }
+  .nycd-zero { display: none; text-align: center; background: #FFF; border: 2.5px solid #181818; border-radius: 16px; padding: 8px 18px; box-shadow: 4px 4px 0 #E53226; }
+  .nycd-zero-t { font-size: 20px; font-weight: 900; color: #E53226; }
+  .nycd-zero-s { font-size: 10.5px; font-weight: 800; color: #181818; margin-top: 2px; }
   #ny2027CountdownOverlay.ny-celebrate .htf-cd-box,
   #ny2027CountdownOverlay.ny-celebrate .htf-foot,
   #ny2027CountdownOverlay.ny-celebrate .nycd-big10 { display: none; }
   #ny2027CountdownOverlay.ny-celebrate .nycd-zero { display: block; }
 
-  .htf-pop-meme {
-    position: absolute; z-index: 40; pointer-events: none;
-    background: #181818; color: #FFF36E; border: 2.5px solid #181818;
-    border-radius: 14px; padding: 4px 11px; font-size: 13px; font-weight: 900;
-    box-shadow: 3px 3px 0 #10B954; white-space: nowrap;
-    animation: htfPopUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  /* 喜羊羊/美羊羊/懒羊羊 铝膜气球飘浮层 */
+  .ny-balloon-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 22; }
+  .ny-balloon-item {
+    position: absolute; bottom: -115px; pointer-events: auto; cursor: pointer;
+    animation: nySheepBalloonFloat linear infinite; will-change: transform, opacity;
   }
-  @keyframes htfPopUp {
-    0%   { transform: translate(-50%, 0) scale(0.5) rotate(-8deg); opacity: 0; }
-    22%  { transform: translate(-50%, -18px) scale(1.12) rotate(4deg); opacity: 1; }
-    80%  { transform: translate(-50%, -38px) scale(1) rotate(-2deg); opacity: 1; }
-    100% { transform: translate(-50%, -56px) scale(0.92) rotate(0deg); opacity: 0; }
+  .ny-balloon-item img {
+    width: 100%; height: auto; display: block;
+    filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.16));
+  }
+  @keyframes nySheepBalloonFloat {
+    0%   { transform: translate3d(0, 0, 0) rotate(-4deg); opacity: 0; }
+    10%  { opacity: 0.94; }
+    50%  { transform: translate3d(var(--drift-x, 10px), -450px, 0) rotate(5deg); opacity: 0.94; }
+    88%  { opacity: 0.85; }
+    100% { transform: translate3d(calc(var(--drift-x, 10px) * -0.5), -920px, 0) rotate(-4deg); opacity: 0; }
+  }
+  .ht-funny-pop {
+    position: absolute; z-index: 95; pointer-events: none;
+    padding: 5px 11px; border-radius: 999px;
+    background: #FFF36E; border: 2px solid #181818; color: #181818;
+    font-size: 11px; font-weight: 900; box-shadow: 2.5px 2.5px 0 #181818;
+    white-space: nowrap; transform: translate(-50%, -50%);
+    animation: htPopUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes htPopUp {
+    0%   { opacity: 0; transform: translate(-50%, -15%) scale(0.75) rotate(-4deg); }
+    22%  { opacity: 1; transform: translate(-50%, -70%) scale(1.06) rotate(2deg); }
+    100% { opacity: 0; transform: translate(-50%, -165%) scale(0.95) rotate(-2deg); }
   }
 
-  /* 2.5D 房间真场景拍一次样式 */
-  #zyRoomMount #zyPhoneScreen .dock-skill-btn.xmas-apple-skill::after {
-    content: "跨年" !important; background: #E53226 !important; border-color: rgba(255,255,255,0.85) !important;
-  }
-  .ny-room-sparkler-warmth {
-    position: absolute; inset: 0; z-index: 15; pointer-events: none;
-    opacity: 0; transition: opacity 0.35s ease;
-    background: radial-gradient(ellipse 85% 65% at 50% 62%, rgba(255, 214, 118, 0.24) 0%, rgba(255, 160, 72, 0.06) 55%, transparent 100%);
-  }
-  .ny-room-sparkler-warmth.active { opacity: 1; }
-  .ny-real-room-pol {
-    background: #FAF9F4; border-radius: 16px; padding: 10px 10px 12px;
-    border: 2.5px solid #181818; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  /* 房间真实场景拍一次弹窗 */
+  .ny-room-real-photo-card {
+    background: #FFFFFF; border-radius: 16px; border: 2.5px solid #181818;
+    padding: 10px 10px 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.55);
   }
   .ny-rrp-stage {
-    position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 11px;
-    overflow: hidden; border: 2px solid #181818; background: #141210;
+    position: relative; width: 100%; aspect-ratio: 4 / 3;
+    border-radius: 10px; overflow: hidden; border: 2px solid #181818; background: #141010;
   }
-  .ny-rrp-bg, .ny-rrp-live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ny-rrp-live { z-index: 4; }
-  .ny-rrp-top { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
-  .ny-rrp-brand { background: rgba(24,24,24,0.86); color: #FFF36E; border: 1.5px solid #FFF36E; border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 900; }
-  .ny-rrp-date { background: rgba(24,24,24,0.82); color: #FFFFFF; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 800; font-family: monospace; }
-  .ny-rrp-tags { position: absolute; bottom: 9px; left: 8px; right: 8px; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .ny-rrp-t1 { background: #FFFFFF; color: #181818; border: 2px solid #181818; box-shadow: 2px 2px 0 #181818; border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 900; transform: rotate(-2deg); }
-  .ny-rrp-t1 i { font-style: normal; color: #E53226; }
-  .ny-rrp-t2 { background: #181818; color: #FFF36E; border: 2px solid #181818; box-shadow: 2px 2px 0 #10B954; border-radius: 999px; padding: 3px 9px; font-size: 10px; font-weight: 900; transform: rotate(2deg); }
-  .ny-rrp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; padding: 0 2px; color: #181818; }
-  .ny-rrp-foot strong { font-size: 14px; font-weight: 900; display: block; }
-  .ny-rrp-foot span { font-size: 10.5px; color: #666; }
-  .ny-rrp-chip { background: #E9FCEF; color: #0B8F3E; border: 1.5px solid #10B954; border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 900; }
+  .ny-rrp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ny-rrp-live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ny-rrp-tag {
+    position: absolute; z-index: 5; padding: 3px 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 900; border: 1.8px solid #181818; box-shadow: 2px 2px 0 #181818;
+  }
+  .ny-rrp-t1 { left: 9px; top: 9px; background: #E53226; color: #fff; }
+  .ny-rrp-t2 { right: 9px; top: 9px; background: #FFF36E; color: #181818; }
+  .ny-rrp-t3 { left: 9px; bottom: 9px; background: rgba(24,24,24,0.82); color: #FFF; border-color: rgba(255,255,255,0.28); font-family: monospace; font-size: 10px; }
+  .ny-rrp-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; padding: 0 3px; }
+  .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
+  .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* 边缘气球 */
-  .ny-balloon-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 12; }
-  .ny-balloon-item {
-    position: absolute; bottom: -90px; will-change: transform, opacity; pointer-events: auto; cursor: pointer;
-    animation-name: nyBalloonRise; animation-timing-function: linear; animation-iteration-count: infinite;
-  }
-  .ny-balloon-item img { display: block; width: 100%; height: auto; animation: nyBalloonSway 3.4s steps(6) infinite alternate; }
-  @keyframes nyBalloonRise {
-    0%   { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
-    10%  { opacity: 0.84; }
-    82%  { opacity: 0.78; }
-    100% { transform: translate3d(var(--drift-x, 10px), -860px, 0) scale(1.0); opacity: 0; }
-  }
-  @keyframes nyBalloonSway {
-    0%   { transform: translateX(-6px) rotate(-5deg); }
-    100% { transform: translateX(6px) rotate(5deg); }
-  }
-
-  /* =====================================================================
-     V22.20 重构：128 BPM 真音乐「啪啪啪啪啪啪」年度卡点照片墙弹窗
-     ===================================================================== */
+  /* V22.30 剪映级三模板真实音乐卡点视频弹窗 */
   #zyNyReelModal {
-    position: fixed; inset: 0; z-index: 10050;
-    background: rgba(12, 14, 13, 0.80); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; padding: 14px;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    position: fixed; inset: 0; z-index: 99999; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(12, 12, 14, 0.80); backdrop-filter: blur(8px); padding: 14px;
   }
   #zyNyReelModal.open { display: flex; }
   .zy-reel-sheet {
-    width: 100%; max-width: 382px; max-height: 92vh; overflow-y: auto;
-    background: #141517; border: 2px solid rgba(255,255,255,0.14); border-radius: 22px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.6); padding: 14px 14px 16px; color: #FFFFFF;
+    width: min(378px, 100%); max-height: 92vh; overflow-y: auto;
+    background: #141418; border: 1.5px solid rgba(255, 224, 130, 0.25);
+    border-radius: 22px; padding: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65); color: #FFF;
   }
   .zy-reel-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .zy-reel-hd strong { font-size: 15.5px; font-weight: 900; display: block; color: #fff; }
-  .zy-reel-hd span { font-size: 11px; color: rgba(255,255,255,0.66); font-weight: 600; }
+  .zy-reel-hd strong { font-size: 15px; font-weight: 900; color: #FFF; display: block; }
+  .zy-reel-hd span { font-size: 11px; font-weight: 600; color: rgba(255, 232, 180, 0.72); }
   .zy-reel-x {
-    width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.22);
-    background: rgba(255,255,255,0.08); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; line-height: 1;
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer;
   }
   .zy-reel-preview-wrap {
-    position: relative; width: 100%; aspect-ratio: 9 / 12; max-height: 360px;
-    background: #0A0A0C; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.12);
-    overflow: hidden; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+    position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 15px; overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.16); background: #0A0A0D; margin-bottom: 10px;
   }
-  #zyReelCanvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+  #zyReelCanvas { width: 100%; height: 100%; display: block; }
   .zy-reel-ctrl-bar {
     position: absolute; left: 8px; right: 8px; bottom: 8px;
-    display: flex; align-items: center; gap: 6px; padding: 5px 8px;
-    border-radius: 999px; background: rgba(12,12,14,0.82); color: #fff; font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px;
+    background: rgba(14, 14, 18, 0.84); backdrop-filter: blur(6px);
+    color: #fff; font-size: 10.5px; font-weight: 800; border: 1px solid rgba(255,255,255,0.12);
   }
   .zy-reel-playbtn, .zy-reel-mutebtn {
-    border: none; background: #FFF36E; color: #181818; border-radius: 999px;
-    padding: 3px 8px; font-size: 10px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    border: none; background: #FFF36E; color: #181818; font-weight: 900;
+    font-size: 10.5px; padding: 3px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
   }
   .zy-reel-mutebtn { background: rgba(255,255,255,0.16); color: #fff; }
   .zy-reel-mutebtn.on { background: #10B954; color: #fff; }
-  .zy-reel-prog-track { flex: 1; height: 4px; background: rgba(255,255,255,0.22); border-radius: 99px; overflow: hidden; }
-  .zy-reel-prog-fill { height: 100%; width: 0%; background: #FFF36E; }
-  .zy-reel-sec-lbl { font-size: 11.5px; font-weight: 800; color: rgba(255,255,255,0.88); margin: 8px 0 6px; display: flex; align-items: center; justify-content: space-between; }
-  .zy-reel-photos { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-  .zy-reel-add-btn {
-    flex-shrink: 0; width: 54px; height: 54px; border-radius: 11px;
-    border: 1.5px dashed #FFF36E; background: rgba(255,243,110,0.12); color: #FFF36E;
-    font-size: 10px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  .zy-reel-prog-track { flex: 1; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.22); overflow: hidden; }
+  .zy-reel-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FFE46B, #FF5A36); }
+  .zy-reel-sec-lbl {
+    font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.78);
+    margin: 8px 0 6px; display: flex; justify-content: space-between; align-items: center;
   }
+  .zy-reel-photos { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
   .zy-reel-thumb {
-    position: relative; flex-shrink: 0; width: 54px; height: 54px; border-radius: 11px;
-    border: 1.5px solid rgba(255,255,255,0.2); overflow: hidden; background: #222;
+    width: 44px; height: 44px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.22);
+    overflow: hidden; flex-shrink: 0; position: relative; background: #222;
   }
   .zy-reel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .zy-reel-thumb i { position: absolute; left: 3px; top: 3px; font-style: normal; font-size: 9px; font-weight: 900; background: rgba(0,0,0,0.75); color: #FFF36E; padding: 1px 4px; border-radius: 4px; }
-  .zy-reel-tpls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .zy-reel-tpl-btn {
-    border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); border-radius: 11px; padding: 7px 6px;
-    font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.86); cursor: pointer; text-align: center;
+  .zy-reel-thumb i {
+    position: absolute; right: 2px; bottom: 2px; font-style: normal;
+    font-size: 8.5px; font-weight: 900; background: #181818; color: #FFF36E; padding: 0 4px; border-radius: 4px;
   }
-  .zy-reel-tpl-btn.active { background: #FFF36E; color: #181818; border-color: #FFF36E; }
-  .zy-reel-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .zy-reel-add-btn {
+    width: 44px; height: 44px; border-radius: 9px; border: 1.5px dashed #FFF36E;
+    background: rgba(255,243,110,0.08); color: #FFF36E; font-size: 10px; font-weight: 900;
+    cursor: pointer; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .zy-reel-tpls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .zy-reel-tpl-btn {
+    padding: 7px 5px; border-radius: 11px; border: 1.5px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+    text-align: center; line-height: 1.3;
+  }
+  .zy-reel-tpl-btn.active {
+    background: linear-gradient(135deg, #FFE866, #FFB800); color: #181818; border-color: #FFF36E;
+    box-shadow: 0 4px 12px rgba(255, 200, 40, 0.32);
+  }
+  .zy-reel-actions { display: flex; gap: 8px; }
   .zy-reel-btn-sec {
-    flex: 0.9; border: 1.5px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.08); color: #fff;
-    border-radius: 13px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    flex: 1; padding: 10px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
   }
   .zy-reel-btn-pri {
-    flex: 1.5; border: none; background: #10B954; color: #fff;
-    border-radius: 13px; padding: 10px 8px; font-size: 12.5px; font-weight: 900; cursor: pointer;
+    flex: 1.45; padding: 10px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #10C858, #0AA648); color: #fff; font-size: 12.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(16, 200, 88, 0.35);
   }
-  .zy-reel-status { font-size: 11px; font-weight: 700; color: #6DF29E; text-align: center; margin-top: 6px; min-height: 15px; }
+  .zy-reel-status { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: #6EF7A3; text-align: center; min-height: 14px; }
 
-  /* 桌面审图栏 */
   #zyNyOutsideDemoBar {
-    position: fixed; right: 18px; bottom: 20px; z-index: 9999;
-    display: flex; flex-direction: column; gap: 6px; padding: 11px 13px;
-    border-radius: 14px; background: #FFFFFF;
-    border: 2.5px solid #181818; box-shadow: 4px 4px 0 #181818;
-    color: #181818; font-size: 11.5px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    position: fixed; right: 16px; bottom: 16px; z-index: 9998;
+    display: flex; flex-direction: column; gap: 6px; width: 222px; padding: 11px 12px;
+    border-radius: 16px; background: #FFFFFF; border: 2px solid #181818; box-shadow: 4px 4px 0 #181818;
   }
-  @media (max-width: 760px) { #zyNyOutsideDemoBar { display: none !important; } }
-  #zyNyOutsideDemoBar .ny-ob-title { font-size: 11.5px; font-weight: 900; color: #181818; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  #zyNyOutsideDemoBar .ny-ob-title {
+    font-size: 11.5px; font-weight: 900; color: #181818;
+    display: flex; align-items: center; gap: 6px; padding-bottom: 5px; border-bottom: 1.5px dashed rgba(24,24,24,0.2);
+  }
   #zyNyOutsideDemoBar button {
-    border: 2px solid #181818; background: #F5F4EE; color: #181818;
-    border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: left;
+    border: 1.8px solid #181818; border-radius: 10px; padding: 6.5px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer; text-align: left;
+    color: #181818; background: #F7F6F1; box-shadow: 2px 2px 0 #181818;
   }
-  #zyNyOutsideDemoBar button:hover { background: #E9FCEF; }
-  #zyNyOutsideDemoBar button.ny-ob-hot { background: #181818; color: #FFF36E; border-color: #181818; }
+  #zyNyOutsideDemoBar button.ny-ob-hot { background: #181818; color: #FFF36E; }
+  @media (max-width: 760px) { #zyNyOutsideDemoBar { display: none !important; } }
 </style>
-<script id="zy-ny2027-v2220-engine">
-(function(){
+
+<script id="zy-ny2027-v2230-engine">
+(function() {
+  if (window.__zyNy2027V2230Mounted) return;
+  window.__zyNy2027V2230Mounted = true;
+
+  // Pleasant studio-rendered .m4a room sparkler + firework bloom SFX (ZERO harsh oscillators!)
+  let roomSfxAudio = null;
   window.__zyPlayNYChime = function() {
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "triangle"; o.frequency.value = f;
-        const t = ctx.currentTime + idx * 0.10;
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.05, t + 0.025);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.68);
-      });
+      if (!roomSfxAudio) {
+        roomSfxAudio = new Audio("assets/sfx_room_sparkler_ny2027.m4a");
+        roomSfxAudio.preload = "auto";
+        roomSfxAudio.volume = 0.85;
+      }
+      roomSfxAudio.currentTime = 0;
+      roomSfxAudio.play().catch(() => {});
     } catch (e) {}
   };
 
+  function spawnFunnyPop(container, x, y, text) {
+    const el = document.createElement("div");
+    el.className = "ht-funny-pop";
+    el.textContent = text;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
   function syncHomeLightHeader() {
     const hdr = document.getElementById("adaptiveHeader");
-    const pgHome = document.getElementById("pg-home");
-    if (!hdr || !pgHome) return;
-    const isHome = pgHome.classList.contains("active");
+    const home = document.getElementById("pg-home");
+    if (!hdr || !home) return;
+    const isHome = home.classList.contains("active");
     hdr.classList.toggle("ht-home-light", isHome);
-    const ps = document.querySelector(".phone-screen");
-    if (ps) ps.classList.toggle("ht-home-sb", isHome);
-    const sh = document.querySelector(".phone-shell");
-    if (sh) sh.classList.toggle("ht-home-sb", isHome);
-    const dark = hdr.querySelector(".logo-on-dark");
-    const light = hdr.querySelector(".logo-on-light");
-    const pill = hdr.querySelector(".wx-pill");
     if (isHome) {
       hdr.style.setProperty("background", "transparent", "important");
       hdr.style.setProperty("background-image", "none", "important");
       hdr.style.setProperty("box-shadow", "none", "important");
-      if (dark) { dark.style.setProperty("display", "none", "important"); dark.style.setProperty("opacity", "0", "important"); }
-      if (light) { light.style.setProperty("display", "block", "important"); light.style.setProperty("opacity", "1", "important"); }
+      hdr.style.setProperty("border-bottom", "none", "important");
+      hdr.style.setProperty("color", "#181818", "important");
+      const darkLogo = hdr.querySelector(".logo-on-dark");
+      const lightLogo = hdr.querySelector(".logo-on-light");
+      if (darkLogo) darkLogo.style.setProperty("display", "none", "important");
+      if (lightLogo) lightLogo.style.setProperty("display", "block", "important");
+      const pill = hdr.querySelector(".wx-pill");
       if (pill) {
         pill.style.setProperty("background", "rgba(255,255,255,0.92)", "important");
         pill.style.setProperty("border", "1.5px solid #181818", "important");
         pill.style.setProperty("color", "#181818", "important");
       }
     } else {
-      hdr.style.removeProperty("background");
-      hdr.style.removeProperty("background-image");
-      hdr.style.removeProperty("box-shadow");
-      if (dark) { dark.style.removeProperty("display"); dark.style.removeProperty("opacity"); }
-      if (light) { light.style.removeProperty("display"); light.style.removeProperty("opacity"); }
-      if (pill) { pill.style.removeProperty("background"); pill.style.removeProperty("border"); pill.style.removeProperty("color"); }
+      ["background", "background-image", "box-shadow", "border-bottom", "color"].forEach(p => hdr.style.removeProperty(p));
+      const darkLogo = hdr.querySelector(".logo-on-dark");
+      const lightLogo = hdr.querySelector(".logo-on-light");
+      if (darkLogo) darkLogo.style.removeProperty("display");
+      if (lightLogo) lightLogo.style.removeProperty("display");
+      const pill = hdr.querySelector(".wx-pill");
+      if (pill) ["background", "border", "color"].forEach(p => pill.style.removeProperty(p));
     }
   }
 
-  function spawnFunnyPop(container, x, y, text) {
-    const el = document.createElement("div");
-    el.className = "htf-pop-meme";
-    el.textContent = text;
-    el.style.left = x + "px";
-    el.style.top = y + "px";
-    container.appendChild(el);
-    setTimeout(() => el.remove(), 980);
+  // Preload 4 WebP hero animations as Blobs so every slide ALWAYS starts cleanly from Frame 0!
+  const heroBlobCache = {};
+  let activeBlobUrl = null;
+  function preloadHeroBlobs() {
+    if (typeof V13_HOME_SLIDES === "undefined") return;
+    V13_HOME_SLIDES.forEach(sl => {
+      fetch(sl.img).then(r => r.ok ? r.blob() : null).then(b => {
+        if (b) heroBlobCache[sl.img] = b;
+      }).catch(() => {});
+    });
+  }
+
+  function restartHeroAnimFromFrame0(slideImgPath) {
+    const hi = document.getElementById("v13HeroImg");
+    if (!hi || !slideImgPath) return;
+    const blob = heroBlobCache[slideImgPath];
+    if (blob) {
+      const nextUrl = URL.createObjectURL(blob);
+      const oldUrl = activeBlobUrl;
+      activeBlobUrl = nextUrl;
+      hi.src = nextUrl;
+      if (oldUrl) setTimeout(() => { try { URL.revokeObjectURL(oldUrl); } catch(e){} }, 1200);
+    } else {
+      // Fallback cache-safe frame-0 reset
+      hi.src = slideImgPath + "?cycle=" + Date.now();
+    }
   }
 
   function mountHeyteaFunHero() {
     const stage = document.getElementById("v13HeroStage");
     if (!stage || document.getElementById("ny2027CountdownOverlay")) return;
+    preloadHeroBlobs();
 
-    const memes = ["biu~ biu~ 放烟花!", "踹飞2026霉运!", "2027我们要来财!", "这那啊那啊这!", "抽个上上签!", "24h通宵不睡!"];
+    const memes = ["biu~ biu~ 放烟花!", "踹飞2026霉运!", "2027我们要来财!", "咩~ 喜气洋洋!", "抽个上上签!", "24h通宵不睡!"];
     let memeIdx = 0;
     stage.addEventListener("click", function(ev) {
       if (ev.target && ev.target.closest("button")) return;
@@ -38972,7 +39137,6 @@ button.dock-center span.dock-center-txt,
       if (!hdr || !stage) return;
       const sRect = stage.getBoundingClientRect();
       const hRect = hdr.getBoundingClientRect();
-      // Account for phone viewport CSS transform scale when computing exact CSS px below header
       const cssScale = (stage.offsetWidth && sRect.width) ? (sRect.width / stage.offsetWidth) : 1;
       const safeTop = Math.max(60, Math.round((hRect.bottom - sRect.top) / cssScale) + 6);
       stage.style.setProperty("box-sizing", "border-box", "important");
@@ -39000,10 +39164,26 @@ button.dock-center span.dock-center-txt,
     setTimeout(syncHeaderSafePadding, 100);
     setTimeout(syncHeaderSafePadding, 400);
 
+    // EXACT 1-Cycle Synced Auto-Carousel (6.45s = 1 full 6.40s animation arc -> glides cleanly, NEVER cuts mid-loop!)
+    let exactSlideTimer = null;
+    function scheduleExactNextSlide() {
+      if (exactSlideTimer) clearTimeout(exactSlideTimer);
+      exactSlideTimer = setTimeout(() => {
+        const home = document.getElementById("pg-home");
+        if (home && home.classList.contains("active") && typeof window.setV13HeroSlide === "function") {
+          const cur = (typeof window.v13SlideIdx === "number") ? window.v13SlideIdx : 0;
+          window.setV13HeroSlide((cur + 1) % 4, true);
+        } else {
+          scheduleExactNextSlide();
+        }
+      }, 6450);
+    }
+
     function syncSlideOverlay(curIdx) {
       ov.classList.toggle("ny-hidden", curIdx !== 0);
       syncHomeLightHeader();
       syncHeaderSafePadding();
+      scheduleExactNextSlide();
     }
 
     const origSetSlide = window.setV13HeroSlide;
@@ -39011,6 +39191,9 @@ button.dock-center span.dock-center-txt,
       window.setV13HeroSlide = function(idx, fromAuto) {
         const res = origSetSlide.apply(this, arguments);
         const cur = (typeof window.v13SlideIdx === "number") ? window.v13SlideIdx : 0;
+        if (typeof V13_HOME_SLIDES !== "undefined" && V13_HOME_SLIDES[cur]) {
+          restartHeroAnimFromFrame0(V13_HOME_SLIDES[cur].img);
+        }
         syncSlideOverlay(cur);
         return res;
       };
@@ -39019,7 +39202,11 @@ button.dock-center span.dock-center-txt,
     if (typeof origGoPage === "function") {
       window.goPage = function() {
         const res = origGoPage.apply(this, arguments);
-        setTimeout(() => { syncHomeLightHeader(); syncHeaderSafePadding(); }, 25);
+        setTimeout(() => {
+          syncHomeLightHeader();
+          syncHeaderSafePadding();
+          enhanceMinePage2027();
+        }, 30);
         return res;
       };
     }
@@ -39064,6 +39251,7 @@ button.dock-center span.dock-center-txt,
     window.__zyStartNYFinal10 = function() {
       if (typeof goPage === "function") goPage("home");
       if (typeof window.setV13HeroSlide === "function") window.setV13HeroSlide(0, false);
+      if (exactSlideTimer) clearTimeout(exactSlideTimer);
       clearInterval(demoTimer);
       demoMode = true; demoSec = 10;
       ov.classList.remove("ny-hidden", "ny-celebrate");
@@ -39082,34 +39270,79 @@ button.dock-center span.dock-center-txt,
         }
       }, 950);
     };
-    window.__zyResetNYCountdown = function() {
-      clearInterval(demoTimer); demoMode = false;
-      ov.classList.remove("ny-final10", "ny-celebrate");
-      document.getElementById("nycdSub").textContent = "距离踹飞 2026 还剩";
-      updateCd();
-    };
   }
 
-  function mountHeyteaBalloons(pageId, configs) {
+  // ==================== 「我的」界面 (#pg-journey) 2027 跨年元旦动态增强 ====================
+  function enhanceMinePage2027() {
+    const jPg = document.getElementById("pg-journey");
+    if (!jPg) return;
+    // 1. Add 2027 跨年玩家 badge right below LV.3 badge
+    const lvBadge = jPg.querySelector(".aw-npc-lv-badge");
+    if (lvBadge && !jPg.querySelector(".ny-mine-2027-pill")) {
+      const b = document.createElement("div");
+      b.className = "ny-mine-2027-pill";
+      b.textContent = "🎆 2027 跨年玩家";
+      lvBadge.parentNode.appendChild(b);
+    }
+    // 2. Add 2027 限定 ribbon & JAN.01 stamp on right 3D figurine showcase frame
+    const winWrap = jPg.querySelector(".aw-npc-window-wrap");
+    if (winWrap && !winWrap.querySelector(".ny-mine-frame-ribbon")) {
+      const rib = document.createElement("span");
+      rib.className = "ny-mine-frame-ribbon";
+      rib.textContent = "2027 限定";
+      winWrap.appendChild(rib);
+      const stp = document.createElement("span");
+      stp.className = "ny-mine-frame-stamp";
+      stp.textContent = "JAN.01 · 跨年珍藏";
+      winWrap.appendChild(stp);
+    }
+    // 3. Insert sleek 2026->2027 音乐卡点年度视频 VIP card right before 通关票根
+    const tl = document.getElementById("journeyTicketTimeline");
+    if (tl && !jPg.querySelector(".ny-mine-reel-card")) {
+      const card = document.createElement("div");
+      card.className = "ny-mine-reel-card";
+      card.innerHTML = [
+        '<div class="ny-mrc-l">',
+        '  <div class="ny-mrc-ico">🎬</div>',
+        '  <div class="ny-mrc-txt">',
+        '    <strong>2026→2027 卡点年度大片</strong>',
+        '    <span>3 套模板 · 立体声 BGM · 传照一键出同款</span>',
+        '  </div>',
+        '</div>',
+        '<button type="button" class="ny-mrc-btn">去做同款 ›</button>'
+      ].join("");
+      card.onclick = () => { if (window.__zyOpenAnnualReel) window.__zyOpenAnnualReel(); };
+      tl.parentNode.insertBefore(card, tl);
+    }
+  }
+
+  // ==================== 喜羊羊/美羊羊/懒羊羊 铝膜气球飘浮引擎 ====================
+  const SHEEP_BALLOONS = [
+    { src: "assets/balloon_sheep_xi_240.png",  pop: "咩~ 喜羊羊祝你 2027 喜气洋洋!" },
+    { src: "assets/balloon_sheep_mei_240.png", pop: "咩~ 美羊羊祝你 2027 美美来财!" },
+    { src: "assets/balloon_sheep_lan_240.png", pop: "咩~ 懒羊羊祝你 2027 躺赢暴富!" }
+  ];
+
+  function mountSheepBalloons(pageId, configs) {
     const pg = document.getElementById(pageId);
     if (!pg || pg.querySelector(".ny-balloon-stage")) return;
     if (getComputedStyle(pg).position === "static") pg.style.position = "relative";
     const layer = document.createElement("div");
     layer.className = "ny-balloon-stage";
-    const pops = ["啪! 2027来财+1", "啪! 霉运已清空", "啪! 抽中上上签!"];
     configs.forEach((c, idx) => {
+      const sb = SHEEP_BALLOONS[(c.sheepIdx != null ? c.sheepIdx : idx) % SHEEP_BALLOONS.length];
       const item = document.createElement("div");
       item.className = "ny-balloon-item";
       item.style.left = c.left; item.style.width = c.w + "px";
       item.style.animationDuration = c.dur + "s"; item.style.animationDelay = c.delay + "s";
-      item.style.setProperty("--drift-x", (c.drift || 8) + "px");
+      item.style.setProperty("--drift-x", (c.drift || 10) + "px");
       const img = document.createElement("img");
-      img.src = "assets/balloon_heytea_watercolor.png"; img.alt = "";
+      img.src = sb.src; img.alt = "2027小羊气球";
       item.appendChild(img);
       item.addEventListener("click", function(ev) {
         ev.stopPropagation();
         const r = pg.getBoundingClientRect();
-        spawnFunnyPop(pg, ev.clientX - r.left, ev.clientY - r.top, pops[idx % pops.length]);
+        spawnFunnyPop(pg, ev.clientX - r.left, ev.clientY - r.top, sb.pop);
         item.style.opacity = "0";
         setTimeout(() => { item.style.opacity = ""; }, 2200);
       });
@@ -39118,38 +39351,61 @@ button.dock-center span.dock-center-txt,
     pg.appendChild(layer);
   }
 
+  // ==================== 房间内挂载 2027 锦鲤福袋 6.6 折悬浮礼 ====================
+  function ensureRoom2027Fudai66() {
+    const mount = document.getElementById("zyRoomMount");
+    if (!mount) return;
+    const scr = mount.querySelector("#zyPhoneScreen");
+    if (!scr) return;
+    const inWait = scr.querySelector(".today-imm-stage");
+    const existing = scr.querySelector(".ny-room-66-fudai-btn");
+    if (inWait && !existing) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ny-room-66-fudai-btn";
+      btn.title = "领取 2027 跨年 6.6 折进房礼";
+      btn.innerHTML = '<img src="assets/deco_room_ny2027_fudai.png" alt="2027锦鲤福袋" /><span>6.6折跨年礼</span>';
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (typeof window.openZy66Modal === "function") window.openZy66Modal(false);
+      };
+      scr.appendChild(btn);
+    } else if (!inWait && existing) {
+      existing.remove();
+    }
+  }
+
   // =========================================================================
-  // V22.20 重构：128 BPM 真音乐「啪啪啪啪啪啪」抖音高速卡点年度视频
-  // - 真实 Web Audio 128 BPM 电子鼓点+拍手+贝斯 BGM（预览有声、导出视频也带声！）
-  // - 0.468 秒/拍精准闪白缩放卡点连切，干净高级，绝不拿怪贴纸糊人脸
+  // V22.30 全面推倒重做：真实立体声 AAC 音乐 × audio.currentTime 精准帧锁卡点 × 3 套剪映爆款模板
   // =========================================================================
-  function mountBeatSyncReelWorkshop() {
+  function mountStudioBeatReelWorkshop() {
     if (document.getElementById("zyNyReelModal")) return;
     const modal = document.createElement("div");
     modal.id = "zyNyReelModal";
     modal.innerHTML = [
       '<div class="zy-reel-sheet" onclick="event.stopPropagation()">',
       '  <div class="zy-reel-hd">',
-      '    <div><strong>🎬 2026→2027 音乐卡点年度回忆</strong><span>128 BPM 鼓点音乐 · 啪啪啪高速切图 · 传照片出同款</span></div>',
+      '    <div><strong>🎬 2026→2027 音乐卡点年度大片</strong><span>3 首立体声真实 BGM · 毫秒级真卡点 · 3 套剪映风模板</span></div>',
       '    <button type="button" class="zy-reel-x" id="zyReelClose">×</button>',
       '  </div>',
       '  <div class="zy-reel-preview-wrap">',
       '    <canvas id="zyReelCanvas" width="540" height="720"></canvas>',
       '    <div class="zy-reel-ctrl-bar">',
       '      <button type="button" class="zy-reel-playbtn" id="zyReelPlayToggle">❚❚ 暂停</button>',
-      '      <button type="button" class="zy-reel-mutebtn on" id="zyReelMuteToggle">🔊 音乐开</button>',
+      '      <button type="button" class="zy-reel-mutebtn on" id="zyReelMuteToggle">🔊 立体声开</button>',
       '      <div class="zy-reel-prog-track"><div class="zy-reel-prog-fill" id="zyReelProg"></div></div>',
-      '      <span id="zyReelTime">00:00 / 00:09</span>',
+      '      <span id="zyReelTime">00:00 / 00:10</span>',
       '    </div>',
       '  </div>',
-      '  <div class="zy-reel-sec-lbl"><span>① 你的年度照片（点 + 上传 3~12 张，越多越燃）</span><span id="zyReelCount" style="color:#FFF36E;">6 张照片</span></div>',
+      '  <div class="zy-reel-sec-lbl"><span>① 选择年度大片模板（切换即换专属立体声配乐）</span></div>',
+      '  <div class="zy-reel-tpls" id="zyReelTpls">',
+      '    <button type="button" class="zy-reel-tpl-btn active" data-tpl="hype_128">🔥 高燃变速卡点<br/><span style="font-size:9px;opacity:0.78;">128BPM·双倍速连切</span></button>',
+      '    <button type="button" class="zy-reel-tpl-btn" data-tpl="heytea_doodle">🎨 喜茶抽象手账<br/><span style="font-size:9px;opacity:0.78;">120BPM·小羊涂鸦框</span></button>',
+      '    <button type="button" class="zy-reel-tpl-btn" data-tpl="cinema_96">🎇 跨年烟花电影<br/><span style="font-size:9px;opacity:0.78;">96BPM·2.39宽幕感</span></button>',
+      '  </div>',
+      '  <div class="zy-reel-sec-lbl"><span>② 你的年度照片（点 + 上传 3~12 张，越多越炸）</span><span id="zyReelCount" style="color:#FFF36E;">7 张照片</span></div>',
       '  <div class="zy-reel-photos" id="zyReelPhotos"></div>',
       '  <input type="file" id="zyReelFileInput" accept="image/*" multiple style="display:none;" />',
-      '  <div class="zy-reel-sec-lbl"><span>② 选择卡点节奏风格</span></div>',
-      '  <div class="zy-reel-tpls" id="zyReelTpls">',
-      '    <button type="button" class="zy-reel-tpl-btn active" data-tpl="fast_snap">⚡ 128 BPM 高燃闪切<br/><span style="font-size:9.5px;opacity:0.75;">啪啪啪啪啪啪连切</span></button>',
-      '    <button type="button" class="zy-reel-tpl-btn" data-tpl="chalk_year">✏️ 极简白粉笔手写<br/><span style="font-size:9.5px;opacity:0.75;">边角轻涂鸦不遮脸</span></button>',
-      '  </div>',
       '  <div class="zy-reel-actions">',
       '    <button type="button" class="zy-reel-btn-sec" id="zyReelUploadBtn">📷 传我的照片</button>',
       '    <button type="button" class="zy-reel-btn-pri" id="zyReelExportBtn">🎬 导出带音乐同款视频</button>',
@@ -39170,77 +39426,70 @@ button.dock-center span.dock-center-txt,
     const playBtn = document.getElementById("zyReelPlayToggle");
     const muteBtn = document.getElementById("zyReelMuteToggle");
 
-    // 128 BPM exact timing: 1 beat = 0.46875s, 20 beats = 9.375s
-    const BEAT_SEC = 60 / 128; // 0.46875s
-    const TOTAL_BEATS = 20;
-    const DUR = BEAT_SEC * TOTAL_BEATS; // 9.375s
+    const TPL_CFG = {
+      hype_128:      { bpm: 128, dur: 10.0, bgm: "assets/bgm_ny_hype_128.m4a",    name: "高燃变速卡点" },
+      heytea_doodle: { bpm: 120, dur: 10.0, bgm: "assets/bgm_ny_guochao_120.m4a", name: "喜茶抽象手账" },
+      cinema_96:     { bpm: 96,  dur: 10.0, bgm: "assets/bgm_ny_cinema_96.m4a",   name: "跨年烟花电影" }
+    };
 
-    // Web Audio 128 BPM Kick + Clap + Funky Synth Bass Engine!
-    let audioCtx = null, masterGain = null, recordDest = null;
+    // Real HTMLAudioElement per template + WebAudio MediaElementSource routing for lossless video+audio export!
+    let activeTpl = "hype_128";
     let soundOn = true;
-    let lastTriggeredBeat = -1;
+    let playing = true;
+    let rafId = null;
+    let fallbackStart = performance.now();
+    let audioCtx = null, mediaSrc = null, gainNode = null, recordDest = null;
 
-    function ensureAudio() {
-      if (audioCtx) {
+    const bgmAudio = new Audio(TPL_CFG[activeTpl].bgm);
+    bgmAudio.loop = true;
+    bgmAudio.preload = "auto";
+    bgmAudio.crossOrigin = "anonymous";
+
+    function ensureAudioPipeline() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+          mediaSrc = audioCtx.createMediaElementSource(bgmAudio);
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = soundOn ? 0.92 : 0.0;
+          mediaSrc.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          if (audioCtx.createMediaStreamDestination) {
+            recordDest = audioCtx.createMediaStreamDestination();
+            gainNode.connect(recordDest);
+          }
+        }
         if (audioCtx.state === "suspended") audioCtx.resume();
-        return;
-      }
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = soundOn ? 0.55 : 0;
-      masterGain.connect(audioCtx.destination);
-      if (audioCtx.createMediaStreamDestination) {
-        recordDest = audioCtx.createMediaStreamDestination();
-        masterGain.connect(recordDest);
-      }
+      } catch (e) {}
     }
 
-    function playBeatHit(beatIdx) {
-      if (!audioCtx || !masterGain) return;
-      const now = audioCtx.currentTime;
-      // 1. Punchy 808 Kick drum on EVERY beat ("咚!")
-      const kOsc = audioCtx.createOscillator();
-      const kGain = audioCtx.createGain();
-      kOsc.type = "sine";
-      kOsc.frequency.setValueAtTime(145, now);
-      kOsc.frequency.exponentialRampToValueAtTime(42, now + 0.13);
-      kGain.gain.setValueAtTime(0.85, now);
-      kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      kOsc.connect(kGain); kGain.connect(masterGain);
-      kOsc.start(now); kOsc.stop(now + 0.24);
-
-      // 2. Crisp Clap/Snare ("啪!") on every photo-cut beat (>= 4 and < 16) + beats 1,3
-      if (beatIdx >= 4 && beatIdx < 16 || beatIdx % 2 === 1) {
-        const bufSize = Math.floor(audioCtx.sampleRate * 0.08);
-        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        const hp = audioCtx.createBiquadFilter();
-        hp.type = "highpass"; hp.frequency.value = 1100;
-        const cGain = audioCtx.createGain();
-        cGain.gain.setValueAtTime(beatIdx >= 4 && beatIdx < 16 ? 0.52 : 0.26, now);
-        cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
-        src.connect(hp); hp.connect(cGain); cGain.connect(masterGain);
-        src.start(now);
+    function playCurrentTrack(fromZero) {
+      ensureAudioPipeline();
+      const targetSrc = TPL_CFG[activeTpl].bgm;
+      if (!bgmAudio.src.endsWith(targetSrc)) {
+        bgmAudio.src = targetSrc;
       }
-
-      // 3. Catchy upbeat pop synth bass / chord stab
-      const notes = [261.63, 293.66, 329.63, 392.00, 329.63, 392.00, 440.00, 523.25];
-      const f = notes[beatIdx % notes.length];
-      const sOsc = audioCtx.createOscillator();
-      const sGain = audioCtx.createGain();
-      sOsc.type = beatIdx >= 4 && beatIdx < 16 ? "triangle" : "sine";
-      sOsc.frequency.setValueAtTime(beatIdx >= 16 ? 523.25 : f, now);
-      sGain.gain.setValueAtTime(0.001, now);
-      sGain.gain.linearRampToValueAtTime(0.22, now + 0.015);
-      sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
-      sOsc.connect(sGain); sGain.connect(masterGain);
-      sOsc.start(now); sOsc.stop(now + 0.32);
+      if (fromZero) {
+        try { bgmAudio.currentTime = 0; } catch(e) {}
+        fallbackStart = performance.now();
+      }
+      bgmAudio.muted = !soundOn;
+      if (gainNode) gainNode.gain.value = soundOn ? 0.92 : 0.0;
+      bgmAudio.play().catch(() => {});
     }
+
+    // Preload doodle & sheep sprites for the HEYTEA scrapbook template (strictly placed on frame edges, NEVER covering faces!)
+    const doodleImgs = {};
+    [
+      ["uu", "assets/reel_doodle_uu.png"],
+      ["yb", "assets/reel_doodle_yuanbao.png"],
+      ["xi", "assets/balloon_sheep_xi_240.png"],
+      ["mei", "assets/balloon_sheep_mei_240.png"],
+      ["lan", "assets/balloon_sheep_lan_240.png"],
+      ["stamp", "assets/stk_ny2027_06_wax_stamp.png"]
+    ].forEach(([k, s]) => { const im = new Image(); im.src = s; doodleImgs[k] = im; });
 
     const defaultSrcs = [
       "assets/ny_raw_group_1.jpg",
@@ -39252,12 +39501,6 @@ button.dock-center span.dock-center-txt,
       "assets/ny_tpl_jiulong_q.jpg",
     ];
     let photoItems = [];
-    let activeTpl = "fast_snap";
-    let playing = true;
-    let rafId = null;
-    let t0 = performance.now();
-    let elapsed = 0;
-
     function loadSrcList(srcs) {
       photoItems = srcs.map(s => { const im = new Image(); im.src = s; return { src: s, img: im }; });
       renderThumbs();
@@ -39280,171 +39523,348 @@ button.dock-center span.dock-center-txt,
       const files = Array.from(fileInput.files || []).slice(0, 12);
       if (!files.length) return;
       loadSrcList(files.map(f => URL.createObjectURL(f)));
-      elapsed = 0; t0 = performance.now(); lastTriggeredBeat = -1; playing = true;
-      ensureAudio();
-      statusEl.textContent = `✓ 已换上你的 ${files.length} 张照片，正在按 128 BPM 卡点播放！`;
+      playing = true;
+      playBtn.textContent = "❚❚ 暂停";
+      playCurrentTrack(true);
+      statusEl.textContent = `✓ 已换上你的 ${files.length} 张照片，正在按 ${TPL_CFG[activeTpl].bpm} BPM 真音乐卡点播放！`;
     });
 
     document.getElementById("zyReelUploadBtn").onclick = () => fileInput.click();
     document.getElementById("zyReelClose").onclick = () => closeReel();
     playBtn.onclick = () => {
-      ensureAudio();
       playing = !playing;
       playBtn.textContent = playing ? "❚❚ 暂停" : "▶ 播放";
-      if (playing) { t0 = performance.now() - elapsed * 1000; lastTriggeredBeat = -1; }
+      if (playing) {
+        playCurrentTrack(false);
+      } else {
+        bgmAudio.pause();
+      }
     };
     muteBtn.onclick = () => {
-      ensureAudio();
       soundOn = !soundOn;
-      if (masterGain) masterGain.gain.value = soundOn ? 0.55 : 0;
+      ensureAudioPipeline();
+      bgmAudio.muted = !soundOn;
+      if (gainNode) gainNode.gain.value = soundOn ? 0.92 : 0.0;
       muteBtn.classList.toggle("on", soundOn);
-      muteBtn.textContent = soundOn ? "🔊 音乐开" : "🔇 静音";
+      muteBtn.textContent = soundOn ? "🔊 立体声开" : "🔇 已静音";
     };
     document.querySelectorAll("#zyReelTpls .zy-reel-tpl-btn").forEach(btn => {
       btn.onclick = () => {
-        ensureAudio();
         document.querySelectorAll("#zyReelTpls .zy-reel-tpl-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeTpl = btn.dataset.tpl;
-        elapsed = 0; t0 = performance.now(); lastTriggeredBeat = -1; playing = true;
+        playing = true;
         playBtn.textContent = "❚❚ 暂停";
+        playCurrentTrack(true);
+        statusEl.textContent = `♪ 已切换「${TPL_CFG[activeTpl].name}」专属立体声配乐`;
       };
     });
 
-    function drawCoverImg(im, zoom) {
+    function drawCoverRect(im, rx, ry, rw, rh, zoom, dx, dy) {
       if (!im || !im.complete || !im.naturalWidth) return;
-      const cw = canvas.width, ch = canvas.height;
-      const scale = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * zoom;
-      const w = im.naturalWidth * scale, h = im.naturalHeight * scale;
-      ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+      const sc = Math.max(rw / im.naturalWidth, rh / im.naturalHeight) * (zoom || 1);
+      const w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+      ctx.drawImage(im, rx + (rw - w) / 2 + (dx || 0), ry + (rh - h) / 2 + (dy || 0), w, h);
+      ctx.restore();
     }
 
-    const MONTHS = ["2026.02", "2026.04", "2026.06", "2026.08", "2026.10", "2026.11", "2026.12", "跨年夜", "2027.01", "来财!", "暴富!", "冲鸭!"];
-    const SUBS   = ["2026 辛苦啦", "这一年好精彩", "笑疯的瞬间", "永远热泪盈眶", "一脚踹飞霉运", "2027 我们要来财", "智游密室跨年"];
+    function drawRoundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
 
-    function drawFrame(sec) {
-      const W = canvas.width, H = canvas.height;
-      const beatF = sec / BEAT_SEC; // 0..20
-      const beatIdx = Math.floor(beatF);
-      const localP = beatF - beatIdx; // 0..1 within current beat
+    const HYPE_TAGS = ["年度高光", "密室封神", "笑到腿软", "全是名场面", "这那啊那啊这", "铁胆坦克局", "跨年不散场", "暴富冲鸭"];
+    const DOODLE_CAPS = ["2026·出发!", "这群人精神状态美丽", "年度最抽象合照", "一脚踹飞 2026 霉运", "喜气洋洋迎 2027!", "2027 我们要来财!"];
+    const CINEMA_LINES = [
+      ["2026 这一年，感谢每一次并肩冒险", "THANK YOU FOR EVERY ADVENTURE"],
+      ["所有的尖叫、大笑与心动瞬间", "EVERY LAUGH & HEARTBEAT"],
+      ["都值得被定格成最闪亮的胶片", "CAPTURED IN GOLDEN FILM"],
+      ["HELLO 2027 · 与同频的人继续疯玩", "HAPPY NEW YEAR · ZHIYOU 2027"]
+    ];
 
-      if (playing && beatIdx !== lastTriggeredBeat) {
-        lastTriggeredBeat = beatIdx;
-        playBeatHit(beatIdx);
-      }
-
-      ctx.fillStyle = "#0E0F12";
-      ctx.fillRect(0, 0, W, H);
-
-      if (beatIdx < 4) {
-        // BEATS 0..3: Crisp 4-beat flash intro ("2026" -> "这一年" -> "谢谢自己" -> "GO!!")
-        const words = ["2026", "这一年", "谢谢自己", "GO !!"];
-        const popSc = 1.18 - 0.18 * Math.min(1, localP * 3.5);
-        ctx.save();
-        ctx.translate(W/2, H/2);
-        ctx.scale(popSc, popSc);
-        ctx.fillStyle = beatIdx === 3 ? "#FFF36E" : "#FFFFFF";
-        ctx.font = "900 86px -apple-system, 'PingFang SC', sans-serif";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(words[beatIdx], 0, 0);
-        ctx.restore();
-        // Clean beat flash ring
-        if (localP < 0.25) {
-          ctx.strokeStyle = `rgba(255,243,110,${(1-localP*4).toFixed(2)})`;
-          ctx.lineWidth = 4;
-          ctx.strokeRect(24, 24, W - 48, H - 48);
+    function drawSparkleFireworks(W, H, sec, count) {
+      const cols = ["#FFE57F", "#FF5252", "#FFB74D", "#69F0AE"];
+      for (let i = 0; i < count; i++) {
+        const cyc = ((sec * 0.85 + i * 0.37) % 1.0);
+        const cx = W * (0.16 + ((i * 29) % 68) / 100);
+        const cy = H * (0.14 + ((i * 19) % 34) / 100);
+        const r = 14 + cyc * 68;
+        const op = cyc < 0.7 ? 0.85 : (1 - cyc) / 0.3 * 0.85;
+        ctx.save(); ctx.globalAlpha = Math.max(0, op);
+        for (let k = 0; k < 12; k++) {
+          const a = (k / 12) * Math.PI * 2;
+          const x1 = cx + Math.cos(a) * (r * 0.35), y1 = cy + Math.sin(a) * (r * 0.35) + cyc * cyc * 14;
+          const x2 = cx + Math.cos(a) * r, y2 = cy + Math.sin(a) * r + cyc * cyc * 24;
+          ctx.strokeStyle = cols[(i + k) % cols.length];
+          ctx.lineWidth = 2.4 * (1 - cyc * 0.5);
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         }
-      } else if (beatIdx < 16) {
-        // BEATS 4..15: 12 RAPID "啪! 啪! 啪! 啪!" BEAT-SYNCED PHOTO CUTS (0.468s each!)
-        const cutIdx = beatIdx - 4;
-        const pIdx = cutIdx % Math.max(1, photoItems.length);
-        // Punchy zoom-snap right on the beat (1.14 -> 1.00 ease-out!)
-        const punch = 1.14 - 0.14 * (1 - Math.pow(1 - Math.min(1, localP * 2.4), 3));
-        drawCoverImg(photoItems[pIdx].img, punch);
+        ctx.restore();
+      }
+    }
 
-        // Clean cinema top/bottom soft scrim ONLY at outer edges (100% faces uncovered!)
-        const gTop = ctx.createLinearGradient(0, 0, 0, 120);
-        gTop.addColorStop(0, "rgba(0,0,0,0.48)"); gTop.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = gTop; ctx.fillRect(0, 0, W, 120);
-        const gBot = ctx.createLinearGradient(0, H - 150, 0, H);
-        gBot.addColorStop(0, "rgba(0,0,0,0)"); gBot.addColorStop(1, "rgba(0,0,0,0.62)");
-        ctx.fillStyle = gBot; ctx.fillRect(0, H - 150, W, 150);
+    function drawHype128(sec) {
+      const W = canvas.width, H = canvas.height;
+      const beat = 60 / 128; // 0.46875s — 100% locked to bgm_ny_hype_128.m4a!
+      const bF = sec / beat;
+      const bI = Math.floor(bF);
+      const lp = bF - bI;
+      const nP = Math.max(1, photoItems.length);
 
-        // Crisp 1-frame white shutter flash right on the "啪!" beat
-        if (localP < 0.14) {
-          ctx.fillStyle = `rgba(255,255,255,${((1 - localP/0.14) * 0.58).toFixed(2)})`;
+      ctx.fillStyle = "#0B0B0F"; ctx.fillRect(0, 0, W, H);
+
+      if (bI < 4) {
+        // BEATS 0..3: Film countdown + warm light leak build-up synced to snare roll!
+        const bgP = photoItems[bI % nP].img;
+        ctx.save(); ctx.globalAlpha = 0.34;
+        drawCoverRect(bgP, 0, 0, W, H, 1.08 + lp * 0.08, 0, 0);
+        ctx.restore();
+        // Warm golden film leak sweep
+        const lg = ctx.createRadialGradient(W * (0.2 + bI * 0.2), H * 0.3, 10, W * 0.5, H * 0.5, W * 0.9);
+        lg.addColorStop(0, "rgba(255, 175, 48, 0.42)"); lg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+
+        const words = ["2026", "3", "2", "1 · GO!!"];
+        const sc = 1.24 - 0.24 * (1 - Math.pow(1 - Math.min(1, lp * 2.8), 3));
+        ctx.save(); ctx.translate(W/2, H/2); ctx.scale(sc, sc);
+        ctx.font = bI === 3 ? "900 78px -apple-system, 'PingFang SC', sans-serif" : "900 118px -apple-system, 'PingFang SC', sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = bI === 3 ? "#FFE866" : "#FFFFFF";
+        ctx.fillText(words[bI], 0, 0);
+        ctx.restore();
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.font = "800 20px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("我的 2026→2027 年度高光", W/2, H * 0.72);
+      } else if (bI < 12) {
+        // BEATS 4..11: HEAVY DROP! Alternating Zoom-Punch / Whip-Pan / Film-Burn locked to Kick & Clap!
+        const cut = bI - 4;
+        const im = photoItems[cut % nP].img;
+        const ease = 1 - Math.pow(1 - Math.min(1, lp * 2.6), 3);
+        const mode = cut % 3;
+        const zoom = mode === 0 ? (1.22 - 0.18 * ease) : (1.06 + 0.06 * ease);
+        const dx = mode === 1 ? ((cut % 2 === 0 ? 1 : -1) * (1 - ease) * 95) : 0;
+        drawCoverRect(im, 0, 0, W, H, zoom, dx, 0);
+
+        // Warm film burn / white beat flash right on the kick hit
+        if (lp < 0.16) {
+          const fl = (1 - lp / 0.16);
+          ctx.fillStyle = mode === 2 ? `rgba(255, 168, 45, ${(fl * 0.55).toFixed(2)})` : `rgba(255,255,255,${(fl * 0.48).toFixed(2)})`;
           ctx.fillRect(0, 0, W, H);
         }
+        // Clean cinema top/bottom soft scrim (100% faces uncovered)
+        const gBot = ctx.createLinearGradient(0, H - 170, 0, H);
+        gBot.addColorStop(0, "rgba(0,0,0,0)"); gBot.addColorStop(1, "rgba(0,0,0,0.72)");
+        ctx.fillStyle = gBot; ctx.fillRect(0, H - 170, W, 170);
 
-        // Minimal clean corner date stamp & bottom caption (ZERO ugly stickers over faces!)
-        ctx.fillStyle = "#FFF36E";
-        ctx.font = "900 22px monospace"; ctx.textAlign = "left";
-        ctx.fillText(MONTHS[cutIdx % MONTHS.length], 28, 48);
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.font = "800 18px monospace"; ctx.textAlign = "right";
-        ctx.fillText("● 2026→2027", W - 28, 48);
+        // Stylish floating pill tag popping on beat
+        const tag = HYPE_TAGS[cut % HYPE_TAGS.length];
+        const tSc = 0.85 + 0.15 * ease;
+        ctx.save(); ctx.translate(W/2, H - 102); ctx.scale(tSc, tSc);
+        ctx.font = "900 28px -apple-system, 'PingFang SC', sans-serif";
+        const tw = ctx.measureText(tag).width + 38;
+        drawRoundRect(-tw/2, -24, tw, 48, 24);
+        ctx.fillStyle = cut % 2 === 0 ? "#FFE866" : "#FFFFFF"; ctx.fill();
+        ctx.fillStyle = "#141418"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(tag, 0, 1);
+        ctx.restore();
 
-        if (activeTpl === "chalk_year") {
-          // Tasteful minimal white-chalk doodle corners (tiny hand-drawn frame ticks + 4-point star)
-          ctx.strokeStyle = "rgba(255,255,255,0.88)"; ctx.lineWidth = 3; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(22, 92); ctx.lineTo(22, 68); ctx.lineTo(46, 68); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(W-22, H-92); ctx.lineTo(W-22, H-68); ctx.lineTo(W-46, H-68); ctx.stroke();
+        // Crisp film corner frame ticks
+        ctx.fillStyle = "#FFE866"; ctx.font = "900 18px monospace"; ctx.textAlign = "left";
+        ctx.fillText(`2026.${String((cut % 12) + 1).padStart(2, "0")}`, 24, 42);
+        ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.textAlign = "right";
+        ctx.fillText("128 BPM ●", W - 24, 42);
+      } else if (bI < 16) {
+        // BEATS 12..15: DOUBLE-TIME 8 RAPID HALF-BEAT CUTS (0.234s/cut — 啪啪啪啪啪啪啪啪!!)
+        const sub = Math.floor((bF - 12) * 2); // 0..7
+        const slp = ((bF - 12) * 2) - sub;
+        if (sub < 6) {
+          const im = photoItems[(sub + 2) % nP].img;
+          const punch = 1.18 - 0.14 * Math.min(1, slp * 3);
+          drawCoverRect(im, 0, 0, W, H, punch, 0, 0);
+          if (slp < 0.22) {
+            ctx.fillStyle = `rgba(255,255,255,${((1 - slp/0.22)*0.55).toFixed(2)})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+          ctx.fillStyle = "#FFE866"; ctx.font = "900 44px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+          ctx.strokeStyle = "#141418"; ctx.lineWidth = 6;
+          const wds = ["太", "酷", "啦", "2027", "要", "来财!!"];
+          ctx.strokeText(wds[sub], W/2, H - 108); ctx.fillText(wds[sub], W/2, H - 108);
+        } else {
+          // 2x2 Rapid Split-Screen Flash Finale!
+          const gap = 8, cw = (W - gap * 3) / 2, ch = (H - gap * 3) / 2;
+          for (let q = 0; q < 4; q++) {
+            const qx = gap + (q % 2) * (cw + gap), qy = gap + Math.floor(q / 2) * (ch + gap);
+            drawCoverRect(photoItems[(q + sub) % nP].img, qx, qy, cw, ch, 1.08 - slp * 0.06, 0, 0);
+          }
+          ctx.fillStyle = "rgba(255,232,102,0.22)";
+          if (slp < 0.2) ctx.fillRect(0, 0, W, H);
         }
-
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "900 32px -apple-system, 'PingFang SC', sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(SUBS[cutIdx % SUBS.length], W/2, H - 104);
       } else {
-        // BEATS 16..19: Bass-drop clean Finale ("HELLO 2027 · 来财暴富")
-        const fp = (beatF - 16) / 4;
-        const sc = 0.90 + 0.12 * Math.sin(Math.min(1, fp * 2.5) * Math.PI * 0.5);
-        ctx.save(); ctx.translate(W/2, H * 0.44); ctx.scale(sc, sc);
-        ctx.fillStyle = "#FFF36E";
-        ctx.font = "900 72px -apple-system, 'PingFang SC', sans-serif";
-        ctx.textAlign = "center";
+        // BEATS 16..21: Grand Golden Fireworks Finale Freeze!
+        const fp = Math.min(1, (sec - 16 * beat) / 2.5);
+        drawCoverRect(photoItems[1 % nP].img, 0, 0, W, H, 1.0 + fp * 0.08, 0, 0);
+        const ov = ctx.createLinearGradient(0, 0, 0, H);
+        ov.addColorStop(0, "rgba(28,6,14,0.42)"); ov.addColorStop(0.5, "rgba(20,5,10,0.34)"); ov.addColorStop(1, "rgba(14,4,8,0.82)");
+        ctx.fillStyle = ov; ctx.fillRect(0, 0, W, H);
+        drawSparkleFireworks(W, H, sec, 5);
+        const sc = 0.88 + 0.14 * (1 - Math.pow(1 - Math.min(1, fp * 3), 3));
+        ctx.save(); ctx.translate(W/2, H * 0.46); ctx.scale(sc, sc);
+        ctx.fillStyle = "#FFE866"; ctx.font = "900 72px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
         ctx.fillText("HELLO 2027", 0, 0);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 28px -apple-system, 'PingFang SC', sans-serif";
-        ctx.fillText("踹飞霉运 · 暴富来财 · 智游密室", 0, 64);
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "800 26px -apple-system, 'PingFang SC', sans-serif";
+        ctx.fillText("踹飞霉运 · 暴富来财 · 智游密室", 0, 56);
         ctx.restore();
       }
     }
 
-    function loop(now) {
+    function drawHeyteaDoodle(sec) {
+      const W = canvas.width, H = canvas.height;
+      const beat = 0.50; // 120 BPM locked to bgm_ny_guochao_120.m4a!
+      const bF = sec / beat;
+      const bI = Math.floor(bF);
+      const lp = bF - bI;
+      const nP = Math.max(1, photoItems.length);
+
+      // Warm HEYTEA cream paper + subtle halftone dots
+      ctx.fillStyle = "#ECEBE5"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(24,24,24,0.06)";
+      for (let gx = 16; gx < W; gx += 22) for (let gy = 16; gy < H; gy += 22) { ctx.fillRect(gx, gy, 2, 2); }
+
+      // Top editorial header
+      ctx.fillStyle = "#181818"; ctx.font = "900 32px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("2026→2027 抽象年度手账", W/2, 62);
+      drawRoundRect(W/2 - 110, 76, 220, 28, 14);
+      ctx.fillStyle = "#FFF36E"; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = "#181818"; ctx.stroke();
+      ctx.fillStyle = "#181818"; ctx.font = "900 14px -apple-system, 'PingFang SC', sans-serif";
+      ctx.fillText("ZHIYOU · 喜气洋洋来财版", W/2, 95);
+
+      // Center Polaroid card bouncing cleanly on every 120 BPM beat! (Photo 100% clean, ZERO face stickers!)
+      const cut = Math.floor(bI / 2);
+      const isFinale = bI >= 16;
+      const im = photoItems[cut % nP].img;
+      const tilt = (cut % 2 === 0 ? -0.025 : 0.025) + Math.sin(bF * Math.PI) * 0.012;
+      const bounceY = -Math.abs(Math.sin(bF * Math.PI)) * 9;
+
+      ctx.save();
+      ctx.translate(W/2, H * 0.51 + bounceY);
+      ctx.rotate(tilt);
+      // Brutalist offset shadow
+      drawRoundRect(-208 + 8, -210 + 8, 416, 424, 18); ctx.fillStyle = "#181818"; ctx.fill();
+      drawRoundRect(-208, -210, 416, 424, 18); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.lineWidth = 3.5; ctx.strokeStyle = "#181818"; ctx.stroke();
+      // Top tape strip
+      ctx.fillStyle = "rgba(229, 50, 38, 0.82)"; ctx.fillRect(-52, -222, 104, 24);
+      // Clean photo window
+      drawCoverRect(im, -190, -184, 380, 316, 1.04 - Math.min(1, lp * 2) * 0.03, 0, 0);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = "#181818"; ctx.strokeRect(-190, -184, 380, 316);
+      // Bottom hand-written polaroid caption
+      ctx.fillStyle = "#181818"; ctx.font = "900 24px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(isFinale ? "2027 喜气洋洋 · 暴富来财!" : DOODLE_CAPS[cut % DOODLE_CAPS.length], 0, 174);
+      ctx.restore();
+
+      // Cute bouncing sheep & doodle stickers STRICTLY at outer frame corners (never blocking faces!)
+      const spRot = Math.sin(bF * Math.PI) * 0.16;
+      const drawCornerSprite = (imObj, cx, cy, sz, r) => {
+        if (!imObj || !imObj.complete) return;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(r);
+        ctx.drawImage(imObj, -sz/2, -sz/2, sz, sz);
+        ctx.restore();
+      };
+      drawCornerSprite(doodleImgs.xi,  66,  148, 86, spRot);
+      drawCornerSprite(doodleImgs.mei, W-66, 152, 86, -spRot);
+      drawCornerSprite(doodleImgs.uu,  74,  H-110, 92, -spRot * 0.8);
+      drawCornerSprite(doodleImgs.yb,  W-76, H-108, 84, spRot * 0.8);
+    }
+
+    function drawCinema96(sec) {
+      const W = canvas.width, H = canvas.height;
+      const beat = 60 / 96; // 0.625s — 4-beat (2.5s) smooth chapters locked to bgm_ny_cinema_96.m4a!
+      const chap = Math.min(3, Math.floor(sec / 2.5));
+      const cp = (sec % 2.5) / 2.5;
+      const nP = Math.max(1, photoItems.length);
+
+      ctx.fillStyle = "#080608"; ctx.fillRect(0, 0, W, H);
+      // 2.39:1 wide cinematic frame + smooth Ken Burns push-in!
+      const barH = 112;
+      drawCoverRect(photoItems[chap % nP].img, 0, barH, W, H - barH * 2, 1.02 + cp * 0.10, (chap % 2 === 0 ? -1 : 1) * cp * 16, 0);
+      // Warm amber cinema grade wash
+      const grade = ctx.createLinearGradient(0, barH, 0, H - barH);
+      grade.addColorStop(0, "rgba(40,12,18,0.28)"); grade.addColorStop(0.5, "rgba(255,190,100,0.06)"); grade.addColorStop(1, "rgba(18,6,10,0.52)");
+      ctx.fillStyle = grade; ctx.fillRect(0, barH, W, H - barH * 2);
+
+      // Gentle floating golden bokeh & soft fireworks
+      drawSparkleFireworks(W, H, sec * 0.7, 3);
+
+      // Top & bottom pure cinema letterbox bars
+      ctx.fillStyle = "#070608";
+      ctx.fillRect(0, 0, W, barH);
+      ctx.fillRect(0, H - barH, W, barH);
+
+      // Top film slate
+      ctx.fillStyle = "rgba(255, 224, 150, 0.78)"; ctx.font = "700 13px monospace"; ctx.textAlign = "center";
+      ctx.fillText(`ZHIYOU CINEMA  ·  2026 — 2027  ·  SCENE 0${chap + 1}`, W/2, 66);
+
+      // Emotional bilingual film subtitles (clean fade in/out)
+      const alpha = Math.min(1, cp * 4) * Math.min(1, (1 - cp) * 5 + 0.2);
+      ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = "#FFF8E6"; ctx.font = "800 22px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(CINEMA_LINES[chap][0], W/2, H - 150);
+      ctx.fillStyle = "rgba(255, 224, 150, 0.85)"; ctx.font = "700 12px monospace";
+      ctx.fillText(CINEMA_LINES[chap][1], W/2, H - 124);
+      ctx.restore();
+    }
+
+    function getCurrentSec() {
+      const dur = TPL_CFG[activeTpl].dur;
+      if (!bgmAudio.paused && !isNaN(bgmAudio.currentTime) && bgmAudio.currentTime > 0) {
+        return bgmAudio.currentTime % dur;
+      }
+      return (((performance.now() - fallbackStart) / 1000) % dur);
+    }
+
+    function loop() {
       if (!modal.classList.contains("open")) { rafId = null; return; }
-      if (playing) elapsed = ((now - t0) / 1000) % DUR;
-      drawFrame(elapsed);
-      progEl.style.width = ((elapsed / DUR) * 100).toFixed(1) + "%";
-      timeEl.textContent = `00:0${Math.floor(elapsed)} / 00:09`;
+      const sec = playing ? getCurrentSec() : (bgmAudio.currentTime || 0);
+      if (activeTpl === "hype_128") drawHype128(sec);
+      else if (activeTpl === "heytea_doodle") drawHeyteaDoodle(sec);
+      else drawCinema96(sec);
+
+      const dur = TPL_CFG[activeTpl].dur;
+      progEl.style.width = ((sec / dur) * 100).toFixed(1) + "%";
+      timeEl.textContent = `00:0${Math.min(9, Math.floor(sec))} / 00:10`;
       rafId = requestAnimationFrame(loop);
     }
 
     function openReel() {
-      ensureAudio();
       modal.classList.add("open");
-      elapsed = 0; t0 = performance.now(); lastTriggeredBeat = -1; playing = true;
+      playing = true;
       playBtn.textContent = "❚❚ 暂停";
-      statusEl.textContent = "";
+      statusEl.textContent = `♪ 正在播放「${TPL_CFG[activeTpl].name}」立体声 BGM`;
+      playCurrentTrack(true);
       if (!rafId) rafId = requestAnimationFrame(loop);
     }
     function closeReel() {
       modal.classList.remove("open");
+      bgmAudio.pause();
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      lastTriggeredBeat = -1;
     }
     window.__zyOpenAnnualReel = openReel;
 
     document.getElementById("zyReelExportBtn").onclick = function() {
-      ensureAudio();
+      ensureAudioPipeline();
       if (typeof canvas.captureStream !== "function" || typeof MediaRecorder === "undefined") {
-        statusEl.textContent = "当前浏览器不支持直录导出，可直接录屏发抖音/小红书";
+        statusEl.textContent = "当前浏览器不支持直录，可直接录屏发抖音/小红书";
         return;
       }
       const btn = this;
-      btn.disabled = true; btn.textContent = "⏳ 正在合成带音乐视频…";
-      statusEl.textContent = "正在按 128 BPM 鼓点同步录制 9 秒带声同款视频…";
-      elapsed = 0; t0 = performance.now(); lastTriggeredBeat = -1; playing = true;
+      btn.disabled = true; btn.textContent = "⏳ 正在录制带立体声视频…";
+      statusEl.textContent = `正在同步录制 10 秒「${TPL_CFG[activeTpl].name}」立体声同款视频…`;
+      playing = true;
+      playCurrentTrack(true);
       const chunks = [];
       try {
         const vStream = canvas.captureStream(30);
@@ -39458,17 +39878,17 @@ button.dock-center span.dock-center-txt,
           const blob = new Blob(chunks, { type: "video/webm" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
-          a.href = url; a.download = "智游2027_128BPM卡点年度视频.webm";
+          a.href = url; a.download = `智游2027_${TPL_CFG[activeTpl].name}.webm`;
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           btn.disabled = false; btn.textContent = "🎬 导出带音乐同款视频";
-          statusEl.textContent = "✓ 带 128 BPM 音乐的卡点视频已导出下载！";
+          statusEl.textContent = "✓ 带真实立体声 BGM 的 10 秒同款视频已导出下载！";
         };
         rec.start();
-        setTimeout(() => { if (rec.state === "recording") rec.stop(); }, DUR * 1000);
+        setTimeout(() => { if (rec.state === "recording") rec.stop(); }, 10000);
       } catch (e) {
         btn.disabled = false; btn.textContent = "🎬 导出带音乐同款视频";
-        statusEl.textContent = "在线网址可一键导出带音乐 .webm 视频！";
+        statusEl.textContent = "在线网址可一键导出带立体声 .webm 视频！";
       }
     };
   }
@@ -39478,12 +39898,12 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V22.20</span> 2027 跨年元旦控制台</div>',
-      '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换 4 套 6 秒从容动图</button>',
-      '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'raw\')">看 4 套《九龙肉铺》2027 模板</button>',
-      '<button type="button" onclick="window.__zyOpenAnnualReel && window.__zyOpenAnnualReel()">🎵 试 128 BPM 卡点音乐视频</button>',
-      '<button type="button" onclick="window.openCurrentRoomSheet && window.openCurrentRoomSheet()">进 2.5D 房间试「实景拍一次」</button>',
-      '<button type="button" onclick="window.__zyStartNYFinal10 && window.__zyStartNYFinal10()">演示最后 10 秒倒数</button>'
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V22.30</span> 2027 跨年元旦控制台</div>',
+      '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换 4 套单轮精准动图</button>',
+      '<button type="button" onclick="window.__zyOpenAnnualReel && window.__zyOpenAnnualReel()">🎵 试 3 模板立体声卡点视频</button>',
+      '<button type="button" onclick="window.goPage && window.goPage(\'journey\')">看「我的」2027 红金跨年页</button>',
+      '<button type="button" onclick="window.openCurrentRoomSheet && window.openCurrentRoomSheet()">进房间看持续烟花＋6.6折福袋</button>',
+      '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'raw\')">看 4 套《九龙肉铺》跨年大片</button>'
     ].join("");
     document.body.appendChild(bar);
   }
@@ -39491,17 +39911,20 @@ button.dock-center span.dock-center-txt,
   function boot() {
     mountHeyteaFunHero();
     syncHomeLightHeader();
-    mountBeatSyncReelWorkshop();
-    mountHeyteaBalloons("pg-home", [
-      { left: "1%",  w: 36, dur: 16.5, delay: -3.5,  drift: 10 },
-      { left: "89%", w: 34, dur: 18.0, delay: -9.2,  drift: -10 },
-      { left: "87%", w: 38, dur: 16.0, delay: -14.2, drift: -10 }
+    enhanceMinePage2027();
+    mountStudioBeatReelWorkshop();
+    mountSheepBalloons("pg-home", [
+      { left: "1%",  w: 44, dur: 17.5, delay: -3.2,  drift: 10,  sheepIdx: 0 },
+      { left: "86%", w: 46, dur: 19.0, delay: -9.5,  drift: -10, sheepIdx: 1 },
+      { left: "84%", w: 42, dur: 16.5, delay: -14.8, drift: -8,  sheepIdx: 2 }
     ]);
-    mountHeyteaBalloons("pg-journey", [
-      { left: "2%",  w: 36, dur: 17.5, delay: -4.0,  drift: 10 },
-      { left: "88%", w: 34, dur: 19.0, delay: -11.0, drift: -10 }
+    mountSheepBalloons("pg-journey", [
+      { left: "2%",  w: 46, dur: 18.0, delay: -3.5,  drift: 10,  sheepIdx: 1 },
+      { left: "85%", w: 44, dur: 19.5, delay: -10.5, drift: -10, sheepIdx: 0 },
+      { left: "4%",  w: 42, dur: 21.0, delay: -16.0, drift: 8,   sheepIdx: 2 }
     ]);
     mountOutsideDemoBar();
+    setInterval(() => { enhanceMinePage2027(); ensureRoom2027Fudai66(); }, 500);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
