@@ -920,7 +920,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       }
     }
     let nySparklerPartyUntil = 0;
-    window.__zyTriggerXmasSleighNow = function() { return; /* V21.70 跨年不跑东西 */ };
+    window.__zyTriggerXmasSleighNow = function() { return; /* V21.80 跨年不跑东西 */ };
     const __unusedSleighTrigger = function(legIdx, legFrac) {
       xmasSleigh.active = false;
       xmasSleigh.trail = [];
@@ -2644,7 +2644,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     // 房内纯净飘雪（柔雪点 + 六角晶雪）
     xmasRoomSnow.forEach(f => {
       if (f.isCrystal) {
-        // V21.70 房内零飘雪零星星
+        // V21.80 房内零飘雪零星星
       } else {
         ctx.save(); ctx.globalAlpha = 0; ctx.fillStyle = "#FFFFFF";
         ctx.shadowColor = "rgba(210, 240, 255, 0.8)"; ctx.shadowBlur = 4;

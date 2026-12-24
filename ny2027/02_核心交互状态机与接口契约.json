@@ -1,11 +1,12 @@
 {
-  "version": "V21.70",
-  "campaign": "ny2027_heytea_watercolor_sparkler",
+  "version": "V21.80",
+  "campaign": "ny2027_heytea_warm_linen_mixed_media",
   "image_model": "gpt-image-2.6-sunburst",
   "base_version": "V21.00",
-  "ui_aesthetic": "HEYTEA_GO_pure_white_handdrawn_watercolor",
+  "hero_canvas": "#F2ECE1",
+  "ui_aesthetic": "HEYTEA_2026_warm_linen_real_object_plus_ink_doodle",
   "fireworks_mode": "hand_held_sparkler",
-  "ambient_effect": "heytea_watercolor_floating_balloons",
+  "ambient_effect": "subtle_heytea_watercolor_balloons",
   "room_running_sleigh_disabled": true,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }
