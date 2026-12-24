@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦喜茶暖米白混搭版（V21.80）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦喜茶拙趣动图版（V21.90）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21226,7 +21226,7 @@ body {
           <section class="page active v13-home v134-anchored" id="pg-home">
             <!-- 1. ICONIC 65% FULL-BLEED EDITORIAL HERO + SUBTLE CORNER MINI-FRAME HOOK -->
             <div class="v13-hero-stage v134-hero" id="v13HeroStage" onclick="tryCurrentHeroInStudio()" style="cursor:pointer;">
-              <img class="v13-hero-img" id="v13HeroImg" src="assets/home_ny2027_01_countdown.jpg" alt="2027二七双塔实物手拿烟花跨年" />
+              <img class="v13-hero-img" id="v13HeroImg" src="assets/home_ny2027_01_countdown.webp" alt="2027二七塔蹦迪手拿烟花动图" />
               <div class="v13-hero-fade"></div>
               <button class="v13-hero-nav prev" onclick="event.stopPropagation();prevV13HeroSlide()" aria-label="上一张">‹</button>
               <button class="v13-hero-nav next" onclick="event.stopPropagation();nextV13HeroSlide()" aria-label="下一张">›</button>
@@ -21240,10 +21240,10 @@ body {
                 </div>
               </div>
               <div class="v13-hero-dots" id="v13HeroDots" onclick="event.stopPropagation()">
-                <button class="v13-hdot active" onclick="setV13HeroSlide(0)" aria-label="2027二七双塔手拿烟花倒计时"></button>
-                <button class="v13-hdot" onclick="setV13HeroSlide(1)" aria-label="跨年狂欢夜举起手拿烟花"></button>
-                <button class="v13-hdot" onclick="setV13HeroSlide(2)" aria-label="新年第一张大片票根"></button>
-                <button class="v13-hdot" onclick="setV13HeroSlide(3)" aria-label="一起入戏2027元旦快乐"></button>
+                <button class="v13-hdot active" onclick="setV13HeroSlide(0)" aria-label="二七塔蹦迪手拿烟花动图"></button>
+                <button class="v13-hdot" onclick="setV13HeroSlide(1)" aria-label="一脚踹飞2026动图"></button>
+                <button class="v13-hdot" onclick="setV13HeroSlide(2)" aria-label="进密室前vs3秒后大片动图"></button>
+                <button class="v13-hdot" onclick="setV13HeroSlide(3)" aria-label="NPC别追我吃豆人动图"></button>
               </div>
             </div>
 
@@ -21303,8 +21303,8 @@ body {
               </div>
             
               <div class="xmas-home-dock-deco ny2027-home-dock-deco" aria-hidden="true">
-                <img class="xmas-hd-snowman ny-hd-left" src="assets/balloon_heytea_watercolor.png" alt="2027水彩气球" />
-                <span class="xmas-hd-wish ny-hd-wish"><i class="ht-pill-red">2027</i> 元旦快乐 · 智游密室</span>
+                <img class="xmas-hd-snowman ny-hd-left" src="assets/balloon_heytea_watercolor.png" alt="2027气球" />
+                <span class="xmas-hd-wish ny-hd-wish"><i class="ht-pill-red">2027</i> 踹飞2026 · 智游密室冲！</span>
                 <img class="xmas-hd-cabin ny-hd-right" src="assets/deco_ny_right_twin_erqi_380.png" alt="二七双塔" />
               </div>
 </div>
@@ -21706,8 +21706,8 @@ body {
             <div id="journeyTicketTimeline"></div>
             <div class="xmas-journey-footer-deco ny2027-journey-footer-deco" aria-hidden="true">
               <div class="xmas-snow-bank"></div>
-              <img class="xjf-left" src="assets/balloon_heytea_watercolor.png" alt="2027水彩气球" />
-              <div class="xjf-pill"><i class="ht-pill-red">2027</i> 元旦通关留念 · 每一场都值得珍藏</div>
+              <img class="xjf-left" src="assets/balloon_heytea_watercolor.png" alt="2027气球" />
+              <div class="xjf-pill"><i class="ht-pill-red">2027</i> 胆小鬼通关档案 · 笑疯也要拍帅</div>
               <img class="xjf-cabin" src="assets/deco_ny_right_twin_erqi_380.png" alt="二七双塔" />
             </div>
             <div id="xhsJourneyCanvas" style="display:none;"></div>
@@ -29877,45 +29877,46 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ==================== V13.0 IMMERSIVE AMBIENT-BLEED HOME CAROUSEL ==================== */
 var V13_HOME_SLIDES = [
   {
-    img: 'assets/home_ny2027_01_countdown.jpg',
+    img: 'assets/home_ny2027_01_countdown.webp',
     mini: 'assets/ny_tpl_jiulong_cinema.jpg',
     miniLbl: '提前锁跨年位 ›',
-    bg: '#F2ECE1',
+    bg: '#ECEBE5',
     hasAdHeader: false,
-    title: '2027 二七跨年 · 手拿烟花倒计时',
-    sub: '大卫城·无限城 24h 通宵 · 一起点亮新年',
+    title: '二七塔蹦迪 · 小UU疯甩仙女棒',
+    sub: '距离踹飞 2026 还剩 · 大卫城/无限城 24h 通宵',
     action: 'themes',
     sessId: 'sess_jiulong', styleId: 'real_cinema', framePack: 'cover', frameId: 'none'
   },
   {
-    img: 'assets/home_ny2027_02_presale.jpg',
+    img: 'assets/home_ny2027_02_presale.webp',
     mini: 'assets/ny_tpl_1408_cinema.jpg',
     miniLbl: '看跨年热本 ›',
-    bg: '#F2ECE1',
+    bg: '#ECEBE5',
     hasAdHeader: false,
-    title: '跨年狂欢夜 · 2027 举起手拿烟花',
-    sub: '24h 通宵 · 大卫城·无限城 · 手拿烟花',
+    title: '一脚踹飞 2026！手拿烟花 24h 不睡',
+    sub: '24h 通宵不睡 · 大卫城·无限城 · 手拿烟花冲',
     action: 'themes',
     sessId: 'sess_1408', styleId: 'real_cinema', framePack: 'cover', frameId: 'none'
   },
   {
-    img: 'assets/home_ny2027_03_photo_softad.jpg',
+    img: 'assets/home_ny2027_03_photo_softad.webp',
     mini: 'assets/ny_tpl_jiulong_cinema.jpg',
     miniLbl: '领我的新年大片 ›',
-    bg: '#F2ECE1',
+    bg: '#ECEBE5',
     hasAdHeader: false,
-    title: '新年第一张大片 · 通关即领',
-    sub: '4 大风格 AI 大片 · 2027 跨年限定',
+    title: '进密室前 vs 3秒后 · 新年第一张大片',
+    sub: '通关即领 4 大风格 AI 大片 · 笑疯也要拍帅',
     sessId: 'sess_jiulong', styleId: 'real_cinema', framePack: 'cover', frameId: 'none'
   },
   {
-    img: 'assets/home_ny2027_04_styles.jpg',
+    img: 'assets/home_ny2027_04_styles.webp',
     mini: 'assets/ny_tpl_jiulong_bjd.jpg',
-    miniLbl: '一起入戏过元旦 ›',
-    bg: '#F2ECE1',
+    miniLbl: '跨年通宵冲 ›',
+    bg: '#ECEBE5',
     hasAdHeader: false,
-    title: '一起入戏 · 2027 元旦快乐',
-    sub: '实景沉浸密室 · 小 UU 陪你过新年',
+    title: 'NPC 别追我！2027 跨年反向追击',
+    sub: '吃豆人式跨年冲 · 拿到外挂反杀 NPC',
+    action: 'themes',
     sessId: 'sess_jiulong', styleId: 'bjd_chibi', framePack: 'cover', frameId: 'none'
   }
 ];
@@ -38533,11 +38534,11 @@ button.dock-center span.dock-center-txt,
 })();
 </script>
 
-<style id="zy-ny2027-v2180-heytea-linen-css">
+<style id="zy-ny2027-v2190-heytea-fun-css">
   /* =====================================================================
-     V21.80 喜茶 2026「暖米白燕麦纸 × 真实实物实拍 × 黑线小UU」混搭限定版
-     - 首页画布温润暖米白（#F2ECE1，绝不刺眼惨白！），与下方纯白卡片形成高级画廊层次；
-     - 彻底清掉顶部黑灰条，顶栏深墨绿黑 ZY 智游 + 清爽白胶囊，保留智游绿核心按钮！
+     V21.90 喜茶「拙趣疯感 × 趣味停格动图」跨年限定版
+     - 彻底去暖黄温馨，改高级冷米白美术纸（#ECEBE5）× 4 套真正会动的停格喜剧 WebP 动图
+     - 倒计时改潮流涂鸦贴纸风＋秒数跳动弹跳感；点屏幕/点气球蹦出搞笑弹幕
      ===================================================================== */
 
   #pg-home .v134-wide-card::before,
@@ -38558,56 +38559,57 @@ button.dock-center span.dock-center-txt,
     opacity: 0 !important; pointer-events: none !important; display: none !important;
   }
 
-  /* 首页暖米白画布无缝衔接到原生清爽白卡区（不惨白、不黑压、层次分明！） */
-  html body #pg-home {
-    background: #F4F5F3 !important;
+  /* 首页冷米白美术纸无缝衔接纯白原生白卡 */
+  html body #pg-home { background: #F4F5F3 !important; }
+  html body #pg-home #v13HeroStage { background: #ECEBE5 !important; }
+  html body #pg-home .v13-hero-img {
+    object-fit: cover !important;
+    object-position: center 22% !important;
   }
-  html body #pg-home #v13HeroStage {
-    background: #F2ECE1 !important;
-  }
-  html body #pg-home .v13-hero-fade,
   html body #pg-home .v13-hero-stage::before,
-  html body #pg-home .v13-hero-stage::after {
-    background: linear-gradient(
-      180deg,
-      rgba(242, 236, 225, 0) 0%,
-      rgba(242, 236, 225, 0) 88%,
-      rgba(244, 245, 243, 0.78) 96%,
-      #F4F5F3 100%
-    ) !important;
+  html body #pg-home .v13-hero-stage::after,
+  html body #adaptiveHeader.ht-home-light::before,
+  html body #adaptiveHeader.ht-home-light::after {
+    display: none !important;
+    background: none !important;
+  }
+  html body #pg-home .v13-hero-fade {
+    height: 32px !important;
+    top: auto !important;
+    bottom: 0 !important;
+    background: linear-gradient(180deg, rgba(236, 235, 229, 0) 0%, #F4F5F3 100%) !important;
   }
 
-  /* 首页左右箭头与轮播点切喜茶极简深墨态 */
+  /* 喜茶漫画粗边箭标与深墨轮播点 */
   html body #pg-home .v13-hero-nav {
-    background: rgba(255, 255, 255, 0.80) !important;
-    border: 1px solid rgba(42, 34, 26, 0.10) !important;
-    color: #241E18 !important;
-    box-shadow: 0 2px 10px rgba(42, 34, 26, 0.06) !important;
+    background: #FFFFFF !important;
+    border: 2px solid #181818 !important;
+    color: #181818 !important;
+    box-shadow: 2px 2px 0 #181818 !important;
   }
   html body #pg-home .v13-hdot {
-    height: 4px !important; min-height: 4px !important; width: 6px !important;
+    height: 5px !important; min-height: 5px !important; width: 7px !important;
     border-radius: 99px !important;
-    background: rgba(42, 34, 26, 0.22) !important;
+    background: rgba(24, 24, 24, 0.22) !important;
   }
   html body #pg-home .v13-hdot::after { display: none !important; background: transparent !important; }
-  html body #pg-home .v13-hdot.active { width: 20px !important; background: #241E18 !important; }
+  html body #pg-home .v13-hdot.active { width: 22px !important; background: #181818 !important; }
 
-  /* 下半区纯白卡片干净跃出暖米白画布，保留原生智游绿核心按钮 */
   #pg-home .v134-wide-card,
   #pg-home .v13-tri-card {
     background: #FFFFFF !important;
-    border: 1px solid rgba(36, 30, 24, 0.07) !important;
-    box-shadow: 0 6px 20px rgba(36, 30, 24, 0.05) !important;
+    border: 1px solid rgba(24, 24, 24, 0.08) !important;
+    box-shadow: 0 6px 20px rgba(24, 24, 24, 0.05) !important;
   }
   #pg-home .v134-wide-card strong,
-  #pg-home .v13-tri-card strong { color: #1A1A1A !important; }
+  #pg-home .v13-tri-card strong { color: #161616 !important; }
 
-  /* 喜茶细线胶囊与底部印章条 */
+  /* 喜茶拙趣印章条 */
   .ht-pill-red {
     display: inline-flex; align-items: center; justify-content: center;
     font-style: normal; font-family: -apple-system, "PingFang SC", sans-serif;
-    font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
-    color: #C93B2B; border: 1px solid #C93B2B; background: rgba(201, 59, 43, 0.05);
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.04em;
+    color: #fff; background: #E53226; border: 1.5px solid #181818;
     padding: 0.5px 6px; border-radius: 999px; margin-right: 5px;
   }
   .ny2027-home-dock-deco { height: 42px !important; margin: 4px -2px 2px !important; }
@@ -38615,10 +38617,10 @@ button.dock-center span.dock-center-txt,
   .ny2027-home-dock-deco .ny-hd-right { width: 36px !important; right: 8px !important; bottom: 0 !important; }
   .ny2027-home-dock-deco .ny-hd-wish {
     font-family: -apple-system, "PingFang SC", sans-serif !important;
-    font-size: 10.5px !important; font-weight: 600 !important; color: #2B241E !important;
-    background: #FFFFFF !important; border: 1px solid rgba(36, 30, 24, 0.10) !important;
-    border-radius: 999px !important; padding: 3px 11px !important; letter-spacing: 0.06em !important;
-    margin-bottom: 6px !important; opacity: 1 !important; box-shadow: 0 2px 8px rgba(36, 30, 24, 0.04) !important;
+    font-size: 10.5px !important; font-weight: 800 !important; color: #181818 !important;
+    background: #FFFFFF !important; border: 1.5px solid #181818 !important;
+    border-radius: 999px !important; padding: 3px 11px !important; letter-spacing: 0.04em !important;
+    margin-bottom: 6px !important; opacity: 1 !important; box-shadow: 2px 2px 0 #181818 !important;
   }
   #pg-journey .ny-jr-twin-ledge {
     width: 44px !important; right: 10px !important; top: -42px !important;
@@ -38626,103 +38628,105 @@ button.dock-center span.dock-center-txt,
   }
   .ny2027-journey-footer-deco .xmas-snow-bank { display: none !important; }
   .ny2027-journey-footer-deco .xjf-pill {
-    color: #2B241E !important; background: #FFFFFF !important;
-    border: 1px solid rgba(36, 30, 24, 0.10) !important; border-radius: 999px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    color: #181818 !important; background: #FFFFFF !important;
+    border: 1.5px solid #181818 !important; border-radius: 999px !important;
+    box-shadow: 2px 2px 0 #181818 !important; font-weight: 800 !important;
   }
   .ny2027-journey-footer-deco .xjf-left { width: 66px !important; left: 8px !important; bottom: 0 !important; }
   .ny2027-journey-footer-deco .xjf-cabin { width: 66px !important; right: 8px !important; bottom: 0 !important; }
 
-  /* 首页第 1 帧：暖米白燕麦纸上的喜茶极简深墨倒计时（落于实拍二七双塔上方温润留白区） */
+  /* 首页第 1 帧：喜茶拙趣涂鸦风弹跳倒计时（绝不温馨老气！） */
   #ny2027CountdownOverlay {
     position: absolute;
-    top: 72px; left: 16px; right: 16px;
+    top: 64px; left: 12px; right: 12px;
     z-index: 9; text-align: center; pointer-events: none;
-    transition: opacity 0.30s ease, transform 0.30s ease;
-    color: #241E18;
+    transition: opacity 0.24s ease, transform 0.24s ease;
+    color: #161616;
   }
   #ny2027CountdownOverlay.ny-hidden { opacity: 0 !important; transform: translateY(-6px); }
-  .htw-tags { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 9px; }
-  .htw-tag {
+  .htf-tags { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 7px; }
+  .htf-tag {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 2px 9px; border-radius: 999px;
     font-family: -apple-system, "PingFang SC", sans-serif;
-    font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
-    background: rgba(255, 252, 246, 0.72);
+    font-size: 10.5px; font-weight: 900; background: #FFFFFF;
   }
-  .htw-tag.g { color: #219643; border: 1px solid #219643; }
-  .htw-tag.r { color: #C93B2B; border: 1px solid #C93B2B; }
-  .htw-tag.k { color: #241E18; border: 1px solid #241E18; }
-  .htw-sub {
-    font-family: "Kaiti SC", "STKaiti", "Songti SC", -apple-system, "PingFang SC", serif;
-    font-size: 14px; font-weight: 500; letter-spacing: 0.16em;
-    color: #4E4338; margin-bottom: 8px; padding-left: 0.16em;
+  .htf-tag.r { color: #E53226; border: 2px solid #E53226; box-shadow: 2px 2px 0 #E53226; transform: rotate(-2.5deg); }
+  .htf-tag.g { color: #0B8F3E; border: 2px solid #10B954; box-shadow: 2px 2px 0 #10B954; transform: rotate(1.5deg); }
+  .htf-tag.k { color: #FFFFFF; background: #181818; border: 2px solid #181818; box-shadow: 2px 2px 0 #10B954; transform: rotate(-1.5deg); }
+  .htf-sub {
+    font-family: -apple-system, "PingFang SC", sans-serif;
+    font-size: 13px; font-weight: 900; letter-spacing: 0.08em;
+    color: #181818; margin-bottom: 7px;
   }
-  .htw-cd-row {
-    display: inline-flex; align-items: baseline; justify-content: center; gap: 0;
-    padding: 6px 12px 8px;
-    border-top: 1px solid rgba(46, 36, 26, 0.16);
-    border-bottom: 1px solid rgba(46, 36, 26, 0.16);
+  .htf-cd-box {
+    display: inline-flex; align-items: baseline; justify-content: center; gap: 2px;
+    background: #FFFFFF; border: 2.5px solid #181818; border-radius: 16px;
+    padding: 7px 13px 8px; box-shadow: 4px 4px 0 #181818;
     white-space: nowrap;
   }
-  .htw-cell { display: inline-flex; align-items: baseline; gap: 2px; padding: 0 9px; position: relative; }
-  .htw-cell + .htw-cell::before {
-    content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    width: 1px; height: 16px; background: rgba(46, 36, 26, 0.16);
-  }
-  .htw-n {
-    font-family: "Didot", "Songti SC", Georgia, -apple-system, serif;
+  .htf-cell { display: inline-flex; align-items: baseline; gap: 2px; padding: 0 5px; }
+  .htf-sep { font-weight: 900; font-size: 18px; color: #181818; opacity: 0.35; }
+  .htf-n {
+    font-family: "DIN Alternate", "Arial Black", -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
-    font-size: 31px; font-weight: 600; line-height: 1; color: #1E1813;
-    display: inline-block; min-width: 34px; text-align: center; transition: transform 0.16s ease;
+    font-size: 30px; font-weight: 900; line-height: 1; color: #161616;
+    display: inline-block; min-width: 34px; text-align: center;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .htw-n.tick { transform: scale(1.06); }
-  .htw-u { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 10px; font-weight: 500; color: #7B6D5F; }
-  .htw-foot {
-    margin-top: 7px; font-family: -apple-system, "PingFang SC", sans-serif;
-    font-size: 10px; font-weight: 500; letter-spacing: 0.15em; color: #7C6E60;
+  .htf-n.sec { color: #E53226; }
+  .htf-n.tick { transform: translateY(-4px) scale(1.16) rotate(-4deg); }
+  .htf-u { font-size: 10.5px; font-weight: 800; color: #555; }
+  .htf-foot {
+    margin-top: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: #4A4A46;
   }
   .nycd-big10 {
-    display: none; font-family: "Didot", "Songti SC", Georgia, serif; font-variant-numeric: tabular-nums;
-    font-size: 88px; font-weight: 600; line-height: 0.96; color: #C93B2B;
-    animation: nyPop10 0.9s cubic-bezier(0.22,1,0.36,1) infinite;
+    display: none; font-family: "Arial Black", -apple-system, sans-serif; font-variant-numeric: tabular-nums;
+    font-size: 86px; font-weight: 900; line-height: 0.96; color: #E53226;
+    text-shadow: 4px 4px 0 #181818;
+    animation: nyPop10 0.9s steps(4) infinite;
   }
-  @keyframes nyPop10 { 0%{transform:scale(1.16);opacity:0.75} 25%{transform:scale(1);opacity:1} 100%{transform:scale(0.96);opacity:0.94} }
+  @keyframes nyPop10 { 0%{transform:scale(1.18) rotate(-4deg)} 50%{transform:scale(1) rotate(3deg)} 100%{transform:scale(1.06) rotate(-2deg)} }
   .nycd-zero { display: none; padding: 6px 0; }
-  .nycd-zero-t { font-family: "Kaiti SC", "STKaiti", "Songti SC", serif; font-size: 36px; font-weight: 600; letter-spacing: 0.14em; color: #1E1813; padding-left: 0.14em; }
-  .nycd-zero-s { font-size: 11px; color: #C93B2B; letter-spacing: 0.18em; margin-top: 5px; font-weight: 600; }
-  #ny2027CountdownOverlay.ny-final10 .htw-cd-row,
-  #ny2027CountdownOverlay.ny-final10 .htw-foot { display: none; }
+  .nycd-zero-t {
+    display: inline-block; background: #181818; color: #FFF36E; border: 3px solid #181818;
+    border-radius: 14px; padding: 6px 16px; box-shadow: 4px 4px 0 #10B954;
+    font-size: 28px; font-weight: 900; letter-spacing: 0.06em;
+  }
+  .nycd-zero-s { font-size: 11.5px; color: #E53226; letter-spacing: 0.10em; margin-top: 6px; font-weight: 900; }
+  #ny2027CountdownOverlay.ny-final10 .htf-cd-box,
+  #ny2027CountdownOverlay.ny-final10 .htf-foot { display: none; }
   #ny2027CountdownOverlay.ny-final10 .nycd-big10 { display: block; }
-  #ny2027CountdownOverlay.ny-celebrate .htw-cd-row,
-  #ny2027CountdownOverlay.ny-celebrate .htw-foot,
+  #ny2027CountdownOverlay.ny-celebrate .htf-cd-box,
+  #ny2027CountdownOverlay.ny-celebrate .htf-foot,
   #ny2027CountdownOverlay.ny-celebrate .nycd-big10 { display: none; }
   #ny2027CountdownOverlay.ny-celebrate .nycd-zero { display: block; }
 
-  /* 首页第 1 帧两根实拍手拿仙女棒火芯微闪烁呼吸光 */
-  .htw-spark-pulse {
-    position: absolute; width: 44px; height: 44px; margin-left: -22px; margin-top: -22px;
-    border-radius: 50%; pointer-events: none; z-index: 6;
-    background: radial-gradient(circle, rgba(255, 242, 180, 0.85) 0%, rgba(255, 198, 72, 0.34) 44%, rgba(255, 198, 72, 0) 74%);
-    animation: htwSparkBreathe 1.3s ease-in-out infinite alternate;
-    transition: opacity 0.28s ease;
+  /* 点一下首屏动图蹦出的随机搞怪贴纸 */
+  .htf-pop-meme {
+    position: absolute; z-index: 40; pointer-events: none;
+    background: #181818; color: #FFF36E; border: 2.5px solid #181818;
+    border-radius: 14px; padding: 4px 11px; font-size: 13px; font-weight: 900;
+    box-shadow: 3px 3px 0 #10B954; white-space: nowrap;
+    animation: htfPopUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  .htw-spark-pulse.ny-hidden { opacity: 0 !important; }
-  @keyframes htwSparkBreathe {
-    0%   { transform: scale(0.84); opacity: 0.50; }
-    100% { transform: scale(1.24); opacity: 0.96; }
+  @keyframes htfPopUp {
+    0%   { transform: translate(-50%, 0) scale(0.5) rotate(-8deg); opacity: 0; }
+    22%  { transform: translate(-50%, -18px) scale(1.12) rotate(4deg); opacity: 1; }
+    80%  { transform: translate(-50%, -38px) scale(1) rotate(-2deg); opacity: 1; }
+    100% { transform: translate(-50%, -56px) scale(0.92) rotate(0deg); opacity: 0; }
   }
 
-  /* 2.5D 房间「手拿烟花」与喜茶暖纸拍立得弹窗 */
+  /* 2.5D 房间「手拿烟花」与喜茶拙趣拍立得弹窗 */
   #zyRoomMount #zyPhoneScreen .dock-skill-btn.xmas-apple-skill::after {
     content: "跨年" !important;
-    background: #C93B2B !important;
+    background: #E53226 !important;
     border-color: rgba(255, 255, 255, 0.85) !important;
   }
   .ny-room-sparkler-warmth {
     position: absolute; inset: 0; z-index: 15; pointer-events: none;
     opacity: 0; transition: opacity 0.35s ease;
-    background: radial-gradient(ellipse 85% 65% at 50% 62%, rgba(255, 206, 118, 0.26) 0%, rgba(255, 160, 72, 0.08) 55%, transparent 100%);
+    background: radial-gradient(ellipse 85% 65% at 50% 62%, rgba(255, 214, 118, 0.24) 0%, rgba(255, 160, 72, 0.06) 55%, transparent 100%);
   }
   .ny-room-sparkler-warmth.active { opacity: 1; }
   .v56-ds-body-wrap .xmas-pol-hat { top: -12px !important; width: 34px !important; height: auto !important; }
@@ -38734,56 +38738,56 @@ button.dock-center span.dock-center-txt,
   .ny-pol-hand-sparkler.flip { right: auto; left: -34px; transform: scaleX(-1) rotate(-10deg); }
   .ht-pol-seal-tag {
     position: absolute; top: 13%; left: 4%; z-index: 9;
-    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-    background: rgba(250, 246, 238, 0.94); border: 1px solid #241E18; color: #241E18;
-    font-family: -apple-system, "PingFang SC", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+    background: #FFFFFF; border: 2px solid #181818; color: #181818;
+    font-family: -apple-system, "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 900;
+    box-shadow: 2.5px 2.5px 0 #181818; transform: rotate(-3deg);
   }
-  .ht-pol-seal-tag i { font-style: normal; color: #C93B2B; font-weight: 800; }
+  .ht-pol-seal-tag i { font-style: normal; color: #E53226; font-weight: 900; }
   .ht-pol-right-note {
-    position: absolute; top: 13%; right: 4%; z-index: 9; padding: 3px 9px; border-radius: 999px;
-    background: rgba(250, 246, 238, 0.92); border: 1px solid #219643; color: #219643;
-    font-family: -apple-system, "PingFang SC", sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+    position: absolute; top: 13%; right: 4%; z-index: 9; padding: 3px 10px; border-radius: 999px;
+    background: #181818; border: 2px solid #181818; color: #FFF36E;
+    font-family: -apple-system, "PingFang SC", sans-serif; font-size: 10px; font-weight: 900;
+    box-shadow: 2.5px 2.5px 0 #10B954; transform: rotate(3deg);
   }
-  .v76-pol-card { background: #FAF6EE !important; }
+  .v76-pol-card { background: #F5F4EE !important; }
 
-  /* 边缘轻盈飘手绘水彩气球（低密度，绝不遮挡画面主角） */
+  /* 边缘轻快飘浮气球（可戳破！） */
   .ny-balloon-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 12; }
   .ny-balloon-item {
-    position: absolute; bottom: -90px; will-change: transform, opacity;
+    position: absolute; bottom: -90px; will-change: transform, opacity; pointer-events: auto; cursor: pointer;
     animation-name: nyBalloonRise; animation-timing-function: linear; animation-iteration-count: infinite;
   }
-  .ny-balloon-item img { display: block; width: 100%; height: auto; animation: nyBalloonSway 4.2s ease-in-out infinite alternate; }
+  .ny-balloon-item img { display: block; width: 100%; height: auto; animation: nyBalloonSway 3.4s steps(6) infinite alternate; }
   @keyframes nyBalloonRise {
     0%   { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
-    10%  { opacity: 0.80; }
-    82%  { opacity: 0.74; }
+    10%  { opacity: 0.84; }
+    82%  { opacity: 0.78; }
     100% { transform: translate3d(var(--drift-x, 10px), -860px, 0) scale(1.0); opacity: 0; }
   }
   @keyframes nyBalloonSway {
-    0%   { transform: translateX(-6px) rotate(-3deg); }
-    100% { transform: translateX(6px) rotate(3deg); }
+    0%   { transform: translateX(-6px) rotate(-5deg); }
+    100% { transform: translateX(6px) rotate(5deg); }
   }
 
   /* 桌面审图栏 */
   #zyNyOutsideDemoBar {
     position: fixed; right: 18px; bottom: 20px; z-index: 9999;
     display: flex; flex-direction: column; gap: 6px; padding: 11px 13px;
-    border-radius: 12px; background: rgba(250, 246, 238, 0.96);
-    border: 1px solid rgba(36, 30, 24, 0.14);
-    box-shadow: 0 12px 28px rgba(36, 30, 24, 0.12); backdrop-filter: blur(12px);
-    color: #241E18; font-size: 11.5px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    border-radius: 14px; background: #FFFFFF;
+    border: 2.5px solid #181818; box-shadow: 4px 4px 0 #181818;
+    color: #181818; font-size: 11.5px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   }
   @media (max-width: 760px) { #zyNyOutsideDemoBar { display: none !important; } }
-  #zyNyOutsideDemoBar .ny-ob-title { font-size: 11px; font-weight: 800; color: #241E18; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  #zyNyOutsideDemoBar .ny-ob-title { font-size: 11.5px; font-weight: 900; color: #181818; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
   #zyNyOutsideDemoBar button {
-    border: 1px solid rgba(36,30,24,0.14); background: #FFFFFF; color: #241E18;
-    border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-align: left;
+    border: 2px solid #181818; background: #F5F4EE; color: #181818;
+    border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: left;
   }
-  #zyNyOutsideDemoBar button:hover { background: #F5EFE4; }
-  #zyNyOutsideDemoBar button.ny-ob-hot { background: #241E18; color: #FAF6EE; border-color: #241E18; }
+  #zyNyOutsideDemoBar button:hover { background: #E9FCEF; }
+  #zyNyOutsideDemoBar button.ny-ob-hot { background: #181818; color: #FFF36E; border-color: #181818; }
 </style>
-<script id="zy-ny2027-v2180-heytea-linen-engine">
+<script id="zy-ny2027-v2190-heytea-fun-engine">
 (function(){
   window.__zyPlayNYChime = function() {
     try {
@@ -38793,12 +38797,12 @@ button.dock-center span.dock-center-txt,
       [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = "triangle"; o.frequency.value = f;
-        const t = ctx.currentTime + idx * 0.11;
+        const t = ctx.currentTime + idx * 0.10;
         g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.05, t + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+        g.gain.exponentialRampToValueAtTime(0.05, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
         o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.75);
+        o.start(t); o.stop(t + 0.68);
       });
     } catch (e) {}
   };
@@ -38819,9 +38823,9 @@ button.dock-center span.dock-center-txt,
       if (dark) { dark.style.setProperty("display", "none", "important"); dark.style.setProperty("opacity", "0", "important"); }
       if (light) { light.style.setProperty("display", "block", "important"); light.style.setProperty("opacity", "1", "important"); }
       if (pill) {
-        pill.style.setProperty("background", "rgba(255,253,249,0.88)", "important");
-        pill.style.setProperty("border", "1px solid rgba(36,30,24,0.14)", "important");
-        pill.style.setProperty("color", "#241E18", "important");
+        pill.style.setProperty("background", "rgba(255,255,255,0.92)", "important");
+        pill.style.setProperty("border", "1.5px solid #181818", "important");
+        pill.style.setProperty("color", "#181818", "important");
       }
     } else {
       hdr.style.removeProperty("background");
@@ -38833,65 +38837,52 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  function mountHeyteaLinenHero() {
+  function spawnFunnyPop(container, x, y, text) {
+    const el = document.createElement("div");
+    el.className = "htf-pop-meme";
+    el.textContent = text;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 980);
+  }
+
+  function mountHeyteaFunHero() {
     const stage = document.getElementById("v13HeroStage");
     if (!stage || document.getElementById("ny2027CountdownOverlay")) return;
 
-    const spL = document.createElement("div");
-    spL.id = "htwSparkL"; spL.className = "htw-spark-pulse";
-    stage.appendChild(spL);
-    const spR = document.createElement("div");
-    spR.id = "htwSparkR"; spR.className = "htw-spark-pulse";
-    spR.style.animationDelay = "-0.65s";
-    stage.appendChild(spR);
-
-    function alignSparkPulses() {
-      const cw = stage.clientWidth || 390;
-      const ch = stage.clientHeight || 540;
-      const nw = 1024, nh = 1536;
-      const scale = Math.max(cw / nw, ch / nh);
-      const rw = nw * scale, rh = nh * scale;
-      const ox = (cw - rw) * 0.5;
-      const oy = (ch - rh) * 0.72;
-      // Exact sparkler core coords in heytea_v8_01_erqi_mixed.png
-      spL.style.left = (ox + rw * 0.256).toFixed(1) + "px";
-      spL.style.top  = (oy + rh * 0.602).toFixed(1) + "px";
-      spR.style.left = (ox + rw * 0.726).toFixed(1) + "px";
-      spR.style.top  = (oy + rh * 0.614).toFixed(1) + "px";
-    }
-    alignSparkPulses();
-    window.addEventListener("resize", alignSparkPulses);
-    setTimeout(alignSparkPulses, 220);
+    const memes = ["一脚踹飞2026!", "2027必须暴富!", "别烧我刘海!!", "胆小鬼别跑!", "24h通宵不睡!", "NPC给我站住!"];
+    let memeIdx = 0;
+    stage.addEventListener("click", function(ev) {
+      if (ev.target && ev.target.closest("button")) return;
+      const rect = stage.getBoundingClientRect();
+      const x = Math.max(70, Math.min(rect.width - 70, ev.clientX - rect.left));
+      const y = Math.max(90, Math.min(rect.height - 60, ev.clientY - rect.top));
+      spawnFunnyPop(stage, x, y, memes[(memeIdx++) % memes.length]);
+    });
 
     const ov = document.createElement("div");
     ov.id = "ny2027CountdownOverlay";
     ov.innerHTML = [
-      '<div class="htw-tags"><span class="htw-tag r">2027跨年</span><span class="htw-tag g" id="nycdCityTag">郑州二七</span><span class="htw-tag k">手拿烟花</span></div>',
-      '<div class="htw-sub" id="nycdSub">距离 2027 零点还剩</div>',
-      '<div class="htw-cd-row">',
-      '  <span class="htw-cell"><span class="htw-n" id="nycdDays">07</span><span class="htw-u">天</span></span>',
-      '  <span class="htw-cell"><span class="htw-n" id="nycdH">03</span><span class="htw-u">时</span></span>',
-      '  <span class="htw-cell"><span class="htw-n" id="nycdM">15</span><span class="htw-u">分</span></span>',
-      '  <span class="htw-cell"><span class="htw-n" id="nycdS">00</span><span class="htw-u">秒</span></span>',
+      '<div class="htf-tags"><span class="htf-tag r">2026退退退</span><span class="htf-tag g" id="nycdCityTag">二七塔蹦迪</span><span class="htf-tag k">手拿烟花</span></div>',
+      '<div class="htf-sub" id="nycdSub">距离踹飞 2026 还剩</div>',
+      '<div class="htf-cd-box">',
+      '  <span class="htf-cell"><span class="htf-n" id="nycdDays">07</span><span class="htf-u">天</span></span><span class="htf-sep">:</span>',
+      '  <span class="htf-cell"><span class="htf-n" id="nycdH">02</span><span class="htf-u">时</span></span><span class="htf-sep">:</span>',
+      '  <span class="htf-cell"><span class="htf-n" id="nycdM">50</span><span class="htf-u">分</span></span><span class="htf-sep">:</span>',
+      '  <span class="htf-cell"><span class="htf-n sec" id="nycdS">00</span><span class="htf-u">秒</span></span>',
       '</div>',
-      '<div class="htw-foot">大卫城 · 无限城 24h 通宵 · 一起点仙女棒</div>',
+      '<div class="htf-foot">大卫城 · 无限城 24h 通宵不睡 · 点画面戳小UU</div>',
       '<div class="nycd-big10" id="nycdBig10">10</div>',
-      '<div class="nycd-zero"><div class="nycd-zero-t">你好，2027</div><div class="nycd-zero-s">智游密室 · 元旦快乐</div></div>'
+      '<div class="nycd-zero"><div class="nycd-zero-t">2027 冲鸭!!</div><div class="nycd-zero-s">2026 已踹飞 · 元旦快乐</div></div>'
     ].join("");
     stage.appendChild(ov);
 
     function syncSlideOverlay(curIdx) {
       ov.classList.toggle("ny-hidden", curIdx !== 0);
-      spL.classList.toggle("ny-hidden", curIdx !== 0);
-      spR.classList.toggle("ny-hidden", curIdx !== 0);
       const hi = document.getElementById("v13HeroImg");
       if (hi) {
-        if (curIdx === 0) {
-          hi.style.objectPosition = "center 72%";
-          alignSparkPulses();
-        } else {
-          hi.style.objectPosition = "center 18%";
-        }
+        hi.style.objectPosition = curIdx === 0 ? "center 36%" : "center 12%";
       }
       syncHomeLightHeader();
     }
@@ -38946,7 +38937,7 @@ button.dock-center span.dock-center-txt,
       document.getElementById("nycdM").textContent = pad(m);
       const sEl = document.getElementById("nycdS");
       sEl.textContent = pad(s);
-      sEl.classList.add("tick"); setTimeout(() => sEl.classList.remove("tick"), 150);
+      sEl.classList.add("tick"); setTimeout(() => sEl.classList.remove("tick"), 180);
     }
     updateCd();
     setInterval(updateCd, 1000);
@@ -38958,7 +38949,7 @@ button.dock-center span.dock-center-txt,
       demoMode = true; demoSec = 10;
       ov.classList.remove("ny-hidden", "ny-celebrate");
       ov.classList.add("ny-final10");
-      document.getElementById("nycdSub").textContent = "最后 10 秒 · 举起仙女棒！";
+      document.getElementById("nycdSub").textContent = "最后 10 秒 · 准备踹飞 2026!!";
       document.getElementById("nycdBig10").textContent = demoSec;
       demoTimer = setInterval(() => {
         demoSec--;
@@ -38968,7 +38959,7 @@ button.dock-center span.dock-center-txt,
           clearInterval(demoTimer);
           ov.classList.remove("ny-final10");
           ov.classList.add("ny-celebrate");
-          document.getElementById("nycdSub").textContent = "二七跨年 · 元旦快乐";
+          document.getElementById("nycdSub").textContent = "2026 已踹飞 · 元旦快乐!!";
           if (window.__zyPlayNYChime) window.__zyPlayNYChime();
         }
       }, 950);
@@ -38976,13 +38967,13 @@ button.dock-center span.dock-center-txt,
     window.__zyResetNYCountdown = function() {
       clearInterval(demoTimer); demoMode = false;
       ov.classList.remove("ny-final10", "ny-celebrate");
-      document.getElementById("nycdSub").textContent = "距离 2027 零点还剩";
+      document.getElementById("nycdSub").textContent = "距离踹飞 2026 还剩";
       updateCd();
     };
     window.__zySetNYCityMode = function(mode) {
       const k = document.getElementById("nycdCityTag");
-      if (mode === "dishishi") { if (k) k.textContent = "智游密室"; }
-      else { if (k) k.textContent = "郑州二七"; }
+      if (mode === "dishishi") { if (k) k.textContent = "智游跨年冲"; }
+      else { if (k) k.textContent = "二七塔蹦迪"; }
     };
   }
 
@@ -38992,8 +38983,8 @@ button.dock-center span.dock-center-txt,
     if (getComputedStyle(pg).position === "static") pg.style.position = "relative";
     const layer = document.createElement("div");
     layer.className = "ny-balloon-stage";
-    layer.setAttribute("aria-hidden", "true");
-    configs.forEach(c => {
+    const pops = ["啪! 2027暴富+1", "啪! 胆子变大了", "啪! 水逆退散!"];
+    configs.forEach((c, idx) => {
       const item = document.createElement("div");
       item.className = "ny-balloon-item";
       item.style.left = c.left;
@@ -39004,8 +38995,14 @@ button.dock-center span.dock-center-txt,
       const img = document.createElement("img");
       img.src = "assets/balloon_heytea_watercolor.png";
       img.alt = "";
-      img.style.animationDuration = (3.8 + (c.w % 10) * 0.1) + "s";
       item.appendChild(img);
+      item.addEventListener("click", function(ev) {
+        ev.stopPropagation();
+        const r = pg.getBoundingClientRect();
+        spawnFunnyPop(pg, ev.clientX - r.left, ev.clientY - r.top, pops[idx % pops.length]);
+        item.style.opacity = "0";
+        setTimeout(() => { item.style.opacity = ""; }, 2200);
+      });
       layer.appendChild(item);
     });
     pg.appendChild(layer);
@@ -39016,27 +39013,27 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">2027</span> V21.80 喜茶暖米白混搭控制台</div>',
-      '<button type="button" class="ny-ob-hot" onclick="window.__zyStartNYFinal10 && window.__zyStartNYFinal10()">演示最后 10 秒零点倒数</button>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">动图</span> V21.90 喜茶拙趣疯感控制台</div>',
+      '<button type="button" class="ny-ob-hot" onclick="window.__zyStartNYFinal10 && window.__zyStartNYFinal10()">演示最后 10 秒踹飞 2026</button>',
       '<button type="button" onclick="window.__zyResetNYCountdown && window.__zyResetNYCountdown()">恢复北京时间实时倒计时</button>',
-      '<button type="button" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 帧实物混搭主图</button>',
-      '<button type="button" onclick="window.openCurrentRoomSheet && window.openCurrentRoomSheet()">直达 2.5D 房间试手拿烟花</button>',
+      '<button type="button" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换 4 套爆笑停格动图</button>',
+      '<button type="button" onclick="window.openCurrentRoomSheet && window.openCurrentRoomSheet()">直达 2.5D 房间疯甩仙女棒</button>',
       '<button type="button" onclick="window.__zySetNYCityMode && window.__zySetNYCityMode(this.dataset.m=(this.dataset.m===\'dishishi\'?\'zz\':\'dishishi\'))">切换郑州 / 地市标签</button>'
     ].join("");
     document.body.appendChild(bar);
   }
 
   function boot() {
-    mountHeyteaLinenHero();
+    mountHeyteaFunHero();
     syncHomeLightHeader();
     mountHeyteaBalloons("pg-home", [
-      { left: "1%",  w: 38, dur: 17.5, delay: -3.5,  drift: 10 },
-      { left: "88%", w: 34, dur: 19.0, delay: -9.2,  drift: -10 },
-      { left: "86%", w: 40, dur: 17.0, delay: -15.2, drift: -10 }
+      { left: "1%",  w: 36, dur: 16.5, delay: -3.5,  drift: 10 },
+      { left: "89%", w: 34, dur: 18.0, delay: -9.2,  drift: -10 },
+      { left: "87%", w: 38, dur: 16.0, delay: -14.2, drift: -10 }
     ]);
     mountHeyteaBalloons("pg-journey", [
-      { left: "2%",  w: 36, dur: 18.0, delay: -4.0,  drift: 10 },
-      { left: "87%", w: 34, dur: 19.5, delay: -11.0, drift: -10 }
+      { left: "2%",  w: 36, dur: 17.5, delay: -4.0,  drift: 10 },
+      { left: "88%", w: 34, dur: 19.0, delay: -11.0, drift: -10 }
     ]);
     mountOutsideDemoBar();
   }

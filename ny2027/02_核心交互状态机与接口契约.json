@@ -1,12 +1,19 @@
 {
-  "version": "V21.80",
-  "campaign": "ny2027_heytea_warm_linen_mixed_media",
+  "version": "V21.90",
+  "campaign": "ny2027_heytea_clumsy_fun_stopmotion_gifs",
   "image_model": "gpt-image-2.6-sunburst",
   "base_version": "V21.00",
-  "hero_canvas": "#F2ECE1",
-  "ui_aesthetic": "HEYTEA_2026_warm_linen_real_object_plus_ink_doodle",
-  "fireworks_mode": "hand_held_sparkler",
-  "ambient_effect": "subtle_heytea_watercolor_balloons",
+  "hero_canvas": "#ECEBE5",
+  "ui_aesthetic": "HEYTEA_2026_clumsy_fun_stopmotion_animated_webp_gif",
+  "animated_banners": [
+    "assets/home_ny2027_01_countdown.webp",
+    "assets/home_ny2027_02_presale.webp",
+    "assets/home_ny2027_03_photo_softad.webp",
+    "assets/home_ny2027_04_styles.webp"
+  ],
+  "gif_handoff_dir": "assets/gif_handoff/",
+  "fireworks_mode": "hand_held_sparkler_funny_dance",
+  "ambient_effect": "poppable_heytea_balloons",
   "room_running_sleigh_disabled": true,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }
