@@ -38971,7 +38971,7 @@ button.dock-center span.dock-center-txt,
     background: rgba(255,243,110,0.08); color: #FFF36E; font-size: 10px; font-weight: 900;
     cursor: pointer; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .zy-reel-tpls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .zy-reel-tpls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
   .zy-reel-tpl-btn {
     padding: 7px 5px; border-radius: 11px; border: 1.5px solid rgba(255,255,255,0.16);
     background: rgba(255,255,255,0.06); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
@@ -39355,30 +39355,31 @@ button.dock-center span.dock-center-txt,
     modal.innerHTML = [
       '<div class="zy-reel-sheet" onclick="event.stopPropagation()">',
       '  <div class="zy-reel-hd">',
-      '    <div><strong>🎬 2026→2027 音乐卡点年度大片</strong><span>3 首立体声真实 BGM · 毫秒级真卡点 · 3 套剪映风模板</span></div>',
+      '    <div><strong>🎬 2026→2027 音乐卡点年度大片</strong><span>真乐器录音棚 Disco Funk 配乐 · 精准卡点 · 支持换配乐</span></div>',
       '    <button type="button" class="zy-reel-x" id="zyReelClose">×</button>',
       '  </div>',
       '  <div class="zy-reel-preview-wrap">',
       '    <canvas id="zyReelCanvas" width="540" height="720"></canvas>',
       '    <div class="zy-reel-ctrl-bar">',
       '      <button type="button" class="zy-reel-playbtn" id="zyReelPlayToggle">❚❚ 暂停</button>',
-      '      <button type="button" class="zy-reel-mutebtn on" id="zyReelMuteToggle">🔊 立体声开</button>',
+      '      <button type="button" class="zy-reel-mutebtn on" id="zyReelMuteToggle">🔊 音乐开</button>',
       '      <div class="zy-reel-prog-track"><div class="zy-reel-prog-fill" id="zyReelProg"></div></div>',
       '      <span id="zyReelTime">00:00 / 00:10</span>',
       '    </div>',
       '  </div>',
-      '  <div class="zy-reel-sec-lbl"><span>① 选择年度大片模板（切换即换专属立体声配乐）</span></div>',
+      '  <div class="zy-reel-sec-lbl"><span>① 选择模板（自带真乐器录音棚 Funk 配乐）</span></div>',
       '  <div class="zy-reel-tpls" id="zyReelTpls">',
-      '    <button type="button" class="zy-reel-tpl-btn active" data-tpl="hype_128">🔥 高燃变速卡点<br/><span style="font-size:9px;opacity:0.78;">128BPM·双倍速连切</span></button>',
-      '    <button type="button" class="zy-reel-tpl-btn" data-tpl="heytea_doodle">🎨 喜茶抽象手账<br/><span style="font-size:9px;opacity:0.78;">120BPM·小羊涂鸦框</span></button>',
-      '    <button type="button" class="zy-reel-tpl-btn" data-tpl="cinema_96">🎇 跨年烟花电影<br/><span style="font-size:9px;opacity:0.78;">96BPM·2.39宽幕感</span></button>',
+      '    <button type="button" class="zy-reel-tpl-btn active" data-tpl="heytea_doodle">🎨 喜茶抽象手账<br/><span style="font-size:9.5px;opacity:0.78;">120BPM · 真乐器 Disco Funk</span></button>',
+      '    <button type="button" class="zy-reel-tpl-btn" data-tpl="hype_128">🔥 高燃变速卡点<br/><span style="font-size:9.5px;opacity:0.78;">116BPM · 铜管 Funk 双倍速</span></button>',
       '  </div>',
-      '  <div class="zy-reel-sec-lbl"><span>② 你的年度照片（点 + 上传 3~12 张，越多越炸）</span><span id="zyReelCount" style="color:#FFF36E;">7 张照片</span></div>',
+      '  <div class="zy-reel-sec-lbl"><span>② 你的年度照片（点 + 上传 3~12 张）</span><span id="zyReelCount" style="color:#FFF36E;">7 张照片</span></div>',
       '  <div class="zy-reel-photos" id="zyReelPhotos"></div>',
       '  <input type="file" id="zyReelFileInput" accept="image/*" multiple style="display:none;" />',
+      '  <input type="file" id="zyReelAudioInput" accept="audio/*" style="display:none;" />',
       '  <div class="zy-reel-actions">',
-      '    <button type="button" class="zy-reel-btn-sec" id="zyReelUploadBtn">📷 传我的照片</button>',
-      '    <button type="button" class="zy-reel-btn-pri" id="zyReelExportBtn">🎬 导出带音乐同款视频</button>',
+      '    <button type="button" class="zy-reel-btn-sec" id="zyReelUploadBtn">📷 传照片</button>',
+      '    <button type="button" class="zy-reel-btn-sec" id="zyReelBgmBtn" style="flex:0.85;">🎵 换配乐</button>',
+      '    <button type="button" class="zy-reel-btn-pri" id="zyReelExportBtn">🎬 导出视频</button>',
       '  </div>',
       '  <div class="zy-reel-status" id="zyReelStatus"></div>',
       '</div>'
@@ -39397,13 +39398,12 @@ button.dock-center span.dock-center-txt,
     const muteBtn = document.getElementById("zyReelMuteToggle");
 
     const TPL_CFG = {
-      hype_128:      { bpm: 128, dur: 10.0, bgm: "assets/bgm_ny_hype_128.m4a",    name: "高燃变速卡点" },
-      heytea_doodle: { bpm: 120, dur: 10.0, bgm: "assets/bgm_ny_guochao_120.m4a", name: "喜茶抽象手账" },
-      cinema_96:     { bpm: 96,  dur: 10.0, bgm: "assets/bgm_ny_cinema_96.m4a",   name: "跨年烟花电影" }
+      heytea_doodle: { bpm: 120, dur: 10.0,   bgm: "assets/bgm_ny_glitter_120.m4a", name: "喜茶抽象手账" },
+      hype_128:      { bpm: 116, dur: 10.345, bgm: "assets/bgm_ny_boogie_116.m4a",  name: "高燃变速卡点" }
     };
 
-    // Real HTMLAudioElement per template + WebAudio MediaElementSource routing for lossless video+audio export!
-    let activeTpl = "hype_128";
+    let activeTpl = "heytea_doodle";
+    let customAudioUrl = null;
     let soundOn = true;
     let playing = true;
     let rafId = null;
@@ -39437,8 +39437,9 @@ button.dock-center span.dock-center-txt,
 
     function playCurrentTrack(fromZero) {
       ensureAudioPipeline();
-      const targetSrc = TPL_CFG[activeTpl].bgm;
-      if (!bgmAudio.src.endsWith(targetSrc)) {
+      const targetSrc = customAudioUrl || TPL_CFG[activeTpl].bgm;
+      if (bgmAudio.getAttribute("data-src") !== targetSrc) {
+        bgmAudio.setAttribute("data-src", targetSrc);
         bgmAudio.src = targetSrc;
       }
       if (fromZero) {
@@ -39446,7 +39447,7 @@ button.dock-center span.dock-center-txt,
         fallbackStart = performance.now();
       }
       bgmAudio.muted = !soundOn;
-      if (gainNode) gainNode.gain.value = soundOn ? 0.92 : 0.0;
+      if (gainNode) gainNode.gain.value = soundOn ? 0.94 : 0.0;
       bgmAudio.play().catch(() => {});
     }
 
@@ -39500,6 +39501,18 @@ button.dock-center span.dock-center-txt,
     });
 
     document.getElementById("zyReelUploadBtn").onclick = () => fileInput.click();
+    const audioInput = document.getElementById("zyReelAudioInput");
+    document.getElementById("zyReelBgmBtn").onclick = () => audioInput.click();
+    audioInput.addEventListener("change", function() {
+      const f = audioInput.files && audioInput.files[0];
+      if (!f) return;
+      if (customAudioUrl) { try { URL.revokeObjectURL(customAudioUrl); } catch(e) {} }
+      customAudioUrl = URL.createObjectURL(f);
+      playing = true;
+      playBtn.textContent = "❚❚ 暂停";
+      playCurrentTrack(true);
+      statusEl.textContent = `♪ 已换成你的专属配乐「${f.name.slice(0, 18)}」`;
+    });
     document.getElementById("zyReelClose").onclick = () => closeReel();
     playBtn.onclick = () => {
       playing = !playing;
@@ -39579,7 +39592,7 @@ button.dock-center span.dock-center-txt,
 
     function drawHype128(sec) {
       const W = canvas.width, H = canvas.height;
-      const beat = 60 / 128; // 0.46875s — 100% locked to bgm_ny_hype_128.m4a!
+      const beat = 60 / 116; // 0.51724s — 100% locked to real Apple Studio Boogie Right 116 BPM!
       const bF = sec / beat;
       const bI = Math.floor(bF);
       const lp = bF - bI;
@@ -39646,7 +39659,7 @@ button.dock-center span.dock-center-txt,
         ctx.fillStyle = "#FFE866"; ctx.font = "900 18px monospace"; ctx.textAlign = "left";
         ctx.fillText(`2026.${String((cut % 12) + 1).padStart(2, "0")}`, 24, 42);
         ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.textAlign = "right";
-        ctx.fillText("128 BPM ●", W - 24, 42);
+        ctx.fillText("116 BPM ●", W - 24, 42);
       } else if (bI < 16) {
         // BEATS 12..15: DOUBLE-TIME 8 RAPID HALF-BEAT CUTS (0.234s/cut — 啪啪啪啪啪啪啪啪!!)
         const sub = Math.floor((bF - 12) * 2); // 0..7
@@ -39870,7 +39883,7 @@ button.dock-center span.dock-center-txt,
     bar.innerHTML = [
       '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V22.30</span> 2027 跨年元旦控制台</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换 4 套单轮精准动图</button>',
-      '<button type="button" onclick="window.__zyOpenAnnualReel && window.__zyOpenAnnualReel()">🎵 试 3 模板立体声卡点视频</button>',
+      '<button type="button" onclick="window.__zyOpenAnnualReel && window.__zyOpenAnnualReel()">🎵 试真乐器 Disco Funk 卡点视频</button>',
       '<button type="button" onclick="window.goPage && window.goPage(\'journey\')">看「我的」2027 红金跨年页</button>',
       '<button type="button" onclick="window.openCurrentRoomSheet && window.openCurrentRoomSheet()">进房间看持续烟花＋6.6折福袋</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'raw\')">看 4 套《九龙肉铺》跨年大片</button>'
