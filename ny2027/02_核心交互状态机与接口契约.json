@@ -1,11 +1,10 @@
 {
-  "version": "V21.50",
-  "campaign": "ny2027",
+  "version": "V21.60",
+  "campaign": "ny2027_heytea_sparkler",
   "base_version": "V21.00",
-  "preserve_native_base_colors": true,
-  "fireworks_engine": "real_camera_mp4_screen_blend",
-  "ambient_effect": "floating_3d_balloons_rising",
-  "room_fireworks_flow": "sky_real_fireworks_overhead -> chibis_watch_together -> auto_polaroid_popup",
+  "ui_aesthetic": "HEYTEA_minimalist_editorial_gallery",
+  "fireworks_mode": "hand_held_sparkler_live_video_and_chibi_props",
+  "ambient_effect": "subtle_floating_3d_balloons",
   "room_running_sleigh_disabled": true,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }

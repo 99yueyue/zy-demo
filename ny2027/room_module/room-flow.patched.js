@@ -83,8 +83,9 @@
   (function preloadXmasRoomAssets() {
     const map = {
       hat: "assets/deco_ny_chibi_hat_240.png",
+      sparkler: "assets/prop_ny_hand_sparkler.png",
       scarf: "assets/deco_ny_chibi_hat_240.png",
-      apple: "assets/stk_ny2027_01_sparkler.png",
+      apple: "assets/prop_ny_hand_sparkler.png",
       sleigh: "",
       stocking: ""
     };
@@ -918,7 +919,8 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         });
       }
     }
-    window.__zyTriggerXmasSleighNow = function() { return; /* V21.50 跨年不跑东西 */ };
+    let nySparklerPartyUntil = 0;
+    window.__zyTriggerXmasSleighNow = function() { return; /* V21.60 跨年不跑东西 */ };
     const __unusedSleighTrigger = function(legIdx, legFrac) {
       xmasSleigh.active = false;
       xmasSleigh.trail = [];
@@ -1061,15 +1063,15 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
   if (!isStatic) {
     // V20.67 Fun Escape-Room Overhead Danmaku Pool (crisp 8-14 chars, zero awkward truncation)
     const V67_FUN_DANMAKU = [
-      "跨年夜谁先喊妈谁请奶茶！",
+      "跨年夜谁先喊妈谁请喜茶！",
       "2027第一把必须一把通关！",
       "把鬼吓哭算我送的元旦礼",
-      "点下面一起看2027跨年烟花！",
-      "跨年夜通关必须拍二七烟花大片",
+      "点下面一起举起手拿仙女棒！",
+      "跨年夜通关必须拍手拿烟花大片",
       "谁先尖叫谁负责请元旦奶茶",
       "新的一年不许把我留殿后！",
       "趁跨年妆没花快先合张影！",
-      "解谜归你们，尖叫跨年归我",
+      "解谜归你们，点烟花跨年归我",
       "跨年夜组队不许丢下任何人",
       "这把通关2027全年都顺！",
       "2027元旦合照我要站正中C位",
@@ -1283,38 +1285,25 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       hugThighLink = null; shieldLink = null;
       if (nearest) launchAttack(me, nearest, cmd, false);
     } else if (cmd === "apple") {
-      // V21.50：直接在房间上方天空放实拍烟花 → 全员小人聚拢抬头一起看烟花 → 自动直接出片弹窗！
+      // V21.60：全员小人手拿仙女棒烟花聚拢一起点亮 → 1.95s 自动快门闪光直接弹出喜茶风拍立得出片弹窗！
+      nySparklerPartyUntil = nowSec + 4.4;
       const scrNow = getScreenEl();
       if (scrNow) {
-        let glowEl = scrNow.querySelector(".ny-room-sky-fw-glow");
-        if (!glowEl) {
-          glowEl = document.createElement("div");
-          glowEl.className = "ny-room-sky-fw-glow";
-          scrNow.appendChild(glowEl);
+        let warmEl = scrNow.querySelector(".ny-room-sparkler-warmth");
+        if (!warmEl) {
+          warmEl = document.createElement("div");
+          warmEl.className = "ny-room-sparkler-warmth";
+          scrNow.appendChild(warmEl);
         }
-        let skyEl = scrNow.querySelector(".ny-room-sky-fw-layer");
-        if (!skyEl) {
-          skyEl = document.createElement("div");
-          skyEl.className = "ny-room-sky-fw-layer";
-          skyEl.innerHTML = '<video src="assets/ny_real_fw_loop.mp4" poster="assets/pol_ny_real_fw_sky.jpg" autoplay loop muted playsinline webkit-playsinline></video>';
-          scrNow.appendChild(skyEl);
-        }
-        const v = skyEl.querySelector("video");
-        if (v) { try { v.currentTime = 1.8; v.play().catch(()=>{}); } catch(_){} }
-        glowEl.classList.add("active");
-        skyEl.classList.add("active");
-        if (scrNow._nyFwHideTimer) clearTimeout(scrNow._nyFwHideTimer);
-        scrNow._nyFwHideTimer = setTimeout(() => {
-          glowEl.classList.remove("active");
-          skyEl.classList.remove("active");
-        }, 4200);
+        warmEl.classList.add("active");
+        if (scrNow._nySparkTimer) clearTimeout(scrNow._nySparkTimer);
+        scrNow._nySparkTimer = setTimeout(() => warmEl.classList.remove("active"), 4400);
       }
 
-      // 全员小人排成一排舒适站位抬头看上方烟花，错峰说看烟花弹幕不重叠
       const watchQuotes = [
-        "哇！上面的烟花好美！",
+        "一起点亮仙女棒！",
         "2027 新年快乐！",
-        "快许愿！"
+        "快许个新年愿望！"
       ];
       const nAct = Math.max(1, actors.length);
       const centerY = Math.min(maxY - 16, Math.max(minY + 46, H * 0.72));
@@ -1322,8 +1311,8 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         const slotX = W * (0.14 + (0.72 * (idx + 0.5)) / nAct);
         const slotY = centerY + (idx % 2 === 0 ? -12 : 16);
         a.walkTo = { x: slotX, y: slotY };
-        a.facing = slotX <= W * 0.5 ? 1 : -1;
-        a.vz = 85 + (idx % 3) * 16;
+        a.facing = idx < Math.ceil(nAct / 2) ? 1 : -1;
+        a.vz = 82 + (idx % 3) * 14;
         a.z = 3;
         a.squashX = 0.92;
         a.squashY = 1.12;
@@ -1338,9 +1327,8 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
 
       if (window.__zyPlayNYChime) window.__zyPlayNYChime();
       else playRoomSfx("morph");
-      updateTicker(me.disp, "在房间上方放起了 2027 跨年烟花，全员抬头一起看烟花！", "gl");
+      updateTicker(me.disp, "点亮了 2027 手拿烟花，全员一起举起仙女棒迎新年！", "gl");
 
-      // 1.95 秒全员一起欣赏完烟花后，自动快门闪光并直接弹出拍立得出片弹窗！
       later(() => {
         if (typeof window.__zyTriggerNYFireworkPhoto === "function") {
           window.__zyTriggerNYFireworkPhoto();
@@ -1836,6 +1824,42 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       const prog = Math.min(1, Math.max(0, (nowSec - (p.stateT0 || nowSec)) / 0.55));
       const swing = prog < 0.25 ? (-0.35 + prog * 1.2) : (-0.05 + Math.sin((prog - 0.25) * Math.PI) * 1.15);
       drawHammer(handX, handY + 2, dir, swing);
+    }
+    if (nySparklerPartyUntil > nowSec) {
+      const spIm = XMAS_ROOM_IMGS.sparkler;
+      const wave = Math.sin(nowSec * 9.0 + (p.x || 0) * 0.06) * 0.16;
+      const sx = handX + dir * 2;
+      const sy = handY + 2;
+      if (spIm && spIm.complete && spIm.naturalWidth > 0) {
+        ctx.save();
+        ctx.translate(sx, sy);
+        if (dir < 0) ctx.scale(-1, 1);
+        ctx.rotate(-0.18 + wave);
+        const sw = 54, sh = 54;
+        ctx.drawImage(spIm, -sw * 0.05, -sh * 0.94, sw, sh);
+        const tipX = sw * 0.74, tipY = -sh * 0.70;
+        const fl = 0.78 + 0.32 * Math.sin(nowSec * 36 + (p.x || 0));
+        ctx.globalCompositeOperation = "lighter";
+        const g = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, 22 * fl);
+        g.addColorStop(0, "rgba(255, 252, 236, 0.96)");
+        g.addColorStop(0.38, "rgba(255, 206, 102, 0.65)");
+        g.addColorStop(1, "rgba(255, 148, 40, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(tipX, tipY, 22 * fl, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 238, 178, 0.92)";
+        ctx.lineWidth = 1.05;
+        ctx.lineCap = "round";
+        for (let k = 0; k < 8; k++) {
+          const ang = (k / 8) * Math.PI * 2 + nowSec * 6.8 + (p.x || 0);
+          const r0 = 3 + ((k * 5) % 4);
+          const r1 = r0 + 7 + ((Math.sin(nowSec * 28 + k * 2.9) + 1) * 5.2);
+          ctx.beginPath();
+          ctx.moveTo(tipX + Math.cos(ang) * r0, tipY + Math.sin(ang) * r0);
+          ctx.lineTo(tipX + Math.cos(ang) * r1, tipY + Math.sin(ang) * r1);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
     }
     if (p.talismanUntil > nowSec) {
       ctx.save();
@@ -2621,7 +2645,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     // 房内纯净飘雪（柔雪点 + 六角晶雪）
     xmasRoomSnow.forEach(f => {
       if (f.isCrystal) {
-        // V21.50 跨年房内零飘雪零星星
+        // V21.60 房内零飘雪零星星
       } else {
         ctx.save(); ctx.globalAlpha = 0; ctx.fillStyle = "#FFFFFF";
         ctx.shadowColor = "rgba(210, 240, 255, 0.8)"; ctx.shadowBlur = 4;
@@ -2759,7 +2783,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     if (!list.length) return;
     const mid = list[Math.min(2, list.length - 1)];
     const lines = {
-      snowfight:  "快看上面！2027 跨年烟花太美啦！",
+      snowfight:  "一起举起手拿仙女棒，2027 新年快乐！",
       pyramid:    "顶住别晃！叠罗汉合影啦",
       lift_vip:   "哇！今天全员托举我当 C 位",
       cheek_lean: "歪头贴贴～微笑看镜头",
@@ -3690,7 +3714,7 @@ function bindSigCanvas(scrEl, stObj){
     hammer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4-3 3-4-4 3-3z"/><path d="M13 11l-7.5 7.5a1.4 1.4 0 0 1-2-2L11 9"/><path d="M16.5 3.5l4 4"/></svg>',
     money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h5M9.5 13h5M12 8.5v7.5"/><path d="M9.5 7.5L12 10l2.5-2.5"/></svg>',
     hugthigh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14c0-3 2.2-5 5-5s5 2 5 5"/><path d="M9 19v-5M15 19v-5"/><circle cx="12" cy="5.5" r="2.2"/><path d="M5 14.5l3 1.5M19 14.5l-3 1.5"/></svg>',
-    apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M12 17v5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M2 12h5M17 12h5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"/><path d="M15 4v3M15 11v3M10 9h3M17 9h3M11.5 5.5l2 2M16.5 10.5l2 2M18.5 5.5l-2 2"/></svg>',
     slipper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14.5c0-4 2.4-8.5 5.5-8.5s5.5 4.5 5.5 8.5c0 2.8-2 4.5-5.5 4.5s-5.5-1.7-5.5-4.5z"/><path d="M7.5 12.5c2.2-1.8 6.8-1.8 9 0"/></svg>',
     talisman: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="10" height="17" rx="1.8"/><path d="M10 8h4M12 6.5v11M9.5 12.5h5M10.5 16h3"/></svg>',
     scare: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-7a6 6 0 0 1 12 0v7l-2.5-1.8L13.5 19 12 17.5 10.5 19l-2-1.8L6 19z"/><circle cx="10" cy="11.5" r="0.9" fill="currentColor"/><circle cx="14" cy="11.5" r="0.9" fill="currentColor"/></svg>',
@@ -3699,7 +3723,7 @@ function bindSigCanvas(scrEl, stObj){
   };
 
   const V20_ACTION_LABELS = {
-    apple: "放烟花",
+    apple: "手拿烟花",
     kick: "一脚踹飞",
     hammer: "大锤暴击",
     money: "撒钱暴富",
@@ -4018,7 +4042,7 @@ function bindSigCanvas(scrEl, stObj){
             </span>
             <span class="v78-side-txt">
               <strong>6套姿势</strong>
-              <small>含看烟花出片</small>
+              <small>含手拿烟花</small>
             </span>
           </button>
 
@@ -4036,7 +4060,7 @@ function bindSigCanvas(scrEl, stObj){
           </button>
 
           <div class="xmas-brawl-wrap" id="xmasBrawlWrap">
-            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">跨年限定 · 放烟花</span>
+            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">跨年限定 · 手拿烟花</span>
             <button type="button" class="v78-side-brawl tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
               <span class="v78-sb-ico">⚡</span>
               <span class="v78-sb-txt">打闹</span>
@@ -4048,11 +4072,11 @@ function bindSigCanvas(scrEl, stObj){
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->
       <div class="v56-pb-topbar" id="v56PbTopbar" hidden>
         <button type="button" class="v56-pb-exit tap" data-act="exitphotobooth">‹ 退出合影</button>
-        <span class="v56-pb-status" id="v56PbStatus">2027 跨年看烟花 · 全员直出片！</span>
+        <span class="v56-pb-status" id="v56PbStatus">2027 手拿烟花 · 全员直出片！</span>
       </div>
       <div class="v56-pb-dock" id="v56PbDock" hidden>
         <div class="v56-pb-pose-rail">
-          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">看烟花·跨年</button>
+          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">手拿烟花·跨年</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">👑 C位托举</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">💕 歪头贴贴</button>
@@ -4410,7 +4434,7 @@ function bindSigCanvas(scrEl, stObj){
 
 
   const V56_GROUP_POSES = [
-    { id: "snowfight",  name: "2027看烟花", desc: "跨年限定 · 全员抬头看烟花直出片" },
+    { id: "snowfight",  name: "2027手拿烟花", desc: "跨年限定 · 全员举仙女棒直出片" },
     { id: "pyramid",    name: "叠罗汉",   desc: "3+2 叠叠乐合影 · 顶住别晃！" },
     { id: "lift_vip",   name: "C位托举",  desc: "全员托举主角 · 今天你最闪耀" },
     { id: "cheek_lean", name: "歪头贴贴", desc: "肩并肩歪头杀 · 软萌治愈系" },
@@ -4489,11 +4513,11 @@ function bindSigCanvas(scrEl, stObj){
     // Per-pose bespoke choreography: [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spritePose, flipX, scale]
     const choreoMap = {
       snowfight: [
-        [14,  6,  2,   4, 3, true,  "react", false, 0.96],
-        [31,  5,  0,   2, 4, true,  "idle",  false, 1.00],
-        [50,  8,  6,   0, 8, true,  "react", false, 1.10],
-        [69,  5,  0,  -2, 4, true,  "idle",  true,  1.00],
-        [86,  6,  2,  -4, 3, true,  "react", true,  0.96],
+        [15,  6,  2,   3, 3, true,  "react", false, 0.94],
+        [32,  5,  0,   1, 4, true,  "idle",  false, 0.98],
+        [50,  8,  5,   0, 8, true,  "react", false, 1.08],
+        [68,  5,  0,  -1, 4, true,  "idle",  true,  0.98],
+        [85,  6,  2,  -3, 3, true,  "react", true,  0.94],
       ],
       pyramid: [
         [15,  5,  0,  7, 2, true,  "run",   false, 0.96],
@@ -4550,6 +4574,7 @@ function bindSigCanvas(scrEl, stObj){
               <img src="${a.avaSrc}" alt="${a.disp}" />
             </div>
             <img class="v56-ds-body v79-body"${bodyFlipStyle} src="${bodySrc}" alt="" />
+            ${poseId === "snowfight" ? `<img class="ny-pol-hand-sparkler ${flipX ? "flip" : ""}" src="assets/prop_ny_hand_sparkler.png" alt="" />` : ""}
           </div>
           ${showShadow ? `<span class="v56-ds-shadow" style="transform:scale(${shScale});"></span>` : ''}
           <span class="v56-ds-nick v79-nick ${a.me ? "me" : ""}">${a.disp}</span>
@@ -4563,15 +4588,14 @@ function bindSigCanvas(scrEl, stObj){
       ? "assets/npc_3d_sit_1408.png"
       : (tName.includes("青川") ? "assets/npc_3d_sit_qingchuan.png"
         : (tName.includes("九龙") ? "assets/npc_3d_sit_jiulong.png" : "assets/uu_peek_real.png"));
-    const poseIcons = { snowfight: "🎆", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
+    const poseIcons = { snowfight: "🎇", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
     const poseIco = poseIcons[poseId] || "✨";
     // STRICT UPPER SKY SAFE ZONE (top 11%..26%): NEVER overlaps any chibi face!
     const poseSceneFx = {
       snowfight: `
-        <img class="ny-pol-real-fw-sky" src="assets/pol_ny_real_fw_sky.jpg" alt="2027跨年实拍烟花" />
         <div class="v76-pol-spot warm"></div>
-        <span class="v76-pol-sticker st-gold" style="top:13%;left:4%;transform:rotate(-4deg);">2027 跨年看烟花</span>
-        <span class="v76-pol-sticker st-dark" style="top:13%;right:4%;transform:rotate(4deg);">元旦限定</span>`,
+        <span class="ht-pol-seal-tag"><i>2027</i> 手拿烟花</span>
+        <span class="ht-pol-right-note">元旦限定</span>`,
       pyramid: `
         <div class="v76-pol-spot warm"></div>
         <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">💧 顶住别晃!</span>
@@ -4674,7 +4698,7 @@ function bindSigCanvas(scrEl, stObj){
           <div class="v53-gp-head">
             <div>
               <strong>拍摄完成 · ${pm.name}</strong>
-              <span>全员 ${actors.length} 人一起看烟花已定格，可保存或再放一次</span>
+              <span>全员 ${actors.length} 人手拿烟花已定格，可保存或再点一次</span>
             </div>
             <button type="button" class="v53-gp-x tap" data-gp-close aria-label="关闭">×</button>
           </div>
