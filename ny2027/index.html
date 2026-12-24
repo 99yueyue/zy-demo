@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦限定版（V21.40）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦实拍限定版（V21.50）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21226,7 +21226,7 @@ body {
           <section class="page active v13-home v134-anchored" id="pg-home">
             <!-- 1. ICONIC 65% FULL-BLEED EDITORIAL HERO + SUBTLE CORNER MINI-FRAME HOOK -->
             <div class="v13-hero-stage v134-hero" id="v13HeroStage" onclick="tryCurrentHeroInStudio()" style="cursor:pointer;">
-              <img class="v13-hero-img" id="v13HeroImg" src="assets/home_ny2027_01_countdown.jpg" alt="2027郑州二七跨年元旦烟花盛典" />
+              <img class="v13-hero-img" id="v13HeroImg" src="assets/home_ny2027_01_countdown.jpg" alt="2027郑州二七跨年实拍烟花盛典" />
               <div class="v13-hero-fade"></div>
               <button class="v13-hero-nav prev" onclick="event.stopPropagation();prevV13HeroSlide()" aria-label="上一张">‹</button>
               <button class="v13-hero-nav next" onclick="event.stopPropagation();nextV13HeroSlide()" aria-label="下一张">›</button>
@@ -21240,10 +21240,10 @@ body {
                 </div>
               </div>
               <div class="v13-hero-dots" id="v13HeroDots" onclick="event.stopPropagation()">
-                <button class="v13-hdot active" onclick="setV13HeroSlide(0)" aria-label="2027真实二七双塔巨型烟花倒计时"></button>
-                <button class="v13-hdot" onclick="setV13HeroSlide(1)" aria-label="2027元旦跨年狂欢夜24h通宵"></button>
-                <button class="v13-hdot" onclick="setV13HeroSlide(2)" aria-label="新年第一张大片跨年软广"></button>
-                <button class="v13-hdot" onclick="setV13HeroSlide(3)" aria-label="2027元旦限定4大风格大片"></button>
+                <button class="v13-hdot active" onclick="setV13HeroSlide(0)" aria-label="2027郑州二七实拍烟花倒计时"></button>
+                <button class="v13-hdot" onclick="setV13HeroSlide(1)" aria-label="2027元旦跨年狂欢夜实拍门头"></button>
+                <button class="v13-hdot" onclick="setV13HeroSlide(2)" aria-label="新年第一张大片实拍大厅"></button>
+                <button class="v13-hdot" onclick="setV13HeroSlide(3)" aria-label="2027元旦限定大片实拍前台"></button>
               </div>
             </div>
 
@@ -29880,10 +29880,10 @@ var V13_HOME_SLIDES = [
     img: 'assets/home_ny2027_01_countdown.jpg',
     mini: 'assets/ny_tpl_jiulong_cinema.jpg',
     miniLbl: '提前锁跨年位 ›',
-    bg: '#160509',
+    bg: '#08090B',
     hasAdHeader: false,
     title: '2027 郑州二七跨年盛典 · 零点倒计时',
-    sub: '大卫城·无限城 24h 通宵 · 轻点夜空放烟花',
+    sub: '大卫城·无限城 24h 通宵 · 二七塔下一起倒数',
     action: 'themes',
     sessId: 'sess_jiulong', styleId: 'real_cinema', framePack: 'cover', frameId: 'none'
   },
@@ -29891,7 +29891,7 @@ var V13_HOME_SLIDES = [
     img: 'assets/home_ny2027_02_presale.jpg',
     mini: 'assets/ny_tpl_1408_cinema.jpg',
     miniLbl: '看跨年热本 ›',
-    bg: '#1D060A',
+    bg: '#120C0A',
     hasAdHeader: false,
     title: '2027 元旦跨年狂欢夜 · 24h 通宵',
     sub: '大卫城·无限城 24h 通宵 · 提前锁位免等位',
@@ -29902,20 +29902,20 @@ var V13_HOME_SLIDES = [
     img: 'assets/home_ny2027_03_photo_softad.jpg',
     mini: 'assets/ny_tpl_jiulong_cinema.jpg',
     miniLbl: '拍跨年大片 ›',
-    bg: '#1D110C',
+    bg: '#120E0C',
     hasAdHeader: false,
-    title: '新年第一张大片 · 跨年限定合影',
-    sub: '通关即领二七烟花合照 · 限时 2027 专属模板',
+    title: '新年第一张大片 · 跨年就在智游嗨',
+    sub: '通关即领跨年合影 · 免费解锁 AI 大片',
     sessId: 'sess_jiulong', styleId: 'real_cinema', framePack: 'cover', frameId: 'none'
   },
   {
     img: 'assets/home_ny2027_04_styles.jpg',
     mini: 'assets/ny_tpl_jiulong_bjd.jpg',
     miniLbl: '领我的元旦大片 ›',
-    bg: '#1E070C',
+    bg: '#111010',
     hasAdHeader: false,
     title: '2027 元旦限定大片 · 4 大风格免费领',
-    sub: '12.26–01.03 限时上线 · 电影/公仔/漫改/Q版一键出片',
+    sub: '电影/公仔/漫改/Q版 · 郑州 5 店通关免费领',
     sessId: 'sess_jiulong', styleId: 'bjd_chibi', framePack: 'cover', frameId: 'none'
   }
 ];
@@ -30080,7 +30080,7 @@ window.addEventListener('DOMContentLoaded', () => {
 <script>
 if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions)) {
   if (!window.ZY_ROOM_DATA.waitingRoom9Actions.some(a => a.id === 'apple')) {
-    window.ZY_ROOM_DATA.waitingRoom9Actions.unshift({ id: 'apple', emoji: '🎆', label: '放礼花', row: 1, xmas: true });
+    window.ZY_ROOM_DATA.waitingRoom9Actions.unshift({ id: 'apple', emoji: '🎆', label: '放烟花', row: 1, xmas: true });
   }
 }
 </script>
@@ -37873,7 +37873,7 @@ button.dock-center span.dock-center-txt,
     const sk = skillOverride || zyLastSkill;
     const actTxt = /推门入房|刚进房/.test(actTxtRaw) && sk
       ? `发动了「${sk}」名场面！`
-      : (actTxtRaw || (sk ? `发动了「${sk}」名场面！` : '2027跨年候场互动实录'));
+      : (actTxtRaw || (sk ? `发动了「${sk}」名场面！` : '2027跨年看烟花实录'));
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = 276, H = 368;
@@ -38011,7 +38011,7 @@ button.dock-center span.dock-center-txt,
     m.innerHTML = `
       <div class="zy-snap-polaroid" onclick="event.stopPropagation()">
         <div class="zy-snap-stage"></div>
-        <div class="zy-snap-cap" id="zySnapCap">2027 跨年元旦候场互动已定格！</div>
+        <div class="zy-snap-cap" id="zySnapCap">2027 跨年元旦看烟花已定格！</div>
         <div class="zy-snap-sub">不点保存不会存相册 · 挑最搞笑的发群里</div>
         <div class="zy-snap-btns">
           <button type="button" class="s-sec" id="zySnapAgain">现场重拍</button>
@@ -38079,7 +38079,7 @@ button.dock-center span.dock-center-txt,
         </div>
       </div>
       <div style="text-align:right;flex-shrink:0;">
-        <span style="display:inline-block;padding:2.5px 7px;border-radius:999px;background:rgba(217,38,56,0.12);border:1px solid rgba(217,38,56,0.36);color:#b01222;font-size:9.5px;font-weight:800;">跨年候场</span>
+        <span style="display:inline-block;padding:2.5px 7px;border-radius:999px;background:rgba(217,38,56,0.12);border:1px solid rgba(217,38,56,0.36);color:#b01222;font-size:9.5px;font-weight:800;">跨年看烟花</span>
         <div style="font-size:7.5px;color:#93a098;font-weight:700;margin-top:2px;letter-spacing:0.4px;">${mom.isActionFocus ? 'PEAK · REPLAY' : 'LIVE · SNAP'}</div>
       </div>
     `;
@@ -38533,13 +38533,13 @@ button.dock-center span.dock-center-txt,
 })();
 </script>
 
-<style id="zy-ny2027-v2140-css">
+<style id="zy-ny2027-v2150-css">
   /* =====================================================================
-     V21.40 铁律：100% 保留 V21.00 全部原生白底/浅玉灰底色、白卡、智游绿按钮、
-     白底导航栏与我的页/合照页原底色！仅清掉积雪帽并叠加跨年摆件与真实烟花！
+     V21.50：100% 保留 V21.00 原生底色、纯白卡、智游绿按钮与白底导航栏；
+     实拍烟花视频（零假 Canvas 烟花）+ 写实 3D 元旦飘气球（零星星、零雪花）！
      ===================================================================== */
 
-  /* 1. 仅移除圣诞白色积雪帽，100% 不改卡片底色/边框/阴影 */
+  /* 1. 仅移除圣诞白色积雪帽，100% 保持原生卡片与底色 */
   #pg-home .v134-wide-card::before,
   #pg-home .v13-tri-card.xmas-tri-a::before,
   #pg-home .v13-tri-card.xmas-tri-b::before,
@@ -38555,67 +38555,117 @@ button.dock-center span.dock-center-txt,
     content: none !important;
   }
 
-  /* 2. 首页与我的页底部轻量跨年摆件（落在原生白/浅玉灰底色上，清爽高级） */
-  .ny2027-home-dock-deco {
-    height: 44px !important;
-    margin: 4px -2px 2px !important;
-  }
-  .ny2027-home-dock-deco .ny-hd-left {
-    width: 44px !important;
-    left: 6px !important;
-    bottom: -1px !important;
-    animation: none !important;
-  }
-  .ny2027-home-dock-deco .ny-hd-right {
-    width: 42px !important;
-    right: 6px !important;
-    bottom: -1px !important;
-  }
-  .ny2027-home-dock-deco .ny-hd-wish {
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    color: #9E2A2B !important;
-    background: rgba(255, 255, 255, 0.92) !important;
-    border: 1px solid rgba(212, 162, 76, 0.45) !important;
-    border-radius: 999px !important;
-    padding: 3px 12px !important;
-    letter-spacing: 0.4px !important;
-    margin-bottom: 6px !important;
-    opacity: 1 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
-  }
-  #pg-journey .ny-jr-twin-ledge {
-    width: 48px !important;
-    right: 8px !important;
-    top: -46px !important;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)) !important;
-  }
-  .ny2027-journey-footer-deco .xmas-snow-bank { display: none !important; }
-  .ny2027-journey-footer-deco .xjf-pill {
-    color: #9E2A2B !important;
-    background: #FFFFFF !important;
-    border: 1px solid rgba(212, 162, 76, 0.48) !important;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06) !important;
-  }
-  .ny2027-journey-footer-deco .xjf-left { width: 82px !important; left: 8px !important; bottom: 0 !important; }
-  .ny2027-journey-footer-deco .xjf-cabin { width: 78px !important; right: 8px !important; bottom: 0 !important; }
-
-  /* 3. 2.5D 房间「放礼花」红标改「跨年」 */
-  #zyRoomMount #zyPhoneScreen .dock-skill-btn.xmas-apple-skill::after {
-    content: "跨年" !important;
-  }
-
-  /* 4. 彻底关闭白雪花画布（零雪花、零飘落星星！） */
+  /* 2. 彻底关闭圣诞白雪花画布 */
   #homeXmasSnowCanvas, #journeyXmasSnowCanvas, .xmas-page-fall-canvas {
     opacity: 0 !important; pointer-events: none !important; display: none !important;
   }
 
-  /* 5. 首页第 1 帧：纯正巨型高空物理烟花 Canvas + 克制高级的单行实时倒计时 */
-  #ny2027HeroFwCanvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 6;
-    mix-blend-mode: screen;
+  /* 3. 底部轻量跨年摆件（落于原生浅玉灰/白底上） */
+  .ny2027-home-dock-deco { height: 44px !important; margin: 4px -2px 2px !important; }
+  .ny2027-home-dock-deco .ny-hd-left { width: 44px !important; left: 6px !important; bottom: -1px !important; animation: none !important; }
+  .ny2027-home-dock-deco .ny-hd-right { width: 42px !important; right: 6px !important; bottom: -1px !important; }
+  .ny2027-home-dock-deco .ny-hd-wish {
+    font-size: 10.5px !important; font-weight: 700 !important; color: #9E2A2B !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(212, 162, 76, 0.45) !important;
+    border-radius: 999px !important; padding: 3px 12px !important; letter-spacing: 0.4px !important;
+    margin-bottom: 6px !important; opacity: 1 !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
   }
+  #pg-journey .ny-jr-twin-ledge {
+    width: 48px !important; right: 8px !important; top: -46px !important;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)) !important;
+  }
+  .ny2027-journey-footer-deco .xmas-snow-bank { display: none !important; }
+  .ny2027-journey-footer-deco .xjf-pill {
+    color: #9E2A2B !important; background: #FFFFFF !important;
+    border: 1px solid rgba(212, 162, 76, 0.48) !important; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06) !important;
+  }
+  .ny2027-journey-footer-deco .xjf-left { width: 82px !important; left: 8px !important; bottom: 0 !important; }
+  .ny2027-journey-footer-deco .xjf-cabin { width: 78px !important; right: 8px !important; bottom: 0 !important; }
+
+  /* 4. 2.5D 房间左下角「放烟花」跨年红标 + 顶部天空实拍烟花视频层 */
+  #zyRoomMount #zyPhoneScreen .dock-skill-btn.xmas-apple-skill::after {
+    content: "跨年" !important;
+  }
+  .ny-room-sky-fw-layer {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 58%;
+    z-index: 16;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  }
+  .ny-room-sky-fw-layer.active { opacity: 1; }
+  .ny-room-sky-fw-layer video,
+  .ny-room-sky-fw-layer img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+    display: block;
+  }
+  .ny-room-sky-fw-glow {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 48%;
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(ellipse 85% 70% at 50% 18%, rgba(255, 206, 112, 0.28) 0%, rgba(240, 82, 82, 0.14) 55%, transparent 100%);
+  }
+  .ny-room-sky-fw-glow.active { opacity: 1; }
+  /* 拍立得出片弹窗顶部实拍烟花天空 */
+  .ny-pol-real-fw-sky {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 62%;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    object-fit: cover;
+    object-position: center 20%;
+    width: 100%;
+    opacity: 0.96;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  }
+  /* 拍立得出片小人礼帽贴合头顶，不悬空 */
+  .v56-ds-body-wrap .xmas-pol-hat {
+    top: -12px !important;
+    width: 34px !important;
+    height: auto !important;
+  }
+
+  /* 5. 首页第 1 帧：100% 真实相机实拍烟花视频叠层（mix-blend-mode: screen 完美融入纯黑夜空，无缝衔接二七双塔塔顶） */
+  #ny2027RealFwWrap {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 78%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, #000 18%, #000 74%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, #000 18%, #000 74%, transparent 100%);
+    transition: opacity 0.3s ease;
+  }
+  #ny2027RealFwWrap.ny-hidden { opacity: 0 !important; }
+  #ny2027RealFwVideo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+    display: block;
+    filter: contrast(1.08) saturate(1.12);
+  }
+  #ny2027RealFwFlash {
+    position: absolute; inset: 0;
+    z-index: 6; pointer-events: none;
+    background: radial-gradient(circle at 50% 34%, rgba(255, 224, 150, 0.34) 0%, rgba(255, 130, 90, 0.12) 45%, transparent 72%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  #ny2027RealFwFlash.boom { opacity: 1; transition: opacity 0.08s ease; }
+
+  /* 6. 首页第 1 帧单行实时倒计时（清晰压在实拍烟花上，不挡二七塔） */
   #ny2027CountdownOverlay {
     position: absolute;
     top: 76px; left: 10px; right: 10px;
@@ -38631,12 +38681,12 @@ button.dock-center span.dock-center-txt,
   .nycd-kicker {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 3.5px 13px; border-radius: 999px;
-    background: rgba(154, 18, 34, 0.82);
-    border: 1px solid rgba(246, 211, 134, 0.78);
+    background: rgba(154, 18, 34, 0.84);
+    border: 1px solid rgba(246, 211, 134, 0.80);
     backdrop-filter: blur(8px);
     font-size: 10.5px; font-weight: 800; letter-spacing: 0.10em;
     color: #FFF4D6;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     margin-bottom: 5px;
   }
   .nycd-sub {
@@ -38648,7 +38698,7 @@ button.dock-center span.dock-center-txt,
   .nycd-inline-bar {
     display: inline-flex; align-items: baseline; justify-content: center; gap: 3px;
     padding: 8px 15px 7px; border-radius: 16px;
-    background: linear-gradient(180deg, rgba(28, 7, 12, 0.76) 0%, rgba(14, 4, 8, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(22, 8, 12, 0.78) 0%, rgba(10, 4, 8, 0.74) 100%);
     border: 1.1px solid rgba(246, 211, 134, 0.72);
     backdrop-filter: blur(10px);
     box-shadow: 0 10px 28px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,240,202,0.32);
@@ -38667,20 +38717,15 @@ button.dock-center span.dock-center-txt,
     display: inline-block; min-width: 35px; text-align: center;
   }
   .nycd-n.tick { transform: scale(1.1); }
-  .nycd-u {
-    font-size: 11px; font-weight: 700; color: #F6D386;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.88);
-    margin-right: 4px;
-  }
+  .nycd-u { font-size: 11px; font-weight: 700; color: #F6D386; text-shadow: 0 1px 6px rgba(0,0,0,0.88); margin-right: 4px; }
   .nycd-seg:last-child .nycd-u { margin-right: 0; }
   .nycd-2027-badge {
     display: inline-flex; align-items: center;
     margin-top: 6px; padding: 2.5px 12px; border-radius: 999px;
-    background: rgba(154, 18, 34, 0.58);
+    background: rgba(154, 18, 34, 0.62);
     border: 0.8px solid rgba(246, 211, 134, 0.68);
     font-size: 10px; font-weight: 800; letter-spacing: 0.15em;
-    color: #FFF2CE;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+    color: #FFF2CE; text-shadow: 0 1px 6px rgba(0,0,0,0.85);
   }
   .nycd-big10 {
     display: none;
@@ -38709,6 +38754,41 @@ button.dock-center span.dock-center-txt,
   #ny2027CountdownOverlay.ny-celebrate .nycd-big10 { display: none; }
   #ny2027CountdownOverlay.ny-celebrate .nycd-zero { display: block; }
 
+  /* 7. 元旦跨年飘气球层（写实 3D 质感气球轻盈向上飘浮，两侧通道绝不挡核心文字） */
+  .ny-balloon-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 12;
+  }
+  .ny-balloon-item {
+    position: absolute;
+    bottom: -95px;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 6px 12px rgba(120, 42, 24, 0.16));
+    animation-name: nyBalloonRise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .ny-balloon-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: nyBalloonSway 3.8s ease-in-out infinite alternate;
+  }
+  @keyframes nyBalloonRise {
+    0%   { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+    8%   { opacity: 0.90; }
+    82%  { opacity: 0.88; }
+    100% { transform: translate3d(var(--drift-x, 12px), -860px, 0) scale(1.02); opacity: 0; }
+  }
+  @keyframes nyBalloonSway {
+    0%   { transform: translateX(-7px) rotate(-4deg); }
+    100% { transform: translateX(7px) rotate(4deg); }
+  }
+
+  /* 桌面外挂审图栏（手机隐藏） */
   #zyNyOutsideDemoBar {
     position: fixed; right: 18px; bottom: 20px; z-index: 9999;
     display: flex; flex-direction: column; gap: 6px; padding: 10px 12px;
@@ -38728,7 +38808,7 @@ button.dock-center span.dock-center-txt,
   #zyNyOutsideDemoBar button:hover { background: rgba(246, 211, 134, 0.20); border-color: rgba(246, 211, 134, 0.55); }
   #zyNyOutsideDemoBar button.ny-ob-hot { background: linear-gradient(135deg, #00C853, #0A8F44); border-color: rgba(134, 239, 172, 0.45); }
 </style>
-<script id="zy-ny2027-v2140-engine">
+<script id="zy-ny2027-v2150-engine">
 (function(){
   window.__zyPlayNYChime = function() {
     try {
@@ -38748,14 +38828,25 @@ button.dock-center span.dock-center-txt,
     } catch (e) {}
   };
 
-  /* 纯正巨型高空真实烟花引擎（仅放真烟花，绝无任何星星！） */
-  function mountPureRealFireworks() {
+  /* 1. 首页第 1 帧：真实相机实拍烟花视频 + 实时倒计时（零假 Canvas 烟花） */
+  function mountRealFireworksHero() {
     const stage = document.getElementById("v13HeroStage");
     if (!stage || document.getElementById("ny2027CountdownOverlay")) return;
 
-    const fw = document.createElement("canvas");
-    fw.id = "ny2027HeroFwCanvas";
-    stage.appendChild(fw);
+    const fwWrap = document.createElement("div");
+    fwWrap.id = "ny2027RealFwWrap";
+    fwWrap.innerHTML = '<video id="ny2027RealFwVideo" src="assets/ny_real_fw_loop.mp4" poster="assets/pol_ny_real_fw_sky.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>';
+    stage.appendChild(fwWrap);
+
+    const flashEl = document.createElement("div");
+    flashEl.id = "ny2027RealFwFlash";
+    stage.appendChild(flashEl);
+
+    const vid = document.getElementById("ny2027RealFwVideo");
+    const tryPlay = () => { if (vid && vid.paused) vid.play().catch(() => {}); };
+    tryPlay();
+    document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
+    document.addEventListener("click", tryPlay, { once: true });
 
     const ov = document.createElement("div");
     ov.id = "ny2027CountdownOverlay";
@@ -38774,15 +38865,29 @@ button.dock-center span.dock-center-txt,
     ].join("");
     stage.appendChild(ov);
 
+    function pulseRealBurst() {
+      tryPlay();
+      if (vid && vid.readyState >= 2) {
+        const peaks = [0.6, 2.2, 4.1, 6.0];
+        vid.currentTime = peaks[Math.floor(Math.random() * peaks.length)];
+      }
+      flashEl.classList.add("boom");
+      setTimeout(() => flashEl.classList.remove("boom"), 180);
+    }
+
+    stage.addEventListener("pointerdown", () => {
+      if ((window.v13SlideIdx || 0) === 0) pulseRealBurst();
+    });
+
     function syncSlideOverlay(curIdx) {
       ov.classList.toggle("ny-hidden", curIdx !== 0);
+      fwWrap.classList.toggle("ny-hidden", curIdx !== 0);
       const hi = document.getElementById("v13HeroImg");
       if (hi) {
-        if (curIdx === 0) hi.style.objectPosition = "center 68%";
-        else if (curIdx === 1) hi.style.objectPosition = "center 0%";
-        else if (curIdx === 2) hi.style.objectPosition = "center 40%";
+        if (curIdx === 0) hi.style.objectPosition = "center 78%";
         else hi.style.objectPosition = "center 0%";
       }
+      if (curIdx === 0) tryPlay();
     }
 
     const origSetSlide = window.setV13HeroSlide;
@@ -38832,115 +38937,7 @@ button.dock-center span.dock-center-txt,
     updateCd();
     setInterval(updateCd, 1000);
 
-    const ctx = fw.getContext("2d");
-    const trailCv = document.createElement("canvas");
-    const tctx = trailCv.getContext("2d");
-    let W = 390, H = 560, dpr = Math.min(2, window.devicePixelRatio || 1);
-
-    function resize() {
-      const r = stage.getBoundingClientRect();
-      W = Math.max(300, Math.round(r.width || 390));
-      H = Math.max(420, Math.round(r.height || 560));
-      fw.width = W * dpr; fw.height = H * dpr;
-      trailCv.width = W * dpr; trailCv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize(); window.addEventListener("resize", resize);
-
-    const rockets = [], embers = [], flashes = [];
-    const SHELL_THEMES = [
-      { kind: "grand_willow", core: [255, 246, 214], mid: [255, 200, 96], tail: [212, 102, 22], glow: "255,192,84" },
-      { kind: "imperial_chrysanthemum", core: [255, 238, 222], mid: [255, 92, 98], tail: [198, 20, 42], glow: "244,64,78" },
-      { kind: "gold_brocade", core: [255, 250, 224], mid: [254, 218, 128], tail: [204, 132, 36], glow: "255,208,118" },
-      { kind: "double_crown", core: [255, 244, 218], mid: [255, 174, 88], tail: [220, 48, 58], glow: "255,152,78" }
-    ];
-
-    function lerpRgb(a, b, t) {
-      const k = Math.max(0, Math.min(1, t));
-      return `rgb(${Math.round(a[0]+(b[0]-a[0])*k)},${Math.round(a[1]+(b[1]-a[1])*k)},${Math.round(a[2]+(b[2]-a[2])*k)})`;
-    }
-
-    function detonate(x, y, theme, scaleBoost) {
-      const th = theme || SHELL_THEMES[Math.floor(Math.random() * SHELL_THEMES.length)];
-      const boost = scaleBoost || (1.0 + Math.random() * 0.28);
-      flashes.push({ x, y, r: (175 + Math.random() * 65) * boost, a: 0.36, glow: th.glow });
-
-      const count = th.kind === "grand_willow" ? 180 : (th.kind === "double_crown" ? 160 : 150);
-      const baseSpeed = (th.kind === "grand_willow" ? 255 : 235) * boost;
-
-      for (let i = 0; i < count; i++) {
-        const u = Math.random() * 2 - 1;
-        const theta = Math.random() * Math.PI * 2;
-        const rad = Math.sqrt(Math.max(0, 1 - u * u));
-        const depth = 0.42 + 0.58 * rad;
-        const sp = baseSpeed * depth * (0.86 + Math.random() * 0.28);
-        const vx = Math.cos(theta) * sp;
-        const vy = Math.sin(theta) * sp * 0.90;
-        const maxLife = th.kind === "grand_willow" ? (2.15 + Math.random() * 0.65) : (1.55 + Math.random() * 0.50);
-        embers.push({
-          x, y, px: x, py: y, vx, vy,
-          life: maxLife, maxLife,
-          drag: th.kind === "grand_willow" ? 0.966 : 0.961,
-          g: th.kind === "grand_willow" ? 96 : 74,
-          sz: (th.kind === "gold_brocade" ? 1.15 : 0.95) * (0.78 + Math.random() * 0.42),
-          th,
-          strobe: Math.random() < (th.kind === "gold_brocade" ? 0.58 : 0.30),
-          crackle: (th.kind === "gold_brocade" || th.kind === "grand_willow") && Math.random() < 0.20,
-          crackled: false,
-          phase: Math.random() * 14
-        });
-      }
-      if (th.kind === "double_crown" || th.kind === "imperial_chrysanthemum") {
-        const innerN = 56;
-        for (let i = 0; i < innerN; i++) {
-          const a = (Math.PI * 2 * i) / innerN + (Math.random() - 0.5) * 0.08;
-          const sp = baseSpeed * 0.45 * (0.88 + Math.random() * 0.24);
-          embers.push({
-            x, y, px: x, py: y,
-            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-            life: 1.0 + Math.random() * 0.30, maxLife: 1.25,
-            drag: 0.956, g: 52, sz: 1.0,
-            th: SHELL_THEMES[0], strobe: true, crackle: false, crackled: false, phase: Math.random() * 10
-          });
-        }
-      }
-    }
-
-    function launchRocket(tx, ty, theme, boost) {
-      const side = Math.random();
-      const targetX = tx != null ? tx : (side < 0.45 ? W * (0.14 + Math.random() * 0.22) : (side < 0.90 ? W * (0.64 + Math.random() * 0.22) : W * (0.42 + Math.random() * 0.16)));
-      const targetY = ty != null ? ty : (H * (0.12 + Math.random() * 0.24));
-      const startX = targetX + (Math.random() - 0.5) * 46;
-      const startY = H * 0.72;
-      const dur = 0.56 + Math.random() * 0.22;
-      rockets.push({
-        x: startX, y: startY, px: startX, py: startY,
-        vx: (targetX - startX) / dur, vy: (targetY - startY) / dur,
-        t: 0, dur, boost: boost || (0.98 + Math.random() * 0.26),
-        theme: theme || SHELL_THEMES[Math.floor(Math.random() * SHELL_THEMES.length)]
-      });
-    }
-
-    function salvo(n) {
-      for (let i = 0; i < n; i++) {
-        setTimeout(() => {
-          const pos = [0.20, 0.80, 0.30, 0.70, 0.50][i % 5];
-          launchRocket(W * (pos + (Math.random() - 0.5) * 0.06), H * (0.12 + Math.random() * 0.20), SHELL_THEMES[i % SHELL_THEMES.length], 1.15);
-        }, i * 260);
-      }
-    }
-
-    stage.addEventListener("pointerdown", (e) => {
-      if ((window.v13SlideIdx || 0) === 0) {
-        const r = stage.getBoundingClientRect();
-        const cx = e.clientX - r.left;
-        const cy = Math.min(H * 0.50, Math.max(36, e.clientY - r.top));
-        detonate(cx, cy, SHELL_THEMES[Math.floor(Math.random() * SHELL_THEMES.length)], 1.20);
-      }
-    });
-
-    window.__zyLaunchNYSalvo = salvo;
+    window.__zyLaunchNYSalvo = pulseRealBurst;
     window.__zyStartNYFinal10 = function() {
       if (typeof goPage === "function") goPage("home");
       if (typeof window.setV13HeroSlide === "function") window.setV13HeroSlide(0, false);
@@ -38950,19 +38947,19 @@ button.dock-center span.dock-center-txt,
       ov.classList.add("ny-final10");
       document.getElementById("nycdSub").textContent = "最后 10 秒 · 二七塔齐声倒数！";
       document.getElementById("nycdBig10").textContent = demoSec;
-      salvo(2);
+      pulseRealBurst();
       demoTimer = setInterval(() => {
         demoSec--;
         if (demoSec > 0) {
           document.getElementById("nycdBig10").textContent = demoSec;
-          if (demoSec <= 3) salvo(2);
+          if (demoSec <= 3) pulseRealBurst();
         } else {
           clearInterval(demoTimer);
           ov.classList.remove("ny-final10");
           ov.classList.add("ny-celebrate");
           document.getElementById("nycdSub").textContent = "二七双塔零点盛典 · 元旦快乐！";
           if (window.__zyPlayNYChime) window.__zyPlayNYChime();
-          salvo(6); setTimeout(() => salvo(5), 850); setTimeout(() => salvo(4), 1700);
+          pulseRealBurst(); setTimeout(pulseRealBurst, 800);
         }
       }, 950);
     };
@@ -38977,128 +38974,46 @@ button.dock-center span.dock-center-txt,
       if (mode === "dishishi") {
         if (k) k.textContent = "2027 智游跨年元旦盛典";
         if (typeof V13_HOME_SLIDES !== "undefined") {
-          V13_HOME_SLIDES[0].sub = "跨年元旦好本热映 · 轻点夜空放烟花";
+          V13_HOME_SLIDES[0].sub = "跨年元旦好本热映 · 2027 新年快乐";
           V13_HOME_SLIDES[1].title = "2027 跨年元旦 · 玩密室出大片";
           V13_HOME_SLIDES[1].sub = "全城好本热映中 · 提前锁位免等位";
         }
       } else {
         if (k) k.textContent = "2027 跨年元旦 · 郑州二七";
         if (typeof V13_HOME_SLIDES !== "undefined") {
-          V13_HOME_SLIDES[0].sub = "大卫城·无限城 24h 通宵 · 轻点夜空放烟花";
+          V13_HOME_SLIDES[0].sub = "大卫城·无限城 24h 通宵 · 二七塔下一起倒数";
           V13_HOME_SLIDES[1].title = "2027 元旦跨年狂欢夜 · 24h 通宵";
           V13_HOME_SLIDES[1].sub = "大卫城·无限城 24h 通宵 · 提前锁位免等位";
         }
       }
       if (typeof window.setV13HeroSlide === "function") window.setV13HeroSlide(window.v13SlideIdx || 0, false);
     };
+  }
 
-    let autoT = 0, lastT = performance.now();
-    function tick(now) {
-      const dt = Math.min(0.04, Math.max(0.008, (now - lastT) / 1000));
-      lastT = now;
-      const pgHome = document.getElementById("pg-home");
-      const show = pgHome && (pgHome.classList.contains("active") || pgHome.offsetParent !== null) && ((window.v13SlideIdx || 0) === 0);
-
-      if (show) {
-        autoT += dt;
-        if (autoT > 1.30) {
-          autoT = 0;
-          launchRocket();
-          if (Math.random() < 0.55) setTimeout(() => launchRocket(), 360);
-        }
-
-        tctx.save();
-        tctx.globalCompositeOperation = "destination-out";
-        tctx.fillStyle = "rgba(0, 0, 0, 0.15)";
-        tctx.fillRect(0, 0, W, H);
-        tctx.restore();
-
-        tctx.save();
-        tctx.globalCompositeOperation = "lighter";
-
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const rk = rockets[i];
-          rk.px = rk.x; rk.py = rk.y;
-          rk.t += dt; rk.x += rk.vx * dt; rk.y += rk.vy * dt;
-          tctx.strokeStyle = "rgba(255, 228, 162, 0.90)";
-          tctx.lineWidth = 1.8;
-          tctx.lineCap = "round";
-          tctx.beginPath(); tctx.moveTo(rk.px, rk.py); tctx.lineTo(rk.x, rk.y); tctx.stroke();
-          if (rk.t >= rk.dur) {
-            detonate(rk.x, rk.y, rk.theme, rk.boost);
-            rockets.splice(i, 1);
-          }
-        }
-
-        for (let i = embers.length - 1; i >= 0; i--) {
-          const e = embers[i];
-          e.life -= dt;
-          if (e.life <= 0) { embers.splice(i, 1); continue; }
-          e.px = e.x; e.py = e.y;
-          const dragStep = Math.pow(e.drag, dt * 60);
-          e.vx *= dragStep;
-          e.vy = e.vy * dragStep + e.g * dt;
-          e.x += e.vx * dt;
-          e.y += e.vy * dt;
-
-          const p = 1 - (e.life / e.maxLife);
-          let alpha = p < 0.14 ? 1 : Math.pow(1 - (p - 0.14) / 0.86, 1.25);
-          if (e.strobe && p > 0.30) alpha *= (0.35 + 0.65 * Math.abs(Math.sin(now * 0.026 + e.phase)));
-          const col = p < 0.28 ? lerpRgb(e.th.core, e.th.mid, p / 0.28) : lerpRgb(e.th.mid, e.th.tail, (p - 0.28) / 0.72);
-
-          tctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-          tctx.strokeStyle = col;
-          tctx.lineWidth = Math.max(0.65, e.sz * (1 - p * 0.40));
-          tctx.lineCap = "round";
-          tctx.beginPath(); tctx.moveTo(e.px, e.py); tctx.lineTo(e.x, e.y); tctx.stroke();
-
-          if (p < 0.52) {
-            tctx.fillStyle = "#FFF2C8";
-            tctx.beginPath(); tctx.arc(e.x, e.y, Math.max(0.55, e.sz * 0.62), 0, Math.PI * 2); tctx.fill();
-          }
-
-          if (e.crackle && !e.crackled && p > 0.56) {
-            e.crackled = true;
-            for (let k = 0; k < 6; k++) {
-              const ca = Math.random() * Math.PI * 2;
-              const cs = 24 + Math.random() * 34;
-              embers.push({
-                x: e.x, y: e.y, px: e.x, py: e.y,
-                vx: Math.cos(ca) * cs, vy: Math.sin(ca) * cs,
-                life: 0.34 + Math.random() * 0.22, maxLife: 0.54,
-                drag: 0.93, g: 42, sz: 0.9, th: SHELL_THEMES[0],
-                strobe: true, crackle: false, crackled: true, phase: Math.random() * 8
-              });
-            }
-          }
-        }
-        tctx.restore();
-
-        ctx.clearRect(0, 0, W, H);
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        for (let i = flashes.length - 1; i >= 0; i--) {
-          const fl = flashes[i];
-          fl.a -= dt * 0.70;
-          if (fl.a <= 0) { flashes.splice(i, 1); continue; }
-          const g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r);
-          g.addColorStop(0, `rgba(${fl.glow}, ${fl.a.toFixed(3)})`);
-          g.addColorStop(0.42, `rgba(${fl.glow}, ${(fl.a * 0.36).toFixed(3)})`);
-          g.addColorStop(1, `rgba(${fl.glow}, 0)`);
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.drawImage(trailCv, 0, 0, W, H);
-        ctx.restore();
-      } else {
-        ctx.clearRect(0, 0, W, H);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    setTimeout(() => detonate(W * 0.20, H * 0.22, SHELL_THEMES[0], 1.15), 80);
-    setTimeout(() => detonate(W * 0.80, H * 0.20, SHELL_THEMES[1], 1.12), 280);
-    requestAnimationFrame(tick);
+  /* 2. 元旦跨年飘气球：写实 3D 红金/2027 透明气球沿左右边缘轻盈上升（零星星、零雪花） */
+  function mountNY2027FloatingBalloons(pageId, configs) {
+    const pg = document.getElementById(pageId);
+    if (!pg || pg.querySelector(".ny-balloon-stage")) return;
+    if (getComputedStyle(pg).position === "static") pg.style.position = "relative";
+    const layer = document.createElement("div");
+    layer.className = "ny-balloon-stage";
+    layer.setAttribute("aria-hidden", "true");
+    configs.forEach(c => {
+      const item = document.createElement("div");
+      item.className = "ny-balloon-item";
+      item.style.left = c.left;
+      item.style.width = c.w + "px";
+      item.style.animationDuration = c.dur + "s";
+      item.style.animationDelay = c.delay + "s";
+      item.style.setProperty("--drift-x", (c.drift || 10) + "px");
+      const img = document.createElement("img");
+      img.src = c.src;
+      img.alt = "";
+      img.style.animationDuration = (3.2 + (c.w % 15) * 0.1) + "s";
+      item.appendChild(img);
+      layer.appendChild(item);
+    });
+    pg.appendChild(layer);
   }
 
   function mountOutsideDemoBar() {
@@ -39106,11 +39021,11 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title">V21.40 跨年元旦审图控制台</div>',
+      '<div class="ny-ob-title">V21.50 跨年元旦实拍控制台</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.__zyStartNYFinal10 && window.__zyStartNYFinal10()">演示最后 10 秒零点盛典</button>',
-      '<button type="button" onclick="window.__zyLaunchNYSalvo && window.__zyLaunchNYSalvo(4)">连放 4 发巨型真实烟花</button>',
+      '<button type="button" onclick="window.__zyLaunchNYSalvo && window.__zyLaunchNYSalvo()">切一发实拍高潮烟花</button>',
       '<button type="button" onclick="window.__zyResetNYCountdown && window.__zyResetNYCountdown()">恢复北京时间实时倒计时</button>',
-      '<button type="button" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 帧轮播</button>',
+      '<button type="button" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 帧实拍主图</button>',
       '<button type="button" onclick="window.openZy66Modal && window.openZy66Modal(false)">预览跨年 6.6 折弹窗</button>',
       '<button type="button" onclick="window.__zySetNYCityMode && window.__zySetNYCityMode(this.dataset.m=(this.dataset.m===\'dishishi\'?\'zz\':\'dishishi\'))">切换郑州 / 地市文案口径</button>'
     ].join("");
@@ -39118,7 +39033,21 @@ button.dock-center span.dock-center-txt,
   }
 
   function boot() {
-    mountPureRealFireworks();
+    mountRealFireworksHero();
+    mountNY2027FloatingBalloons("pg-home", [
+      { left: "2%",  w: 44, dur: 14.5, delay: -2.5,  drift: 14,  src: "assets/balloon_ny_cluster_gold_red.png" },
+      { left: "86%", w: 38, dur: 16.0, delay: -6.8,  drift: -12, src: "assets/balloon_ny_single_2027.png" },
+      { left: "4%",  w: 34, dur: 17.5, delay: -10.5, drift: 10,  src: "assets/balloon_ny_single_2027.png" },
+      { left: "84%", w: 46, dur: 15.2, delay: -12.0, drift: -15, src: "assets/balloon_ny_cluster_gold_red.png" },
+      { left: "11%", w: 32, dur: 19.0, delay: -15.0, drift: 8,   src: "assets/balloon_ny_cluster_gold_red.png" },
+      { left: "78%", w: 34, dur: 18.0, delay: -3.2,  drift: -10, src: "assets/balloon_ny_single_2027.png" }
+    ]);
+    mountNY2027FloatingBalloons("pg-journey", [
+      { left: "2%",  w: 40, dur: 16.0, delay: -3.0,  drift: 12,  src: "assets/balloon_ny_cluster_gold_red.png" },
+      { left: "86%", w: 36, dur: 17.2, delay: -8.5,  drift: -12, src: "assets/balloon_ny_single_2027.png" },
+      { left: "5%",  w: 32, dur: 19.0, delay: -13.0, drift: 10,  src: "assets/balloon_ny_single_2027.png" },
+      { left: "83%", w: 42, dur: 15.5, delay: -14.2, drift: -14, src: "assets/balloon_ny_cluster_gold_red.png" }
+    ]);
     mountOutsideDemoBar();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -1,8 +1,11 @@
 {
-  "version": "V21.40",
+  "version": "V21.50",
   "campaign": "ny2027",
   "base_version": "V21.00",
   "preserve_native_base_colors": true,
-  "falling_stars_disabled": true,
+  "fireworks_engine": "real_camera_mp4_screen_blend",
+  "ambient_effect": "floating_3d_balloons_rising",
+  "room_fireworks_flow": "sky_real_fireworks_overhead -> chibis_watch_together -> auto_polaroid_popup",
+  "room_running_sleigh_disabled": true,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }
