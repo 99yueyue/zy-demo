@@ -415,7 +415,7 @@ function playRoomSfx(kind) {
       const runJingle = () => {
         const tBase = ctx.currentTime + 0.02;
         const beat = 0.195;
-        // 完整 32 拍《新年好 Happy New Year》欢快星铃八音盒（约 6.4 秒，精准匹配小UU跨年祥云飞艇 2 趟穿屏！）
+        // 完整 32 拍《新年好 Happy New Year》欢快星铃八音盒
         const melody = [
           [523.25, 0.0, 0.9], [523.25, 1.0, 0.9], [523.25, 2.0, 1.8], [392.00, 4.0, 1.8],
           [659.25, 6.0, 0.9], [659.25, 7.0, 0.9], [659.25, 8.0, 1.8], [523.25, 10.0, 1.8],
@@ -893,10 +893,10 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       xmasSleigh.tilt = (lg.y1 - lg.y0) * 0.45;
     }
     const XMAS_APPLE_QUOTES = [
-      "礼花炸开啦！2027元旦快乐🎆✨",
+      "礼花炸开啦！2027元旦快乐✦",
       "哇！跨年礼花炸出满屏金星好浪漫！",
       "谢谢送2027好运，这局我打头阵！",
-      "跨年放礼花，鬼怪退退退✨"
+      "跨年放礼花，鬼怪退退退✦"
     ];
     function spawnAppleSnowExplosion(cx, cy, count) {
       const n = count || 36;
@@ -1285,7 +1285,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         target, attacker: me, born: nowSec, dur: 0.56
       });
       playRoomSfx("morph");
-      updateTicker(me.disp, `向 ${target.disp} 放出一筒 2027 跨年礼花 🎆✨`, "gl");
+      updateTicker(me.disp, `向 ${target.disp} 放出一筒 2027 跨年礼花 ✦`, "gl");
     } else if (cmd === "slipper") {
       if (!others.length) return;
       const target = others[Math.floor(Math.random() * others.length)];
@@ -1889,10 +1889,10 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
             t.vz = 112; t.z = 4; t.squashX = 1.24; t.squashY = 0.80;
             spawnAppleSnowExplosion(t.x, t.y - 36, 36);
             addBurst(t.x, t.y - 36, "#FFE49E", 18);
-            addPop(t.x, t.y - 84, "🎆 砰！2027 礼花炸金星啦✨", "#FFF4C2");
+            addPop(t.x, t.y - 84, "✦ 砰！2027 礼花炸金星啦", "#FFF4C2");
             const q = XMAS_APPLE_QUOTES[Math.floor(Math.random() * XMAS_APPLE_QUOTES.length)];
             setSpeech(t, q, 3.0, true);
-            updateTicker(pr.attacker ? pr.attacker.disp : "我", `送给 ${t.disp} 的跨年礼花砰地炸出满天金星！✨`, "gl");
+            updateTicker(pr.attacker ? pr.attacker.disp : "我", `送给 ${t.disp} 的跨年礼花砰地炸出满天金星！`, "gl");
             playRoomSfx("snowpop");
           } else {
             t.vz = 125; t.z = 3; t.dizzyUntil = nowSec + 1.25;
@@ -1968,7 +1968,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
             xmasSleigh.nextAt = 6.5 + Math.random() * 2.5;
             if (!window.__zyXmasAutoDropNotified && !window.__zyXmas66Opened) {
               window.__zyXmasAutoDropNotified = true;
-              if (typeof toast === "function") toast("🏮 跨年小UU已把 6.6 折下场券悄悄放进你的卡券包啦");
+              if (typeof toast === "function") toast("✦ 跨年小UU已把 6.6 折下场券悄悄放进你的卡券包啦");
             }
           }
         }
@@ -2506,7 +2506,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         // 只在雪橇处于屏幕可视范围内时显示「叮叮当」小气泡
         if (xmasSleigh.x > -40 && xmasSleigh.x < W + 40) {
           ctx.save();
-          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "🏮 2027 元旦好运派送中~" : "🎆 轻点福袋拆 6.6 折~";
+          const noteTxt = (Math.floor(nowSec * 1.4) % 2 === 0) ? "✦ 2027 元旦好运派送中~" : "✦ 轻点福袋拆 6.6 折~";
           ctx.font = "800 10px -apple-system, 'PingFang SC', sans-serif";
           const nw = ctx.measureText(noteTxt).width + 14;
           const nx = Math.max(10, Math.min(W - nw - 10, xmasSleigh.x - nw * 0.5));
@@ -2522,7 +2522,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         if (sock.x > -30 && sock.x < W + 30) {
           ctx.save();
           const claimed = !!window.__zyXmasGiftClaimed;
-          const gTxt = claimed ? "✅ 已领6.6折礼" : "🧧 拆2027跨年礼";
+          const gTxt = claimed ? "✓ 已领6.6折礼" : "拆 2027 跨年礼";
           ctx.font = "900 10.5px -apple-system, 'PingFang SC', sans-serif";
           const gw = ctx.measureText(gTxt).width + 16;
           const pulse = claimed ? 1 : (1 + Math.sin(nowSec * 7.5) * 0.045);
@@ -2595,7 +2595,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         const hitSleigh = Math.hypot(pt.x - xmasSleigh.x, pt.y - xmasSleigh.y) < 74;
         if (hitSock || hitSleigh) {
           spawnAppleSnowExplosion(sock.x, sock.y, 38);
-          addPop(sock.x, sock.y - 40, "🧧 拆开2027福袋！6.6折惊喜券✨", "#FFE9A8");
+          addPop(sock.x, sock.y - 40, "✦ 拆开2027福袋！6.6折惊喜券", "#FFE9A8");
           playRoomSfx("snowpop");
           if (window.__zyOpenXmasGiftModal) window.__zyOpenXmasGiftModal();
           return true;
@@ -2698,7 +2698,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     if (!list.length) return;
     const mid = list[Math.min(2, list.length - 1)];
     const lines = {
-      snowfight:  "干杯！2027跨年烟花满天飞 🎆✨",
+      snowfight:  "干杯！2027跨年烟花满天飞 ✦",
       pyramid:    "顶住别晃！叠罗汉合影啦",
       lift_vip:   "哇！今天全员托举我当 C 位",
       cheek_lean: "歪头贴贴～微笑看镜头",
@@ -3957,7 +3957,7 @@ function bindSigCanvas(scrEl, stObj){
             </span>
             <span class="v78-side-txt">
               <strong>6套姿势</strong>
-              <small>含🎆放烟花</small>
+              <small>含跨年烟花</small>
             </span>
           </button>
 
@@ -3975,7 +3975,7 @@ function bindSigCanvas(scrEl, stObj){
           </button>
 
           <div class="xmas-brawl-wrap" id="xmasBrawlWrap">
-            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">🏮 跨年限定 · 放礼花</span>
+            <span class="xmas-brawl-red-tip tap" data-act="togglebrawl">✦ 跨年限定 · 放礼花</span>
             <button type="button" class="v78-side-brawl tap" id="v76BrawlToggle" data-act="togglebrawl" aria-label="趣味打闹">
               <span class="v78-sb-ico">⚡</span>
               <span class="v78-sb-txt">打闹</span>
@@ -3987,11 +3987,11 @@ function bindSigCanvas(scrEl, stObj){
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->
       <div class="v56-pb-topbar" id="v56PbTopbar" hidden>
         <button type="button" class="v56-pb-exit tap" data-act="exitphotobooth">‹ 退出合影</button>
-        <span class="v56-pb-status" id="v56PbStatus">🏮 2027 跨年放烟花 · 元旦星光合影！</span>
+        <span class="v56-pb-status" id="v56PbStatus">✦ 2027 跨年放烟花 · 元旦星光合影！</span>
       </div>
       <div class="v56-pb-dock" id="v56PbDock" hidden>
         <div class="v56-pb-pose-rail">
-          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">🎆 放烟花·跨年</button>
+          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">✦ 放烟花·跨年</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">👑 C位托举</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">💕 歪头贴贴</button>
@@ -4502,21 +4502,21 @@ function bindSigCanvas(scrEl, stObj){
       ? "assets/npc_3d_sit_1408.png"
       : (tName.includes("青川") ? "assets/npc_3d_sit_qingchuan.png"
         : (tName.includes("九龙") ? "assets/npc_3d_sit_jiulong.png" : "assets/uu_peek_real.png"));
-    const poseIcons = { snowfight: "🎆", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
+    const poseIcons = { snowfight: "✦", pyramid: "🗼", lift_vip: "👑", cheek_lean: "💕", silly_face: "👻", victory: "🎉" };
     const poseIco = poseIcons[poseId] || "✨";
     // STRICT UPPER SKY SAFE ZONE (top 11%..26%): NEVER overlaps any chibi face!
     const poseSceneFx = {
       snowfight: `
         <div class="v76-pol-spot xmas-snow-spot"></div>
-        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">🏮 2027元旦快乐!</span>
-        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">✨ 跨年限定</span>
+        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">✦ 2027元旦快乐!</span>
+        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">✦ 跨年限定</span>
         <span class="xmas-pol-snowball sb-l" style="top:29%;left:24%;width:15px;height:15px;transform:rotate(-16deg);"></span>
         <span class="xmas-pol-snowball sb-r" style="top:27%;right:22%;width:17px;height:17px;transform:rotate(14deg);"></span>
         <span class="xmas-pol-snowball sb-l" style="top:41%;left:39%;width:12px;height:12px;transform:rotate(-8deg);"></span>
         <span class="xmas-pol-snowball sb-r" style="top:42%;right:36%;width:13px;height:13px;transform:rotate(12deg);"></span>
-        <span class="xmas-pol-burst" style="top:25%;left:50%;font-size:15px;">✨</span>
-        <span class="xmas-pol-burst" style="top:35%;left:12%;font-size:13px;">✦</span>
-        <span class="xmas-pol-burst" style="top:34%;right:11%;font-size:14px;">🎆</span>`,
+        <span class="xmas-pol-burst" style="top:25%;left:50%;font-size:15px;">✦</span>
+        <span class="xmas-pol-burst" style="top:35%;left:12%;font-size:13px;">✧</span>
+        <span class="xmas-pol-burst" style="top:34%;right:11%;font-size:14px;">✦</span>`,
       pyramid: `
         <div class="v76-pol-spot warm"></div>
         <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">💧 顶住别晃!</span>
