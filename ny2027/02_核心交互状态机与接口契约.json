@@ -1,23 +1,17 @@
 {
-  "version": "V22.10",
-  "campaign": "ny2027_heytea_fun_full_suite",
+  "version": "V22.20",
+  "campaign": "ny2027_heytea_fun_polished_final",
   "image_model": "gpt-image-2.6-sunburst",
   "base_version": "V21.00",
-  "hero_canvas": "#ECEBE5",
-  "animated_banners_16fps": [
-    "assets/home_ny2027_01_countdown.webp",
-    "assets/home_ny2027_02_presale.webp",
-    "assets/home_ny2027_03_photo_softad.webp",
-    "assets/home_ny2027_04_styles.webp"
-  ],
-  "ny2027_photo_styles": [
-    "ny2027_style_cinema.jpg",
-    "ny2027_style_bjd.jpg",
-    "ny2027_style_y2k.jpg",
-    "ny2027_style_q.jpg"
+  "carousel_auto_interval_ms": 10500,
+  "animation_loop_sec": 6.0,
+  "ny2027_3x2_theme_templates": [
+    "assets/ny_tpl_jiulong_cinema.jpg",
+    "assets/ny_tpl_jiulong_bjd.jpg",
+    "assets/ny_tpl_jiulong_y2k.jpg",
+    "assets/ny_tpl_jiulong_q.jpg"
   ],
   "room_real_scene_one_shot_photo": true,
-  "room_running_sleigh_disabled": true,
-  "annual_doodle_video_template_workshop": true,
+  "beat_sync_128bpm_audio_video_recap": true,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }
