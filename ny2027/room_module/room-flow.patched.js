@@ -920,7 +920,8 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       }
     }
     let nySparklerPartyUntil = 0;
-    window.__zyTriggerXmasSleighNow = function() { return; /* V22.00 跨年不跑东西 */ };
+    let nyRoomPhotoShotOnce = false;
+    window.__zyTriggerXmasSleighNow = function() { return; /* V22.10 跨年不跑东西 */ };
     const __unusedSleighTrigger = function(legIdx, legFrac) {
       xmasSleigh.active = false;
       xmasSleigh.trail = [];
@@ -1064,16 +1065,16 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     // V20.67 Fun Escape-Room Overhead Danmaku Pool (crisp 8-14 chars, zero awkward truncation)
     const V67_FUN_DANMAKU = [
       "跨年夜谁先喊妈谁请奶茶！",
-      "一脚踹飞 2026，今晚不睡了！",
-      "把NPC吓哭算我送的元旦礼",
-      "进门前我是坦克，3秒后喊救命！",
-      "跨年夜通关必须拍手拿烟花大片",
+      "一脚踹飞 2026 霉运，今晚不睡了！",
+      "2027 我们要来财！！",
+      "2026 社会摇，2027 全员暴富！",
+      "跨年夜通关必须拍 4 款 2027 大片",
       "谁先尖叫谁负责请元旦奶茶",
       "别甩仙女棒烧我刘海!!",
-      "趁跨年妆没花快先合张影！",
-      "解谜归你们，疯玩跨年归我",
+      "待会去剪 2026→2027 抽象年度视频！",
+      "解谜归你们，放烟花跨年归我",
       "跨年夜组队不许丢下任何人",
-      "这把通关 2027 全年暴富！",
+      "抽中上上签：2027 全年顺顺顺！",
       "2027元旦合照我要站正中C位",
       "谁先喊妈散场请奶茶！",
       "我负责尖叫和垫后！",
@@ -1302,7 +1303,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       const watchQuotes = [
         "别烧我刘海!!",
         "一脚踹飞 2026!!",
-        "2027 必须暴富!!"
+        "2027 我们要来财!!"
       ];
       const nAct = Math.max(1, actors.length);
       const centerY = Math.min(maxY - 16, Math.max(minY + 46, H * 0.72));
@@ -1311,28 +1312,32 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         const slotY = centerY + (idx % 2 === 0 ? -12 : 16);
         a.walkTo = { x: slotX, y: slotY };
         a.facing = idx < Math.ceil(nAct / 2) ? 1 : -1;
-        a.vz = 108 + (idx % 3) * 18;
-        a.z = 5;
-        a.squashX = 0.88;
-        a.squashY = 1.18;
+        a.vz = 92 + (idx % 3) * 14;
+        a.z = 4;
+        a.squashX = 0.90;
+        a.squashY = 1.14;
         a.chatUntil = 0;
         if (idx === 0 || idx === 2 || idx === nAct - 1) {
           const qi = idx === 0 ? 0 : (idx === 2 ? 1 : 2);
-          later(() => {
-            setSpeech(a, watchQuotes[qi], 2.2, idx === 0);
-          }, 140 + qi * 220);
+          later(() => { setSpeech(a, watchQuotes[qi], 2.2, idx === 0); }, 140 + qi * 220);
         }
       });
 
       if (window.__zyPlayNYChime) window.__zyPlayNYChime();
       else playRoomSfx("morph");
-      updateTicker(me.disp, "全员疯甩 2027 手拿烟花，一脚踹飞 2026!!", "gl");
+      updateTicker(me.disp, "点亮了 2027 手拿烟花，全员挥舞仙女棒迎新年！", "gl");
 
-      later(() => {
-        if (typeof window.__zyTriggerNYFireworkPhoto === "function") {
-          window.__zyTriggerNYFireworkPhoto();
-        }
-      }, 1950);
+      // Requirement #5: Shoot ONCE only! Subsequent clicks enjoy room sparklers without nagging popups!
+      if (!nyRoomPhotoShotOnce) {
+        nyRoomPhotoShotOnce = true;
+        later(() => {
+          if (typeof window.__zyTriggerNYFireworkPhoto === "function") {
+            window.__zyTriggerNYFireworkPhoto();
+          }
+        }, 1850);
+      } else {
+        toast("🎇 全员再点亮一次仙女棒！（本场 2027 实景合照已拍过啦）");
+      }
     } else if (cmd === "slipper") {
       if (!others.length) return;
       const target = others[Math.floor(Math.random() * others.length)];
@@ -1826,7 +1831,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     }
     if (nySparklerPartyUntil > nowSec) {
       const spIm = XMAS_ROOM_IMGS.sparkler;
-      const wave = Math.sin(nowSec * 14.5 + (p.x || 0) * 0.08) * 0.28;
+      const wave = Math.sin(nowSec * 14.5 + (p.x || 0) * 0.08) * 0.26;
       const sx = handX + dir * 2;
       const sy = handY + 2;
       if (spIm && spIm.complete && spIm.naturalWidth > 0) {
@@ -2644,7 +2649,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     // 房内纯净飘雪（柔雪点 + 六角晶雪）
     xmasRoomSnow.forEach(f => {
       if (f.isCrystal) {
-        // V22.00 房内零飘雪零星星
+        // V22.10 房内零飘雪零星星
       } else {
         ctx.save(); ctx.globalAlpha = 0; ctx.fillStyle = "#FFFFFF";
         ctx.shadowColor = "rgba(210, 240, 255, 0.8)"; ctx.shadowBlur = 4;
@@ -2782,7 +2787,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
     if (!list.length) return;
     const mid = list[Math.min(2, list.length - 1)];
     const lines = {
-      snowfight:  "一脚踹飞 2026！手拿烟花疯玩跨年！",
+      snowfight:  "一脚踹飞 2026！手拿烟花迎 2027 来财！",
       pyramid:    "顶住别晃！叠罗汉合影啦",
       lift_vip:   "哇！今天全员托举我当 C 位",
       cheek_lean: "歪头贴贴～微笑看镜头",
@@ -4071,11 +4076,11 @@ function bindSigCanvas(scrEl, stObj){
       <!-- V20.58 CHIBI-NATIVE LIVE PHOTO-BOOTH CONSOLE -->
       <div class="v56-pb-topbar" id="v56PbTopbar" hidden>
         <button type="button" class="v56-pb-exit tap" data-act="exitphotobooth">‹ 退出合影</button>
-        <span class="v56-pb-status" id="v56PbStatus">2027 手拿烟花 · 全员直出片！</span>
+        <span class="v56-pb-status" id="v56PbStatus">2027 跨年房间实景 · 拍一次定格！</span>
       </div>
       <div class="v56-pb-dock" id="v56PbDock" hidden>
         <div class="v56-pb-pose-rail">
-          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">手拿烟花·跨年</button>
+          <button type="button" class="v56-pb-pose xmas-pb-pose active tap" data-act="pbpose:snowfight">2027跨年实景</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:pyramid">🗼 叠罗汉</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:lift_vip">👑 C位托举</button>
           <button type="button" class="v56-pb-pose tap" data-act="pbpose:cheek_lean">💕 歪头贴贴</button>
@@ -4433,7 +4438,7 @@ function bindSigCanvas(scrEl, stObj){
 
 
   const V56_GROUP_POSES = [
-    { id: "snowfight",  name: "2027手拿烟花", desc: "跨年限定 · 全员疯甩仙女棒直出片" },
+    { id: "snowfight",  name: "2027跨年实景", desc: "跨年限定 · 房间实景贴2027标签" },
     { id: "pyramid",    name: "叠罗汉",   desc: "3+2 叠叠乐合影 · 顶住别晃！" },
     { id: "lift_vip",   name: "C位托举",  desc: "全员托举主角 · 今天你最闪耀" },
     { id: "cheek_lean", name: "歪头贴贴", desc: "肩并肩歪头杀 · 软萌治愈系" },
@@ -4512,11 +4517,11 @@ function bindSigCanvas(scrEl, stObj){
     // Per-pose bespoke choreography: [leftPct, botPct, liftPx, rotDeg, zIdx, showShadow, spritePose, flipX, scale]
     const choreoMap = {
       snowfight: [
-        [15,  6,  2,  -6, 3, true,  "react", false, 0.94],
-        [32,  8,  4,   4, 4, true,  "run",   false, 0.98],
-        [50, 12,  8,   0, 8, true,  "react", false, 1.08],
-        [68,  8,  4,  -4, 4, true,  "run",   true,  0.98],
-        [85,  6,  2,   6, 3, true,  "react", true,  0.94],
+        [14,  7,  4,  11, 3, true,  "kick",  false, 0.98],
+        [31,  5,  0,  -9, 4, true,  "run",   false, 1.00],
+        [50, 14, 14,   4, 8, true,  "react", false, 1.14],
+        [69,  5,  0,   9, 4, true,  "run",   true,  1.00],
+        [86,  7,  4, -11, 3, true,  "kick",  true,  0.98],
       ],
       pyramid: [
         [15,  5,  0,  7, 2, true,  "run",   false, 0.96],
@@ -4573,7 +4578,6 @@ function bindSigCanvas(scrEl, stObj){
               <img src="${a.avaSrc}" alt="${a.disp}" />
             </div>
             <img class="v56-ds-body v79-body"${bodyFlipStyle} src="${bodySrc}" alt="" />
-            ${poseId === "snowfight" ? `<img class="ny-pol-hand-sparkler ${flipX ? "flip" : ""}" src="assets/prop_ny_hand_sparkler.png" alt="" />` : ""}
           </div>
           ${showShadow ? `<span class="v56-ds-shadow" style="transform:scale(${shScale});"></span>` : ''}
           <span class="v56-ds-nick v79-nick ${a.me ? "me" : ""}">${a.disp}</span>
@@ -4592,9 +4596,16 @@ function bindSigCanvas(scrEl, stObj){
     // STRICT UPPER SKY SAFE ZONE (top 11%..26%): NEVER overlaps any chibi face!
     const poseSceneFx = {
       snowfight: `
-        <div class="v76-pol-spot warm"></div>
-        <span class="ht-pol-seal-tag"><i>2027</i> 疯玩跨年!</span>
-        <span class="ht-pol-right-note">胆子变大了</span>`,
+        <div class="v76-pol-spot xmas-snow-spot"></div>
+        <span class="v76-pol-sticker st-xmas" style="top:13%;left:4%;transform:rotate(-5deg);">⛄ 圣诞打雪仗!</span>
+        <span class="v76-pol-sticker st-ice" style="top:13%;right:4%;transform:rotate(5deg);">❄️ 圣诞限定</span>
+        <span class="xmas-pol-snowball sb-l" style="top:29%;left:24%;width:15px;height:15px;transform:rotate(-16deg);"></span>
+        <span class="xmas-pol-snowball sb-r" style="top:27%;right:22%;width:17px;height:17px;transform:rotate(14deg);"></span>
+        <span class="xmas-pol-snowball sb-l" style="top:41%;left:39%;width:12px;height:12px;transform:rotate(-8deg);"></span>
+        <span class="xmas-pol-snowball sb-r" style="top:42%;right:36%;width:13px;height:13px;transform:rotate(12deg);"></span>
+        <span class="xmas-pol-burst" style="top:25%;left:50%;font-size:15px;">❄️</span>
+        <span class="xmas-pol-burst" style="top:35%;left:12%;font-size:13px;">❅</span>
+        <span class="xmas-pol-burst" style="top:34%;right:11%;font-size:14px;">❆</span>`,
       pyramid: `
         <div class="v76-pol-spot warm"></div>
         <span class="v76-pol-sticker st-dark" style="top:13%;left:4%;transform:rotate(-6deg);">💧 顶住别晃!</span>
@@ -4634,7 +4645,7 @@ function bindSigCanvas(scrEl, stObj){
           <img class="v79-pol-mascot" src="${mascotSrc}" alt="" />
           <div class="v76-pol-hud" aria-hidden="true">
             <span class="v76-pol-brand">ZHIYOU · 智游实景</span>
-            <span class="v76-pol-date">'26 12 31</span>
+            <span class="v76-pol-date">'26 12 24</span>
           </div>
           <div class="v56-ds-stage v63-pol-stage">${actorLayers}</div>
         </div>
@@ -4655,8 +4666,85 @@ function bindSigCanvas(scrEl, stObj){
   }
 
   window.__zyTriggerNYFireworkPhoto = function() {
-    _v56ActivePbPose = "snowfight";
-    captureV56LivePhotoBooth();
+    const sess = curSession(), t = T(sess.theme), st = getStore(sess.store);
+    const scrEl = getScreenEl();
+    const bgImg = scrEl && scrEl.querySelector(".today-imm-bg");
+    const cv = scrEl && scrEl.querySelector("canvas");
+    const a = themeAssets(t);
+    const roomBgSrc = (a && a.room25D) || (bgImg && bgImg.getAttribute("src")) || "room_module/assets/themes/17_九龙肉铺/04_2.5D房间内景.webp";
+
+    // Shutter flash
+    const flash = scrEl && scrEl.querySelector(".ball-flash");
+    if (flash) {
+      flash.style.background = "rgba(255,255,255,0.88)";
+      flash.style.opacity = "1";
+      setTimeout(() => { flash.style.opacity = "0"; flash.style.background = ""; }, 220);
+    }
+
+    // Try capturing actual live 2.5D canvas layer (works cleanly on HTTPS; graceful fallback on local file://)
+    let liveCanvasUrl = "";
+    if (cv) {
+      try { liveCanvasUrl = cv.toDataURL("image/png"); } catch (e) { liveCanvasUrl = ""; }
+    }
+
+    setTimeout(() => {
+      overlay(`<div class="mask" data-gp-close style="background:rgba(4,9,6,0.84);backdrop-filter:blur(12px);z-index:98"></div>
+        <div class="v53-gp-modal v56-cap-modal">
+          <div class="v53-gp-head">
+            <div>
+              <strong>2027 跨年房间实景 · 已定格</strong>
+              <span>真实候场房间画面已拍好（本场拍一次就够啦）</span>
+            </div>
+            <button type="button" class="v53-gp-x tap" data-gp-close aria-label="关闭">×</button>
+          </div>
+          <div class="ny-real-room-pol">
+            <div class="ny-rrp-stage">
+              <img class="ny-rrp-bg" src="${roomBgSrc}" alt="${t.name} 房间实景" />
+              ${liveCanvasUrl ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" />` : ""}
+              <div class="ny-rrp-top">
+                <span class="ny-rrp-brand">ZHIYOU · 2027跨年实景</span>
+                <span class="ny-rrp-date">'26 12 31</span>
+              </div>
+              <div class="ny-rrp-tags">
+                <span class="ny-rrp-t1"><i>2027</i> 跨年元旦限定</span>
+                <span class="ny-rrp-t2">🎇 手拿烟花</span>
+              </div>
+            </div>
+            <div class="ny-rrp-foot">
+              <div>
+                <strong>${t.name}</strong>
+                <span>${st.short} · ${sess.time}场 · 2027跨年实景</span>
+              </div>
+              <span class="ny-rrp-chip">2027 来财</span>
+            </div>
+          </div>
+          <div class="v53-gp-acts">
+            <button type="button" class="v53-gp-btn sec tap" data-gp-close>关闭</button>
+            <button type="button" class="v53-gp-btn pri tap" data-gp-keep>✓ 保存到成品库</button>
+          </div>
+        </div>`);
+
+      const root = getOvRoot();
+      root.querySelectorAll("[data-gp-close]").forEach(el => el.addEventListener("click", () => {
+        closeOv();
+      }));
+      const keepBtn = root.querySelector("[data-gp-keep]");
+      if (keepBtn) {
+        keepBtn.addEventListener("click", () => {
+          if (typeof window.ZY_ROOM_HOOKS.onSaveRoomGroupPhoto === "function") {
+            window.ZY_ROOM_HOOKS.onSaveRoomGroupPhoto({
+              img: roomBgSrc,
+              poseName: "2027跨年实景",
+              theme: `${t.name}·2027跨年`,
+              store: st.short,
+              time: sess.time
+            });
+          }
+          closeOv();
+          toast("✓ 「2027 跨年房间实景」已收入成品库");
+        });
+      }
+    }, 180);
   };
 
   function captureV56LivePhotoBooth() {
@@ -4697,7 +4785,7 @@ function bindSigCanvas(scrEl, stObj){
           <div class="v53-gp-head">
             <div>
               <strong>拍摄完成 · ${pm.name}</strong>
-              <span>全员 ${actors.length} 人手拿烟花疯玩已定格，可保存或再点一次</span>
+              <span>全员 ${actors.length} 人已定格，可保存或重新摆拍</span>
             </div>
             <button type="button" class="v53-gp-x tap" data-gp-close aria-label="关闭">×</button>
           </div>
