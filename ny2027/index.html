@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦喜茶拙趣动图版（V21.90）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦喜茶拙趣动图版（V22.00）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -38536,7 +38536,7 @@ button.dock-center span.dock-center-txt,
 
 <style id="zy-ny2027-v2190-heytea-fun-css">
   /* =====================================================================
-     V21.90 喜茶「拙趣疯感 × 趣味停格动图」跨年限定版
+     V22.00 喜茶「拙趣疯感 × 趣味停格动图」跨年限定版
      - 彻底去暖黄温馨，改高级冷米白美术纸（#ECEBE5）× 4 套真正会动的停格喜剧 WebP 动图
      - 倒计时改潮流涂鸦贴纸风＋秒数跳动弹跳感；点屏幕/点气球蹦出搞笑弹幕
      ===================================================================== */
@@ -38559,25 +38559,49 @@ button.dock-center span.dock-center-txt,
     opacity: 0 !important; pointer-events: none !important; display: none !important;
   }
 
-  /* 首页冷米白美术纸无缝衔接纯白原生白卡 */
-  html body #pg-home { background: #F4F5F3 !important; }
-  html body #pg-home #v13HeroStage { background: #ECEBE5 !important; }
+  /* 首页整屏 100% 统一冷米白无缝画布（顶部到5-Tab零色差、零分割线、零截断阴影！） */
+  html body #pg-home,
+  html body #pg-home.v13-home,
+  html body #pg-home.v134-anchored,
+  html body .phone-viewport.mode-home-ambient {
+    background: #ECEBE5 !important;
+  }
+  html body #pg-home #v13HeroStage,
+  html body #pg-home .v134-hero {
+    background: #ECEBE5 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  html body #pg-home .v13-home-body,
+  html body #pg-home .v13-home-body.v134-body {
+    background: #ECEBE5 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  html body .phone-viewport.mode-home-ambient .v19-status-left,
+  html body .phone-viewport.mode-home-ambient .v19-status-right,
+  html body .phone-viewport.mode-home-ambient .v19-status-bar,
+  html body .phone-viewport.mode-home-ambient .status-bar {
+    color: #181818 !important;
+    text-shadow: none !important;
+  }
   html body #pg-home .v13-hero-img {
     object-fit: cover !important;
-    object-position: center 22% !important;
+    object-position: center top !important;
   }
+  html body #pg-home .v13-hero-fade,
   html body #pg-home .v13-hero-stage::before,
   html body #pg-home .v13-hero-stage::after,
   html body #adaptiveHeader.ht-home-light::before,
   html body #adaptiveHeader.ht-home-light::after {
     display: none !important;
+    opacity: 0 !important;
     background: none !important;
   }
-  html body #pg-home .v13-hero-fade {
-    height: 32px !important;
-    top: auto !important;
-    bottom: 0 !important;
-    background: linear-gradient(180deg, rgba(236, 235, 229, 0) 0%, #F4F5F3 100%) !important;
+  /* 桌面手机壳顶部状态栏在浅色首页切深墨字 */
+  .phone-screen.ht-home-sb .status-bar,
+  .phone-shell.ht-home-sb .status-bar {
+    color: #181818 !important;
   }
 
   /* 喜茶漫画粗边箭标与深墨轮播点 */
@@ -38644,41 +38668,41 @@ button.dock-center span.dock-center-txt,
     color: #161616;
   }
   #ny2027CountdownOverlay.ny-hidden { opacity: 0 !important; transform: translateY(-6px); }
-  .htf-tags { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 7px; }
+  .htf-tags { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 5px; }
   .htf-tag {
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 2px 9px; border-radius: 999px;
+    padding: 1.5px 8px; border-radius: 999px;
     font-family: -apple-system, "PingFang SC", sans-serif;
-    font-size: 10.5px; font-weight: 900; background: #FFFFFF;
+    font-size: 10px; font-weight: 900; background: #FFFFFF;
   }
-  .htf-tag.r { color: #E53226; border: 2px solid #E53226; box-shadow: 2px 2px 0 #E53226; transform: rotate(-2.5deg); }
-  .htf-tag.g { color: #0B8F3E; border: 2px solid #10B954; box-shadow: 2px 2px 0 #10B954; transform: rotate(1.5deg); }
-  .htf-tag.k { color: #FFFFFF; background: #181818; border: 2px solid #181818; box-shadow: 2px 2px 0 #10B954; transform: rotate(-1.5deg); }
+  .htf-tag.r { color: #E53226; border: 1.8px solid #E53226; box-shadow: 2px 2px 0 #E53226; transform: rotate(-2deg); }
+  .htf-tag.g { color: #0B8F3E; border: 1.8px solid #10B954; box-shadow: 2px 2px 0 #10B954; transform: rotate(1.5deg); }
+  .htf-tag.k { color: #FFFFFF; background: #181818; border: 1.8px solid #181818; box-shadow: 2px 2px 0 #10B954; transform: rotate(-1.5deg); }
   .htf-sub {
     font-family: -apple-system, "PingFang SC", sans-serif;
-    font-size: 13px; font-weight: 900; letter-spacing: 0.08em;
-    color: #181818; margin-bottom: 7px;
+    font-size: 12px; font-weight: 900; letter-spacing: 0.08em;
+    color: #181818; margin-bottom: 5px;
   }
   .htf-cd-box {
     display: inline-flex; align-items: baseline; justify-content: center; gap: 2px;
-    background: #FFFFFF; border: 2.5px solid #181818; border-radius: 16px;
-    padding: 7px 13px 8px; box-shadow: 4px 4px 0 #181818;
+    background: #FFFFFF; border: 2.2px solid #181818; border-radius: 14px;
+    padding: 5px 11px 6px; box-shadow: 3.5px 3.5px 0 #181818;
     white-space: nowrap;
   }
-  .htf-cell { display: inline-flex; align-items: baseline; gap: 2px; padding: 0 5px; }
-  .htf-sep { font-weight: 900; font-size: 18px; color: #181818; opacity: 0.35; }
+  .htf-cell { display: inline-flex; align-items: baseline; gap: 2px; padding: 0 4px; }
+  .htf-sep { font-weight: 900; font-size: 16px; color: #181818; opacity: 0.35; }
   .htf-n {
     font-family: "DIN Alternate", "Arial Black", -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
-    font-size: 30px; font-weight: 900; line-height: 1; color: #161616;
-    display: inline-block; min-width: 34px; text-align: center;
+    font-size: 27px; font-weight: 900; line-height: 1; color: #161616;
+    display: inline-block; min-width: 31px; text-align: center;
     transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .htf-n.sec { color: #E53226; }
-  .htf-n.tick { transform: translateY(-4px) scale(1.16) rotate(-4deg); }
-  .htf-u { font-size: 10.5px; font-weight: 800; color: #555; }
+  .htf-n.tick { transform: translateY(-3px) scale(1.12) rotate(-3deg); }
+  .htf-u { font-size: 10px; font-weight: 800; color: #555; }
   .htf-foot {
-    margin-top: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: #4A4A46;
+    margin-top: 5px; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; color: #4A4A46;
   }
   .nycd-big10 {
     display: none; font-family: "Arial Black", -apple-system, sans-serif; font-variant-numeric: tabular-nums;
@@ -38813,6 +38837,10 @@ button.dock-center span.dock-center-txt,
     if (!hdr || !pgHome) return;
     const isHome = pgHome.classList.contains("active");
     hdr.classList.toggle("ht-home-light", isHome);
+    const ps = document.querySelector(".phone-screen");
+    if (ps) ps.classList.toggle("ht-home-sb", isHome);
+    const sh = document.querySelector(".phone-shell");
+    if (sh) sh.classList.toggle("ht-home-sb", isHome);
     const dark = hdr.querySelector(".logo-on-dark");
     const light = hdr.querySelector(".logo-on-light");
     const pill = hdr.querySelector(".wx-pill");
@@ -38878,13 +38906,26 @@ button.dock-center span.dock-center-txt,
     ].join("");
     stage.appendChild(ov);
 
+    function syncCountdownSafeTop() {
+      const hdr = document.getElementById("adaptiveHeader");
+      if (!hdr || !stage || !ov) return;
+      const sRect = stage.getBoundingClientRect();
+      const hRect = hdr.getBoundingClientRect();
+      const safeTop = Math.max(66, Math.round(hRect.bottom - sRect.top + 6));
+      ov.style.top = safeTop + "px";
+    }
+    window.addEventListener("resize", syncCountdownSafeTop);
+    setTimeout(syncCountdownSafeTop, 120);
+    setTimeout(syncCountdownSafeTop, 420);
+
     function syncSlideOverlay(curIdx) {
       ov.classList.toggle("ny-hidden", curIdx !== 0);
       const hi = document.getElementById("v13HeroImg");
       if (hi) {
-        hi.style.objectPosition = curIdx === 0 ? "center 36%" : "center 12%";
+        hi.style.objectPosition = "center top";
       }
       syncHomeLightHeader();
+      syncCountdownSafeTop();
     }
 
     const origSetSlide = window.setV13HeroSlide;
@@ -39013,7 +39054,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">动图</span> V21.90 喜茶拙趣疯感控制台</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">动图</span> V22.00 喜茶拙趣疯感控制台</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.__zyStartNYFinal10 && window.__zyStartNYFinal10()">演示最后 10 秒踹飞 2026</button>',
       '<button type="button" onclick="window.__zyResetNYCountdown && window.__zyResetNYCountdown()">恢复北京时间实时倒计时</button>',
       '<button type="button" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换 4 套爆笑停格动图</button>',
