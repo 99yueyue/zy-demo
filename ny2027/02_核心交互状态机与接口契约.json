@@ -1,22 +1,20 @@
 {
-  "version": "V22.60",
+  "version": "V22.70",
   "release_status": "production_final",
-  "campaign": "ny2027_annual_journey_and_zero_raw",
+  "campaign": "ny2027_colorful_musical_annual_journey",
   "base_version": "V21.00",
   "annual_2026_journey_report": {
     "screens": 6,
+    "palette": "colorful_bright_no_gloomy_black",
+    "bgm_asset": "assets/bgm_annual_2026.m4a",
+    "bgm_autoplay_on_open": true,
     "features": [
-      "guess_wheel_to_waveform",
-      "pixel_peak_flag_climb",
-      "thermal_receipt_printer_and_monthly_chart",
-      "radar_title_reveal",
-      "shareable_journey_poster_3_skins_png_export",
-      "swipe_up_lucky_coupon_draw_up_to_50"
-    ],
-    "entries": [
-      "home_top_card",
-      "mine_page_banner",
-      "outside_demo_bar"
+      "douyin_danmu_welcome",
+      "netease_escape_room_chemistry_and_poke_uu",
+      "sunset_polaroid_0230_highlight",
+      "thermal_receipt_and_best_buddies",
+      "3_bright_skins_journey_poster_png_export",
+      "lucky_egg_coupon_draw_up_to_50"
     ]
   },
   "xiaoyou_style": "v2240_lively_doodle_fast_compressed",
