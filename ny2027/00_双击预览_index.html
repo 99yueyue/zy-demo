@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.10）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.20）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21271,19 +21271,19 @@ body {
                 <button type="button" class="v21-gn-close" onclick="document.getElementById('personaNotice').classList.remove('show')" aria-label="关闭提醒">×</button>
               </div>
 
-              <!-- V24.10 写给队友的一句话 · 跨年共创组图入口卡 -->
-              <div class="zy-ns-home-entry" id="zyHomeNoteSetEntry" onclick="window.__zyOpenNoteSet && window.__zyOpenNoteSet()">
-                <div class="ns-he-l">
-                  <div class="ns-he-thumb">
-                    <img src="assets/ns_home_thumb.webp" alt="跨年共创组图" />
-                    <span class="ns-he-dot">3</span>
+              <!-- V24.20 拆 2027 跨年大片盲盒入口卡 -->
+              <div class="zy-bb-home-entry" id="zyHomeBlindboxEntry" onclick="window.__zyOpenBlindbox && window.__zyOpenBlindbox()">
+                <div class="bb-he-l">
+                  <div class="bb-he-thumb">
+                    <img src="assets/bb_home_thumb.webp" alt="2027跨年大片盲盒" />
+                    <span class="bb-he-tag">免费</span>
                   </div>
-                  <div class="ns-he-txt">
-                    <strong>写给队友的一句话 · 跨年组图</strong>
-                    <span>@甜甜 刚写了 1 句 · 合成 6 张发朋友圈</span>
+                  <div class="bb-he-txt">
+                    <strong>拆 2027 跨年大片盲盒</strong>
+                    <span>4 款画风已封印 · 亲手撕封条变出大片</span>
                   </div>
                 </div>
-                <span class="ns-he-go">写一句 ›</span>
+                <span class="bb-he-go">去拆盒 ›</span>
               </div>
 
               <!-- Tier 1: Luminous Emerald Hero Button Card (整卡就是主按钮，直点进合照页) -->
@@ -36738,7 +36738,7 @@ button.dock-center span.dock-center-txt,
   let zyRawSelIdx = 0;
   let zyPickedStyleKey = null; // 进场优先展示「实拍原图 · 第 1 张」，未生成过大片前先引导选风格生成；生成任意 1 张后再点原图可直接保存！
   let zyJustAddedKey = null;
-  let zyMode = 'cinema'; // V24.10 default cinema masterpiece (0 raw photo)
+  let zyMode = 'cinema'; // V24.20 default cinema masterpiece (0 raw photo)
   let zyGenTarget = null;
   let zyGenRawIdx = 0;
   let zyGenTimer = null;
@@ -39363,7 +39363,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.10</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.20</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">合照工坊 · 0原图直出＋跨年拼图</button>',
@@ -39389,7 +39389,7 @@ button.dock-center span.dock-center-txt,
 
 
 <style id="zy-ny2027-v2250-css">
-  /* === V24.10: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
+  /* === V24.20: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
   #pg-studio #zyRawPickSection,
   #pg-studio #zyHeroToggleR,
   #pg-studio #zyCompareHoldBtn,
@@ -39577,7 +39577,7 @@ button.dock-center span.dock-center-txt,
 <script id="zy-ny2027-v2250-zero-raw-js">
 (function() {
   /* ============================================================================
-     V24.10 ZERO-RAW STUDIO CONTROLLER
+     V24.20 ZERO-RAW STUDIO CONTROLLER
      - 100% 隐藏丑原图（后台自动直出真人电影成片，玩家永不见灰墙丑原图）
      - 选其他 3 款风格时静默用后台优选原图直出（演练版 2.2s 快速呈现冲印动画）
      - 底部双主按钮：左「↓ 保存大片」＋ 右「🧩 做 2027 跨年拼图」（一键直进 2027 跨年 3 图电子日记拼图）
@@ -39912,10 +39912,10 @@ button.dock-center span.dock-center-txt,
             : ((V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0]).name);
           bar.innerHTML = `
             <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✍️ 写给队友一句话 <em>合成跨年组图</em></button>
+            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">🎁 拆 2027 大片盲盒 <em>第1盒免费</em></button>
           `;
           bar.querySelector('#zyMainBtn').onclick = () => msg(`✓ 高清「${curLbl}」已保存到手机相册`);
-          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenNoteSet && window.__zyOpenNoteSet();
+          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenBlindbox && window.__zyOpenBlindbox();
         }
       }
     }
@@ -40046,702 +40046,674 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2410-noteset-css">
-  /* === 首页 & 我的页 · 跨年共创组图入口卡 === */
-  .zy-ns-home-entry {
+<style id="zy-ny2027-v2420-blindbox-css">
+  /* === 首页 & 我的页 · 拆 2027 跨年大片盲盒入口卡 === */
+  .zy-bb-home-entry {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 11px; margin: 0 0 9px; border-radius: 16px;
-    background: #141417;
-    border: 1.5px solid #141417;
-    box-shadow: 0 6px 18px rgba(18, 18, 22, 0.16);
+    background: #FFFDF7; border: 2px solid #161618; box-shadow: 0 3px 0 #161618;
     cursor: pointer; position: relative;
   }
-  .zy-ns-home-entry:active { transform: scale(0.985); }
-  .ns-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .ns-he-thumb { width: 46px; height: 46px; position: relative; flex-shrink: 0; }
-  .ns-he-thumb img {
-    width: 46px; height: 46px; border-radius: 10px; object-fit: cover; display: block;
-    border: 1.2px solid rgba(255, 255, 255, 0.18);
+  .zy-bb-home-entry:active { transform: translateY(2px); box-shadow: 0 1px 0 #161618; }
+  .bb-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .bb-he-thumb { width: 46px; height: 46px; position: relative; flex-shrink: 0; }
+  .bb-he-thumb img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; display: block; border: 1.6px solid #161618; }
+  .bb-he-tag {
+    position: absolute; top: -6px; right: -6px; background: #FF3B4E; color: #FFFFFF;
+    font-size: 9px; font-weight: 900; padding: 1.5px 5px; border-radius: 999px; border: 1.5px solid #FFFDF7;
   }
-  .ns-he-dot {
-    position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px;
-    border-radius: 999px; background: #FF4255; color: #FFFFFF;
-    font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-    border: 1.8px solid #141417; padding: 0 4px;
-  }
-  .ns-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .ns-he-txt strong { font-size: 13.5px; font-weight: 800; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ns-he-txt span { font-size: 10.5px; font-weight: 600; color: #F0CB73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ns-he-go {
-    flex-shrink: 0; background: #F5F2EA; color: #141417;
+  .bb-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .bb-he-txt strong { font-size: 13.5px; font-weight: 900; color: #161618; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bb-he-txt span { font-size: 10.5px; font-weight: 700; color: #7C776E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bb-he-go {
+    flex-shrink: 0; background: #FFE135; color: #161618;
+    border: 1.8px solid #161618; box-shadow: 0 2px 0 #161618;
     border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 900;
   }
   html body #pg-home #v13HeroStage,
   html body #pg-home .v134-hero { min-height: 414px !important; }
 
-  #zyMineNoteSetBanner {
+  #zyMineBlindboxBanner {
     margin: 0 0 12px; padding: 10px 12px; border-radius: 15px;
-    background: #141417; color: #FFFFFF; cursor: pointer;
+    background: #FFFDF7; border: 2px solid #161618; box-shadow: 0 3px 0 #161618;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    box-shadow: 0 8px 18px rgba(18, 18, 22, 0.15);
+    color: #161618; cursor: pointer;
   }
-  #zyMineNoteSetBanner strong { font-size: 13px; font-weight: 800; display: block; }
-  #zyMineNoteSetBanner span { font-size: 10.5px; color: #F0CB73; display: block; margin-top: 2px; }
-  #zyMineNoteSetBanner em { font-style: normal; flex-shrink: 0; background: #F5F2EA; color: #141417; font-size: 11px; font-weight: 900; padding: 5px 11px; border-radius: 999px; }
+  #zyMineBlindboxBanner strong { font-size: 13px; font-weight: 900; display: block; }
+  #zyMineBlindboxBanner span { font-size: 10.5px; font-weight: 700; color: #7C776E; display: block; margin-top: 2px; }
+  #zyMineBlindboxBanner em { font-style: normal; flex-shrink: 0; background: #FFE135; color: #161618; border: 1.6px solid #161618; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
 
   /* ============================================================================
-     V24.10 「写给队友的一句话 · 跨年共创组图」工作台
-     核心美学：照片 100% 干净不挡脸 × 致队友一句话文字卡交替组成朋友圈 6 图套图
+     V24.20 「2027 跨年大片盲盒」实体撕封条拆盒体验
   ============================================================================ */
-  #zyNoteSetOverlay {
+  #zyBlindboxOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
-    background: #F4F2EC; color: #161618; overflow: hidden;
+    background: #121215; color: #F5F2EB; overflow: hidden;
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
   }
-  #zyNoteSetOverlay.open { display: flex; }
+  #zyBlindboxOverlay.open { display: flex; }
 
-  .ns-hd {
-    padding: 50px 15px 10px; background: rgba(255, 255, 255, 0.94);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.055);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  .bb-hd {
+    padding: 50px 16px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
     flex-shrink: 0;
   }
-  .ns-hd-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .ns-back {
-    width: 32px; height: 32px; border-radius: 50%; border: 1px solid #E2DFD7;
-    background: #FAF8F4; color: #161618; font-size: 18px; font-weight: 600;
+  .bb-hd-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .bb-back {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1.2px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF; font-size: 18px; font-weight: 600;
     display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
-  .ns-hd-tit { min-width: 0; }
-  .ns-hd-tit b { display: block; font-size: 14px; font-weight: 900; color: #161618; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ns-hd-tit span { display: block; font-size: 10px; font-weight: 600; color: #7C7870; }
-
-  .ns-style-seg {
-    display: inline-flex; background: #ECE9E0; padding: 2.5px; border-radius: 999px; flex-shrink: 0;
-  }
-  .ns-sseg-btn {
-    border: none; background: transparent; color: #6E6A62;
-    font-size: 10.5px; font-weight: 800; padding: 4.5px 9px; border-radius: 999px; cursor: pointer;
-    white-space: nowrap;
-  }
-  .ns-sseg-btn.on { background: #141417; color: #F5F2EA; }
-
-  /* 顶部队友回写实时飘条 */
-  .ns-live-toast {
-    position: absolute; top: 96px; left: 16px; right: 16px; z-index: 40;
-    background: #141417; color: #F5F2EA; border: 1.5px solid #F0CB73;
-    border-radius: 13px; padding: 9px 12px; font-size: 12px; font-weight: 700;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
-    opacity: 0; transform: translateY(-12px); pointer-events: none;
-    transition: all 0.28s ease;
-  }
-  .ns-live-toast.show { opacity: 1; transform: translateY(0); }
-  .ns-live-toast em { font-style: normal; color: #F0CB73; font-weight: 900; }
-
-  .ns-body {
-    flex: 1; overflow-y: auto; padding: 11px 14px 12px;
-    display: flex; flex-direction: column; gap: 10px;
+  .bb-hd-tit b { display: block; font-size: 14.5px; font-weight: 900; color: #FFFFFF; }
+  .bb-hd-tit span { display: block; font-size: 10px; color: rgba(245, 242, 235, 0.56); margin-top: 1px; }
+  .bb-count-pill {
+    flex-shrink: 0; background: rgba(255, 225, 53, 0.14); color: #FFE135;
+    border: 1px solid rgba(255, 225, 53, 0.36); border-radius: 999px;
+    padding: 4px 10px; font-size: 11px; font-weight: 800;
   }
 
-  /* 1. 仿真朋友圈 6 宫格组图预览卡（3张纯净大片 + 3张致队友一句话卡片交错！） */
-  .ns-wx-preview {
-    background: #FFFFFF; border-radius: 18px; padding: 12px 12px 13px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 8px 24px rgba(20, 20, 24, 0.06);
-  }
-  .ns-wx-top {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;
-  }
-  .ns-wx-user { display: flex; align-items: center; gap: 8px; }
-  .ns-wx-user img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; }
-  .ns-wx-user b { font-size: 12.5px; font-weight: 800; color: #4A6896; display: block; line-height: 1.2; }
-  .ns-wx-user span { font-size: 9.5px; color: #9A968E; display: block; margin-top: 1px; }
-  .ns-sim-reply {
-    border: 1px solid #161618; background: #161618; color: #F0CB73;
-    font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; cursor: pointer;
-    white-space: nowrap;
-  }
-  .ns-wx-cap { font-size: 12px; color: #222224; line-height: 1.45; margin-bottom: 9px; }
-
-  /* 3×2 六格组图网格（照片纯净无任何遮挡，文字卡排版精致呼吸感十足） */
-  .ns-6grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
-    width: 100%;
-  }
-  .ns-tile {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden;
-    position: relative; cursor: pointer; background: #121215;
-  }
-  .ns-tile.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ns-tile.selected::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
-    box-shadow: inset 0 0 0 2px #FF4255;
-    border-radius: 4px;
+  .bb-body {
+    flex: 1; overflow-y: auto; padding: 8px 16px 14px;
+    display: flex; flex-direction: column; gap: 13px;
   }
 
-  /* 致队友一句话卡片（暗夜电影卡 / 暖白信笺卡 双质感） */
-  .ns-note-card {
-    width: 100%; height: 100%; box-sizing: border-box;
-    padding: 9px 8px 8px;
+  /* 中央主盲盒舞台（未拆封：实体礼盒封套 + 可滑动/点击撕封条；已拆封：100%干净大片绽放！） */
+  .bb-stage {
+    position: relative; width: 100%; aspect-ratio: 4 / 4.35; max-height: 396px;
+    border-radius: 22px; overflow: hidden;
+    background: linear-gradient(155deg, #1E1D22 0%, #141418 100%);
+    border: 1.5px solid rgba(255, 225, 53, 0.24);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+    display: flex; flex-direction: column;
+  }
+
+  /* --- 状态 A：未拆封实体盲盒封套 --- */
+  .bb-sealed {
+    position: absolute; inset: 0; z-index: 6;
     display: flex; flex-direction: column; justify-content: space-between;
-    background: linear-gradient(155deg, #17171B 0%, #0E0E11 100%);
-    color: #F4F1EA;
-    transition: background 0.24s ease, color 0.24s ease;
+    padding: 18px 18px 20px;
+    background:
+      radial-gradient(circle at 82% 16%, rgba(255, 75, 92, 0.22), transparent 46%),
+      radial-gradient(circle at 18% 84%, rgba(255, 225, 53, 0.14), transparent 48%),
+      linear-gradient(160deg, #212026 0%, #131317 100%);
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
-  .ns-6grid.theme-paper .ns-note-card {
-    background: linear-gradient(160deg, #F8F5EE 0%, #EFECE3 100%);
-    color: #1F1E1C;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  .bb-stage.opened .bb-sealed { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+  .bb-stage.tearing .bb-sealed { animation: bbShake 0.38s ease; }
+  @keyframes bbShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px) rotate(-0.8deg); }
+    50% { transform: translateX(4px) rotate(0.8deg); }
+    75% { transform: translateX(-2px); }
   }
-  .ns-nc-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 2px;
+
+  .bb-pack-top { display: flex; align-items: center; justify-content: space-between; }
+  .bb-pack-code {
+    font-family: Menlo, monospace; font-size: 9.5px; letter-spacing: 1.6px;
+    color: rgba(245, 242, 235, 0.52);
   }
-  .ns-nc-to {
-    font-size: 9px; font-weight: 900; letter-spacing: 0.3px; color: #F0CB73;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  .bb-pack-badge {
+    background: #FF4255; color: #FFFFFF; font-size: 10px; font-weight: 900;
+    padding: 3px 9px; border-radius: 999px; letter-spacing: 0.4px;
   }
-  .ns-6grid.theme-paper .ns-nc-to { color: #C93545; }
-  .ns-nc-idx {
-    font-family: Menlo, monospace; font-size: 7.5px; opacity: 0.42; flex-shrink: 0;
+  .bb-pack-badge.locked { background: rgba(255, 255, 255, 0.12); color: #F0CB73; border: 1px solid rgba(240, 203, 115, 0.35); }
+
+  .bb-pack-mid { text-align: center; padding: 6px 0; }
+  .bb-pack-eyebrow {
+    font-size: 11px; font-weight: 700; color: #F0CB73; letter-spacing: 2px; margin-bottom: 6px;
   }
-  .ns-nc-body {
-    font-family: "Songti SC", "STSong", "PingFang SC", serif;
-    font-size: 10px; font-weight: 600; line-height: 1.42; letter-spacing: 0.2px;
-    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-    word-break: break-word; overflow-wrap: break-word;
+  .bb-pack-title {
+    font-size: 26px; font-weight: 900; color: #FFFFFF; letter-spacing: 1px; line-height: 1.2;
   }
-  .ns-nc-foot {
+  .bb-pack-desc {
+    margin-top: 8px; font-size: 12px; color: rgba(245, 242, 235, 0.68); line-height: 1.45;
+  }
+  /* 神秘模糊预览光窗（让人心痒想撕开，但绝对看不见丑原图！） */
+  .bb-mystery-peek {
+    width: 156px; height: 98px; margin: 14px auto 0; border-radius: 12px; overflow: hidden;
+    position: relative; border: 1.5px solid rgba(255, 225, 53, 0.32);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  }
+  .bb-mystery-peek img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: blur(11px) brightness(0.75) saturate(1.2); transform: scale(1.16);
+  }
+  .bb-mystery-peek::after {
+    content: "？"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 900; color: #FFE135; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  }
+
+  /* 实体锯齿撕拉封条（可拖拽向右划开，也可直接点击一键爆拆！） */
+  .bb-tear-track {
+    position: relative; height: 50px; border-radius: 14px;
+    background: rgba(255, 225, 53, 0.12);
+    border: 1.6px dashed rgba(255, 225, 53, 0.65);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; cursor: pointer; touch-action: none; user-select: none;
+  }
+  .bb-tear-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: linear-gradient(90deg, #FFE135 0%, #FFB800 100%);
+    transition: width 0.08s linear;
+  }
+  .bb-tear-handle {
+    position: absolute; left: 4px; top: 4px; bottom: 4px; width: 46px; border-radius: 10px;
+    background: #FFE135; color: #141417; font-size: 16px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; z-index: 3;
+    box-shadow: 0 4px 12px rgba(255, 225, 53, 0.4);
+  }
+  .bb-tear-label {
+    position: relative; z-index: 2; padding-left: 34px;
+    font-size: 13px; font-weight: 900; color: #FFE135; letter-spacing: 0.6px;
+  }
+  .bb-tear-track.locked-track {
+    background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.25);
+  }
+  .bb-tear-track.locked-track .bb-tear-handle { background: #2D2D33; color: #F0CB73; box-shadow: none; }
+  .bb-tear-track.locked-track .bb-tear-label { color: #F0CB73; }
+
+  /* --- 状态 B：拆封后的 100% 干净大片揭晓态 --- */
+  .bb-revealed {
+    position: absolute; inset: 0; z-index: 4;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px; background: #141418;
+    opacity: 0; transform: scale(0.95); pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bb-stage.opened .bb-revealed { opacity: 1; transform: scale(1); pointer-events: auto; }
+
+  .bb-rev-top {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 7.5px; opacity: 0.52; padding-top: 4px;
-    border-top: 0.6px solid rgba(255, 255, 255, 0.12);
   }
-  .ns-6grid.theme-paper .ns-nc-foot { border-top-color: rgba(0, 0, 0, 0.1); }
-  .ns-nc-foot b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .ns-grid-hint {
-    margin-top: 7px; display: flex; align-items: center; justify-content: space-between;
-    font-size: 10px; color: #8A867E; font-weight: 600;
+  .bb-rev-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255, 225, 53, 0.14); color: #FFE135;
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
   }
-
-  /* 2. 给队友写一句话 · 极简共创编辑卡 */
-  .ns-compose-card {
-    background: #FFFFFF; border-radius: 16px; padding: 11px 12px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.055);
-    display: flex; flex-direction: column; gap: 9px;
-  }
-  .ns-comp-hd {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .ns-comp-hd b { font-size: 12px; font-weight: 900; color: #161618; }
-  .ns-comp-hd span { font-size: 10px; font-weight: 700; color: #FF4255; }
-
-  /* 选写给哪位队友 */
-  .ns-mates {
-    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  }
-  .ns-mates::-webkit-scrollbar { display: none; }
-  .ns-mate-chip {
-    flex-shrink: 0; border: 1.2px solid #E3E0D8; background: #F8F6F1; color: #4A4842;
-    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer;
-    transition: all 0.16s ease;
-  }
-  .ns-mate-chip.on { background: #141417; color: #F0CB73; border-color: #141417; }
-
-  /* 输入一句话 + 写入组图 */
-  .ns-in-row { display: flex; gap: 7px; }
-  .ns-input {
-    flex: 1; min-width: 0; height: 38px; padding: 0 11px; border-radius: 11px;
-    border: 1.4px solid #DDD9CF; background: #FAF8F4; color: #161618;
-    font-size: 12px; font-weight: 600; outline: none;
-  }
-  .ns-input:focus { border-color: #141417; background: #FFFFFF; }
-  .ns-send-btn {
-    flex-shrink: 0; height: 38px; padding: 0 13px; border-radius: 11px; border: none;
-    background: #141417; color: #FFFFFF; font-size: 12px; font-weight: 800; cursor: pointer;
-    white-space: nowrap;
+  .bb-rev-reopen {
+    border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: rgba(255, 255, 255, 0.62);
+    font-size: 10px; font-weight: 700; padding: 3.5px 9px; border-radius: 999px; cursor: pointer;
   }
 
-  /* 现成密室跨年好梗 1 键填入（不想打字也能 1 秒写完） */
-  .ns-presets {
-    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  .bb-rev-photo-wrap {
+    position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0A0A0C;
   }
-  .ns-presets::-webkit-scrollbar { display: none; }
-  .ns-pre-btn {
-    flex-shrink: 0; border: 1px solid #E5E2DA; background: #FAF8F4; color: #524F48;
-    font-size: 10.5px; font-weight: 700; padding: 4.5px 9px; border-radius: 999px; cursor: pointer;
+  .bb-rev-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 极克制的电影片尾式底角微印记（不挡任何人的脸，可 1 键关掉） */
+  .bb-corner-stamp {
+    position: absolute; right: 10px; bottom: 8px; z-index: 3; pointer-events: none;
+    background: rgba(14, 14, 18, 0.62); color: rgba(255, 245, 222, 0.92);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);
+    border: 0.8px solid rgba(255, 225, 160, 0.28);
   }
-  .ns-pre-btn:active { background: #141417; color: #FFFFFF; }
+  .bb-corner-stamp.hide { display: none; }
 
-  /* 换大片小条（点选任一照片格后一键替换，5列等宽0截断） */
-  .ns-photo-bar {
-    padding-top: 8px; border-top: 1px dashed #E6E3DA;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+  .bb-rev-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11px; color: rgba(245, 242, 235, 0.65);
   }
-  .ns-pbtn {
-    border: 1px solid #E2DFD6; background: #FAF8F4; color: #5C5850;
-    font-size: 10px; font-weight: 700; padding: 5px 2px; border-radius: 8px;
-    cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .ns-pbtn.on { background: #141417; color: #FFFFFF; border-color: #141417; }
+  .bb-rev-foot b { color: #FFFFFF; }
 
-  /* 3. 底部双核 CTA */
-  .ns-cta-bar {
-    padding: 10px 15px 22px; background: #FFFFFF;
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  /* 1 秒轻定制：本场底角印记词（不挡脸、不打字） */
+  .bb-stamp-bar {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .bb-stamp-bar::-webkit-scrollbar { display: none; }
+  .bb-st-lbl { font-size: 11px; font-weight: 700; color: rgba(245, 242, 235, 0.52); flex-shrink: 0; }
+  .bb-st-chip {
+    flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05);
+    color: rgba(245, 242, 235, 0.78); font-size: 11px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .bb-st-chip.on { background: #FFE135; color: #141417; border-color: #FFE135; font-weight: 900; }
+
+  /* 4 盒跨年画风盲盒托盘（严格 4 列等宽，0 截断！） */
+  .bb-shelf-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11.5px; font-weight: 800; color: rgba(245, 242, 235, 0.85); margin-bottom: 8px;
+  }
+  .bb-shelf-hd span { font-size: 10.5px; font-weight: 600; color: #F0CB73; }
+  .bb-shelf {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  }
+  .bb-box-it {
+    display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; min-width: 0;
+  }
+  .bb-box-card {
+    width: 100%; aspect-ratio: 1 / 1.05; border-radius: 12px; overflow: hidden;
+    position: relative; border: 1.8px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(155deg, #24232B 0%, #16161B 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: all 0.18s ease;
+  }
+  .bb-box-it.sel .bb-box-card { border-color: #FFE135; box-shadow: 0 0 0 2px rgba(255, 225, 53, 0.22); }
+  .bb-box-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bb-box-card.sealed-mini img { filter: blur(6px) brightness(0.42); transform: scale(1.15); }
+  .bb-box-ov {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; text-align: center; padding: 4px;
+  }
+  .bb-box-ov i { font-style: normal; font-size: 16px; }
+  .bb-box-ov b { font-size: 9.5px; font-weight: 900; color: #FFE135; background: rgba(18, 18, 22, 0.78); padding: 2px 6px; border-radius: 999px; }
+  .bb-box-ov b.done { background: #1EE67A; color: #121215; }
+  .bb-box-it > span {
+    font-size: 10.5px; font-weight: 700; color: rgba(245, 242, 235, 0.68);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .bb-box-it.sel > span { color: #FFFFFF; font-weight: 800; }
+
+  /* 底部双核 CTA */
+  .bb-cta-bar {
+    padding: 10px 16px 24px; background: rgba(18, 18, 22, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex; gap: 9px; flex-shrink: 0;
   }
-  .ns-btn-save {
-    height: 46px; padding: 0 15px; border-radius: 999px;
-    border: 1.4px solid #D8D4CA; background: #FAF8F4; color: #161618;
-    font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  .bb-btn-sub {
+    height: 46px; padding: 0 16px; border-radius: 999px;
+    border: 1.2px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
-  .ns-btn-invite {
+  .bb-btn-main {
     flex: 1; height: 46px; border-radius: 999px; border: none;
-    background: #141417; color: #FFFFFF; font-size: 13.5px; font-weight: 900;
-    box-shadow: 0 8px 20px rgba(20, 20, 24, 0.22); cursor: pointer;
+    background: #FFE135; color: #141417; font-size: 14px; font-weight: 900;
+    box-shadow: 0 10px 22px rgba(255, 225, 53, 0.24); cursor: pointer;
   }
+  .bb-btn-main.green { background: #1EE67A; box-shadow: 0 10px 22px rgba(30, 230, 122, 0.24); }
 
-  /* 放大查看单张留言卡 / 微信邀请卡片弹窗 */
-  .ns-modal-mask {
-    position: absolute; inset: 0; z-index: 60; background: rgba(12, 12, 14, 0.72);
+  /* 微信好友助力解锁弹窗 */
+  .bb-modal-mask {
+    position: absolute; inset: 0; z-index: 60; background: rgba(8, 8, 10, 0.78);
     display: none; align-items: flex-end; justify-content: center; padding: 14px;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(5px);
   }
-  .ns-modal-mask.open { display: flex; }
-  .ns-sheet {
-    width: 100%; background: #FAF8F4; border-radius: 22px; padding: 16px 15px 18px;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  .bb-modal-mask.open { display: flex; }
+  .bb-sheet {
+    width: 100%; background: #FAF8F4; color: #161618; border-radius: 22px; padding: 16px 15px 18px;
   }
-  .ns-sh-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .ns-sh-hd b { font-size: 14.5px; font-weight: 900; color: #161618; }
-  .ns-sh-x {
+  .bb-sh-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .bb-sh-hd b { font-size: 14.5px; font-weight: 900; }
+  .bb-sh-x {
     width: 28px; height: 28px; border-radius: 50%; border: 1px solid #DCD8CE;
     background: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
   }
-  .ns-wx-card {
-    background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 12px; padding: 11px;
-    margin-bottom: 13px;
+  .bb-wx-card {
+    background: #FFFFFF; border: 1px solid #E5E2D9; border-radius: 12px; padding: 11px; margin-bottom: 13px;
   }
-  .ns-wx-app { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7C7870; font-weight: 700; margin-bottom: 6px; }
-  .ns-wx-app i { width: 15px; height: 15px; border-radius: 50%; background: #07C160; display: inline-block; }
-  .ns-wx-tit { font-size: 13.5px; font-weight: 800; color: #161618; line-height: 1.42; margin-bottom: 8px; }
-  .ns-wx-thumb { width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: #141417; }
-  .ns-wx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ns-wx-foot { margin-top: 7px; padding-top: 6px; border-top: 1px solid #F0EDE5; font-size: 10px; color: #9A968E; }
-
-  .ns-sh-go {
+  .bb-wx-app { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7C7870; font-weight: 700; margin-bottom: 6px; }
+  .bb-wx-app i { width: 15px; height: 15px; border-radius: 50%; background: #07C160; display: inline-block; }
+  .bb-wx-tit { font-size: 13.5px; font-weight: 800; color: #161618; line-height: 1.4; margin-bottom: 8px; }
+  .bb-wx-thumb {
+    width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; position: relative; background: #141417;
+  }
+  .bb-wx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bb-wx-foot { margin-top: 7px; padding-top: 6px; border-top: 1px solid #F0EDE5; font-size: 10px; color: #9A968E; }
+  .bb-sh-go {
     width: 100%; height: 44px; border-radius: 999px; border: none;
     background: #07C160; color: #FFFFFF; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-bottom: 8px;
   }
-  .ns-sh-sim {
-    width: 100%; height: 42px; border-radius: 999px; border: 1px solid #161618;
-    background: #161618; color: #F0CB73; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  .bb-sh-sim {
+    width: 100%; height: 42px; border-radius: 999px; border: none;
+    background: #161618; color: #FFE135; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
 </style>
 
-<script id="zy-ny2027-v2410-noteset-js">
+<script id="zy-ny2027-v2420-blindbox-js">
 (function() {
-  const PHOTO_POOL = [
-    { key: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-    { key: 'y2k',    label: '胶片烟花', img: 'assets/ns_y2k_clean.webp' },
-    { key: 'q',      label: '软萌手账', img: 'assets/ny_tpl_jiulong_q.jpg' },
-    { key: 'bjd',    label: '盲盒公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' }
+  const BOXES = [
+    { id: 0, name: '真人电影', sub: '港风暗调 · 电影剧照级', img: 'assets/ny_tpl_jiulong_cinema.jpg', unlocked: true,  opened: false },
+    { id: 1, name: '胶片烟花', sub: '零点星火 · 复古胶片感', img: 'assets/bb_y2k_clean.webp',          unlocked: false, opened: false },
+    { id: 2, name: '软萌手账', sub: 'Q版全员 · 跨年手绘风',  img: 'assets/ny_tpl_jiulong_q.jpg',       unlocked: false, opened: false },
+    { id: 3, name: '盲盒公仔', sub: '潮玩3D · 全员变手办',   img: 'assets/ny_tpl_jiulong_bjd.jpg',     unlocked: false, opened: false }
   ];
 
-  const MATES = ['阿泽', '甜甜', '小玉', '小林', '全车铁胆'];
+  const STAMPS = ['2027 暴富局', '铁胆通关局', '全员生还', '不加字'];
 
-  const PRESETS = [
-    { tag: '吐槽怂包', text: '进门前说不吓人，三分钟躲我身后喊救命，2027 不许再推我当肉盾！' },
-    { tag: '夸真坦克', text: '全车唯一真坦克，2027 有你在什么水逆都得绕道走！' },
-    { tag: '走心搭子', text: '2026 杀青啦，希望明年跨年夜陪我一起尖叫的还是你们！' },
-    { tag: '跨年暴富', text: '跨年首刷已通关，祝你 2027 胆子变大、钱包变鼓、天天开心！' }
-  ];
-
-  const SIM_REPLIES = [
-    { from: '阿泽', to: '小月', text: '别瞎说！刚才明明是我第一个开门的，2027 继续一起冲九龙！' },
-    { from: '小林', to: '全车铁胆', text: '今晚嗓子喊劈叉了，但和你们一起跨年真的太快乐了！' }
-  ];
-
-  // 3 clean unobstructed AI photos (slots 0, 2, 4 in 6-grid)
-  let photos = [PHOTO_POOL[0].img, PHOTO_POOL[1].img, PHOTO_POOL[2].img];
-  // 3 teammate message cards (slots 1, 3, 5 in 6-grid)
-  let notes = [
-    { from: '小月', to: '阿泽',     text: '进门前说不吓人，三分钟躲我身后喊救命，2027 不许再推我当肉盾！' },
-    { from: '甜甜', to: '小玉',     text: '谢谢你今晚抓着我胳膊一起尖叫，2027 继续当我的胆小鬼搭子！' },
-    { from: '小玉', to: '全车铁胆', text: '2026 最后一场密室通关啦，希望明年跨年夜陪我疯的还是这群人。' }
-  ];
-
-  let cardTheme = 'dark'; // 'dark' (暗夜电影卡) | 'paper' (暖白信笺卡)
-  let selectedNoteIdx = 0;  // 0 | 1 | 2 -> which note card is being edited/written
-  let selectedPhotoIdx = 0; // 0 | 1 | 2 -> which photo slot is being swapped
-  let targetMate = MATES[0];
-  let simIdx = 0;
+  let curIdx = 0;
+  let stampIdx = 0;
 
   function notify(txt) {
     if (typeof toast === 'function') toast(txt);
     else alert(txt);
   }
 
-  function showLiveToast(htmlMsg) {
-    const el = document.getElementById('nsLiveToast');
-    if (!el) return;
-    el.innerHTML = htmlMsg;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 3200);
-  }
+  function openedCount() { return BOXES.filter(b => b.opened).length; }
 
-  function renderGrid() {
-    const grid = document.getElementById('ns6Grid');
-    if (!grid) return;
-    grid.classList.toggle('theme-paper', cardTheme === 'paper');
-    // Interleave: Photo 0, Note 0, Photo 1, Note 1, Photo 2, Note 2
-    const items = [
-      { kind: 'photo', idx: 0 }, { kind: 'note', idx: 0 },
-      { kind: 'photo', idx: 1 }, { kind: 'note', idx: 1 },
-      { kind: 'photo', idx: 2 }, { kind: 'note', idx: 2 }
-    ];
-    grid.innerHTML = items.map(it => {
-      if (it.kind === 'photo') {
-        return `
-          <div class="ns-tile photo" data-pk="${it.idx}">
-            <img src="${photos[it.idx]}" alt="跨年大片" />
-          </div>`;
-      }
-      const n = notes[it.idx];
-      const sel = it.idx === selectedNoteIdx ? 'selected' : '';
+  function renderBlindbox() {
+    const b = BOXES[curIdx];
+    const stage = document.getElementById('bbStage');
+    if (!stage) return;
+
+    document.getElementById('bbCountPill').textContent = `已拆 ${openedCount()} / 4 盒`;
+    stage.classList.toggle('opened', b.opened);
+
+    // Sealed cover state
+    document.getElementById('bbPackCode').textContent = `BOX 0${curIdx + 1} · 2027 LIMITED`;
+    const badge = document.getElementById('bbPackBadge');
+    badge.textContent = b.unlocked ? '免费可拆' : '喊 1 位队友免费解锁';
+    badge.classList.toggle('locked', !b.unlocked);
+    document.getElementById('bbPackTitle').textContent = `《九龙肉铺》· ${b.name}`;
+    document.getElementById('bbPackDesc').textContent = `${b.sub} · 已为本车 8 人专属精修`;
+    document.getElementById('bbPeekImg').src = b.img;
+
+    const track = document.getElementById('bbTearTrack');
+    track.classList.toggle('locked-track', !b.unlocked);
+    document.getElementById('bbTearFill').style.width = '0%';
+    document.getElementById('bbTearHandle').style.left = '4px';
+    document.getElementById('bbTearHandle').textContent = b.unlocked ? '»' : '🔒';
+    document.getElementById('bbTearLabel').textContent = b.unlocked
+      ? '向右划开封条 · 亲手拆出大片'
+      : '喊 1 位同车队友点一下 · 免费解锁拆盒';
+
+    // Revealed HD photo state
+    document.getElementById('bbRevTag').textContent = `✓ 已拆出 · ${b.name}版`;
+    document.getElementById('bbRevImg').src = b.img;
+    const stText = STAMPS[stampIdx];
+    const stEl = document.getElementById('bbCornerStamp');
+    stEl.classList.toggle('hide', stText === '不加字');
+    stEl.textContent = `${stText} · 智游密室 2027`;
+
+    // Stamp bar
+    document.querySelectorAll('#bbStampBar .bb-st-chip').forEach(el => {
+      el.classList.toggle('on', Number(el.dataset.si) === stampIdx);
+    });
+
+    // 4-box shelf
+    const shelf = document.getElementById('bbShelf');
+    shelf.innerHTML = BOXES.map((it, idx) => {
+      const sel = idx === curIdx ? 'sel' : '';
+      const miniCls = it.opened ? '' : 'sealed-mini';
+      const ovHtml = it.opened
+        ? `<div class="bb-box-ov" style="justify-content:flex-end;"><b class="done">已拆 ✓</b></div>`
+        : `<div class="bb-box-ov"><i>${it.unlocked ? '🎁' : '🔒'}</i><b>${it.unlocked ? '免费拆' : '喊1人'}</b></div>`;
       return `
-        <div class="ns-tile note ${sel}" data-nk="${it.idx}">
-          <div class="ns-note-card">
-            <div class="ns-nc-top">
-              <span class="ns-nc-to">TO @${n.to}</span>
-              <span class="ns-nc-idx">0${it.idx + 1}</span>
-            </div>
-            <div class="ns-nc-body">${n.text}</div>
-            <div class="ns-nc-foot"><b>From ${n.from}</b><span>12.31</span></div>
+        <div class="bb-box-it ${sel}" data-bi="${idx}">
+          <div class="bb-box-card ${miniCls}">
+            <img src="${it.img}" alt="${it.name}" />
+            ${ovHtml}
           </div>
+          <span>${it.name}</span>
         </div>`;
     }).join('');
-
-    grid.querySelectorAll('.ns-tile.note').forEach(el => {
-      el.onclick = () => {
-        selectedNoteIdx = Number(el.dataset.nk);
-        const n = notes[selectedNoteIdx];
-        targetMate = n.to;
-        syncComposeUi();
-        renderGrid();
-      };
+    shelf.querySelectorAll('.bb-box-it').forEach(el => {
+      el.onclick = () => { curIdx = Number(el.dataset.bi); renderBlindbox(); };
     });
-    grid.querySelectorAll('.ns-tile.photo').forEach(el => {
-      el.onclick = () => {
-        selectedPhotoIdx = Number(el.dataset.pk);
-        syncPhotoBar();
-        notify(`已选中第 ${selectedPhotoIdx + 1} 张大片，点下方风格即可替换`);
-      };
-    });
-  }
 
-  function syncComposeUi() {
-    document.getElementById('nsEditHint').textContent = `当前编辑：第 ${selectedNoteIdx + 1} 张卡片`;
-    document.querySelectorAll('#nsMates .ns-mate-chip').forEach(b => {
-      b.classList.toggle('on', b.dataset.m === targetMate);
-    });
-    const inp = document.getElementById('nsInput');
-    if (inp) inp.placeholder = `给 @${targetMate} 写一句跨年真话或吐槽…`;
-  }
-
-  function syncPhotoBar() {
-    document.querySelectorAll('#nsPhotoBar .ns-pbtn[data-src]').forEach(b => {
-      b.classList.toggle('on', b.dataset.src === photos[selectedPhotoIdx]);
-    });
-  }
-
-  function wrapLines(g, text, maxW, maxLines) {
-    const lines = [];
-    let cur = '';
-    for (const ch of text) {
-      if (g.measureText(cur + ch).width > maxW) {
-        lines.push(cur);
-        cur = ch;
-        if (lines.length >= maxLines) break;
+    // Bottom CTAs
+    const subBtn = document.getElementById('bbSubCta');
+    const mainBtn = document.getElementById('bbMainCta');
+    const nextLocked = BOXES.find(x => !x.opened && x.id !== curIdx);
+    if (!b.opened) {
+      subBtn.style.display = 'none';
+      if (b.unlocked) {
+        mainBtn.textContent = '一键撕开封条 · 拆出大片';
+        mainBtn.classList.remove('green');
       } else {
-        cur += ch;
+        mainBtn.textContent = '喊 1 位队友点一下 · 免费拆这盒 ›';
+        mainBtn.classList.add('green');
+      }
+    } else {
+      subBtn.style.display = 'inline-flex';
+      subBtn.style.alignItems = 'center';
+      subBtn.textContent = '保存高清大片';
+      if (nextLocked) {
+        mainBtn.textContent = `喊队友帮点 · 再拆「${nextLocked.name}」›`;
+        mainBtn.classList.add('green');
+      } else {
+        mainBtn.textContent = '4 款盲盒已全拆 · 存全部大片';
+        mainBtn.classList.remove('green');
       }
     }
-    if (cur && lines.length < maxLines) lines.push(cur);
-    return lines;
   }
 
-  function renderSixSetCanvas(cb) {
-    const W = 1200, H = 804, gap = 12, cell = (W - gap * 2) / 3;
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
+  function doTearUnbox() {
+    const b = BOXES[curIdx];
+    if (!b.unlocked) { openHelpModal(curIdx); return; }
+    if (b.opened) return;
+    const stage = document.getElementById('bbStage');
+    document.getElementById('bbTearFill').style.width = '100%';
+    stage.classList.add('tearing');
+    setTimeout(() => {
+      stage.classList.remove('tearing');
+      b.opened = true;
+      renderBlindbox();
+      notify(`🎉 拆盒成功！你的《九龙肉铺》${b.name}大片已出炉`);
+    }, 360);
+  }
+
+  function exportCurrentPhoto() {
+    const b = BOXES[curIdx];
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 800;
     const g = c.getContext('2d');
-    g.fillStyle = cardTheme === 'paper' ? '#E8E4DA' : '#0B0B0D';
-    g.fillRect(0, 0, W, H);
-
-    const load = (src) => new Promise(res => {
-      const im = new Image(); im.crossOrigin = 'anonymous';
-      im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
-    });
-    Promise.all(photos.map(load)).then(imgs => {
-      const items = [
-        { kind: 'photo', idx: 0 }, { kind: 'note', idx: 0 },
-        { kind: 'photo', idx: 1 }, { kind: 'note', idx: 1 },
-        { kind: 'photo', idx: 2 }, { kind: 'note', idx: 2 }
-      ];
-      items.forEach((it, pos) => {
-        const r = Math.floor(pos / 3), col = pos % 3;
-        const x = col * (cell + gap), y = r * (cell + gap);
-        if (it.kind === 'photo') {
-          const im = imgs[it.idx];
-          if (im) {
-            const s = Math.min(im.width, im.height);
-            g.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, x, y, cell, cell);
-          }
-        } else {
-          const n = notes[it.idx];
-          const isPaper = cardTheme === 'paper';
-          g.fillStyle = isPaper ? '#F5F2EA' : '#131317';
-          g.fillRect(x, y, cell, cell);
-
-          g.textAlign = 'left';
-          g.fillStyle = isPaper ? '#C93545' : '#F0CB73';
-          g.font = '800 28px "PingFang SC", sans-serif';
-          g.fillText(`TO @${n.to}`, x + 28, y + 54);
-
-          g.textAlign = 'right';
-          g.fillStyle = isPaper ? 'rgba(30,28,26,0.35)' : 'rgba(244,241,234,0.36)';
-          g.font = '600 22px Menlo, monospace';
-          g.fillText(`0${it.idx + 1}`, x + cell - 26, y + 52);
-
-          g.textAlign = 'left';
-          g.fillStyle = isPaper ? '#1F1E1C' : '#F4F1EA';
-          g.font = '600 30px "Songti SC", "STSong", "PingFang SC", serif';
-          const lns = wrapLines(g, n.text, cell - 56, 4);
-          lns.forEach((ln, li) => g.fillText(ln, x + 28, y + 132 + li * 48));
-
-          g.strokeStyle = isPaper ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.12)';
-          g.lineWidth = 1.5;
-          g.beginPath(); g.moveTo(x + 28, y + cell - 62); g.lineTo(x + cell - 28, y + cell - 62); g.stroke();
-
-          g.fillStyle = isPaper ? 'rgba(30,28,26,0.52)' : 'rgba(244,241,234,0.52)';
-          g.font = '600 22px "PingFang SC", sans-serif';
-          g.fillText(`From ${n.from}`, x + 28, y + cell - 28);
-          g.textAlign = 'right';
-          g.fillText('2026.12.31', x + cell - 28, y + cell - 28);
-        }
-      });
-      cb(c.toDataURL('image/png'));
-    });
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      const ir = im.width / im.height, dr = 1200 / 800;
+      let sx = 0, sy = 0, sw = im.width, sh = im.height;
+      if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
+      else { sh = im.width / dr; sy = (im.height - sh) / 2; }
+      g.drawImage(im, sx, sy, sw, sh, 0, 0, 1200, 800);
+      const stText = STAMPS[stampIdx];
+      if (stText !== '不加字') {
+        const label = `${stText} · 智游密室 2027`;
+        g.font = '700 24px "PingFang SC", sans-serif';
+        const tw = g.measureText(label).width;
+        g.fillStyle = 'rgba(14,14,18,0.65)';
+        g.beginPath(); g.roundRect(1200 - tw - 54, 800 - 58, tw + 34, 40, 10); g.fill();
+        g.fillStyle = 'rgba(255,245,222,0.94)';
+        g.fillText(label, 1200 - tw - 37, 800 - 30);
+      }
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = `智游2027_${b.name}跨年大片.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      notify(`✓ 「${b.name}」高清大片已保存，直接发朋友圈/微信群！`);
+    };
+    im.src = b.img;
   }
 
-  function triggerMateReply() {
-    const r = SIM_REPLIES[simIdx % SIM_REPLIES.length];
-    simIdx++;
-    notes[1] = { from: r.from, to: r.to, text: r.text };
-    selectedNoteIdx = 1;
-    renderGrid();
-    syncComposeUi();
-    showLiveToast(`⚡ <em>@${r.from}</em> 刚进房给 <em>@${r.to}</em> 写了新的一句话，已合入 6 图组图！`);
+  let helpTargetIdx = 1;
+  function openHelpModal(targetIdx) {
+    helpTargetIdx = targetIdx;
+    const target = BOXES[targetIdx];
+    const previewOpened = BOXES.find(x => x.opened) || BOXES[0];
+    document.getElementById('bbWxTit').textContent =
+      `帮我点一下！免费一起拆咱们《九龙肉铺》的「${target.name}版」跨年大片盲盒 🎁`;
+    document.getElementById('bbWxImg').src = previewOpened.img;
+    document.getElementById('bbHelpModal').classList.add('open');
   }
 
-  function mountNoteSet() {
+  function mountBlindbox() {
     const vp = document.getElementById('phoneViewport') || document.body;
-    if (document.getElementById('zyNoteSetOverlay')) return;
+    if (document.getElementById('zyBlindboxOverlay')) return;
 
     const ov = document.createElement('div');
-    ov.id = 'zyNoteSetOverlay';
+    ov.id = 'zyBlindboxOverlay';
     ov.innerHTML = `
-      <input type="file" id="nsFileInput" accept="image/*" style="display:none;" />
-      <div class="ns-live-toast" id="nsLiveToast"></div>
-
-      <div class="ns-hd">
-        <div class="ns-hd-l">
-          <button type="button" class="ns-back" id="nsCloseBtn" aria-label="返回">‹</button>
-          <div class="ns-hd-tit">
-            <b>写给队友的一句话 · 跨年组图</b>
-            <span>大片 0 遮挡 ＋ 全车每人写一句组成 6 图发圈</span>
+      <div class="bb-hd">
+        <div class="bb-hd-l">
+          <button type="button" class="bb-back" id="bbCloseBtn" aria-label="返回">‹</button>
+          <div class="bb-hd-tit">
+            <b>《九龙肉铺》2027 大片盲盒</b>
+            <span>0 丑原图 · 亲手撕封条变出高清跨年大片</span>
           </div>
         </div>
-        <div class="ns-style-seg" id="nsStyleSeg">
-          <button type="button" class="ns-sseg-btn on" data-th="dark">暗夜卡</button>
-          <button type="button" class="ns-sseg-btn" data-th="paper">信笺卡</button>
-        </div>
+        <span class="bb-count-pill" id="bbCountPill">已拆 0 / 4 盒</span>
       </div>
 
-      <div class="ns-body">
-        <!-- 1. 朋友圈 6 图实景预览（3张干净大片 + 3张致队友一句话卡交替） -->
-        <div class="ns-wx-preview">
-          <div class="ns-wx-top">
-            <div class="ns-wx-user">
-              <img src="assets/ny_tpl_jiulong_cinema.jpg" alt="头像" />
-              <div><b>小月</b><span>《九龙肉铺》· 跨年同车共创 6 图预览</span></div>
+      <div class="bb-body">
+        <div class="bb-stage" id="bbStage">
+          <!-- 未拆封态 -->
+          <div class="bb-sealed">
+            <div class="bb-pack-top">
+              <span class="bb-pack-code" id="bbPackCode">BOX 01 · 2027 LIMITED</span>
+              <span class="bb-pack-badge" id="bbPackBadge">免费可拆</span>
             </div>
-            <button type="button" class="ns-sim-reply" id="nsSimReplyBtn">⚡ 队友回写</button>
+            <div class="bb-pack-mid">
+              <div class="bb-pack-eyebrow">ZHIYOU NEW YEAR BLIND BOX</div>
+              <div class="bb-pack-title" id="bbPackTitle">《九龙肉铺》· 真人电影</div>
+              <div class="bb-pack-desc" id="bbPackDesc">港风暗调 · 电影剧照级 · 已为本车 8 人专属精修</div>
+              <div class="bb-mystery-peek"><img id="bbPeekImg" src="${BOXES[0].img}" alt="" /></div>
+            </div>
+            <div class="bb-tear-track" id="bbTearTrack">
+              <div class="bb-tear-fill" id="bbTearFill"></div>
+              <div class="bb-tear-handle" id="bbTearHandle">»</div>
+              <span class="bb-tear-label" id="bbTearLabel">向右划开封条 · 亲手拆出大片</span>
+            </div>
           </div>
-          <div class="ns-wx-cap">2026 最后一场密室杀青啦，把写给彼此的一句话一起发个跨年朋友圈 ✨</div>
-          <div class="ns-6grid" id="ns6Grid"></div>
-          <div class="ns-grid-hint">
-            <span>点文字卡可修改 · 点照片可换图</span>
-            <span>3 张纯净大片 ＋ 3 张队友寄语</span>
+
+          <!-- 已拆封态（100%干净无遮挡大片） -->
+          <div class="bb-revealed">
+            <div class="bb-rev-top">
+              <span class="bb-rev-tag" id="bbRevTag">✓ 已拆出 · 真人电影版</span>
+              <button type="button" class="bb-rev-reopen" id="bbResealBtn">再玩一次撕封条</button>
+            </div>
+            <div class="bb-rev-photo-wrap">
+              <img id="bbRevImg" src="${BOXES[0].img}" alt="拆出的跨年大片" />
+              <div class="bb-corner-stamp" id="bbCornerStamp">2027 暴富局 · 智游密室 2027</div>
+            </div>
+            <div class="bb-rev-foot">
+              <span><b>100% 干净不挡脸</b> · 专属高清成片</span>
+              <span>点下方换拆其他画风</span>
+            </div>
           </div>
         </div>
 
-        <!-- 2. 写给队友一句话 共创区 -->
-        <div class="ns-compose-card">
-          <div class="ns-comp-hd">
-            <b>给同车队友写一句跨年真话</b>
-            <span id="nsEditHint">当前编辑：第 1 张卡片</span>
-          </div>
-          <div class="ns-mates" id="nsMates">
-            ${MATES.map((m, i) => `<button type="button" class="ns-mate-chip ${i === 0 ? 'on' : ''}" data-m="${m}">@${m}</button>`).join('')}
-          </div>
-          <div class="ns-in-row">
-            <input type="text" class="ns-input" id="nsInput" maxlength="42" placeholder="给 @阿泽 写一句跨年真话或吐槽…" />
-            <button type="button" class="ns-send-btn" id="nsApplyNoteBtn">写入组图</button>
-          </div>
-          <div class="ns-presets" id="nsPresets">
-            ${PRESETS.map((p, i) => `<button type="button" class="ns-pre-btn" data-pi="${i}">＋ ${p.tag}</button>`).join('')}
-          </div>
-          <div class="ns-photo-bar" id="nsPhotoBar">
-            ${PHOTO_POOL.map((p, i) => `<button type="button" class="ns-pbtn ${i === 0 ? 'on' : ''}" data-src="${p.img}">${p.label}</button>`).join('')}
-            <button type="button" class="ns-pbtn" id="nsUploadBtn">＋ 传相册</button>
-          </div>
+        <!-- 1秒底角微印记 -->
+        <div class="bb-stamp-bar" id="bbStampBar">
+          <span class="bb-st-lbl">底角印记</span>
+          ${STAMPS.map((s, i) => `<button type="button" class="bb-st-chip ${i === 0 ? 'on' : ''}" data-si="${i}">${s}</button>`).join('')}
+        </div>
+
+        <!-- 4 盒盲盒托盘 -->
+        <div>
+          <div class="bb-shelf-hd">4 款跨年画风盲盒 <span>第 1 盒免费 · 喊队友点 1 下解锁更多</span></div>
+          <div class="bb-shelf" id="bbShelf"></div>
         </div>
       </div>
 
-      <!-- 3. 底部双核 CTA -->
-      <div class="ns-cta-bar">
-        <button type="button" class="ns-btn-save" id="nsSaveBtn">保存整组 6 张图</button>
-        <button type="button" class="ns-btn-invite" id="nsInviteBtn">邀队友也来写一句 ›</button>
+      <div class="bb-cta-bar">
+        <button type="button" class="bb-btn-sub" id="bbSubCta" style="display:none;">保存高清大片</button>
+        <button type="button" class="bb-btn-main" id="bbMainCta">一键撕开封条 · 拆出大片</button>
       </div>
 
-      <!-- 微信邀请共创卡片预览 -->
-      <div class="ns-modal-mask" id="nsShareModal">
-        <div class="ns-sheet">
-          <div class="ns-sh-hd">
-            <b>发给同车微信群 · 邀队友补写一句话</b>
-            <button type="button" class="ns-sh-x" id="nsShareClose">×</button>
+      <!-- 微信助力解锁弹窗 -->
+      <div class="bb-modal-mask" id="bbHelpModal">
+        <div class="bb-sheet">
+          <div class="bb-sh-hd">
+            <b>甩给同车群 · 喊 1 位队友免费解锁</b>
+            <button type="button" class="bb-sh-x" id="bbHelpClose">×</button>
           </div>
-          <div class="ns-wx-card">
-            <div class="ns-wx-app"><i></i><span>智游密室 · 跨年同车共创组图</span></div>
-            <div class="ns-wx-tit" id="nsWxTit">「小月」在《九龙肉铺》跨年组图里给 @阿泽 写了一句话，点开查看并补写一句！</div>
-            <div class="ns-wx-thumb"><img id="nsWxImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="6图预览" /></div>
-            <div class="ns-wx-foot">小程序 · 队友写完自动并入同一组跨年朋友圈 6 图</div>
+          <div class="bb-wx-card">
+            <div class="bb-wx-app"><i></i><span>智游密室 · 2027跨年大片盲盒</span></div>
+            <div class="bb-wx-tit" id="bbWxTit">帮我点一下！免费一起拆咱们《九龙肉铺》的「胶片烟花版」跨年大片盲盒 🎁</div>
+            <div class="bb-wx-thumb"><img id="bbWxImg" src="${BOXES[0].img}" alt="" /></div>
+            <div class="bb-wx-foot">小程序 · 任意 1 位队友点开，全车免费多拆 1 套画风</div>
           </div>
-          <button type="button" class="ns-sh-go" id="nsDoWxShare">转发给微信好友 / 车队群</button>
-          <button type="button" class="ns-sh-sim" id="nsDoSimModal">⚡ 演练：看 @阿泽 点进来回写一句话</button>
+          <button type="button" class="bb-sh-go" id="bbDoWxShare">转发给微信群 / 同车队友</button>
+          <button type="button" class="bb-sh-sim" id="bbDoSimUnlock">⚡ 演练：队友已帮点 → 立刻免费拆这盒</button>
         </div>
       </div>
     `;
     vp.appendChild(ov);
 
-    document.getElementById('nsCloseBtn').onclick = () => ov.classList.remove('open');
-    ov.querySelectorAll('#nsStyleSeg .ns-sseg-btn').forEach(b => {
-      b.onclick = () => {
-        cardTheme = b.dataset.th;
-        ov.querySelectorAll('#nsStyleSeg .ns-sseg-btn').forEach(x => x.classList.toggle('on', x.dataset.th === cardTheme));
-        renderGrid();
+    document.getElementById('bbCloseBtn').onclick = () => ov.classList.remove('open');
+    document.getElementById('bbResealBtn').onclick = () => { BOXES[curIdx].opened = false; renderBlindbox(); };
+
+    // Stamp selection
+    ov.querySelectorAll('#bbStampBar .bb-st-chip').forEach(b => {
+      b.onclick = () => { stampIdx = Number(b.dataset.si); renderBlindbox(); };
+    });
+
+    // Swipe-to-tear OR click-to-tear on the serrated strip
+    const track = document.getElementById('bbTearTrack');
+    const handle = document.getElementById('bbTearHandle');
+    const fill = document.getElementById('bbTearFill');
+    track.addEventListener('pointerdown', (e) => {
+      const b = BOXES[curIdx];
+      if (!b.unlocked) { openHelpModal(curIdx); return; }
+      const rect = track.getBoundingClientRect();
+      const maxDrag = rect.width - 54;
+      const startX = e.clientX;
+      let dragged = 0;
+      if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
+
+      const onMove = (mv) => {
+        dragged = Math.max(0, Math.min(maxDrag, mv.clientX - startX));
+        const pct = (dragged / maxDrag) * 100;
+        handle.style.left = (4 + dragged) + 'px';
+        fill.style.width = Math.min(100, pct + 14) + '%';
       };
-    });
-
-    ov.querySelectorAll('#nsMates .ns-mate-chip').forEach(b => {
-      b.onclick = () => { targetMate = b.dataset.m; syncComposeUi(); };
-    });
-
-    ov.querySelectorAll('#nsPresets .ns-pre-btn').forEach(b => {
-      b.onclick = () => {
-        const p = PRESETS[Number(b.dataset.pi)];
-        document.getElementById('nsInput').value = p.text;
-        notes[selectedNoteIdx] = { from: '小月', to: targetMate, text: p.text };
-        renderGrid();
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (dragged < 12 || dragged > maxDrag * 0.45) {
+          doTearUnbox();
+        } else {
+          handle.style.left = '4px';
+          fill.style.width = '0%';
+        }
       };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
     });
 
-    document.getElementById('nsApplyNoteBtn').onclick = () => {
-      const val = (document.getElementById('nsInput').value || '').trim();
-      if (!val) { notify('先写一句话或点下方现成灵感词呀'); return; }
-      notes[selectedNoteIdx] = { from: '小月', to: targetMate, text: val };
-      document.getElementById('nsInput').value = '';
-      renderGrid();
-      notify(`✓ 已写入第 ${selectedNoteIdx + 1} 张卡片（致 @${targetMate}）`);
+    document.getElementById('bbSubCta').onclick = () => exportCurrentPhoto();
+    document.getElementById('bbMainCta').onclick = () => {
+      const b = BOXES[curIdx];
+      if (!b.opened) {
+        if (b.unlocked) doTearUnbox();
+        else openHelpModal(curIdx);
+      } else {
+        const nextLocked = BOXES.find(x => !x.opened && x.id !== curIdx);
+        if (nextLocked) {
+          curIdx = nextLocked.id;
+          renderBlindbox();
+          if (!nextLocked.unlocked) openHelpModal(nextLocked.id);
+        } else {
+          exportCurrentPhoto();
+        }
+      }
     };
 
-    ov.querySelectorAll('#nsPhotoBar .ns-pbtn[data-src]').forEach(b => {
-      b.onclick = () => {
-        photos[selectedPhotoIdx] = b.dataset.src;
-        renderGrid();
-        syncPhotoBar();
-      };
-    });
-
-    const fileIn = document.getElementById('nsFileInput');
-    document.getElementById('nsUploadBtn').onclick = () => fileIn.click();
-    fileIn.onchange = (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { photos[selectedPhotoIdx] = r.result; renderGrid(); notify('✓ 已换上你的相册照片'); };
-      r.readAsDataURL(f); fileIn.value = '';
+    document.getElementById('bbHelpClose').onclick = () => document.getElementById('bbHelpModal').classList.remove('open');
+    document.getElementById('bbDoWxShare').onclick = () => {
+      document.getElementById('bbHelpModal').classList.remove('open');
+      notify('✓ 已拉起微信转发卡，队友点一下即刻免费解锁！');
+    };
+    document.getElementById('bbDoSimUnlock').onclick = () => {
+      document.getElementById('bbHelpModal').classList.remove('open');
+      BOXES[helpTargetIdx].unlocked = true;
+      curIdx = helpTargetIdx;
+      renderBlindbox();
+      setTimeout(() => doTearUnbox(), 220);
     };
 
-    document.getElementById('nsSimReplyBtn').onclick = () => triggerMateReply();
-
-    document.getElementById('nsSaveBtn').onclick = () => {
-      renderSixSetCanvas(url => {
-        const a = document.createElement('a');
-        a.href = url; a.download = '智游2027跨年共创6图组图.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        notify('✓ 整组 6 张图已保存至相册（3张纯净大片＋3张队友寄语），直接发朋友圈！');
-      });
-    };
-
-    document.getElementById('nsInviteBtn').onclick = () => {
-      const n = notes[selectedNoteIdx];
-      document.getElementById('nsWxTit').textContent =
-        `「${n.from}」在《九龙肉铺》跨年组图里给 @${n.to} 写了一句话，点开查看并补写一句！`;
-      renderSixSetCanvas(url => {
-        document.getElementById('nsWxImg').src = url;
-        document.getElementById('nsShareModal').classList.add('open');
-      });
-    };
-    document.getElementById('nsShareClose').onclick = () => document.getElementById('nsShareModal').classList.remove('open');
-    document.getElementById('nsDoWxShare').onclick = () => {
-      const t = document.getElementById('nsWxTit').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => {});
-      document.getElementById('nsShareModal').classList.remove('open');
-      notify('✓ 已拉起微信转发卡（演练态已复制邀请文案）');
-    };
-    document.getElementById('nsDoSimModal').onclick = () => {
-      document.getElementById('nsShareModal').classList.remove('open');
-      setTimeout(() => triggerMateReply(), 350);
-    };
-
-    renderGrid();
-    syncComposeUi();
-    syncPhotoBar();
+    renderBlindbox();
   }
 
-  window.__zyOpenNoteSet = function() {
-    mountNoteSet();
-    document.getElementById('zyNoteSetOverlay').classList.add('open');
+  window.__zyOpenBlindbox = function() {
+    mountBlindbox();
+    document.getElementById('zyBlindboxOverlay').classList.add('open');
   };
 
-  function bindMineNoteSetBanner() {
+  function bindMineBlindboxBanner() {
     const mine = document.getElementById('pg-mine');
-    if (mine && !document.getElementById('zyMineNoteSetBanner')) {
+    if (mine && !document.getElementById('zyMineBlindboxBanner')) {
       const target = mine.querySelector('.m-grid, .mine-grid, .mine-quick, .m-tickets') || mine.children[1];
       if (target && target.parentNode) {
         const b = document.createElement('div');
-        b.id = 'zyMineNoteSetBanner';
-        b.innerHTML = '<div><strong>写给队友的一句话 · 跨年组图</strong><span>@甜甜 刚写了 1 句 · 合成 6 张发朋友圈</span></div><em>写一句 ›</em>';
-        b.onclick = () => window.__zyOpenNoteSet();
+        b.id = 'zyMineBlindboxBanner';
+        b.innerHTML = '<div><strong>拆 2027 跨年大片盲盒</strong><span>4 款画风已封印 · 亲手撕封条变大片</span></div><em>去拆盒 ›</em>';
+        b.onclick = () => window.__zyOpenBlindbox();
         target.parentNode.insertBefore(b, target);
       }
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineNoteSetBanner);
-  else bindMineNoteSetBanner();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineBlindboxBanner);
+  else bindMineBlindboxBanner();
 })();
 </script>
 
