@@ -1,51 +1,26 @@
 {
-  "version": "V24.00",
-  "co_create_photo": {
-    "data_model": {
-      "room_photo_id": "string (bound to game session room_id)",
-      "pins": [
-        {
-          "id": "int",
-          "text": "string",
-          "by_uid": "string",
-          "to_uid": "string",
-          "x_pct": "float",
-          "y_pct": "float",
-          "style": "string"
-        }
-      ],
-      "truths": [
-        {
-          "by_uid": "string",
-          "text": "string",
-          "ts": "int"
-        }
-      ]
-    },
-    "tag_banks": {
-      "group_roast": [
-        "全车最怂",
-        "全程闭眼",
-        "嘴强王者",
-        "被NPC追着跑",
-        "尖叫分贝王",
-        "抱大腿挂件",
-        "开门就滑跪"
-      ],
-      "moments_flex": [
-        "2027暴富担当",
-        "真·铁胆坦克",
-        "年度最佳搭子",
-        "跨年首刷通关",
-        "水逆全踹飞",
-        "颜值天花板",
-        "全员生还"
-      ]
-    },
-    "dual_export": [
-      "co_created_png_1200x924",
-      "pure_cinema_png_1200x800"
+  "version": "V24.10",
+  "teammate_note_photo_set": {
+    "layout": "3x2_interleaved_6_cards (3 clean AI photos + 3 teammate note cards)",
+    "card_themes": [
+      "dark_film_card",
+      "warm_letter_card"
     ],
-    "share_loop": "wechat_native_share_card_with_room_photo_id"
+    "data_model": {
+      "room_set_id": "string",
+      "photos": [
+        "url1",
+        "url2",
+        "url3"
+      ],
+      "notes": [
+        {
+          "from_uid": "string",
+          "to_name": "string",
+          "text": "string <= 42 chars"
+        }
+      ]
+    },
+    "share_loop": "invite_teammate_to_read_and_append_note"
   }
 }
