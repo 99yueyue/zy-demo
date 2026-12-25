@@ -1,31 +1,16 @@
 {
-  "version": "V23.00",
+  "version": "V23.10",
   "annual_journey_removed": true,
-  "moments_kit_v2300": {
-    "entries": [
-      "#zyHomeMomentsEntry",
-      "#zyGoCollageBtn (in #pg-studio)",
-      "#zyMineMomentsBanner"
-    ],
-    "tabs": [
-      {
-        "key": "nine",
-        "name": "2027羊年九宫格",
-        "tiles": 6,
-        "editable_slots": 3,
-        "upload_album": true,
-        "copy_caption": true,
-        "save_9_tiles": true
-      },
-      {
-        "key": "diary",
-        "name": "手绘电子日记",
-        "bg": "assets/m23_diary_bg.webp",
-        "preset_quotes": 6,
-        "custom_edit": true,
-        "stamp_toggle": true,
-        "export_png": "1200x800"
-      }
-    ]
+  "moments_kit_v2310": {
+    "nine_grid": {
+      "row3_safe_xiaoyou": true,
+      "clean_no_number_dots": true,
+      "gutter_px": 2.5
+    },
+    "spiral_diary": {
+      "brush_ink_plates": 6,
+      "handdrawn_uu_doodle": true,
+      "round_vermilion_seal": true
+    }
   }
 }
