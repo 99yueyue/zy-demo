@@ -1,16 +1,21 @@
 {
-  "version": "V23.10",
-  "annual_journey_removed": true,
-  "moments_kit_v2310": {
-    "nine_grid": {
-      "row3_safe_xiaoyou": true,
-      "clean_no_number_dots": true,
-      "gutter_px": 2.5
+  "version": "V23.20",
+  "xhs_viral_moments_studio": {
+    "tab_1": {
+      "name": "酒红水墨九宫格",
+      "modes": [
+        "clock_2359_0000",
+        "three_user_photos"
+      ],
+      "assets_kb": 346
     },
-    "spiral_diary": {
-      "brush_ink_plates": 6,
-      "handdrawn_uu_doodle": true,
-      "round_vermilion_seal": true
+    "tab_2": {
+      "name": "弥散氛围 Plog",
+      "styles": [
+        "blur_calendar_plog",
+        "the_best_of_2026_magazine"
+      ],
+      "export_png": "900x1200"
     }
   }
 }

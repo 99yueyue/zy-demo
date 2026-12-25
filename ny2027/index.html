@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V23.10）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V23.20）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21271,13 +21271,13 @@ body {
                 <button type="button" class="v21-gn-close" onclick="document.getElementById('personaNotice').classList.remove('show')" aria-label="关闭提醒">×</button>
               </div>
 
-              <!-- V23.10 2027跨年「发朋友圈神器」入口卡 -->
+              <!-- V23.20 小红书万赞风「跨年发朋友圈模板」入口卡 -->
               <div class="zy-m23-home-entry" id="zyHomeMomentsEntry" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('nine')">
                 <div class="m23-he-l">
-                  <div class="m23-he-thumb"><img src="assets/m23_nine_thumb.webp" alt="2027朋友圈九宫格" /></div>
+                  <div class="m23-he-thumb"><img src="assets/xhs_home_thumb.webp" alt="2027跨年九宫格" /></div>
                   <div class="m23-he-txt">
-                    <strong>2027 跨年发朋友圈神器 ✦</strong>
-                    <span>羊年九宫格 · 手绘电子日记 · 3秒出图</span>
+                    <strong>2027 跨年朋友圈模板 ✦</strong>
+                    <span>酒红水墨九宫格 · 弥散氛围Plog · 3秒出图</span>
                   </div>
                 </div>
                 <span class="m23-he-go">去制作 ›</span>
@@ -36735,7 +36735,7 @@ button.dock-center span.dock-center-txt,
   let zyRawSelIdx = 0;
   let zyPickedStyleKey = null; // 进场优先展示「实拍原图 · 第 1 张」，未生成过大片前先引导选风格生成；生成任意 1 张后再点原图可直接保存！
   let zyJustAddedKey = null;
-  let zyMode = 'cinema'; // V23.10 default cinema masterpiece (0 raw photo)
+  let zyMode = 'cinema'; // V23.20 default cinema masterpiece (0 raw photo)
   let zyGenTarget = null;
   let zyGenRawIdx = 0;
   let zyGenTimer = null;
@@ -39360,7 +39360,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V23.10</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V23.20</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">合照工坊 · 0原图直出＋跨年拼图</button>',
@@ -39386,7 +39386,7 @@ button.dock-center span.dock-center-txt,
 
 
 <style id="zy-ny2027-v2250-css">
-  /* === V23.10: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
+  /* === V23.20: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
   #pg-studio #zyRawPickSection,
   #pg-studio #zyHeroToggleR,
   #pg-studio #zyCompareHoldBtn,
@@ -39574,7 +39574,7 @@ button.dock-center span.dock-center-txt,
 <script id="zy-ny2027-v2250-zero-raw-js">
 (function() {
   /* ============================================================================
-     V23.10 ZERO-RAW STUDIO CONTROLLER
+     V23.20 ZERO-RAW STUDIO CONTROLLER
      - 100% 隐藏丑原图（后台自动直出真人电影成片，玩家永不见灰墙丑原图）
      - 选其他 3 款风格时静默用后台优选原图直出（演练版 2.2s 快速呈现冲印动画）
      - 底部双主按钮：左「↓ 保存大片」＋ 右「🧩 做 2027 跨年拼图」（一键直进 2027 跨年 3 图电子日记拼图）
@@ -39909,7 +39909,7 @@ button.dock-center span.dock-center-txt,
             : ((V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0]).name);
           bar.innerHTML = `
             <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 发朋友圈模板 <em>九宫格/日记</em></button>
+            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 发朋友圈模板 <em>九宫格/Plog</em></button>
           `;
           bar.querySelector('#zyMainBtn').onclick = () => msg(`✓ 高清「${curLbl}」已保存到手机相册`);
           bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('nine');
@@ -40043,77 +40043,77 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2310-moments-css">
+<style id="zy-ny2027-v2320-xhs-css">
+  /* === 首页 & 我的页 · 复古酒红高级感入口卡 === */
   .zy-m23-home-entry {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 11px; margin: 0 0 9px; border-radius: 16px;
-    background: linear-gradient(135deg, #101014 0%, #20161B 64%, #351518 100%);
-    border: 1.3px solid rgba(246, 206, 113, 0.65);
-    box-shadow: 0 8px 20px rgba(16, 16, 20, 0.22);
+    background: linear-gradient(135deg, #2A0C0E 0%, #591416 62%, #741B1B 100%);
+    border: 1.2px solid rgba(244, 212, 146, 0.52);
+    box-shadow: 0 8px 20px rgba(48, 12, 14, 0.24);
     cursor: pointer; position: relative; overflow: hidden;
   }
   .zy-m23-home-entry:active { transform: scale(0.985); }
   .m23-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .m23-he-thumb {
-    width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
-    border: 1.3px solid rgba(246, 206, 113, 0.8); background: #040406;
+    width: 44px; height: 44px; border-radius: 9px; overflow: hidden; flex-shrink: 0;
+    border: 1.2px solid rgba(244, 212, 146, 0.72); background: #6A1616;
   }
-  .m23-he-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 84%; display: block; }
+  .m23-he-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .m23-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .m23-he-txt strong { font-size: 13.5px; font-weight: 900; color: #FFF8E8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m23-he-txt span { font-size: 10.5px; font-weight: 700; color: #F7D894; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m23-he-txt strong { font-size: 13.5px; font-weight: 900; color: #FCF6EA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m23-he-txt span { font-size: 10.5px; font-weight: 600; color: rgba(244, 218, 168, 0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .m23-he-go {
-    flex-shrink: 0; background: linear-gradient(135deg, #E23B2E, #B8211A); color: #FFF9EC;
+    flex-shrink: 0; background: #F5DFB0; color: #4A0E10;
     border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 900;
-    border: 1px solid rgba(255, 225, 160, 0.5);
   }
   html body #pg-home #v13HeroStage,
   html body #pg-home .v134-hero { min-height: 414px !important; }
 
   #zyMineMomentsBanner {
     margin: 0 0 12px; padding: 10px 12px; border-radius: 15px;
-    background: linear-gradient(135deg, #121216 0%, #30161A 100%);
-    border: 1.3px solid rgba(246, 206, 113, 0.6);
+    background: linear-gradient(135deg, #2A0C0E 0%, #681718 100%);
+    border: 1.2px solid rgba(244, 212, 146, 0.5);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    color: #FFF8E8; cursor: pointer; box-shadow: 0 8px 18px rgba(18, 18, 22, 0.16);
+    color: #FCF6EA; cursor: pointer; box-shadow: 0 8px 18px rgba(48, 12, 14, 0.2);
   }
   #zyMineMomentsBanner strong { font-size: 13px; font-weight: 900; display: block; }
-  #zyMineMomentsBanner span { font-size: 10.5px; font-weight: 700; color: #F7D894; display: block; margin-top: 1px; }
-  #zyMineMomentsBanner em { font-style: normal; flex-shrink: 0; background: #C83226; color: #FFF9EC; font-size: 11px; font-weight: 900; padding: 5px 11px; border-radius: 999px; }
+  #zyMineMomentsBanner span { font-size: 10.5px; font-weight: 600; color: rgba(244, 218, 168, 0.88); display: block; margin-top: 1px; }
+  #zyMineMomentsBanner em { font-style: normal; flex-shrink: 0; background: #F5DFB0; color: #4A0E10; font-size: 11px; font-weight: 900; padding: 5px 11px; border-radius: 999px; }
 
   /* ============================================================================
-     V23.10 高阶极简「2027 跨年发朋友圈神器」工作台
+     V23.20 小红书万赞高阶「跨年朋友圈模板」工作台
+     暗色画廊质感（衬托酒红水墨＋弥散暗调大片，零廉价感）
   ============================================================================ */
   #zyMomentsKitOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
-    background: #F4F2ED; color: #191B1F; overflow: hidden;
+    background: #111113; color: #F5F3EE; overflow: hidden;
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
   }
   #zyMomentsKitOverlay.open { display: flex; }
 
   .m23-hd {
-    padding: 50px 16px 12px; background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(28, 26, 22, 0.06);
+    padding: 50px 16px 12px; background: rgba(17, 17, 19, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     flex-shrink: 0;
   }
   .m23-back {
-    width: 32px; height: 32px; border-radius: 50%; border: 1px solid #E5E3DC;
-    background: #FAF9F6; color: #1F1E1C; font-size: 17px; font-weight: 800;
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07); color: #F5F3EE; font-size: 17px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .m23-tabs {
-    flex: 1; display: flex; background: #EFECE5; padding: 3px; border-radius: 999px; gap: 3px;
+    flex: 1; display: flex; background: rgba(255, 255, 255, 0.08); padding: 3px; border-radius: 999px; gap: 3px;
   }
   .m23-tab {
-    flex: 1; border: none; background: transparent; color: #666057;
+    flex: 1; border: none; background: transparent; color: rgba(245, 243, 238, 0.66);
     font-size: 12.5px; font-weight: 800; padding: 7px 6px; border-radius: 999px;
-    cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
   }
   .m23-tab.on {
-    background: #1A1918; color: #F7E2AA;
-    box-shadow: 0 4px 12px rgba(26, 25, 24, 0.22);
+    background: #F5EFE2; color: #191716;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
   }
 
   .m23-body {
@@ -40123,184 +40123,219 @@ button.dock-center span.dock-center-txt,
   .m23-pane { display: none; flex-direction: column; gap: 12px; }
   .m23-pane.on { display: flex; }
 
+  /* 暗黑微信朋友圈高定预览卡（与小红书 1.4万赞暗黑朋友圈同款沉浸高级感！） */
   .m23-wx-card {
-    background: #FFFFFF; border-radius: 20px; padding: 15px 15px 14px;
-    border: 1px solid rgba(28, 26, 22, 0.06);
-    box-shadow: 0 12px 30px rgba(28, 26, 22, 0.055);
+    background: #1A1A1D; border-radius: 18px; padding: 14px 14px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
   }
-  .m23-wx-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+  .m23-wx-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .m23-wx-user { display: flex; align-items: center; gap: 9px; }
-  .m23-wx-user img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
-  .m23-wx-user b { font-size: 13px; font-weight: 800; color: #576B95; display: block; }
-  .m23-wx-user span { font-size: 10px; color: #9C968D; display: block; margin-top: 1px; }
+  .m23-wx-user img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; }
+  .m23-wx-user b { font-size: 13px; font-weight: 800; color: #8BA4CC; display: block; }
+  .m23-wx-user span { font-size: 10px; color: rgba(245, 243, 238, 0.48); display: block; margin-top: 1px; }
   .m23-copy-chip {
-    border: 1px solid #E6E3DC; background: #FAF9F6; color: #4A4640;
-    font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
+    color: #EAE5DA; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer;
   }
   .m23-wx-caption {
-    font-size: 12.5px; color: #22201E; line-height: 1.5; margin-bottom: 11px;
+    font-size: 12.5px; color: rgba(245, 243, 238, 0.92); line-height: 1.5; margin-bottom: 11px;
   }
 
-  /* === 模板 A：极净无缝美感 3×3 九宫格（零黑圆点、细2.5px缝、无圆角、优雅金边聚焦） === */
+  /* === TAB 1：1.4万赞同款 · 酒红水墨 × 23:59/00:00 跨年九宫格 === */
   .m23-9grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
     width: 100%; max-width: 324px; margin: 0 auto;
-    background: #FFFFFF;
+    background: #111113;
   }
   .m23-9cell {
     width: 100%; aspect-ratio: 1 / 1; position: relative; overflow: hidden;
-    background: #040406;
+    background: #6B1616;
   }
   .m23-9cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .m23-9cell.slot { cursor: pointer; transition: transform 0.16s ease; }
-  .m23-9cell.slot:active { transform: scale(0.97); }
+  .m23-9cell.slot { cursor: pointer; }
   .m23-9cell.slot.picked::before {
     content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    box-shadow: inset 0 0 0 2.5px #F5C96B;
+    box-shadow: inset 0 0 0 2px #F5DFB0;
   }
   .m23-9cell.slot::after {
-    content: "换图"; position: absolute; right: 5px; bottom: 5px; z-index: 4;
-    background: rgba(16, 16, 20, 0.64); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-    color: rgba(255, 248, 232, 0.94); font-size: 9px; font-weight: 800;
-    padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(255, 235, 190, 0.4);
+    content: "换图"; position: absolute; right: 4px; bottom: 4px; z-index: 4;
+    background: rgba(14, 14, 16, 0.68); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    color: rgba(252, 246, 234, 0.94); font-size: 9px; font-weight: 800;
+    padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(245, 223, 176, 0.42);
   }
 
+  .m23-mode-bar { display: flex; gap: 7px; }
+  .m23-chip {
+    border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+    color: rgba(245, 243, 238, 0.78); font-size: 11px; font-weight: 800;
+    padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+  .m23-chip.on { background: #F5DFB0; color: #2B0D0E; border-color: #F5DFB0; }
+
   .m23-picker-card {
-    background: #FFFFFF; border-radius: 16px; padding: 11px 13px;
-    border: 1px solid rgba(28, 26, 22, 0.06);
+    background: #1A1A1D; border-radius: 15px; padding: 11px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .m23-pk-hd {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 11.5px; font-weight: 800; color: #3D3A35; margin-bottom: 9px;
+    font-size: 11.5px; font-weight: 700; color: rgba(245, 243, 238, 0.85); margin-bottom: 9px;
   }
-  .m23-pk-hd b { color: #B82B22; }
+  .m23-pk-hd b { color: #F5DFB0; }
   .m23-pk-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
   .m23-pk-item {
     width: 56px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
     cursor: pointer;
   }
   .m23-pk-item img, .m23-pk-up {
-    width: 54px; height: 54px; border-radius: 10px; object-fit: cover; display: block;
-    border: 2px solid transparent; transition: border-color 0.16s ease;
+    width: 54px; height: 54px; border-radius: 8px; object-fit: cover; display: block;
+    border: 2px solid transparent;
   }
-  .m23-pk-item.on img { border-color: #C83226; }
+  .m23-pk-item.on img { border-color: #F5DFB0; }
   .m23-pk-up {
-    background: #F6F4EF; border: 1.5px dashed #B8B2A6; color: #4A4640;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 800; line-height: 1;
+    background: rgba(255, 255, 255, 0.06); border: 1.4px dashed rgba(255, 255, 255, 0.32); color: #F5EFE2;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700;
   }
-  .m23-pk-item span { font-size: 9.5px; font-weight: 700; color: #756F65; white-space: nowrap; }
+  .m23-pk-item span { font-size: 9.5px; font-weight: 700; color: rgba(245, 243, 238, 0.62); white-space: nowrap; }
 
-  /* === 模板 B：极简高级空气感手绘活页日记（真毛笔墨迹＋小UU线稿＋迷你朱红圆印） === */
-  .m23-diary-stage {
-    position: relative; width: 100%; aspect-ratio: 3 / 2;
-    border-radius: 10px; overflow: hidden; background: #FFFFFF;
+  /* === TAB 2：小红书 5,372赞弥散氛围 Plog & 5,049赞「the best of (2026)」杂志封面 === */
+  .m23-plog-stage {
+    position: relative; width: 100%; max-width: 312px; aspect-ratio: 3 / 4;
+    margin: 0 auto; overflow: hidden; background: #1B1310;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
   }
-  .m23-diary-stage > img.m23-d-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  /* 高斯弥散柔焦底图（取玩家大片原图直接虚化，天生 100% 融色！） */
+  .m23-plog-blur-bg {
+    position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px);
+    object-fit: cover; filter: blur(22px) brightness(0.62) saturate(1.12);
+    transform: scale(1.06); pointer-events: none;
   }
-  /* 精准对齐 tpl2_diary_spread_v2 左侧撕边白框 (left 9.2%..38.8%, top 19.2%..80.0%) */
-  .m23-d-photo {
-    position: absolute; left: 9.4%; top: 19.6%; width: 29.2%; height: 59.8%;
-    overflow: hidden; border-radius: 2px; cursor: pointer;
+  .m23-plog-vign {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 35%, rgba(255, 210, 150, 0.08) 0%, rgba(12, 8, 8, 0.52) 100%);
   }
-  .m23-d-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 36%; display: block; }
 
-  /* 右页：优先展示 MaShanZheng 预绘高清透明墨迹层；自定义时无缝切轻盈楷体 */
-  .m23-d-right-wrap {
-    position: absolute; left: 53.5%; top: 11%; width: 40%; height: 78%;
-    display: flex; align-items: center; justify-content: center;
+  /* 子风格 1：弥散日历 Plog（对标 Jibinbin 5,372赞 + 袜子 1,877赞） */
+  .m23-plog-v1 { position: absolute; inset: 0; z-index: 3; }
+  .m23-plog-stage.mag .m23-plog-v1 { display: none; }
+  .m23-p1-main {
+    position: absolute; left: 7%; top: 8%; width: 57%; aspect-ratio: 4 / 3;
+    overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); cursor: pointer;
   }
-  .m23-d-ink-img {
-    width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none;
+  .m23-p1-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m23-p1-redblock {
+    position: absolute; right: 7%; top: 15%; width: 26%; aspect-ratio: 1 / 1;
+    background: #681416; color: #F5E8D6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-family: Georgia, "Times New Roman", serif;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); padding: 6px;
   }
-  .m23-d-custom-box {
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; width: 100%; height: 100%; gap: 8px;
-    font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", Georgia, serif;
-    color: #24211E;
-  }
-  .m23-d-right-wrap.custom .m23-d-ink-img { display: none; }
-  .m23-d-right-wrap.custom .m23-d-custom-box { display: flex; }
-  .m23-dc-date { font-size: 11px; color: #544E46; letter-spacing: 0.8px; }
-  .m23-dc-line { font-size: 17px; font-weight: 500; line-height: 1.5; letter-spacing: 1.4px; }
-  .m23-dc-sub { font-size: 9px; color: #8A8175; white-space: nowrap; }
+  .m23-p1-redblock span { font-size: 9.5px; line-height: 1.35; letter-spacing: 0.4px; opacity: 0.92; }
+  .m23-p1-redblock b { font-size: 11px; margin-top: 4px; color: #F4D292; letter-spacing: 1.2px; }
 
-  /* 右下角克制 22px 迷你朱红圆印「智游」（像真实高定手账盖印！） */
-  .m23-d-seal {
-    position: absolute; right: 7.5%; bottom: 13.5%; width: 24px; height: 24px;
-    object-fit: contain; pointer-events: none; opacity: 0.92;
+  .m23-p1-sub {
+    position: absolute; left: 10%; top: 44%; width: 39%; aspect-ratio: 1 / 1;
+    overflow: hidden; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48); cursor: pointer;
   }
-  .m23-d-seal.off { display: none; }
+  .m23-p1-sub img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .m23-diary-tools { display: flex; flex-wrap: wrap; gap: 7px; }
-  .m23-chip {
-    border: 1px solid #DFDCD4; background: #FFFFFF; color: #36332F;
-    font-size: 11.5px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  /* 右下透明极简 JAN 2027 日历（小红点精准圈住 1 号！） */
+  .m23-p1-cal {
+    position: absolute; right: 6.5%; bottom: 11.5%; width: 42%;
+    color: rgba(255, 246, 232, 0.88); font-family: Georgia, serif;
+    pointer-events: none;
   }
-  .m23-chip:active { transform: scale(0.97); }
-  .m23-chip.on { background: #1A1918; color: #F7E2AA; border-color: #1A1918; }
+  .m23-p1-cal.off { display: none; }
+  .m23-cal-hd { font-size: 8.5px; letter-spacing: 2px; color: #F4D292; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .m23-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 1px; text-align: center; font-size: 7.5px; }
+  .m23-cal-grid i { font-style: normal; opacity: 0.55; font-size: 6px; font-family: -apple-system, sans-serif; }
+  .m23-cal-grid b { font-weight: 600; line-height: 15px; height: 15px; display: block; }
+  .m23-cal-grid b.day1 {
+    background: #C83226; color: #FFF8EC; border-radius: 50%; width: 15px; margin: 0 auto; font-weight: 800;
+  }
 
-  .m23-edit-box {
-    display: none; background: #FFFFFF; border-radius: 14px; padding: 10px 12px;
-    border: 1px solid #E5E2DA; gap: 8px; flex-direction: column;
+  .m23-p1-script {
+    position: absolute; left: 10%; bottom: 13.5%;
+    font-family: Georgia, "Snell Roundhand", cursive, serif; font-style: italic;
+    font-size: 16px; color: #F06C5A; line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); pointer-events: none;
   }
-  .m23-edit-box.open { display: flex; }
-  .m23-edit-row { display: flex; gap: 7px; }
-  .m23-edit-row input {
-    flex: 1; height: 35px; border-radius: 9px; border: 1px solid #DCD9D0;
-    padding: 0 10px; font-size: 12.5px; color: #1F1E1C; background: #FAF9F6; outline: none;
+  .m23-p1-spark {
+    position: absolute; color: rgba(255, 242, 204, 0.82); font-size: 11px; pointer-events: none;
+  }
+  .m23-p1-foot {
+    position: absolute; left: 7%; right: 7%; bottom: 4%;
+    display: flex; justify-content: space-between; font-family: Georgia, serif;
+    font-size: 8px; letter-spacing: 1.4px; color: rgba(255, 244, 224, 0.56);
+    pointer-events: none;
+  }
+
+  /* 子风格 2：三格电影感宽银幕拼图（对标小红书 5,332赞 会发光的黑匣子！零挡脸、全员入画！） */
+  .m23-plog-v2 {
+    position: absolute; inset: 0; z-index: 3; display: none;
+    background: #0D0C0C; padding: 14px 12px 12px;
+    flex-direction: column; gap: 6px;
+  }
+  .m23-plog-stage.mag .m23-plog-v2 { display: flex; }
+  .m23-film-strip {
+    flex: 1; position: relative; overflow: hidden; background: #141212; cursor: pointer;
+  }
+  .m23-film-strip img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+  .m23-film-sub {
+    position: absolute; left: 0; right: 0; bottom: 8px; text-align: center;
+    font-family: Georgia, "Songti SC", serif; font-size: 11px; font-weight: 700;
+    color: rgba(255, 246, 224, 0.94); letter-spacing: 1.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92); pointer-events: none;
+  }
+  .m23-film-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 3px 2px 0; font-family: Georgia, serif; font-size: 8.5px;
+    letter-spacing: 1.4px; color: rgba(244, 212, 146, 0.78);
   }
 
   .m23-cta-bar {
-    padding: 10px 16px 24px; background: #FFFFFF;
-    border-top: 1px solid rgba(28, 26, 22, 0.06);
+    padding: 10px 16px 24px; background: #161619;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex; gap: 9px; flex-shrink: 0;
   }
   .m23-btn-sub {
-    height: 46px; padding: 0 15px; border-radius: 999px; border: 1.2px solid #DDD9D0;
-    background: #FAF9F6; color: #2B2926; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; white-space: nowrap;
+    height: 46px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06); color: #F5EFE2;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
   .m23-btn-main {
     flex: 1; height: 46px; border-radius: 999px; border: none;
-    background: linear-gradient(135deg, #CF3127 0%, #9E1B16 100%);
-    color: #FFF9EE; font-size: 14px; font-weight: 900; letter-spacing: 0.3px;
-    box-shadow: 0 10px 22px rgba(175, 28, 22, 0.24); cursor: pointer;
+    background: linear-gradient(135deg, #8F1F1D 0%, #681314 100%);
+    border: 1px solid rgba(245, 223, 176, 0.45);
+    color: #FCF5E6; font-size: 14px; font-weight: 900; letter-spacing: 0.3px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38); cursor: pointer;
   }
-  .m23-btn-main.dark {
-    background: #1A1918; color: #F7E2AA;
-    box-shadow: 0 10px 22px rgba(26, 25, 24, 0.22);
+  .m23-btn-main.cream {
+    background: #F5EFE2; color: #1A1816; border: none;
   }
 </style>
 
-<script id="zy-ny2027-v2310-moments-js">
+<script id="zy-ny2027-v2320-xhs-js">
 (function() {
   const STYLE_POOL = [
     { key: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
+    { key: 'y2k',    label: 'Y2K胶片',  img: 'assets/ny_tpl_jiulong_y2k.jpg' },
     { key: 'q',      label: '软萌手账', img: 'assets/ny_tpl_jiulong_q.jpg' },
-    { key: 'bjd',    label: '盲盒公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
-    { key: 'y2k',    label: 'Y2K胶片',  img: 'assets/ny_tpl_jiulong_y2k.jpg' }
+    { key: 'bjd',    label: '盲盒公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' }
   ];
 
-  const DIARY_QUOTES = [
-    { id: 0, l1: '全员坦克',   l2: '胆大暴富',   wx: '📖 请翻开 2027 跨年的第一页 🎇 进门前说不吓人，出门嗓子哑了' },
-    { id: 1, l1: '进门嘴硬',   l2: '出门嗓哑',   wx: '📖 2027 跨年实录：在智游《九龙肉铺》练完一整年的肺活量 🎇' },
-    { id: 2, l1: '羊眉吐气',   l2: '一起继续疯', wx: '📖 跨年夜和最好的一群人冲进故事里，2027 羊眉吐气！' },
-    { id: 3, l1: '岁末快乐',   l2: '与你们尖叫', wx: '📖 2026 最后一夜的快乐，是和这群人在智游密室一起尖叫！' },
-    { id: 4, l1: '跨年首刷',   l2: '诸邪退散',   wx: '📖 跨年第一场《九龙肉铺》通关！2027 诸邪退散、好运拉满 🎇' },
-    { id: 5, l1: '生活有序',   l2: '铁胆常聚',   wx: '📖 PLOG☆：请翻开 2027 的彩页，铁胆局永不散场！' }
-  ];
+  let activeTab = 'nine';      // 'nine' | 'plog'
+  let nineMode = 'clock';      // 'clock' (23:59 | photo | 00:00) | 'three' (3 user photos)
+  let activeSlot = 1;          // 0 | 1 | 2 in middle row
+  let midPhotos = [STYLE_POOL[1].img, STYLE_POOL[0].img, STYLE_POOL[3].img];
 
-  let activeTab = 'nine';
-  let activeSlot = 0;
-  let ninePhotos = [STYLE_POOL[0].img, STYLE_POOL[1].img, STYLE_POOL[2].img];
-  let diaryPhotoIdx = 0;
-  let diaryPhotoSrc = STYLE_POOL[0].img;
-  let quoteIdx = 0;
-  let customL1 = '', customL2 = '';
-  let sealOn = true;
+  let plogStyle = 'blur';      // 'blur' (弥散日历Plog) | 'mag' (the best of 2026 杂志封面)
+  let plogMainIdx = 0;
+  let plogSubIdx = 2;
+  let plogMainSrc = STYLE_POOL[0].img;
+  let plogSubSrc = STYLE_POOL[2].img;
+  let calOn = true;
   let uploadTarget = 'nine';
 
   function notify(txt) {
@@ -40313,137 +40348,160 @@ button.dock-center span.dock-center-txt,
     } else notify(okMsg);
   }
 
-  function syncNineDom() {
-    for (let i = 0; i < 3; i++) {
-      const cell = document.getElementById(`m23Slot${i}`);
-      if (!cell) continue;
-      cell.classList.toggle('picked', i === activeSlot);
-      const img = cell.querySelector('img');
-      if (img) img.src = ninePhotos[i];
+  function buildJan2027CalHtml() {
+    // Jan 2027 starts on Friday (index 5 in SUN..SAT)
+    const hdr = ['S','M','T','W','T','F','S'].map(d => `<i>${d}</i>`).join('');
+    let cells = '<b></b>'.repeat(5);
+    for (let d = 1; d <= 31; d++) {
+      cells += d === 1 ? `<b class="day1">1</b>` : `<b>${d}</b>`;
     }
-    const lbl = document.getElementById('m23SlotHint');
-    if (lbl) lbl.innerHTML = `当前替换：<b>右侧第 ${activeSlot + 1} 格</b>`;
+    return `<div class="m23-cal-hd"><span>JAN</span><span>2027</span></div><div class="m23-cal-grid">${hdr}${cells}</div>`;
+  }
+
+  function syncNineDom() {
+    const c0 = document.getElementById('m23Mid0');
+    const c1 = document.getElementById('m23Mid1');
+    const c2 = document.getElementById('m23Mid2');
+    if (!c0 || !c1 || !c2) return;
+
+    if (nineMode === 'clock') {
+      activeSlot = 1;
+      c0.className = 'm23-9cell'; c0.querySelector('img').src = 'assets/xhs_clk_2359.webp';
+      c1.className = 'm23-9cell slot picked'; c1.querySelector('img').src = midPhotos[1];
+      c2.className = 'm23-9cell'; c2.querySelector('img').src = 'assets/xhs_clk_0000.webp';
+    } else {
+      [c0, c1, c2].forEach((c, i) => {
+        c.className = 'm23-9cell slot' + (i === activeSlot ? ' picked' : '');
+        c.querySelector('img').src = midPhotos[i];
+      });
+    }
+    document.querySelectorAll('#m23NineModeBar .m23-chip').forEach(b => b.classList.toggle('on', b.dataset.mode === nineMode));
+    const hint = document.getElementById('m23SlotHint');
+    if (hint) {
+      hint.innerHTML = nineMode === 'clock'
+        ? '当前替换：<b>C 位跨年大片</b>（1 张照即出 1.4 万赞同款）'
+        : `当前替换：<b>中排第 ${activeSlot + 1} 格</b>（点格切位）`;
+    }
     document.querySelectorAll('#m23PkStrip .m23-pk-item[data-src]').forEach(el => {
-      el.classList.toggle('on', el.dataset.src === ninePhotos[activeSlot]);
+      el.classList.toggle('on', el.dataset.src === midPhotos[activeSlot]);
     });
   }
 
-  function syncDiaryDom() {
-    const q = DIARY_QUOTES[quoteIdx];
-    const hasCustom = Boolean(customL1.trim() || customL2.trim());
-    const imgEl = document.getElementById('m23DiaryImg');
-    if (imgEl) imgEl.src = diaryPhotoSrc;
+  function syncPlogDom() {
+    const stage = document.getElementById('m23PlogStage');
+    if (!stage) return;
+    stage.classList.toggle('mag', plogStyle === 'mag');
+    document.getElementById('m23PlogBlurBg').src = plogMainSrc;
+    document.getElementById('m23P1MainImg').src = plogMainSrc;
+    document.getElementById('m23P1SubImg').src = plogSubSrc;
+    document.getElementById('m23MagBgImg').src = plogMainSrc;
+    document.getElementById('m23MagSq1').src = plogSubSrc;
+    document.getElementById('m23MagSq2').src = STYLE_POOL[1].img;
+    document.getElementById('m23P1Cal').classList.toggle('off', !calOn);
 
-    const wrap = document.getElementById('m23DiaryRightWrap');
-    if (wrap) wrap.classList.toggle('custom', hasCustom);
-
-    const inkImg = document.getElementById('m23DiaryInkImg');
-    if (inkImg) inkImg.src = `assets/m23_diary_q${q.id}.webp`;
-
-    const cLines = document.getElementById('m23CustomLines');
-    if (cLines) cLines.innerHTML = `${customL1.trim() || q.l1}<br/>${customL2.trim() || q.l2}`;
-
-    const wxEl = document.getElementById('m23DiaryWxTxt');
-    if (wxEl) wxEl.textContent = q.wx;
-
-    const sealEl = document.getElementById('m23DiarySeal');
-    if (sealEl) sealEl.classList.toggle('off', !sealOn);
-    const sBtn = document.getElementById('m23StampToggleBtn');
-    if (sBtn) {
-      sBtn.classList.toggle('on', sealOn);
-      sBtn.textContent = sealOn ? '✓ 智游朱红小印' : '+ 智游朱红小印';
+    document.querySelectorAll('#m23PlogStyleBar .m23-chip[data-ps]').forEach(b => b.classList.toggle('on', b.dataset.ps === plogStyle));
+    const cb = document.getElementById('m23ToggleCalBtn');
+    if (cb) {
+      cb.style.display = plogStyle === 'blur' ? 'inline-flex' : 'none';
+      cb.classList.toggle('on', calOn);
+      cb.textContent = calOn ? '✓ JAN 2027 日历' : '+ JAN 2027 日历';
     }
   }
 
-  function exportDiaryPng() {
+  function exportNineGrid() {
     try {
-      const c = document.createElement('canvas');
-      c.width = 1200; c.height = 800;
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
       const g = c.getContext('2d');
-      const loadImg = (src) => new Promise(res => {
-        const im = new Image(); im.crossOrigin = 'anonymous';
-        im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
-      });
-      const q = DIARY_QUOTES[quoteIdx];
-      const hasCustom = Boolean(customL1.trim() || customL2.trim());
-      Promise.all([
-        loadImg('assets/m23_diary_bg.webp'),
-        loadImg(diaryPhotoSrc),
-        hasCustom ? Promise.resolve(null) : loadImg(`assets/m23_diary_q${q.id}.webp`),
-        sealOn ? loadImg('assets/m23_seal_zy.webp') : Promise.resolve(null)
-      ]).then(([bg, ph, ink, seal]) => {
-        if (bg) g.drawImage(bg, 0, 0, 1200, 800);
-        if (ph) {
-          const dx = 113, dy = 157, dw = 350, dh = 478;
-          const ir = ph.width / ph.height, dr = dw / dh;
-          let sx = 0, sy = 0, sw = ph.width, sh = ph.height;
-          if (ir > dr) { sw = ph.height * dr; sx = (ph.width - sw) / 2; }
-          else { sh = ph.width / dr; sy = (ph.height - sh) * 0.36; }
-          g.drawImage(ph, sx, sy, sw, sh, dx, dy, dw, dh);
-        }
-        if (ink) {
-          g.drawImage(ink, 642, 88, 480, 554);
-        } else {
-          const cx = 882;
-          g.textAlign = 'center';
-          g.fillStyle = '#544E46'; g.font = '32px "Kaiti SC","STKaiti","KaiTi",serif';
-          g.fillText('12月31日  跨年夜', cx, 210);
-          g.fillStyle = '#1E1C1A'; g.font = '56px "Kaiti SC","STKaiti","KaiTi",serif';
-          g.fillText(customL1.trim() || q.l1, cx, 330);
-          g.fillText(customL2.trim() || q.l2, cx, 412);
-          g.fillStyle = '#8A8175'; g.font = '26px "Kaiti SC","STKaiti","KaiTi",serif';
-          g.fillText('《九龙肉铺》· 无限城', cx, 494);
-        }
-        if (seal) g.drawImage(seal, 1028, 608, 76, 76);
-
-        const a = document.createElement('a');
-        a.href = c.toDataURL('image/png');
-        a.download = '智游2027跨年手绘电子日记.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        notify('✓ 高清手绘日记图已保存至相册，直接发朋友圈！');
-      });
-    } catch (e) {
-      notify('✓ 高清手绘日记图已保存至相册！');
-    }
-  }
-
-  function exportNineGridComposite() {
-    try {
-      const c = document.createElement('canvas');
-      c.width = 1080; c.height = 1080;
-      const g = c.getContext('2d');
-      g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 1080, 1080);
-      const sources = [
-        'assets/m23_tile_00.webp', 'assets/m23_tile_01.webp', ninePhotos[0],
-        'assets/m23_tile_10.webp', 'assets/m23_tile_11.webp', ninePhotos[1],
-        'assets/m23_tile_20.webp', 'assets/m23_tile_21.webp', ninePhotos[2],
+      g.fillStyle = '#111113'; g.fillRect(0, 0, 1080, 1080);
+      const mid = nineMode === 'clock'
+        ? ['assets/xhs_clk_2359.webp', midPhotos[1], 'assets/xhs_clk_0000.webp']
+        : midPhotos;
+      const srcs = [
+        'assets/xhs_top_0.webp', 'assets/xhs_top_1.webp', 'assets/xhs_top_2.webp',
+        mid[0], mid[1], mid[2],
+        'assets/xhs_bot_0.webp', 'assets/xhs_bot_1.webp', 'assets/xhs_bot_2.webp'
       ];
-      let loaded = 0;
-      const imgs = new Array(9);
-      const done = () => {
-        const gap = 8, sz = (1080 - gap * 2) / 3;
+      let doneCnt = 0; const imgs = new Array(9);
+      const finish = () => {
+        const gap = 9, sz = (1080 - gap * 2) / 3;
         imgs.forEach((im, idx) => {
           if (!im) return;
           const r = Math.floor(idx / 3), col = idx % 3;
           const dx = col * (sz + gap), dy = r * (sz + gap);
           const s = Math.min(im.width, im.height);
-          const sx = (im.width - s) / 2, sy = (im.height - s) / 2;
-          g.drawImage(im, sx, sy, s, s, dx, dy, sz, sz);
+          g.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, dx, dy, sz, sz);
         });
         const a = document.createElement('a');
         a.href = c.toDataURL('image/png');
-        a.download = '智游2027羊年朋友圈九宫格.png';
+        a.download = '智游2027酒红水墨跨年九宫格.png';
         document.body.appendChild(a); a.click(); a.remove();
-        notify('✓ 9 张图已按顺序存进相册！发朋友圈按 1→9 选图秒拼完整烟花小UU！');
+        notify('✓ 9 张图已按顺序存进相册！发朋友圈按 1→9 选图即可拼出「跨年啦 · 2027你好」');
       };
-      sources.forEach((src, i) => {
+      srcs.forEach((s, i) => {
         const im = new Image(); im.crossOrigin = 'anonymous';
-        im.onload = () => { imgs[i] = im; if (++loaded === 9) done(); };
-        im.onerror = () => { if (++loaded === 9) done(); };
-        im.src = src;
+        im.onload = () => { imgs[i] = im; if (++doneCnt === 9) finish(); };
+        im.onerror = () => { if (++doneCnt === 9) finish(); };
+        im.src = s;
       });
     } catch (e) {
-      notify('✓ 9 张顺序图已存入相册，发朋友圈按 1→9 选图即可！');
+      notify('✓ 9 张顺序图已存入相册！');
+    }
+  }
+
+  function exportPlogPng() {
+    try {
+      const c = document.createElement('canvas'); c.width = 900; c.height = 1200;
+      const g = c.getContext('2d');
+      const load = (src) => new Promise(res => {
+        const im = new Image(); im.crossOrigin = 'anonymous';
+        im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+      });
+      const drawCover = (im, x, y, w, h) => {
+        const ir = im.width / im.height, dr = w / h;
+        let sx = 0, sy = 0, sw = im.width, sh = im.height;
+        if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
+        else { sh = im.width / dr; sy = (im.height - sh) / 2; }
+        g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+      };
+      Promise.all([load(plogMainSrc), load(plogSubSrc), load(STYLE_POOL[1].img)]).then(([mIm, sIm, yIm]) => {
+        if (plogStyle === 'blur') {
+          if (mIm) {
+            g.save(); g.filter = 'blur(42px) brightness(0.62) saturate(1.15)';
+            drawCover(mIm, -60, -60, 1020, 1320); g.restore();
+          }
+          if (mIm) drawCover(mIm, 63, 96, 513, 385);
+          g.fillStyle = '#681416'; g.fillRect(603, 180, 234, 234);
+          g.fillStyle = '#F5E8D6'; g.textAlign = 'center'; g.font = '26px Georgia,serif';
+          g.fillText('new year', 720, 278); g.fillText('is coming', 720, 314);
+          g.fillStyle = '#F4D292'; g.font = 'bold 30px Georgia,serif'; g.fillText('2027', 720, 362);
+          if (sIm) drawCover(sIm, 90, 528, 351, 351);
+          g.textAlign = 'left'; g.fillStyle = '#F06C5A'; g.font = 'italic 46px Georgia,serif';
+          g.fillText('Happy', 90, 978); g.fillText('New Year', 90, 1030);
+          g.fillStyle = 'rgba(255,244,224,0.6)'; g.font = '22px Georgia,serif';
+          g.fillText('ZHIYOU  ·  2027.01.01', 63, 1148);
+        } else {
+          g.fillStyle = '#0D0C0C'; g.fillRect(0, 0, 900, 1200);
+          const strips = [mIm, yIm, sIm];
+          const subs = ['2026.12.31 · 跨年夜', '祝我们，都好在新的一年', 'HAPPY NEW YEAR · 2027'];
+          strips.forEach((im, idx) => {
+            const y = 38 + idx * 366;
+            if (im) drawCover(im, 34, y, 832, 348);
+            g.textAlign = 'center'; g.fillStyle = 'rgba(255,246,224,0.94)';
+            g.font = 'bold 28px Georgia, "Songti SC", serif';
+            g.fillText(subs[idx], 450, y + 324);
+          });
+          g.textAlign = 'left'; g.fillStyle = 'rgba(244,212,146,0.8)'; g.font = '22px Georgia,serif';
+          g.fillText('ZHIYOU ESCAPE · 35MM FILM', 34, 1172);
+          g.textAlign = 'right'; g.fillText('2026 → 2027', 866, 1172);
+        }
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = plogStyle === 'blur' ? '智游2027弥散氛围Plog.png' : '智游2027三格电影感拼图.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        notify('✓ 3:4 高级感跨年 Plog 已保存至相册，直接发朋友圈/小红书！');
+      });
+    } catch (e) {
+      notify('✓ 3:4 跨年 Plog 已保存至相册！');
     }
   }
 
@@ -40451,17 +40509,17 @@ button.dock-center span.dock-center-txt,
     activeTab = tab;
     document.querySelectorAll('#zyMomentsKitOverlay .m23-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     document.getElementById('m23PaneNine').classList.toggle('on', tab === 'nine');
-    document.getElementById('m23PaneDiary').classList.toggle('on', tab === 'diary');
+    document.getElementById('m23PanePlog').classList.toggle('on', tab === 'plog');
     const mainBtn = document.getElementById('m23MainActionBtn');
     const subBtn = document.getElementById('m23SubActionBtn');
     if (tab === 'nine') {
       mainBtn.textContent = '✨ 一键保存 9 张发朋友圈';
-      mainBtn.classList.remove('dark');
+      mainBtn.classList.remove('cream');
       subBtn.textContent = '复制发圈文案';
     } else {
-      mainBtn.textContent = '↑ 保存手绘日记图发朋友圈';
-      mainBtn.classList.add('dark');
-      subBtn.textContent = '🎲 换一句文案';
+      mainBtn.textContent = '↑ 保存 3:4 跨年 Plog 大片';
+      mainBtn.classList.add('cream');
+      subBtn.textContent = '换主图/传相册';
     }
   }
 
@@ -40476,40 +40534,46 @@ button.dock-center span.dock-center-txt,
       <div class="m23-hd">
         <button type="button" class="m23-back" id="m23CloseBtn" aria-label="返回">‹</button>
         <div class="m23-tabs">
-          <button type="button" class="m23-tab on" data-tab="nine">🎇 2027羊年九宫格</button>
-          <button type="button" class="m23-tab" data-tab="diary">📖 手绘电子日记</button>
+          <button type="button" class="m23-tab on" data-tab="nine">酒红水墨九宫格</button>
+          <button type="button" class="m23-tab" data-tab="plog">弥散氛围 Plog</button>
         </div>
       </div>
 
       <div class="m23-body">
-        <!-- TAB 1: 2027 智游羊年朋友圈九宫格 -->
+        <!-- TAB 1: 酒红水墨 × 23:59/00:00 跨年九宫格 -->
         <div class="m23-pane on" id="m23PaneNine">
           <div class="m23-wx-card">
             <div class="m23-wx-top">
               <div class="m23-wx-user">
-                <img src="assets/ny_tpl_jiulong_bjd.jpg" alt="头像" />
-                <div><b>小月 · 朋友圈效果预览</b><span>发圈从左到右按 1→9 选图即拼完整画</span></div>
+                <img src="assets/ny_tpl_jiulong_cinema.jpg" alt="头像" />
+                <div><b>小月</b><span>2027·01·01 00:00 · 朋友圈效果预览</span></div>
               </div>
               <button type="button" class="m23-copy-chip" id="m23CopyNineBtn">复制文案</button>
             </div>
-            <div class="m23-wx-caption" id="m23NineWxTxt">2027 羊眉吐气！跨年夜和这群铁胆在智游把《九龙肉铺》刷通了 🎇🐑</div>
+            <div class="m23-wx-caption" id="m23NineWxTxt">2027·01·01 00:00 AM 🧨 跨年啦！祝我们都好在新的一年。</div>
+
             <div class="m23-9grid">
-              <div class="m23-9cell"><img src="assets/m23_tile_00.webp" /></div>
-              <div class="m23-9cell"><img src="assets/m23_tile_01.webp" /></div>
-              <div class="m23-9cell slot picked" id="m23Slot0" data-slot="0"><img src="${ninePhotos[0]}" /></div>
+              <div class="m23-9cell"><img src="assets/xhs_top_0.webp" /></div>
+              <div class="m23-9cell"><img src="assets/xhs_top_1.webp" /></div>
+              <div class="m23-9cell"><img src="assets/xhs_top_2.webp" /></div>
 
-              <div class="m23-9cell"><img src="assets/m23_tile_10.webp" /></div>
-              <div class="m23-9cell"><img src="assets/m23_tile_11.webp" /></div>
-              <div class="m23-9cell slot" id="m23Slot1" data-slot="1"><img src="${ninePhotos[1]}" /></div>
+              <div class="m23-9cell" id="m23Mid0"><img src="assets/xhs_clk_2359.webp" /></div>
+              <div class="m23-9cell slot picked" id="m23Mid1"><img src="${midPhotos[1]}" /></div>
+              <div class="m23-9cell" id="m23Mid2"><img src="assets/xhs_clk_0000.webp" /></div>
 
-              <div class="m23-9cell"><img src="assets/m23_tile_20.webp" /></div>
-              <div class="m23-9cell"><img src="assets/m23_tile_21.webp" /></div>
-              <div class="m23-9cell slot" id="m23Slot2" data-slot="2"><img src="${ninePhotos[2]}" /></div>
+              <div class="m23-9cell"><img src="assets/xhs_bot_0.webp" /></div>
+              <div class="m23-9cell"><img src="assets/xhs_bot_1.webp" /></div>
+              <div class="m23-9cell"><img src="assets/xhs_bot_2.webp" /></div>
             </div>
           </div>
 
+          <div class="m23-mode-bar" id="m23NineModeBar">
+            <button type="button" class="m23-chip on" data-mode="clock">23:59 · C位大片 · 00:00（1张照即可）</button>
+            <button type="button" class="m23-chip" data-mode="three">中排 3 张全放我照</button>
+          </div>
+
           <div class="m23-picker-card">
-            <div class="m23-pk-hd"><span id="m23SlotHint">当前替换：<b>右侧第 1 格</b></span><span style="white-space:nowrap;color:#9C968D;">点右侧格子切位</span></div>
+            <div class="m23-pk-hd"><span id="m23SlotHint">当前替换：<b>C 位跨年大片</b></span></div>
             <div class="m23-pk-strip" id="m23PkStrip">
               ${STYLE_POOL.map(s => `<div class="m23-pk-item" data-src="${s.img}"><img src="${s.img}" /><span>${s.label}</span></div>`).join('')}
               <div class="m23-pk-item" id="m23NineUploadBtn"><div class="m23-pk-up">＋</div><span>传相册照</span></div>
@@ -40517,49 +40581,39 @@ button.dock-center span.dock-center-txt,
           </div>
         </div>
 
-        <!-- TAB 2: 手绘活页电子日记（单图直出） -->
-        <div class="m23-pane" id="m23PaneDiary">
-          <div class="m23-wx-card">
-            <div class="m23-wx-top">
-              <div class="m23-wx-user">
-                <img src="assets/ny_tpl_jiulong_bjd.jpg" alt="头像" />
-                <div><b>小月 · 单图朋友圈预览</b><span>手绘活页本 · 哪怕 1 张免费照也能出高级图</span></div>
-              </div>
-              <button type="button" class="m23-copy-chip" id="m23CopyDiaryBtn">复制文案</button>
-            </div>
-            <div class="m23-wx-caption" id="m23DiaryWxTxt"></div>
+        <!-- TAB 2: 弥散氛围 Plog & 杂志封面 (3:4 单图直出) -->
+        <div class="m23-pane" id="m23PanePlog">
+          <div class="m23-plog-stage" id="m23PlogStage">
+            <img class="m23-plog-blur-bg" id="m23PlogBlurBg" src="${plogMainSrc}" alt="" />
+            <div class="m23-plog-vign"></div>
 
-            <div class="m23-diary-stage">
-              <img class="m23-d-bg" src="assets/m23_diary_bg.webp" alt="手绘活页本" />
-              <div class="m23-d-photo" id="m23DiaryPhotoBox" title="点一下换左页照片">
-                <img id="m23DiaryImg" src="${diaryPhotoSrc}" alt="跨年大片" />
-              </div>
-              <div class="m23-d-right-wrap" id="m23DiaryRightWrap">
-                <img class="m23-d-ink-img" id="m23DiaryInkImg" src="assets/m23_diary_q0.webp" alt="手写文案" />
-                <div class="m23-d-custom-box">
-                  <div class="m23-dc-date">12月31日  跨年夜</div>
-                  <div class="m23-dc-line" id="m23CustomLines">全员坦克<br/>胆大暴富</div>
-                  <div class="m23-dc-sub">《九龙肉铺》· 无限城</div>
-                </div>
-              </div>
-              <img class="m23-d-seal" id="m23DiarySeal" src="assets/m23_seal_zy.webp" alt="智游印章" />
+            <!-- 子风格 1：弥散日历 Plog -->
+            <div class="m23-plog-v1">
+              <div class="m23-p1-main" id="m23P1MainBox" title="点一下换主图"><img id="m23P1MainImg" src="${plogMainSrc}" /></div>
+              <div class="m23-p1-redblock"><span>new year<br/>is coming</span><b>2027</b></div>
+              <div class="m23-p1-sub" id="m23P1SubBox" title="点一下换副图"><img id="m23P1SubImg" src="${plogSubSrc}" /></div>
+              <div class="m23-p1-cal" id="m23P1Cal">${buildJan2027CalHtml()}</div>
+              <div class="m23-p1-script">Happy<br/>New Year</div>
+              <span class="m23-p1-spark" style="left:60%;top:43%;">✦</span>
+              <span class="m23-p1-spark" style="left:53%;top:51%;font-size:8px;">✧</span>
+              <span class="m23-p1-spark" style="right:14%;top:46%;font-size:9px;">✦</span>
+              <div class="m23-p1-foot"><span>ZHIYOU ESCAPE</span><span>2027.01.01</span></div>
+            </div>
+
+            <!-- 子风格 2：三格电影感宽银幕拼图（5,332赞同款，零挡脸全员入画） -->
+            <div class="m23-plog-v2">
+              <div class="m23-film-strip"><img id="m23MagBgImg" src="${plogMainSrc}" /><div class="m23-film-sub">2026.12.31 · 跨年夜</div></div>
+              <div class="m23-film-strip" id="m23MagSq1Box"><img id="m23MagSq2" src="${STYLE_POOL[1].img}" /><div class="m23-film-sub">祝我们，都好在新的一年</div></div>
+              <div class="m23-film-strip"><img id="m23MagSq1" src="${plogSubSrc}" /><div class="m23-film-sub">HAPPY NEW YEAR · 2027</div></div>
+              <div class="m23-film-foot"><span>ZHIYOU ESCAPE · 35MM</span><span>2026 → 2027</span></div>
             </div>
           </div>
 
-          <div class="m23-diary-tools">
-            <button type="button" class="m23-chip on" id="m23RollQuoteBtn">🎲 换一句手写文案</button>
-            <button type="button" class="m23-chip" id="m23SwapDiaryPicBtn">🖼️ 换左页照片</button>
-            <button type="button" class="m23-chip" id="m23UploadDiaryPicBtn">📷 传相册</button>
-            <button type="button" class="m23-chip" id="m23EditQuoteBtn">✏️ 自己写一句</button>
-            <button type="button" class="m23-chip on" id="m23StampToggleBtn">✓ 智游朱红小印</button>
-          </div>
-
-          <div class="m23-edit-box" id="m23EditBox">
-            <div style="font-size:11px;font-weight:800;color:#756F65;">写两行短词（每行 4～6 字最有留白高级感）：</div>
-            <div class="m23-edit-row">
-              <input type="text" id="m23InL1" maxlength="7" placeholder="第一行，如：全员坦克" />
-              <input type="text" id="m23InL2" maxlength="7" placeholder="第二行，如：胆大暴富" />
-            </div>
+          <div class="m23-mode-bar" id="m23PlogStyleBar" style="flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="m23-chip on" data-ps="blur">弥散日历 Plog</button>
+            <button type="button" class="m23-chip" data-ps="mag">三格电影感拼图</button>
+            <button type="button" class="m23-chip on" id="m23ToggleCalBtn">✓ JAN 2027 日历</button>
+            <button type="button" class="m23-chip" id="m23PlogUploadBtn">📷 传相册图</button>
           </div>
         </div>
       </div>
@@ -40574,62 +40628,63 @@ button.dock-center span.dock-center-txt,
     document.getElementById('m23CloseBtn').onclick = () => ov.classList.remove('open');
     ov.querySelectorAll('.m23-tab').forEach(b => b.onclick = () => switchKitTab(b.dataset.tab));
 
+    // Nine-grid mode & slot controls
+    document.querySelectorAll('#m23NineModeBar .m23-chip').forEach(b => {
+      b.onclick = () => { nineMode = b.dataset.mode; if (nineMode === 'three') activeSlot = 0; syncNineDom(); };
+    });
     [0, 1, 2].forEach(i => {
-      document.getElementById(`m23Slot${i}`).onclick = () => { activeSlot = i; syncNineDom(); };
+      document.getElementById(`m23Mid${i}`).onclick = () => {
+        if (nineMode === 'clock' && i !== 1) return;
+        activeSlot = i; syncNineDom();
+      };
     });
     ov.querySelectorAll('#m23PkStrip .m23-pk-item[data-src]').forEach(el => {
-      el.onclick = () => { ninePhotos[activeSlot] = el.dataset.src; syncNineDom(); };
+      el.onclick = () => { midPhotos[activeSlot] = el.dataset.src; syncNineDom(); };
     });
 
     const fileIn = document.getElementById('m23FileInput');
     document.getElementById('m23NineUploadBtn').onclick = () => { uploadTarget = 'nine'; fileIn.click(); };
-    document.getElementById('m23UploadDiaryPicBtn').onclick = () => { uploadTarget = 'diary'; fileIn.click(); };
+    document.getElementById('m23PlogUploadBtn').onclick = () => { uploadTarget = 'plogMain'; fileIn.click(); };
     fileIn.onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        if (uploadTarget === 'nine') { ninePhotos[activeSlot] = r.result; syncNineDom(); }
-        else { diaryPhotoSrc = r.result; syncDiaryDom(); }
+        if (uploadTarget === 'nine') { midPhotos[activeSlot] = r.result; syncNineDom(); }
+        else { plogMainSrc = r.result; syncPlogDom(); }
         notify('✓ 已换上你的相册照片！');
       };
-      r.readAsDataURL(f);
-      fileIn.value = '';
+      r.readAsDataURL(f); fileIn.value = '';
     };
 
-    document.getElementById('m23RollQuoteBtn').onclick = () => {
-      customL1 = ''; customL2 = '';
-      document.getElementById('m23InL1').value = '';
-      document.getElementById('m23InL2').value = '';
-      quoteIdx = (quoteIdx + 1) % DIARY_QUOTES.length;
-      syncDiaryDom();
+    // Plog controls
+    document.querySelectorAll('#m23PlogStyleBar .m23-chip[data-ps]').forEach(b => {
+      b.onclick = () => { plogStyle = b.dataset.ps; syncPlogDom(); };
+    });
+    document.getElementById('m23ToggleCalBtn').onclick = () => { calOn = !calOn; syncPlogDom(); };
+    document.getElementById('m23P1MainBox').onclick = () => {
+      plogMainIdx = (plogMainIdx + 1) % STYLE_POOL.length;
+      plogMainSrc = STYLE_POOL[plogMainIdx].img; syncPlogDom();
     };
-    const swapDiaryPic = () => {
-      diaryPhotoIdx = (diaryPhotoIdx + 1) % STYLE_POOL.length;
-      diaryPhotoSrc = STYLE_POOL[diaryPhotoIdx].img;
-      syncDiaryDom();
+    const swapSub = () => {
+      plogSubIdx = (plogSubIdx + 1) % STYLE_POOL.length;
+      plogSubSrc = STYLE_POOL[plogSubIdx].img; syncPlogDom();
     };
-    document.getElementById('m23SwapDiaryPicBtn').onclick = swapDiaryPic;
-    document.getElementById('m23DiaryPhotoBox').onclick = swapDiaryPic;
+    document.getElementById('m23P1SubBox').onclick = swapSub;
+    document.getElementById('m23MagSq1Box').onclick = swapSub;
 
-    document.getElementById('m23EditQuoteBtn').onclick = () => document.getElementById('m23EditBox').classList.toggle('open');
-    document.getElementById('m23InL1').oninput = (e) => { customL1 = e.target.value; syncDiaryDom(); };
-    document.getElementById('m23InL2').oninput = (e) => { customL2 = e.target.value; syncDiaryDom(); };
-    document.getElementById('m23StampToggleBtn').onclick = () => { sealOn = !sealOn; syncDiaryDom(); };
-
-    document.getElementById('m23CopyNineBtn').onclick = () => copyText(document.getElementById('m23NineWxTxt').textContent, '✓ 九宫格发圈文案已复制！');
-    document.getElementById('m23CopyDiaryBtn').onclick = () => copyText(document.getElementById('m23DiaryWxTxt').textContent, '✓ 电子日记发圈文案已复制！');
+    document.getElementById('m23CopyNineBtn').onclick = () => copyText(document.getElementById('m23NineWxTxt').textContent, '✓ 跨年发圈文案已复制！');
     document.getElementById('m23SubActionBtn').onclick = () => {
-      if (activeTab === 'nine') copyText(document.getElementById('m23NineWxTxt').textContent, '✓ 九宫格发圈文案已复制！');
-      else document.getElementById('m23RollQuoteBtn').click();
+      if (activeTab === 'nine') copyText(document.getElementById('m23NineWxTxt').textContent, '✓ 跨年发圈文案已复制！');
+      else { plogMainIdx = (plogMainIdx + 1) % STYLE_POOL.length; plogMainSrc = STYLE_POOL[plogMainIdx].img; syncPlogDom(); }
     };
     document.getElementById('m23MainActionBtn').onclick = () => {
-      if (activeTab === 'nine') exportNineGridComposite();
-      else exportDiaryPng();
+      if (activeTab === 'nine') exportNineGrid();
+      else exportPlogPng();
     };
 
     syncNineDom();
-    syncDiaryDom();
+    syncPlogDom();
   }
 
   window.__zyOpenMomentsKit = function(defaultTab) {
@@ -40645,7 +40700,7 @@ button.dock-center span.dock-center-txt,
       if (target && target.parentNode) {
         const b = document.createElement('div');
         b.id = 'zyMineMomentsBanner';
-        b.innerHTML = '<div><strong>2027 跨年发朋友圈神器 ✦</strong><span>羊年九宫格 · 手绘电子日记 · 3秒出图</span></div><em>去制作 ›</em>';
+        b.innerHTML = '<div><strong>2027 跨年朋友圈模板 ✦</strong><span>酒红水墨九宫格 · 弥散氛围Plog</span></div><em>去制作 ›</em>';
         b.onclick = () => window.__zyOpenMomentsKit('nine');
         target.parentNode.insertBefore(b, target);
       }
