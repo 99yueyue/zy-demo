@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V23.50）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.00）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21271,16 +21271,19 @@ body {
                 <button type="button" class="v21-gn-close" onclick="document.getElementById('personaNotice').classList.remove('show')" aria-label="关闭提醒">×</button>
               </div>
 
-              <!-- V23.50 跨年暗房相纸入口卡（极简美术馆美学） -->
-              <div class="zy-ed-home-entry" id="zyHomeMomentsEntry" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel')">
-                <div class="ed-he-l">
-                  <div class="ed-he-thumb"><img src="assets/ed_home_thumb.webp" alt="2027跨年撕拉片" /></div>
-                  <div class="ed-he-txt">
-                    <strong>2027 跨年暗房相纸</strong>
-                    <span>撕拉片 · 三格电影 · 杂志主图排版</span>
+              <!-- V24.00 同车跨年合照共创入口卡（与首页抽象有趣调性一脉相承） -->
+              <div class="zy-cc-home-entry" id="zyHomeCoCreateEntry" onclick="window.__zyOpenCoCreate && window.__zyOpenCoCreate()">
+                <div class="cc-he-l">
+                  <div class="cc-he-thumb">
+                    <img src="assets/cc_home_thumb.webp" alt="同车合照共创" />
+                    <span class="cc-he-dot">3</span>
+                  </div>
+                  <div class="cc-he-txt">
+                    <strong>给同车队友贴标签 · 合照共创</strong>
+                    <span>@阿泽 刚贴了「全车最怂」· 进来反贴TA</span>
                   </div>
                 </div>
-                <span class="ed-he-go">制作 ›</span>
+                <span class="cc-he-go">去贴TA ›</span>
               </div>
 
               <!-- Tier 1: Luminous Emerald Hero Button Card (整卡就是主按钮，直点进合照页) -->
@@ -36735,7 +36738,7 @@ button.dock-center span.dock-center-txt,
   let zyRawSelIdx = 0;
   let zyPickedStyleKey = null; // 进场优先展示「实拍原图 · 第 1 张」，未生成过大片前先引导选风格生成；生成任意 1 张后再点原图可直接保存！
   let zyJustAddedKey = null;
-  let zyMode = 'cinema'; // V23.50 default cinema masterpiece (0 raw photo)
+  let zyMode = 'cinema'; // V24.00 default cinema masterpiece (0 raw photo)
   let zyGenTarget = null;
   let zyGenRawIdx = 0;
   let zyGenTimer = null;
@@ -39360,7 +39363,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V23.50</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.00</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">合照工坊 · 0原图直出＋跨年拼图</button>',
@@ -39386,7 +39389,7 @@ button.dock-center span.dock-center-txt,
 
 
 <style id="zy-ny2027-v2250-css">
-  /* === V23.50: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
+  /* === V24.00: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
   #pg-studio #zyRawPickSection,
   #pg-studio #zyHeroToggleR,
   #pg-studio #zyCompareHoldBtn,
@@ -39574,7 +39577,7 @@ button.dock-center span.dock-center-txt,
 <script id="zy-ny2027-v2250-zero-raw-js">
 (function() {
   /* ============================================================================
-     V23.50 ZERO-RAW STUDIO CONTROLLER
+     V24.00 ZERO-RAW STUDIO CONTROLLER
      - 100% 隐藏丑原图（后台自动直出真人电影成片，玩家永不见灰墙丑原图）
      - 选其他 3 款风格时静默用后台优选原图直出（演练版 2.2s 快速呈现冲印动画）
      - 底部双主按钮：左「↓ 保存大片」＋ 右「🧩 做 2027 跨年拼图」（一键直进 2027 跨年 3 图电子日记拼图）
@@ -39909,10 +39912,10 @@ button.dock-center span.dock-center-txt,
             : ((V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0]).name);
           bar.innerHTML = `
             <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">跨年暗房相纸 <em>撕拉片 · 电影拼图</em></button>
+            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">🏷️ 贴队友标签共创 <em>@TA反击</em></button>
           `;
           bar.querySelector('#zyMainBtn').onclick = () => msg(`✓ 高清「${curLbl}」已保存到手机相册`);
-          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel');
+          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenCoCreate && window.__zyOpenCoCreate();
         }
       }
     }
@@ -40043,871 +40046,886 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2350-editorial-css">
-  /* === 首页 & 我的页 · 极简暗房相纸入口卡（去营销感、去表情符号） === */
-  .zy-ed-home-entry {
-    display: flex; align-items: center; justify-content: space-between; gap: 11px;
-    padding: 9px 11px; margin: 0 0 9px; border-radius: 15px;
-    background: #161618;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 8px 20px rgba(18, 18, 22, 0.14);
+<style id="zy-ny2027-v2400-cocreate-css">
+  /* === 首页 & 我的页 · 同车合照共创入口卡（与首页 00后潮趣描边画风统一） === */
+  .zy-cc-home-entry {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; margin: 0 0 9px; border-radius: 16px;
+    background: #FFFDF7;
+    border: 2px solid #161618;
+    box-shadow: 0 3px 0 #161618;
     cursor: pointer; position: relative;
   }
-  .zy-ed-home-entry:active { transform: scale(0.985); }
-  .ed-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .ed-he-thumb {
-    width: 44px; height: 44px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.14); background: #EBE8DF;
+  .zy-cc-home-entry:active { transform: translateY(2px); box-shadow: 0 1px 0 #161618; }
+  .cc-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .cc-he-thumb {
+    width: 46px; height: 46px; border-radius: 11px; overflow: visible; flex-shrink: 0;
+    position: relative;
   }
-  .ed-he-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ed-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .ed-he-txt strong { font-size: 13.5px; font-weight: 700; letter-spacing: 0.4px; color: #F5F2EB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ed-he-txt span { font-size: 10.5px; font-weight: 500; color: rgba(245, 242, 235, 0.56); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ed-he-go {
-    flex-shrink: 0; background: #F2EFE7; color: #161618;
-    border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.3px;
+  .cc-he-thumb img {
+    width: 46px; height: 46px; border-radius: 11px; object-fit: cover; display: block;
+    border: 1.8px solid #161618;
+  }
+  .cc-he-dot {
+    position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px;
+    border-radius: 999px; background: #FF3B4E; color: #FFFFFF;
+    font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    border: 1.8px solid #FFFDF7; padding: 0 4px;
+  }
+  .cc-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cc-he-txt strong { font-size: 13.5px; font-weight: 900; color: #161618; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-he-txt span { font-size: 10.5px; font-weight: 700; color: #E03546; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-he-go {
+    flex-shrink: 0; background: #FFE135; color: #161618;
+    border: 1.8px solid #161618; box-shadow: 0 2px 0 #161618;
+    border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 900;
   }
   html body #pg-home #v13HeroStage,
   html body #pg-home .v134-hero { min-height: 414px !important; }
 
-  #zyMineMomentsBanner {
-    margin: 0 0 12px; padding: 10px 12px; border-radius: 14px;
-    background: #161618; border: 1px solid rgba(255, 255, 255, 0.09);
+  #zyMineCoCreateBanner {
+    margin: 0 0 12px; padding: 10px 12px; border-radius: 15px;
+    background: #FFFDF7; border: 2px solid #161618; box-shadow: 0 3px 0 #161618;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    color: #F5F2EB; cursor: pointer; box-shadow: 0 8px 18px rgba(18, 18, 22, 0.14);
+    color: #161618; cursor: pointer;
   }
-  #zyMineMomentsBanner strong { font-size: 13px; font-weight: 700; display: block; letter-spacing: 0.4px; }
-  #zyMineMomentsBanner span { font-size: 10.5px; color: rgba(245, 242, 235, 0.56); display: block; margin-top: 2px; }
-  #zyMineMomentsBanner em { font-style: normal; flex-shrink: 0; background: #F2EFE7; color: #161618; font-size: 11px; font-weight: 800; padding: 5px 11px; border-radius: 999px; }
+  #zyMineCoCreateBanner strong { font-size: 13px; font-weight: 900; display: block; }
+  #zyMineCoCreateBanner span { font-size: 10.5px; font-weight: 700; color: #E03546; display: block; margin-top: 2px; }
+  #zyMineCoCreateBanner em { font-style: normal; flex-shrink: 0; background: #FFE135; color: #161618; border: 1.6px solid #161618; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
 
   /* ============================================================================
-     V23.50 极简画廊 × 暗房胶片工作台（零贴纸、零土味、自适应浅石/暗房双氛围）
+     V24.00 同车跨年合照共创工作台（潮趣漫画硬阴影 × 真实拖拽贴标签 × @队友反击）
   ============================================================================ */
-  #zyMomentsKitOverlay {
+  #zyCoCreateOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
-    background: radial-gradient(circle at 50% 34%, #F2EFE7 0%, #E7E3D9 100%);
-    color: #1A1A1C; overflow: hidden;
+    background: #F6F4EC; color: #161618; overflow: hidden;
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
-    transition: background 0.32s ease, color 0.32s ease;
   }
-  #zyMomentsKitOverlay.open { display: flex; }
-  #zyMomentsKitOverlay.darkroom {
-    background: #0D0D0F;
-    color: #F2EFE8;
-  }
+  #zyCoCreateOverlay.open { display: flex; }
 
-  .ed-hd {
-    padding: 50px 16px 10px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  .cc-hd {
+    padding: 50px 14px 10px; background: #FFFDF7;
+    border-bottom: 1.5px solid rgba(22, 22, 24, 0.1);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     flex-shrink: 0;
   }
-  .ed-back {
-    width: 32px; height: 32px; border-radius: 50%;
-    border: 1px solid rgba(26, 26, 28, 0.12); background: rgba(255, 255, 255, 0.55);
-    color: #1A1A1C; font-size: 17px; font-weight: 500;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-    transition: all 0.25s ease;
+  .cc-hd-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .cc-back {
+    width: 32px; height: 32px; border-radius: 50%; border: 1.8px solid #161618;
+    background: #FFFFFF; color: #161618; font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
-  #zyMomentsKitOverlay.darkroom .ed-back {
-    border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: #F2EFE8;
-  }
+  .cc-title-wrap { min-width: 0; }
+  .cc-title-wrap b { display: block; font-size: 14px; font-weight: 900; color: #161618; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-title-wrap span { display: block; font-size: 10px; font-weight: 700; color: #75726B; }
 
-  .ed-tabs {
-    flex: 1; display: flex; padding: 3px; border-radius: 999px; gap: 3px;
-    background: rgba(26, 26, 28, 0.07);
-    transition: background 0.25s ease;
+  .cc-pure-btn {
+    flex-shrink: 0; border: 1.6px solid #161618; background: #FFFFFF; color: #161618;
+    border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 2px 0 #161618; white-space: nowrap;
   }
-  #zyMomentsKitOverlay.darkroom .ed-tabs { background: rgba(255, 255, 255, 0.08); }
-  .ed-tab {
-    flex: 1; border: none; background: transparent; color: rgba(26, 26, 28, 0.56);
-    font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; padding: 7px 6px;
-    border-radius: 999px; cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
-  }
-  .ed-tab.on { background: #1A1A1C; color: #F5F2EB; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14); }
-  #zyMomentsKitOverlay.darkroom .ed-tab { color: rgba(242, 239, 232, 0.52); }
-  #zyMomentsKitOverlay.darkroom .ed-tab.on { background: #F2EFE7; color: #121214; }
+  .cc-pure-btn.pure-on { background: #161618; color: #FFE135; }
 
-  .ed-body {
-    flex: 1; overflow-y: auto; padding: 6px 16px 14px;
-    display: flex; flex-direction: column; gap: 12px;
+  /* 顶部实时队友反击飘条 */
+  .cc-live-alert {
+    position: absolute; top: 96px; left: 16px; right: 16px; z-index: 40;
+    background: #161618; color: #FFFFFF; border: 2px solid #FFE135;
+    border-radius: 14px; padding: 9px 12px; font-size: 12px; font-weight: 800;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    opacity: 0; transform: translateY(-14px) scale(0.96); pointer-events: none;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .ed-pane { display: none; flex-direction: column; gap: 12px; }
-  .ed-pane.on { display: flex; }
+  .cc-live-alert.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .cc-live-alert em { font-style: normal; color: #FFE135; }
 
-  /* ================= TAB 1：撕拉片相纸（美术馆级物理相纸质感） ================= */
-  .ed-exhibit-hd { text-align: center; padding: 2px 0 0; }
-  .ed-exhibit-tag {
-    display: inline-block; padding: 3px 10px; border-radius: 999px;
-    background: rgba(138, 102, 86, 0.12); color: #7C5C4E;
-    font-family: Menlo, "SF Mono", monospace; font-size: 9px; font-weight: 600;
-    letter-spacing: 1.8px; text-transform: uppercase;
-  }
-  .ed-exhibit-title {
-    margin-top: 6px;
-    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-    font-size: 18px; font-weight: 600; letter-spacing: 3px; color: #1E1D1B;
-  }
-
-  .ed-peel-stage {
-    position: relative; width: 100%; min-height: 356px;
-    display: flex; align-items: center; justify-content: center;
-    padding: 10px 0 8px;
-  }
-  /* 背后若隐若现的复古档案相纸扇面（还原小红书「撕拉片 2026」美术馆景深感） */
-  .ed-peel-ghost {
-    position: absolute; width: 220px; height: 278px; border-radius: 2px;
-    pointer-events: none; transition: transform 0.35s ease, opacity 0.35s ease;
-    box-shadow: 0 12px 26px rgba(24, 22, 18, 0.12);
-    overflow: hidden;
-  }
-  .ed-peel-ghost.g-left {
-    background: #1B2D30; padding: 10px 10px 36px;
-    transform: translateX(-56px) translateY(8px) rotate(-7.5deg) scale(0.88);
-    opacity: 0.72;
-  }
-  .ed-peel-ghost.g-right {
-    background: #1F2E24; padding: 10px 10px 36px;
-    transform: translateX(56px) translateY(10px) rotate(6.5deg) scale(0.88);
-    opacity: 0.72;
-  }
-  .ed-peel-ghost img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: brightness(0.75) contrast(1.06) saturate(0.82);
-  }
-
-  /* 中央实体撕拉片主卡 */
-  .ed-peel-card {
-    position: relative; z-index: 4;
-    width: 312px; padding: 13px 13px 16px; border-radius: 2px;
-    background-color: #F4F1E9;
-    background-image: url("assets/ed_paper_grain.png");
-    background-size: 192px 192px;
-    color: #262522;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.65) inset,
-      0 22px 46px rgba(22, 20, 16, 0.22),
-      0 4px 12px rgba(22, 20, 16, 0.09);
-    transition: width 0.28s ease, background-color 0.28s ease, color 0.28s ease;
-  }
-  .ed-peel-card.ratio-portrait { width: 258px; padding: 12px 12px 18px; }
-
-  /* 4 款美术馆级相纸色（象牙 / 炭黑 / 深青 / 墨绿） */
-  .ed-peel-card.stock-ivory  { background-color: #F4F1E9; color: #262522; }
-  .ed-peel-card.stock-black  { background-color: #16171A; color: #ECE9E0; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 50px rgba(0,0,0,0.34); }
-  .ed-peel-card.stock-teal   { background-color: #1A2C2F; color: #EAE6DA; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 50px rgba(10,20,22,0.34); }
-  .ed-peel-card.stock-forest { background-color: #1D2C23; color: #EAE6DA; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 50px rgba(10,20,14,0.34); }
-
-  .ed-peel-frame {
-    width: 100%; aspect-ratio: 3 / 2; position: relative; overflow: hidden;
-    background: #101012;
-    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.34);
-  }
-  .ed-peel-card.ratio-portrait .ed-peel-frame { aspect-ratio: 4 / 5; }
-  .ed-peel-frame img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: contrast(1.04) saturate(0.95);
-    transition: filter 0.42s ease, opacity 0.42s ease;
-  }
-  .ed-peel-frame.developing img {
-    filter: brightness(1.18) contrast(0.84) saturate(0.7) blur(1.4px);
-    opacity: 0.82;
-  }
-  /* 极微弱胶片暗角光晕 */
-  .ed-peel-frame::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.22);
-  }
-
-  .ed-peel-chin {
-    padding: 16px 2px 2px;
+  .cc-body {
+    flex: 1; overflow-y: auto; padding: 10px 14px 12px;
     display: flex; flex-direction: column; gap: 10px;
   }
-  .ed-peel-card.ratio-portrait .ed-peel-chin { padding-top: 18px; }
-  .ed-peel-line {
-    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-    font-size: 13.5px; font-weight: 500; letter-spacing: 2.2px;
-    cursor: pointer; line-height: 1.35;
-  }
-  .ed-peel-meta {
-    display: flex; align-items: center; justify-content: space-between;
-    font-family: Menlo, "SF Mono", monospace; font-size: 8.5px; letter-spacing: 1.2px;
-    opacity: 0.52;
-  }
 
-  /* 极简画廊参数条（相纸色点 + 比例 + 换字） */
-  .ed-ctrl-bar {
-    background: rgba(255, 255, 255, 0.64);
-    border: 1px solid rgba(26, 26, 28, 0.06);
-    border-radius: 14px; padding: 10px 13px;
+  /* 1. 同车队友点选栏 (@谁) */
+  .cc-crew-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    backdrop-filter: blur(8px);
+    background: #FFFFFF; border: 1.6px solid #161618; border-radius: 14px;
+    padding: 7px 10px;
   }
-  .ed-swatches { display: flex; align-items: center; gap: 10px; }
-  .ed-sw-lbl { font-size: 11px; font-weight: 700; color: #6B6862; letter-spacing: 0.4px; }
-  .ed-sw {
-    width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
-    border: 1.5px solid rgba(0, 0, 0, 0.16); position: relative;
-    transition: transform 0.16s ease;
+  .cc-crew-list {
+    display: flex; align-items: center; gap: 7px; overflow-x: auto; flex: 1; scrollbar-width: none;
   }
-  .ed-sw.on { transform: scale(1.1); box-shadow: 0 0 0 2px #EBE8DF, 0 0 0 3.5px #1A1A1C; }
-
-  .ed-mini-group { display: flex; align-items: center; gap: 5px; }
-  .ed-mini-btn {
-    border: 1px solid rgba(26, 26, 28, 0.14); background: transparent; color: #4A4844;
-    font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+  .cc-crew-list::-webkit-scrollbar { display: none; }
+  .cc-mate {
+    display: flex; align-items: center; gap: 4px; padding: 3px 8px 3px 3px;
+    border-radius: 999px; border: 1.5px solid #E2DFD6; background: #F8F6F0;
+    cursor: pointer; flex-shrink: 0; transition: all 0.16s ease;
+  }
+  .cc-mate.on {
+    border-color: #161618; background: #FFE135; box-shadow: 0 2px 0 #161618;
+  }
+  .cc-mate-av {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 900; color: #FFFFFF; border: 1.2px solid #161618;
+  }
+  .cc-mate span { font-size: 11px; font-weight: 800; color: #161618; white-space: nowrap; }
+  .cc-sim-btn {
+    flex-shrink: 0; border: 1.5px solid #161618; background: #161618; color: #00E676;
+    font-size: 10.5px; font-weight: 900; padding: 5px 8px; border-radius: 999px; cursor: pointer;
     white-space: nowrap;
   }
-  .ed-mini-btn.on { background: #1A1A1C; color: #F5F2EB; border-color: #1A1A1C; }
 
-  /* 5 列等宽选图栏（浅石/暗房双模式自适应，0 溢出 0 截断） */
-  .ed-picker-box {
-    background: rgba(255, 255, 255, 0.64);
-    border: 1px solid rgba(26, 26, 28, 0.06);
-    border-radius: 14px; padding: 10px 12px;
+  /* 2. 核心共创合照舞台（完整 3:2 8人大合照，点任意处或拖动贴标签！） */
+  .cc-stage-card {
+    background: #141416; border: 2px solid #161618; border-radius: 16px;
+    overflow: hidden; box-shadow: 0 5px 0 #161618;
   }
-  #zyMomentsKitOverlay.darkroom .ed-picker-box {
-    background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(255, 255, 255, 0.08);
+  .cc-photo-box {
+    position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden;
+    background: #0F0F11; user-select: none; -webkit-user-select: none;
   }
-  .ed-pk-hd {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 11px; font-weight: 700; color: #5C5953; margin-bottom: 8px;
+  .cc-photo-box img.cc-hero-img {
+    width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
   }
-  #zyMomentsKitOverlay.darkroom .ed-pk-hd { color: rgba(242, 239, 232, 0.64); }
-  .ed-pk-grid {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+  .cc-photo-tip {
+    position: absolute; top: 8px; left: 8px; z-index: 6; pointer-events: none;
+    background: rgba(20, 20, 22, 0.72); color: rgba(255, 255, 255, 0.88);
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(4px);
   }
-  .ed-pk-it {
-    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 0;
-  }
-  .ed-pk-th {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 7px; overflow: hidden;
-    border: 1.8px solid transparent; background: #141416; transition: all 0.16s ease;
-  }
-  .ed-pk-it.on .ed-pk-th { border-color: #1A1A1C; }
-  #zyMomentsKitOverlay.darkroom .ed-pk-it.on .ed-pk-th { border-color: #F2EFE7; }
-  .ed-pk-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ed-pk-up {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 7px;
-    border: 1.2px dashed rgba(26, 26, 28, 0.28); color: #3D3B38;
-    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 400;
-  }
-  #zyMomentsKitOverlay.darkroom .ed-pk-up { border-color: rgba(255, 255, 255, 0.25); color: #E8E5DC; }
-  .ed-pk-it span {
-    font-size: 10px; font-weight: 600; color: #6D6A64;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
-  }
-  .ed-pk-it.on span { color: #1A1A1C; font-weight: 700; }
-  #zyMomentsKitOverlay.darkroom .ed-pk-it span { color: rgba(242, 239, 232, 0.56); }
-  #zyMomentsKitOverlay.darkroom .ed-pk-it.on span { color: #FFFFFF; }
+  .cc-photo-box.pure-mode .cc-tag-layer,
+  .cc-photo-box.pure-mode .cc-photo-tip { display: none; }
+  .cc-stage-card.pure-mode .cc-truth-strip { display: none; }
 
-  /* ================= TAB 2：暗房电影拼图（三格电影 / 杂志主图 / 半格胶片） ================= */
-  .ed-sub-nav {
-    display: flex; justify-content: center; gap: 8px;
+  /* 可拖拽漫画指向贴纸标签 */
+  .cc-tag-layer { position: absolute; inset: 0; z-index: 10; overflow: hidden; }
+  .cc-pin {
+    position: absolute; transform: translate(-50%, -50%);
+    touch-action: none; cursor: grab; z-index: 12;
+    animation: ccPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .ed-sub-pill {
-    border: 1px solid rgba(255, 255, 255, 0.14); background: transparent;
-    color: rgba(242, 239, 232, 0.58); font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px;
-    padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+  .cc-pin.dragging { cursor: grabbing; z-index: 30; transform: translate(-50%, -50%) scale(1.08); }
+  @keyframes ccPopIn {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(1.45) rotate(-8deg); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
   }
-  .ed-sub-pill.on { background: #F2EFE7; color: #111113; border-color: #F2EFE7; }
+  .cc-pin-bubble {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start;
+    padding: 4px 9px 4px 9px; border-radius: 10px;
+    border: 1.8px solid #161618; box-shadow: 0 3px 0 #161618;
+    white-space: nowrap;
+  }
+  /* 指向下方队友头顶的小三角尾巴 */
+  .cc-pin-bubble::after {
+    content: ""; position: absolute; left: 16px; bottom: -7px;
+    width: 10px; height: 10px; transform: rotate(45deg);
+    background: inherit; border-right: 1.8px solid #161618; border-bottom: 1.8px solid #161618;
+  }
+  .cc-pin.tail-right .cc-pin-bubble::after { left: auto; right: 16px; }
 
-  .ed-dark-stage {
-    width: 100%; max-width: 326px; margin: 0 auto;
-    position: relative;
+  .cc-pin-main { font-size: 12px; font-weight: 900; line-height: 1.15; letter-spacing: 0.2px; }
+  .cc-pin-sub { font-size: 8.5px; font-weight: 800; opacity: 0.82; margin-top: 1px; line-height: 1.1; }
+  .cc-pin-del {
+    position: absolute; top: -7px; right: -7px; width: 17px; height: 17px; border-radius: 50%;
+    background: #161618; color: #FFFFFF; border: 1.4px solid #FFFFFF;
+    font-size: 10px; font-weight: 900; line-height: 1;
+    display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
   }
+  .cc-pin.active .cc-pin-del { display: flex; }
+  .cc-pin.active .cc-pin-bubble { box-shadow: 0 0 0 2px #FFFFFF, 0 4px 0 #161618; }
 
-  /* 模式 2A：三格宽银幕电影（7,453赞 & 5,332赞 零边框电影静帧） */
-  .ed-m-cinema {
-    display: none; flex-direction: column; gap: 2.5px;
-    background: #060607; border-radius: 3px; overflow: hidden;
-    aspect-ratio: 3 / 4; width: 100%;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-  }
-  .ed-dark-stage[data-mode="cinema"] .ed-m-cinema { display: flex; }
-  .ed-cin-slot {
-    flex: 1; position: relative; overflow: hidden; cursor: pointer; background: #101012;
-  }
-  .ed-cin-slot img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.05) saturate(0.93); }
-  .ed-cin-slot.sel::before {
-    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    box-shadow: inset 0 0 0 1.4px rgba(242, 239, 231, 0.52);
-  }
-  .ed-cin-vig {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(0,0,0,0) 58%, rgba(0,0,0,0.58) 100%);
-  }
-  .ed-cin-sub {
-    position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; z-index: 2;
-    font-family: "Songti SC", "STSong", Georgia, serif; font-size: 11px; letter-spacing: 2.4px;
-    color: rgba(248, 243, 230, 0.92); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    pointer-events: none;
-  }
-  .ed-cin-sub small {
-    display: block; font-family: Menlo, monospace; font-size: 7.5px; letter-spacing: 2.2px;
-    color: rgba(248, 243, 230, 0.62); margin-top: 3px;
-  }
+  /* 4 款高饱和潮趣贴纸色 */
+  .cc-c-yellow { background: #FFE135; color: #161618; }
+  .cc-c-red    { background: #FF4255; color: #FFFFFF; }
+  .cc-c-green  { background: #1EE67A; color: #161618; }
+  .cc-c-purple { background: #A970FF; color: #FFFFFF; }
+  .cc-c-white  { background: #FFFDF7; color: #161618; }
 
-  /* 模式 2B：杂志主图不对称排版（1,672赞 WeChat Plog · 2×2 大合照 + 5 格暗房空镜） */
-  .ed-m-bento {
-    display: none; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-    gap: 3px; aspect-ratio: 1 / 1; width: 100%;
-    background: #0D0D0F; border-radius: 3px; overflow: hidden;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-  }
-  .ed-dark-stage[data-mode="bento"] .ed-m-bento { display: grid; }
-  .ed-ben-cell {
-    position: relative; overflow: hidden; cursor: pointer; background: #141416;
-  }
-  .ed-ben-cell.hero { grid-column: 1 / 3; grid-row: 1 / 3; }
-  .ed-ben-cell img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.04) saturate(0.92); }
-  .ed-ben-cell.sel::before {
-    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    box-shadow: inset 0 0 0 1.6px rgba(242, 239, 231, 0.88);
-  }
-
-  /* 模式 2C：半格胶片 400（4,838赞 Butter Film / Kodak Half-Frame 黑框双联） */
-  .ed-m-half {
-    display: none; flex-direction: column;
-    aspect-ratio: 1 / 1; width: 100%;
-    background: #070708; padding: 22px 12px 20px; border-radius: 3px;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255,255,255,0.06);
-  }
-  .ed-dark-stage[data-mode="half"] .ed-m-half { display: flex; }
-  .ed-half-code {
-    display: flex; justify-content: space-between; padding: 0 2px 6px;
-    font-family: Menlo, monospace; font-size: 8px; letter-spacing: 1.6px;
-    color: rgba(235, 198, 138, 0.56);
-  }
-  .ed-half-frames {
-    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
-    background: #070708;
-  }
-  .ed-half-slot {
-    position: relative; overflow: hidden; cursor: pointer; background: #121214;
-  }
-  .ed-half-slot img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.08) brightness(0.96) saturate(0.88); }
-  .ed-half-slot.sel::before {
-    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    box-shadow: inset 0 0 0 1.6px rgba(235, 198, 138, 0.82);
-  }
-  .ed-half-foot {
-    display: flex; justify-content: space-between; padding: 8px 2px 0;
-    font-family: Menlo, monospace; font-size: 8px; letter-spacing: 1.8px;
-    color: rgba(242, 239, 232, 0.45);
-  }
-
-  .ed-dark-cap-row {
+  /* 合照底栏：全车大实话留言条（共创纪念，可追加） */
+  .cc-truth-strip {
+    background: #18181B; padding: 8px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 0 4px;
   }
-  .ed-dark-cap {
-    font-family: "Songti SC", "STSong", Georgia, serif;
-    font-size: 12px; color: rgba(242, 239, 232, 0.72); letter-spacing: 1px;
+  .cc-truth-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .cc-truth-item {
+    font-size: 10.5px; color: rgba(255, 255, 255, 0.86); line-height: 1.3;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .ed-dark-roll {
-    flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.16); background: transparent;
-    color: rgba(242, 239, 232, 0.72); font-size: 10px; font-weight: 600;
-    padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  .cc-truth-item b { color: #FFE135; font-weight: 800; margin-right: 4px; }
+  .cc-truth-add {
+    flex-shrink: 0; border: 1.2px solid rgba(255, 225, 53, 0.55); background: rgba(255, 225, 53, 0.14);
+    color: #FFE135; font-size: 10.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap;
   }
 
-  /* 底部极简操作栏（自适应浅石/暗房） */
-  .ed-cta-bar {
-    padding: 10px 16px 24px;
-    background: rgba(244, 241, 233, 0.88);
-    border-top: 1px solid rgba(26, 26, 28, 0.06);
-    display: flex; gap: 10px; flex-shrink: 0;
-    backdrop-filter: blur(10px);
-    transition: background 0.3s ease, border-color 0.3s ease;
+  /* 3. 双场景标签库（群里整活排 + 发圈体面排） */
+  .cc-rack {
+    background: #FFFFFF; border: 1.8px solid #161618; border-radius: 16px;
+    padding: 10px 11px 11px; box-shadow: 0 3px 0 #161618;
   }
-  #zyMomentsKitOverlay.darkroom .ed-cta-bar {
-    background: rgba(16, 16, 18, 0.94);
-    border-top-color: rgba(255, 255, 255, 0.08);
+  .cc-rack-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px;
   }
-  .ed-btn-sub {
-    height: 46px; padding: 0 18px; border-radius: 999px;
-    border: 1px solid rgba(26, 26, 28, 0.16); background: transparent; color: #262522;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.4px; cursor: pointer; white-space: nowrap;
+  .cc-rack-tabs {
+    display: inline-flex; background: #EFECE3; padding: 2.5px; border-radius: 999px; gap: 2px;
   }
-  #zyMomentsKitOverlay.darkroom .ed-btn-sub {
-    border-color: rgba(255, 255, 255, 0.2); color: #ECE9E0;
+  .cc-rtab {
+    border: none; background: transparent; color: #6B675E;
+    font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap;
   }
-  .ed-btn-main {
-    flex: 1; height: 46px; border-radius: 999px; border: none;
-    background: #1A1A1C; color: #F5F2EB;
-    font-size: 13.5px; font-weight: 700; letter-spacing: 1px;
-    box-shadow: 0 10px 22px rgba(20, 20, 22, 0.18); cursor: pointer;
+  .cc-rtab.on { background: #161618; color: #FFE135; }
+  .cc-rack-hint { font-size: 10px; font-weight: 700; color: #8A867C; white-space: nowrap; }
+
+  .cc-pills {
+    display: flex; flex-wrap: wrap; gap: 6.5px;
   }
-  #zyMomentsKitOverlay.darkroom .ed-btn-main {
-    background: #F2EFE7; color: #121214; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  .cc-pill {
+    border: 1.6px solid #161618; background: #FAF8F2; color: #161618;
+    font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    cursor: pointer; transition: transform 0.12s ease; box-shadow: 0 2px 0 #161618;
+  }
+  .cc-pill:active { transform: translateY(1.5px); box-shadow: 0 0 0 #161618; }
+  .cc-pill.hot { background: #FFF4B8; }
+  .cc-pill.custom { border-style: dashed; background: #F1EFE8; color: #4A4844; box-shadow: none; }
+
+  /* 换底图微型条（4款修好大片 + 传相册，5列等宽零截断） */
+  .cc-bg-strip {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed #DFDCD2;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+  }
+  .cc-bg-btn {
+    border: 1.4px solid #D8D4C9; background: #FAF8F2; color: #524F48;
+    font-size: 10px; font-weight: 800; padding: 5px 2px; border-radius: 8px;
+    cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cc-bg-btn.on { border-color: #161618; background: #161618; color: #FFFFFF; }
+
+  /* 4. 底部双核 CTA 栏 */
+  .cc-cta-bar {
+    padding: 10px 14px 22px; background: #FFFDF7;
+    border-top: 1.5px solid rgba(22, 22, 24, 0.1);
+    display: flex; gap: 9px; flex-shrink: 0;
+  }
+  .cc-btn-save {
+    height: 46px; padding: 0 15px; border-radius: 999px;
+    border: 2px solid #161618; background: #FFFFFF; color: #161618;
+    font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 #161618;
+    cursor: pointer; white-space: nowrap;
+  }
+  .cc-btn-share {
+    flex: 1; height: 46px; border-radius: 999px;
+    border: 2px solid #161618; background: #1EE67A; color: #161618;
+    font-size: 14px; font-weight: 900; box-shadow: 0 3px 0 #161618;
+    cursor: pointer; letter-spacing: 0.3px;
+  }
+  .cc-btn-save:active, .cc-btn-share:active { transform: translateY(2px); box-shadow: 0 1px 0 #161618; }
+
+  /* === 微信挑衅转发卡片弹窗（还原真实小程序转发给同车群效果） === */
+  .cc-modal-mask {
+    position: absolute; inset: 0; z-index: 60; background: rgba(12, 12, 14, 0.72);
+    display: none; align-items: flex-end; justify-content: center; padding: 14px;
+    backdrop-filter: blur(4px);
+  }
+  .cc-modal-mask.open { display: flex; }
+  .cc-share-sheet {
+    width: 100%; background: #FFFDF7; border: 2px solid #161618; border-radius: 22px;
+    padding: 16px 15px 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  }
+  .cc-sh-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cc-sh-hd b { font-size: 15px; font-weight: 900; color: #161618; }
+  .cc-sh-x {
+    width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #161618;
+    background: #F4F2EA; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  /* 仿真微信聊天小程序卡片 */
+  .cc-wx-card {
+    background: #FFFFFF; border: 1.5px solid #E2DFD6; border-radius: 12px; padding: 11px;
+    margin-bottom: 13px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+  .cc-wx-app { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7C7972; font-weight: 700; margin-bottom: 6px; }
+  .cc-wx-app i { width: 16px; height: 16px; border-radius: 50%; background: #1EE67A; display: inline-block; border: 1px solid #161618; }
+  .cc-wx-tit { font-size: 13.5px; font-weight: 800; color: #161618; line-height: 1.4; margin-bottom: 8px; }
+  .cc-wx-thumb {
+    width: 100%; aspect-ratio: 5 / 4; border-radius: 8px; overflow: hidden;
+    background: #141416; border: 1px solid #E6E3DA;
+  }
+  .cc-wx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cc-wx-foot { margin-top: 7px; padding-top: 6px; border-top: 1px solid #F0EDE5; font-size: 10px; color: #9A968D; font-weight: 700; }
+
+  .cc-sh-acts { display: flex; flex-direction: column; gap: 8px; }
+  .cc-sh-go {
+    width: 100%; height: 44px; border-radius: 999px; border: 2px solid #161618;
+    background: #1EE67A; color: #161618; font-size: 13.5px; font-weight: 900;
+    box-shadow: 0 3px 0 #161618; cursor: pointer;
+  }
+  .cc-sh-sim {
+    width: 100%; height: 42px; border-radius: 999px; border: 1.8px solid #161618;
+    background: #161618; color: #FFE135; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+
+  /* 轻量输入弹窗（自定义标签 / 留一句大实话） */
+  .cc-input-sheet {
+    width: 100%; background: #FFFDF7; border: 2px solid #161618; border-radius: 20px;
+    padding: 15px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+  }
+  .cc-in-field {
+    width: 100%; box-sizing: border-box; height: 42px; padding: 0 12px;
+    border: 1.8px solid #161618; border-radius: 12px; background: #FFFFFF;
+    font-size: 13.5px; font-weight: 700; color: #161618; outline: none; margin: 10px 0;
+  }
+  .cc-in-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .cc-in-qchip {
+    border: 1.2px solid #D4D0C5; background: #F5F3EB; color: #3A3834;
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer;
   }
 </style>
 
-<script id="zy-ny2027-v2350-editorial-js">
+<script id="zy-ny2027-v2400-cocreate-js">
 (function() {
-  const PHOTO_POOL = [
+  const PHOTO_STYLES = [
     { key: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-    { key: 'y2k',    label: '胶片烟花', img: 'assets/ed_y2k_wide.webp' },
+    { key: 'y2k',    label: '胶片烟花', img: 'assets/cc_y2k_clean.webp' },
     { key: 'q',      label: '软萌手账', img: 'assets/ny_tpl_jiulong_q.jpg' },
     { key: 'bjd',    label: '盲盒公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' }
   ];
 
-  const PEEL_LINES = [
-    '二零二七 · 跨年夜第一场',
-    '岁末暗房 · 与旧友同行',
-    '零点烟火 · 此时此刻',
-    '新岁序开 · 保持热爱'
+  const CREW = [
+    { id: 'aze',   name: '阿泽', bg: '#FF5E4D' },
+    { id: 'tian',  name: '甜甜', bg: '#9B5CFF' },
+    { id: 'yu',    name: '小玉', bg: '#22B573' },
+    { id: 'lin',   name: '小林', bg: '#2F80ED' },
+    { id: 'duo',   name: '朵朵', bg: '#F2994A' }
   ];
 
-  const CINEMA_SUBS = [
-    { zh: '二零二七，新年快乐', en: 'HAPPY NEW YEAR · 2027' },
-    { zh: '把这一年的光影，留在暗房里', en: 'FINALE OF 2026 · ZHIYOU 400' },
-    { zh: '幸好跨年夜，还是和这群人在一起', en: 'STILL WITH MY FAVORITE PEOPLE' }
+  const ROAST_TAGS = [
+    { text: '全车最怂',     cls: 'cc-c-yellow', hot: true },
+    { text: '全程闭眼',     cls: 'cc-c-red',    hot: true },
+    { text: '嘴强王者',     cls: 'cc-c-purple', hot: true },
+    { text: '被NPC追着跑',  cls: 'cc-c-yellow' },
+    { text: '尖叫分贝王',   cls: 'cc-c-red' },
+    { text: '抱大腿挂件',   cls: 'cc-c-white' },
+    { text: '开门就滑跪',   cls: 'cc-c-purple' }
   ];
 
-  const PEEL_STOCKS = {
-    ivory:  { bg: '#F4F1E9', fg: '#262522', meta: 'rgba(38,37,34,0.52)', name: '象牙相纸' },
-    black:  { bg: '#16171A', fg: '#ECE9E0', meta: 'rgba(236,233,224,0.52)', name: '暗房炭黑' },
-    teal:   { bg: '#1A2C2F', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '电影深青' },
-    forest: { bg: '#1D2C23', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '复古墨绿' }
-  };
+  const FLEX_TAGS = [
+    { text: '2027暴富担当', cls: 'cc-c-red',    hot: true },
+    { text: '真·铁胆坦克',  cls: 'cc-c-green',  hot: true },
+    { text: '年度最佳搭子', cls: 'cc-c-yellow', hot: true },
+    { text: '跨年首刷通关', cls: 'cc-c-white' },
+    { text: '水逆全踹飞',   cls: 'cc-c-red' },
+    { text: '颜值天花板',   cls: 'cc-c-purple' },
+    { text: '全员生还',     cls: 'cc-c-green' }
+  ];
 
-  let activeTab = 'peel'; // 'peel' | 'dark'
-  let peelStock = 'ivory';
-  let peelRatio = 'wide'; // 'wide' (3:2 Instax Wide) | 'portrait' (4:5 Peel-Apart)
-  let peelLineIdx = 0;
-  let peelPhoto = PHOTO_POOL[0].img;
+  const QUICK_TRUTHS = [
+    '进门前说不吓人，三分钟嗓子劈叉',
+    '2027不许再推我当肉盾！！',
+    '这群铁胆，明年跨年还一起冲',
+    '全员通关，2027顺顺当当暴富！'
+  ];
 
-  let darkMode = 'cinema'; // 'cinema' | 'bento' | 'half'
-  let darkSubIdx = 0;
-  let darkSelIdx = 0;
-  let cinemaImgs = [PHOTO_POOL[0].img, 'assets/ed_sparkler_wide.webp', PHOTO_POOL[1].img];
-  let bentoImgs  = [PHOTO_POOL[0].img, 'assets/ed_clk_2359.webp', 'assets/ed_clk_0000.webp', PHOTO_POOL[1].img, 'assets/ed_sparkler_sq.webp', PHOTO_POOL[2].img];
-  let halfImgs   = [PHOTO_POOL[0].img, 'assets/ed_sparkler_sq.webp'];
-  let uploadTarget = 'peel';
+  const COUNTER_STRIKES = [
+    { from: '阿泽', to: '小月', text: '嘴强王者',   cls: 'cc-c-purple', x: 52, y: 54 },
+    { from: '甜甜', to: '小林', text: '尖叫分贝王', cls: 'cc-c-red',    x: 80, y: 50 },
+    { from: '小玉', to: '朵朵', text: '抱大腿挂件', cls: 'cc-c-yellow', x: 24, y: 56 }
+  ];
+
+  let curPhoto = PHOTO_STYLES[0].img;
+  let targetMate = CREW[0]; // default @阿泽
+  let rackMode = 'roast'; // 'roast' | 'flex'
+  let pureMode = false;
+  let activePinId = null;
+  let nextPinId = 10;
+  let strikeIdx = 0;
+  let inputMode = 'tag'; // 'tag' | 'truth'
+
+  // Pre-seed 2 funny escape-room co-creation tags positioned right above heads in the 8-person cinema shot!
+  let pins = [
+    { id: 1, text: '全车最怂',     by: '小月', to: '阿泽', cls: 'cc-c-yellow', x: 25, y: 27, tailRight: false },
+    { id: 2, text: '2027暴富担当', by: '甜甜', to: '小玉', cls: 'cc-c-red',    x: 68, y: 25, tailRight: true }
+  ];
+
+  let truths = [
+    { by: '小月', txt: '进门前说不吓人，三分钟嗓子全劈叉' },
+    { by: '阿泽', txt: '2027不许再推我当肉盾！！' }
+  ];
 
   function notify(txt) {
     if (typeof toast === 'function') toast(txt);
     else alert(txt);
   }
-  function copyText(txt, okMsg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => notify(okMsg)).catch(() => notify(okMsg));
-    } else notify(okMsg);
+
+  function showLiveAlert(htmlMsg) {
+    const el = document.getElementById('ccLiveAlert');
+    if (!el) return;
+    el.innerHTML = htmlMsg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 3200);
   }
 
-  function triggerDevelop() {
-    const fr = document.getElementById('edPeelFrame');
-    if (!fr) return;
-    fr.classList.add('developing');
-    setTimeout(() => fr.classList.remove('developing'), 180);
-  }
-
-  function syncPeelDom() {
-    const card = document.getElementById('edPeelCard');
-    if (!card) return;
-    card.className = `ed-peel-card stock-${peelStock}` + (peelRatio === 'portrait' ? ' ratio-portrait' : '');
-    document.getElementById('edPeelImg').src = peelPhoto;
-    document.getElementById('edPeelLine').textContent = PEEL_LINES[peelLineIdx];
-    document.querySelectorAll('#edSwatches .ed-sw').forEach(s => s.classList.toggle('on', s.dataset.st === peelStock));
-    document.querySelectorAll('#edRatioGroup .ed-mini-btn[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === peelRatio));
-    document.querySelectorAll('#edPeelPicker .ed-pk-it[data-src]').forEach(el => {
-      el.classList.toggle('on', el.dataset.src === peelPhoto);
-    });
-  }
-
-  function syncDarkDom() {
-    const st = document.getElementById('edDarkStage');
-    if (!st) return;
-    st.dataset.mode = darkMode;
-    document.querySelectorAll('#edDarkSubNav .ed-sub-pill').forEach(b => b.classList.toggle('on', b.dataset.dm === darkMode));
-
-    // Cinema 3-strip
-    cinemaImgs.forEach((src, i) => {
-      const slot = document.getElementById(`edCin${i}`);
-      if (slot) {
-        slot.querySelector('img').src = src;
-        slot.classList.toggle('sel', darkMode === 'cinema' && darkSelIdx === i);
-      }
-    });
-    const sub = CINEMA_SUBS[darkSubIdx];
-    document.getElementById('edCinSubTxt').innerHTML = `${sub.zh}<small>${sub.en}</small>`;
-
-    // Bento 6-slot
-    bentoImgs.forEach((src, i) => {
-      const cell = document.getElementById(`edBen${i}`);
-      if (cell) {
-        cell.querySelector('img').src = src;
-        cell.classList.toggle('sel', darkMode === 'bento' && darkSelIdx === i);
-      }
-    });
-
-    // Half-frame 2-slot
-    halfImgs.forEach((src, i) => {
-      const cell = document.getElementById(`edHalf${i}`);
-      if (cell) {
-        cell.querySelector('img').src = src;
-        cell.classList.toggle('sel', darkMode === 'half' && darkSelIdx === i);
-      }
-    });
-
-    document.getElementById('edDarkCapTxt').textContent = sub.zh;
-    const rollBtn = document.getElementById('edDarkRollBtn');
-    if (rollBtn) rollBtn.textContent = darkMode === 'cinema' ? '换字幕' : '换文案';
-    const activeArr = darkMode === 'cinema' ? cinemaImgs : (darkMode === 'bento' ? bentoImgs : halfImgs);
-    const curImg = activeArr[darkSelIdx] || activeArr[0];
-    document.getElementById('edDarkSlotLbl').textContent = `当前替换：第 ${darkSelIdx + 1} 格`;
-    document.querySelectorAll('#edDarkPicker .ed-pk-it[data-src]').forEach(el => {
-      el.classList.toggle('on', el.dataset.src === curImg);
-    });
-  }
-
-  function switchTab(tab) {
-    activeTab = tab;
-    const ov = document.getElementById('zyMomentsKitOverlay');
-    ov.classList.toggle('darkroom', tab === 'dark');
-    ov.querySelectorAll('.ed-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-    document.getElementById('edPanePeel').classList.toggle('on', tab === 'peel');
-    document.getElementById('edPaneDark').classList.toggle('on', tab === 'dark');
-    document.getElementById('edMainCta').textContent = tab === 'peel' ? '保存高清相纸' : '保存暗房成片';
-  }
-
-  function loadImg(src) {
-    return new Promise(res => {
-      const im = new Image(); im.crossOrigin = 'anonymous';
-      im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
-    });
-  }
-  function drawCover(g, im, x, y, w, h) {
-    if (!im) return;
-    const ir = im.width / im.height, dr = w / h;
-    let sx = 0, sy = 0, sw = im.width, sh = im.height;
-    if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
-    else { sh = im.width / dr; sy = (im.height - sh) / 2; }
-    g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
-  }
-
-  function exportPeel() {
-    const st = PEEL_STOCKS[peelStock];
-    const isWide = peelRatio === 'wide';
-    const W = isWide ? 1200 : 1080, H = isWide ? 1040 : 1440;
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const g = c.getContext('2d');
-    Promise.all([loadImg(peelPhoto), loadImg('assets/ed_paper_grain.png')]).then(([im, gr]) => {
-      g.fillStyle = st.bg; g.fillRect(0, 0, W, H);
-      if (gr) {
-        const pat = g.createPattern(gr, 'repeat');
-        if (pat) { g.fillStyle = pat; g.fillRect(0, 0, W, H); }
-      }
-      const pad = isWide ? 54 : 52;
-      const fw = W - pad * 2;
-      const fh = isWide ? Math.round(fw * 2 / 3) : Math.round(fw * 5 / 4);
-      g.fillStyle = '#0E0E10'; g.fillRect(pad, pad, fw, fh);
-      drawCover(g, im, pad, pad, fw, fh);
-      g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 2; g.strokeRect(pad, pad, fw, fh);
-
-      g.fillStyle = st.fg;
-      g.font = '500 38px "Songti SC", "STSong", Georgia, serif';
-      g.fillText(PEEL_LINES[peelLineIdx], pad + 4, pad + fh + (isWide ? 94 : 110));
-
-      g.fillStyle = st.meta;
-      g.font = '24px Menlo, "SF Mono", monospace';
-      g.fillText('ZHIYOU FILM 400', pad + 4, H - pad + 4);
-      g.textAlign = 'right';
-      g.fillText('2027.01.01', W - pad - 4, H - pad + 4);
-
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = `智游2027撕拉片_${st.name}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      notify(`✓ 高清「${st.name}」撕拉片已保存至相册`);
-    });
-  }
-
-  function exportDark() {
-    const c = document.createElement('canvas');
-    const g = c.getContext('2d');
-    const sub = CINEMA_SUBS[darkSubIdx];
-    if (darkMode === 'cinema') {
-      c.width = 1080; c.height = 1440;
-      Promise.all(cinemaImgs.map(loadImg)).then(imgs => {
-        g.fillStyle = '#060607'; g.fillRect(0, 0, 1080, 1440);
-        const gap = 8, fh = (1440 - gap * 2) / 3;
-        imgs.forEach((im, i) => drawCover(g, im, 0, i * (fh + gap), 1080, fh));
-        const grad = g.createLinearGradient(0, 1220, 0, 1440);
-        grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,0.62)');
-        g.fillStyle = grad; g.fillRect(0, 1220, 1080, 220);
-        g.textAlign = 'center'; g.fillStyle = 'rgba(248,243,230,0.94)';
-        g.font = '500 34px "Songti SC", "STSong", Georgia, serif';
-        g.fillText(sub.zh, 540, 1368);
-        g.fillStyle = 'rgba(248,243,230,0.62)'; g.font = '20px Menlo, monospace';
-        g.fillText(sub.en, 540, 1404);
-        const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '智游2027_三格电影感.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        notify('✓ 三格电影感高清成片已保存至相册');
-      });
-    } else if (darkMode === 'bento') {
-      c.width = 1080; c.height = 1080;
-      Promise.all(bentoImgs.map(loadImg)).then(imgs => {
-        g.fillStyle = '#0D0D0F'; g.fillRect(0, 0, 1080, 1080);
-        const gap = 9, cell = (1080 - gap * 2) / 3;
-        const rects = [
-          [0, 0, cell * 2 + gap, cell * 2 + gap],
-          [(cell + gap) * 2, 0, cell, cell],
-          [(cell + gap) * 2, cell + gap, cell, cell],
-          [0, (cell + gap) * 2, cell, cell],
-          [cell + gap, (cell + gap) * 2, cell, cell],
-          [(cell + gap) * 2, (cell + gap) * 2, cell, cell]
-        ];
-        rects.forEach((r, i) => drawCover(g, imgs[i], r[0], r[1], r[2], r[3]));
-        const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '智游2027_杂志主图排版.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        notify('✓ 杂志主图排版成片已保存至相册');
-      });
-    } else {
-      c.width = 1080; c.height = 1080;
-      Promise.all(halfImgs.map(loadImg)).then(imgs => {
-        g.fillStyle = '#070708'; g.fillRect(0, 0, 1080, 1080);
-        const padX = 40, topY = 78, botY = 72, gap = 16;
-        const w = (1080 - padX * 2 - gap) / 2, h = 1080 - topY - botY;
-        drawCover(g, imgs[0], padX, topY, w, h);
-        drawCover(g, imgs[1], padX + w + gap, topY, w, h);
-        g.fillStyle = 'rgba(235,198,138,0.62)'; g.font = '22px Menlo, monospace';
-        g.fillText('26A', padX + 6, 52);
-        g.textAlign = 'right'; g.fillText('27A', 1080 - padX - 6, 52);
-        g.textAlign = 'left'; g.fillStyle = 'rgba(242,239,232,0.48)';
-        g.fillText('ZHIYOU FILM 400', padX + 6, 1052);
-        g.textAlign = 'right'; g.fillText('2027.01.01', 1080 - padX - 6, 1052);
-        const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '智游2027_半格胶片400.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        notify('✓ 半格胶片 400 成片已保存至相册');
-      });
-    }
-  }
-
-  function mountMomentsKit() {
-    const vp = document.getElementById('phoneViewport') || document.body;
-    if (document.getElementById('zyMomentsKitOverlay')) return;
-
-    const pickerHtml = (id, uploadId) => `
-      <div class="ed-pk-grid" id="${id}">
-        ${PHOTO_POOL.map(s => `<div class="ed-pk-it" data-src="${s.img}"><div class="ed-pk-th"><img src="${s.img}" /></div><span>${s.label}</span></div>`).join('')}
-        <div class="ed-pk-it" id="${uploadId}"><div class="ed-pk-up">＋</div><span>传相册</span></div>
+  function renderPins() {
+    const layer = document.getElementById('ccTagLayer');
+    if (!layer) return;
+    layer.innerHTML = pins.map(p => `
+      <div class="cc-pin ${p.tailRight ? 'tail-right' : ''} ${p.id === activePinId ? 'active' : ''}"
+           data-pid="${p.id}" style="left:${p.x}%;top:${p.y}%;">
+        <div class="cc-pin-bubble ${p.cls}">
+          <span class="cc-pin-main">${p.text}</span>
+          <span class="cc-pin-sub">${p.by} → @${p.to}</span>
+          <button type="button" class="cc-pin-del" data-del="${p.id}" aria-label="删除">×</button>
+        </div>
       </div>
-    `;
+    `).join('');
+
+    layer.querySelectorAll('.cc-pin-del').forEach(btn => {
+      btn.addEventListener('pointerdown', e => e.stopPropagation());
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = Number(btn.dataset.del);
+        pins = pins.filter(x => x.id !== id);
+        if (activePinId === id) activePinId = null;
+        renderPins();
+      });
+    });
+
+    layer.querySelectorAll('.cc-pin').forEach(pinEl => {
+      pinEl.addEventListener('pointerdown', (e) => {
+        if (e.target.classList.contains('cc-pin-del')) return;
+        e.stopPropagation();
+        const id = Number(pinEl.dataset.pid);
+        const pinObj = pins.find(x => x.id === id);
+        if (!pinObj) return;
+        activePinId = id;
+        layer.querySelectorAll('.cc-pin').forEach(x => x.classList.toggle('active', Number(x.dataset.pid) === id));
+
+        const box = document.getElementById('ccPhotoBox').getBoundingClientRect();
+        const startX = e.clientX, startY = e.clientY;
+        const origX = pinObj.x, origY = pinObj.y;
+        let moved = false;
+        pinEl.classList.add('dragging');
+        if (pinEl.setPointerCapture) pinEl.setPointerCapture(e.pointerId);
+
+        const onMove = (mv) => {
+          const dx = mv.clientX - startX, dy = mv.clientY - startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+          pinObj.x = Math.max(12, Math.min(88, origX + (dx / box.width) * 100));
+          pinObj.y = Math.max(14, Math.min(84, origY + (dy / box.height) * 100));
+          pinObj.tailRight = pinObj.x > 62;
+          pinEl.style.left = pinObj.x + '%';
+          pinEl.style.top = pinObj.y + '%';
+          pinEl.classList.toggle('tail-right', pinObj.tailRight);
+        };
+        const onUp = () => {
+          pinEl.classList.remove('dragging');
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          if (!moved) renderPins();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    });
+
+    const cntEl = document.getElementById('ccTitleSub');
+    if (cntEl) cntEl.textContent = `已有 ${pins.length} 个队友标签 · 拖动可移到任何人头顶`;
+  }
+
+  function renderTruths() {
+    const box = document.getElementById('ccTruthLines');
+    if (!box) return;
+    box.innerHTML = truths.slice(-2).map(t => `<div class="cc-truth-item"><b>${t.by}:</b>${t.txt}</div>`).join('');
+  }
+
+  function renderRack() {
+    const list = rackMode === 'roast' ? ROAST_TAGS : FLEX_TAGS;
+    document.querySelectorAll('#ccRackTabs .cc-rtab').forEach(b => b.classList.toggle('on', b.dataset.rm === rackMode));
+    const pillsEl = document.getElementById('ccPills');
+    pillsEl.innerHTML = list.map((t, i) => `
+      <button type="button" class="cc-pill ${t.hot ? 'hot' : ''}" data-ti="${i}">${t.text}</button>
+    `).join('') + `<button type="button" class="cc-pill custom" id="ccCustomTagBtn">＋ 自定义标签</button>`;
+
+    pillsEl.querySelectorAll('.cc-pill[data-ti]').forEach(btn => {
+      btn.onclick = () => {
+        const item = list[Number(btn.dataset.ti)];
+        addTag(item.text, item.cls);
+      };
+    });
+    document.getElementById('ccCustomTagBtn').onclick = () => openInputModal('tag');
+  }
+
+  function addTag(text, cls, byName, toName, customX, customY) {
+    if (pureMode) {
+      pureMode = false;
+      syncPureUi();
+    }
+    const slots = [
+      [48, 22], [78, 48], [24, 54], [52, 56], [76, 24], [36, 42], [66, 38]
+    ];
+    const [sx, sy] = slots[(pins.length - 2 + slots.length) % slots.length];
+    const x = customX != null ? customX : sx;
+    const y = customY != null ? customY : sy;
+    const newId = nextPinId++;
+    pins.push({
+      id: newId,
+      text,
+      by: byName || '小月',
+      to: toName || targetMate.name,
+      cls: cls || 'cc-c-yellow',
+      x, y,
+      tailRight: x > 62
+    });
+    activePinId = newId;
+    renderPins();
+  }
+
+  function syncPureUi() {
+    const pBtn = document.getElementById('ccPureToggleBtn');
+    const pBox = document.getElementById('ccPhotoBox');
+    const sCard = document.getElementById('ccStageCard');
+    const saveBtn = document.getElementById('ccSaveBtn');
+    if (pBtn) {
+      pBtn.classList.toggle('pure-on', pureMode);
+      pBtn.textContent = pureMode ? '显示共创标签' : '隐藏存纯净版';
+    }
+    if (pBox) pBox.classList.toggle('pure-mode', pureMode);
+    if (sCard) sCard.classList.toggle('pure-mode', pureMode);
+    if (saveBtn) saveBtn.textContent = pureMode ? '存纯净大片' : '存共创合照';
+  }
+
+  function renderCompositeCanvas(includeTags, callback) {
+    const c = document.createElement('canvas');
+    const W = 1200, imgH = 800, footH = includeTags ? 124 : 0;
+    c.width = W; c.height = imgH + footH;
+    const g = c.getContext('2d');
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      // Draw cover photo
+      const ir = im.width / im.height, dr = W / imgH;
+      let sx = 0, sy = 0, sw = im.width, sh = im.height;
+      if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
+      else { sh = im.width / dr; sy = (im.height - sh) / 2; }
+      g.drawImage(im, sx, sy, sw, sh, 0, 0, W, imgH);
+
+      if (includeTags) {
+        const PAL = {
+          'cc-c-yellow': ['#FFE135', '#161618'],
+          'cc-c-red':    ['#FF4255', '#FFFFFF'],
+          'cc-c-green':  ['#1EE67A', '#161618'],
+          'cc-c-purple': ['#A970FF', '#FFFFFF'],
+          'cc-c-white':  ['#FFFDF7', '#161618']
+        };
+        pins.forEach(p => {
+          const [bg, fg] = PAL[p.cls] || PAL['cc-c-yellow'];
+          const cx = (p.x / 100) * W, cy = (p.y / 100) * imgH;
+          g.font = '900 34px "PingFang SC", sans-serif';
+          const tw1 = g.measureText(p.text).width;
+          g.font = '700 22px "PingFang SC", sans-serif';
+          const sub = `${p.by} → @${p.to}`;
+          const tw2 = g.measureText(sub).width;
+          const bw = Math.max(tw1, tw2) + 48, bh = 88;
+          const bx = cx - bw / 2, by = cy - bh / 2;
+
+          // Hard comic drop shadow
+          g.fillStyle = '#161618';
+          g.beginPath(); g.roundRect(bx, by + 8, bw, bh, 22); g.fill();
+          // Bubble body
+          g.fillStyle = bg; g.strokeStyle = '#161618'; g.lineWidth = 4.5;
+          g.beginPath(); g.roundRect(bx, by, bw, bh, 22); g.fill(); g.stroke();
+          // Pointer tail
+          const tx = p.tailRight ? bx + bw - 48 : bx + 38;
+          g.fillStyle = bg;
+          g.beginPath(); g.moveTo(tx, by + bh - 2); g.lineTo(tx + 14, by + bh + 18); g.lineTo(tx + 28, by + bh - 2); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(tx, by + bh); g.lineTo(tx + 14, by + bh + 18); g.lineTo(tx + 28, by + bh); g.stroke();
+
+          g.fillStyle = fg; g.textAlign = 'left';
+          g.font = '900 34px "PingFang SC", sans-serif';
+          g.fillText(p.text, bx + 24, by + 42);
+          g.font = '700 21px "PingFang SC", sans-serif';
+          g.globalAlpha = 0.85;
+          g.fillText(sub, bx + 24, by + 72);
+          g.globalAlpha = 1;
+        });
+
+        // Bottom truth bar
+        g.fillStyle = '#18181B'; g.fillRect(0, imgH, W, footH);
+        truths.slice(-2).forEach((t, idx) => {
+          const y = imgH + 46 + idx * 44;
+          g.font = '800 26px "PingFang SC", sans-serif';
+          g.fillStyle = '#FFE135'; g.textAlign = 'left';
+          const lead = `${t.by}：`;
+          g.fillText(lead, 34, y);
+          g.fillStyle = '#F2F0EA'; g.font = '600 26px "PingFang SC", sans-serif';
+          g.fillText(t.txt, 34 + g.measureText(lead).width, y);
+        });
+        g.textAlign = 'right'; g.fillStyle = 'rgba(255,255,255,0.48)';
+        g.font = '700 22px "PingFang SC", sans-serif';
+        g.fillText('智游密室 · 2027跨年同车共创', W - 34, imgH + 74);
+      }
+      callback(c.toDataURL('image/png'));
+    };
+    im.onerror = () => callback(null);
+    im.src = curPhoto;
+  }
+
+  function triggerCounterStrike() {
+    const st = COUNTER_STRIKES[strikeIdx % COUNTER_STRIKES.length];
+    strikeIdx++;
+    addTag(st.text, st.cls, st.from, st.to, st.x, st.y);
+    showLiveAlert(`<span>⚡ <em>@${st.from}</em> 刚刚进房反击，给 @${st.to} 贴了「<em>${st.text}</em>」!</span>`);
+  }
+
+  function openShareModal() {
+    const latest = pins[pins.length - 1] || { by: '小月', to: targetMate.name, text: '全车最怂' };
+    document.getElementById('ccWxCardTit').textContent =
+      `「${latest.by}」在《九龙肉铺》跨年合照里给 @${latest.to} 贴了「${latest.text}」，速来反贴！`;
+    renderCompositeCanvas(true, (url) => {
+      if (url) document.getElementById('ccWxCardImg').src = url;
+      document.getElementById('ccShareModal').classList.add('open');
+    });
+  }
+
+  function openInputModal(mode) {
+    inputMode = mode;
+    const hd = document.getElementById('ccInTitle');
+    const inp = document.getElementById('ccInField');
+    const qBox = document.getElementById('ccInQuick');
+    if (mode === 'tag') {
+      hd.textContent = `给 @${targetMate.name} 写个自定义标签（≤8字）`;
+      inp.placeholder = '比如：全车最美、带飞大脑、全程尖叫…';
+      inp.maxLength = 10;
+      qBox.innerHTML = ['带飞大脑', '气氛组组长', '2027脱单', '胆子比蚂蚁小'].map(w => `<button type="button" class="cc-in-qchip">${w}</button>`).join('');
+    } else {
+      hd.textContent = '在合照底栏留一句跨年大实话';
+      inp.placeholder = '写一句本场吐槽或 2027 愿望…';
+      inp.maxLength = 24;
+      qBox.innerHTML = QUICK_TRUTHS.map(w => `<button type="button" class="cc-in-qchip">${w}</button>`).join('');
+    }
+    inp.value = '';
+    qBox.querySelectorAll('.cc-in-qchip').forEach(b => b.onclick = () => { inp.value = b.textContent; });
+    document.getElementById('ccInputModal').classList.add('open');
+    setTimeout(() => inp.focus(), 120);
+  }
+
+  function mountCoCreate() {
+    const vp = document.getElementById('phoneViewport') || document.body;
+    if (document.getElementById('zyCoCreateOverlay')) return;
 
     const ov = document.createElement('div');
-    ov.id = 'zyMomentsKitOverlay';
+    ov.id = 'zyCoCreateOverlay';
     ov.innerHTML = `
-      <input type="file" id="edFileInput" accept="image/*" style="display:none;" />
-      <div class="ed-hd">
-        <button type="button" class="ed-back" id="edCloseBtn" aria-label="返回">‹</button>
-        <div class="ed-tabs">
-          <button type="button" class="ed-tab on" data-tab="peel">撕拉片相纸</button>
-          <button type="button" class="ed-tab" data-tab="dark">暗房电影拼图</button>
+      <input type="file" id="ccFileInput" accept="image/*" style="display:none;" />
+      <div class="cc-live-alert" id="ccLiveAlert"></div>
+
+      <div class="cc-hd">
+        <div class="cc-hd-l">
+          <button type="button" class="cc-back" id="ccCloseBtn" aria-label="返回">‹</button>
+          <div class="cc-title-wrap">
+            <b>《九龙肉铺》同车合照共创</b>
+            <span id="ccTitleSub">已有 2 个队友标签 · 拖动可移到任何人头顶</span>
+          </div>
         </div>
+        <button type="button" class="cc-pure-btn" id="ccPureToggleBtn">隐藏存纯净版</button>
       </div>
 
-      <div class="ed-body">
-        <!-- TAB 1: 撕拉片相纸（美术馆级物理实体相纸） -->
-        <div class="ed-pane on" id="edPanePeel">
-          <div class="ed-exhibit-hd">
-            <span class="ed-exhibit-tag">PEEL 2027 · FILM ARCHIVE</span>
-            <div class="ed-exhibit-title">把跨年夜，撕进相纸里</div>
-          </div>
-
-          <div class="ed-peel-stage">
-            <div class="ed-peel-ghost g-left"><img src="assets/ed_y2k_wide.webp" alt="" /></div>
-            <div class="ed-peel-ghost g-right"><img src="assets/ed_sparkler_sq.webp" alt="" /></div>
-            <div class="ed-peel-card stock-ivory" id="edPeelCard">
-              <div class="ed-peel-frame" id="edPeelFrame">
-                <img id="edPeelImg" src="${peelPhoto}" alt="跨年相纸" />
+      <div class="cc-body">
+        <!-- 1. 同房队友点选栏 (@TA) + 演练队友反击 -->
+        <div class="cc-crew-bar">
+          <div class="cc-crew-list" id="ccCrewList">
+            ${CREW.map((m, idx) => `
+              <div class="cc-mate ${idx === 0 ? 'on' : ''}" data-mid="${m.id}">
+                <div class="cc-mate-av" style="background:${m.bg};">${m.name[0]}</div>
+                <span>@${m.name}</span>
               </div>
-              <div class="ed-peel-chin">
-                <div class="ed-peel-line" id="edPeelLine">${PEEL_LINES[0]}</div>
-                <div class="ed-peel-meta">
-                  <span>ZHIYOU FILM 400</span>
-                  <span>2027.01.01</span>
-                </div>
-              </div>
-            </div>
+            `).join('')}
           </div>
+          <button type="button" class="cc-sim-btn" id="ccSimStrikeBtn">⚡ 队友反击</button>
+        </div>
 
-          <div class="ed-ctrl-bar">
-            <div class="ed-swatches" id="edSwatches">
-              <span class="ed-sw-lbl">相纸</span>
-              <div class="ed-sw on" data-st="ivory"  title="象牙相纸" style="background:#F4F1E9;"></div>
-              <div class="ed-sw"    data-st="black"  title="暗房炭黑" style="background:#16171A;"></div>
-              <div class="ed-sw"    data-st="teal"   title="电影深青" style="background:#1A2C2F;"></div>
-              <div class="ed-sw"    data-st="forest" title="复古墨绿" style="background:#1D2C23;"></div>
-            </div>
-            <div class="ed-mini-group" id="edRatioGroup">
-              <button type="button" class="ed-mini-btn on" data-rt="wide">宽幅</button>
-              <button type="button" class="ed-mini-btn" data-rt="portrait">竖幅</button>
-              <button type="button" class="ed-mini-btn" id="edPeelRollLine">换字</button>
-            </div>
+        <!-- 2. 大合照共创主舞台 -->
+        <div class="cc-stage-card" id="ccStageCard">
+          <div class="cc-photo-box" id="ccPhotoBox">
+            <img class="cc-hero-img" id="ccHeroImg" src="${curPhoto}" alt="跨年修好大片" />
+            <div class="cc-tag-layer" id="ccTagLayer"></div>
           </div>
-
-          <div class="ed-picker-box">
-            <div class="ed-pk-hd"><span>选择照片</span><span style="font-weight:500;opacity:0.7;">自动适配相纸光影</span></div>
-            ${pickerHtml('edPeelPicker', 'edPeelUploadBtn')}
+          <div class="cc-truth-strip">
+            <div class="cc-truth-lines" id="ccTruthLines"></div>
+            <button type="button" class="cc-truth-add" id="ccAddTruthBtn">＋ 留大实话</button>
           </div>
         </div>
 
-        <!-- TAB 2: 暗房电影拼图（三格电影 / 杂志主图 / 半格胶片） -->
-        <div class="ed-pane" id="edPaneDark">
-          <div class="ed-sub-nav" id="edDarkSubNav">
-            <button type="button" class="ed-sub-pill on" data-dm="cinema">三格电影</button>
-            <button type="button" class="ed-sub-pill" data-dm="bento">杂志主图</button>
-            <button type="button" class="ed-sub-pill" data-dm="half">半格胶片</button>
-          </div>
-
-          <div class="ed-dark-stage" id="edDarkStage" data-mode="cinema">
-            <!-- 2A: 三格宽银幕电影 -->
-            <div class="ed-m-cinema">
-              <div class="ed-cin-slot sel" id="edCin0" data-di="0"><img src="${cinemaImgs[0]}" /></div>
-              <div class="ed-cin-slot" id="edCin1" data-di="1"><img src="${cinemaImgs[1]}" /></div>
-              <div class="ed-cin-slot" id="edCin2" data-di="2">
-                <img src="${cinemaImgs[2]}" />
-                <div class="ed-cin-vig"></div>
-                <div class="ed-cin-sub" id="edCinSubTxt">${CINEMA_SUBS[0].zh}<small>${CINEMA_SUBS[0].en}</small></div>
-              </div>
+        <!-- 3. 双场景标签库（群里整活 + 发圈体面）+ 换底图 -->
+        <div class="cc-rack">
+          <div class="cc-rack-top">
+            <div class="cc-rack-tabs" id="ccRackTabs">
+              <button type="button" class="cc-rtab on" data-rm="roast">群里整活 · 吐槽队友</button>
+              <button type="button" class="cc-rtab" data-rm="flex">发圈体面 · 跨年梗</button>
             </div>
-
-            <!-- 2B: 杂志主图不对称 6 格排版 -->
-            <div class="ed-m-bento">
-              <div class="ed-ben-cell hero sel" id="edBen0" data-di="0"><img src="${bentoImgs[0]}" /></div>
-              <div class="ed-ben-cell" id="edBen1" data-di="1"><img src="${bentoImgs[1]}" /></div>
-              <div class="ed-ben-cell" id="edBen2" data-di="2"><img src="${bentoImgs[2]}" /></div>
-              <div class="ed-ben-cell" id="edBen3" data-di="3"><img src="${bentoImgs[3]}" /></div>
-              <div class="ed-ben-cell" id="edBen4" data-di="4"><img src="${bentoImgs[4]}" /></div>
-              <div class="ed-ben-cell" id="edBen5" data-di="5"><img src="${bentoImgs[5]}" /></div>
-            </div>
-
-            <!-- 2C: 半格胶片 400 -->
-            <div class="ed-m-half">
-              <div class="ed-half-code"><span>26A</span><span>HALF-FRAME</span><span>27A</span></div>
-              <div class="ed-half-frames">
-                <div class="ed-half-slot sel" id="edHalf0" data-di="0"><img src="${halfImgs[0]}" /></div>
-                <div class="ed-half-slot" id="edHalf1" data-di="1"><img src="${halfImgs[1]}" /></div>
-              </div>
-              <div class="ed-half-foot"><span>ZHIYOU FILM 400</span><span>2027.01.01</span></div>
-            </div>
+            <span class="cc-rack-hint" id="ccAtHint">贴给 @阿泽</span>
           </div>
+          <div class="cc-pills" id="ccPills"></div>
 
-          <div class="ed-dark-cap-row">
-            <span class="ed-dark-cap" id="edDarkCapTxt">${CINEMA_SUBS[0].zh}</span>
-            <button type="button" class="ed-dark-roll" id="edDarkRollBtn">换字幕</button>
-          </div>
-
-          <div class="ed-picker-box">
-            <div class="ed-pk-hd"><span id="edDarkSlotLbl">当前替换：第 1 格</span><span style="font-weight:500;opacity:0.62;">点画面任意格切位</span></div>
-            ${pickerHtml('edDarkPicker', 'edDarkUploadBtn')}
+          <div class="cc-bg-strip" id="ccBgStrip">
+            ${PHOTO_STYLES.map((s, idx) => `<button type="button" class="cc-bg-btn ${idx === 0 ? 'on' : ''}" data-src="${s.img}">${s.label}</button>`).join('')}
+            <button type="button" class="cc-bg-btn" id="ccUploadBgBtn">＋ 传相册</button>
           </div>
         </div>
       </div>
 
-      <div class="ed-cta-bar">
-        <button type="button" class="ed-btn-sub" id="edSubCta">复制文案</button>
-        <button type="button" class="ed-btn-main" id="edMainCta">保存高清相纸</button>
+      <!-- 4. 底部双核 CTA -->
+      <div class="cc-cta-bar">
+        <button type="button" class="cc-btn-save" id="ccSaveBtn">存共创合照</button>
+        <button type="button" class="cc-btn-share" id="ccShareBtn">@同车好友来反击</button>
+      </div>
+
+      <!-- 微信挑衅卡片预览弹窗 -->
+      <div class="cc-modal-mask" id="ccShareModal">
+        <div class="cc-share-sheet">
+          <div class="cc-sh-hd">
+            <b>甩给微信群 / @同车好友来看</b>
+            <button type="button" class="cc-sh-x" id="ccShareClose">×</button>
+          </div>
+          <div class="cc-wx-card">
+            <div class="cc-wx-app"><i></i><span>智游密室 · 跨年同车合照共创</span></div>
+            <div class="cc-wx-tit" id="ccWxCardTit">「小月」在《九龙肉铺》跨年合照里给 @阿泽 贴了「全车最怂」，速来反贴！</div>
+            <div class="cc-wx-thumb"><img id="ccWxCardImg" src="${curPhoto}" alt="分享封面" /></div>
+            <div class="cc-wx-foot">小程序 · 队友点开直达同一张合照，可继续贴标签/反击</div>
+          </div>
+          <div class="cc-sh-acts">
+            <button type="button" class="cc-sh-go" id="ccDoWxShare">转发给微信好友 / 车队群</button>
+            <button type="button" class="cc-sh-sim" id="ccDoSimInModal">⚡ 演练：看队友点进卡片后反贴你</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 轻量输入弹窗 -->
+      <div class="cc-modal-mask" id="ccInputModal">
+        <div class="cc-input-sheet">
+          <div class="cc-sh-hd">
+            <b id="ccInTitle">自定义标签</b>
+            <button type="button" class="cc-sh-x" id="ccInClose">×</button>
+          </div>
+          <input type="text" class="cc-in-field" id="ccInField" placeholder="输入内容…" />
+          <div class="cc-in-quick" id="ccInQuick"></div>
+          <button type="button" class="cc-sh-go" id="ccInConfirm">确定贴到合照上</button>
+        </div>
       </div>
     `;
     vp.appendChild(ov);
 
-    document.getElementById('edCloseBtn').onclick = () => ov.classList.remove('open');
-    ov.querySelectorAll('.ed-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.getElementById('ccCloseBtn').onclick = () => ov.classList.remove('open');
+    document.getElementById('ccPureToggleBtn').onclick = () => { pureMode = !pureMode; syncPureUi(); };
 
-    // Tab 1 bindings
-    ov.querySelectorAll('#edSwatches .ed-sw').forEach(s => {
-      s.onclick = () => { peelStock = s.dataset.st; syncPeelDom(); triggerDevelop(); };
-    });
-    ov.querySelectorAll('#edRatioGroup .ed-mini-btn[data-rt]').forEach(b => {
-      b.onclick = () => { peelRatio = b.dataset.rt; syncPeelDom(); };
-    });
-    const rollPeel = () => { peelLineIdx = (peelLineIdx + 1) % PEEL_LINES.length; syncPeelDom(); };
-    document.getElementById('edPeelRollLine').onclick = rollPeel;
-    document.getElementById('edPeelLine').onclick = rollPeel;
-    ov.querySelectorAll('#edPeelPicker .ed-pk-it[data-src]').forEach(el => {
-      el.onclick = () => { peelPhoto = el.dataset.src; syncPeelDom(); triggerDevelop(); };
-    });
-
-    // Tab 2 bindings
-    ov.querySelectorAll('#edDarkSubNav .ed-sub-pill').forEach(b => {
-      b.onclick = () => { darkMode = b.dataset.dm; darkSelIdx = 0; syncDarkDom(); };
-    });
-    ov.querySelectorAll('.ed-cin-slot, .ed-ben-cell, .ed-half-slot').forEach(slot => {
-      slot.onclick = () => { darkSelIdx = Number(slot.dataset.di); syncDarkDom(); };
-    });
-    ov.querySelectorAll('#edDarkPicker .ed-pk-it[data-src]').forEach(el => {
+    // Crew selection
+    ov.querySelectorAll('#ccCrewList .cc-mate').forEach(el => {
       el.onclick = () => {
-        if (darkMode === 'cinema') cinemaImgs[darkSelIdx] = el.dataset.src;
-        else if (darkMode === 'bento') bentoImgs[darkSelIdx] = el.dataset.src;
-        else halfImgs[darkSelIdx] = el.dataset.src;
-        syncDarkDom();
+        targetMate = CREW.find(m => m.id === el.dataset.mid) || CREW[0];
+        ov.querySelectorAll('#ccCrewList .cc-mate').forEach(x => x.classList.toggle('on', x.dataset.mid === targetMate.id));
+        document.getElementById('ccAtHint').textContent = `贴给 @${targetMate.name}`;
       };
     });
-    document.getElementById('edDarkRollBtn').onclick = () => {
-      darkSubIdx = (darkSubIdx + 1) % CINEMA_SUBS.length; syncDarkDom();
-    };
 
-    // Album upload
-    const fileIn = document.getElementById('edFileInput');
-    document.getElementById('edPeelUploadBtn').onclick = () => { uploadTarget = 'peel'; fileIn.click(); };
-    document.getElementById('edDarkUploadBtn').onclick = () => { uploadTarget = 'dark'; fileIn.click(); };
+    // Rack tabs
+    ov.querySelectorAll('#ccRackTabs .cc-rtab').forEach(b => {
+      b.onclick = () => { rackMode = b.dataset.rm; renderRack(); };
+    });
+
+    // Background photo switcher
+    ov.querySelectorAll('#ccBgStrip .cc-bg-btn[data-src]').forEach(b => {
+      b.onclick = () => {
+        curPhoto = b.dataset.src;
+        document.getElementById('ccHeroImg').src = curPhoto;
+        ov.querySelectorAll('#ccBgStrip .cc-bg-btn[data-src]').forEach(x => x.classList.toggle('on', x.dataset.src === curPhoto));
+      };
+    });
+    const fileIn = document.getElementById('ccFileInput');
+    document.getElementById('ccUploadBgBtn').onclick = () => fileIn.click();
     fileIn.onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
-        if (uploadTarget === 'peel') { peelPhoto = r.result; syncPeelDom(); triggerDevelop(); }
-        else {
-          if (darkMode === 'cinema') cinemaImgs[darkSelIdx] = r.result;
-          else if (darkMode === 'bento') bentoImgs[darkSelIdx] = r.result;
-          else halfImgs[darkSelIdx] = r.result;
-          syncDarkDom();
-        }
-        notify('✓ 已换上你的相册照片');
-      };
+      r.onload = () => { curPhoto = r.result; document.getElementById('ccHeroImg').src = curPhoto; notify('✓ 已换上你的相册合照'); };
       r.readAsDataURL(f); fileIn.value = '';
     };
 
-    document.getElementById('edSubCta').onclick = () => {
-      const txt = activeTab === 'peel'
-        ? `${PEEL_LINES[peelLineIdx]}｜2027.01.01`
-        : `${CINEMA_SUBS[darkSubIdx].zh}｜${CINEMA_SUBS[darkSubIdx].en}`;
-      copyText(txt, '✓ 发圈文案已复制');
-    };
-    document.getElementById('edMainCta').onclick = () => {
-      if (activeTab === 'peel') exportPeel();
-      else exportDark();
+    // Click empty photo area to deselect active pin
+    document.getElementById('ccPhotoBox').addEventListener('pointerdown', () => {
+      if (activePinId !== null) { activePinId = null; renderPins(); }
+    });
+
+    // Truths & Counter Strike
+    document.getElementById('ccAddTruthBtn').onclick = () => openInputModal('truth');
+    document.getElementById('ccSimStrikeBtn').onclick = () => triggerCounterStrike();
+
+    // Save composite or pure photo
+    document.getElementById('ccSaveBtn').onclick = () => {
+      renderCompositeCanvas(!pureMode, (url) => {
+        if (url) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = pureMode ? '智游2027跨年纯净大片.png' : '智游2027跨年同车共创合照.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        }
+        notify(pureMode ? '✓ 纯净高清大片已保存，可直接发朋友圈！' : '✓ 带队友标签的共创合照已保存，快甩群里！');
+      });
     };
 
-    syncPeelDom();
-    syncDarkDom();
+    // Share modal
+    document.getElementById('ccShareBtn').onclick = () => openShareModal();
+    document.getElementById('ccShareClose').onclick = () => document.getElementById('ccShareModal').classList.remove('open');
+    document.getElementById('ccDoWxShare').onclick = () => {
+      const tit = document.getElementById('ccWxCardTit').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tit).catch(() => {});
+      document.getElementById('ccShareModal').classList.remove('open');
+      notify('✓ 已拉起微信转发卡（演示态已复制挑衅文案）');
+    };
+    document.getElementById('ccDoSimInModal').onclick = () => {
+      document.getElementById('ccShareModal').classList.remove('open');
+      setTimeout(() => triggerCounterStrike(), 350);
+    };
+
+    // Input modal
+    document.getElementById('ccInClose').onclick = () => document.getElementById('ccInputModal').classList.remove('open');
+    document.getElementById('ccInConfirm').onclick = () => {
+      const val = (document.getElementById('ccInField').value || '').trim();
+      if (!val) { notify('先写几个字再贴呀'); return; }
+      if (inputMode === 'tag') {
+        addTag(val, rackMode === 'roast' ? 'cc-c-yellow' : 'cc-c-red');
+      } else {
+        truths.push({ by: '小月', txt: val });
+        renderTruths();
+        if (pureMode) { pureMode = false; syncPureUi(); }
+      }
+      document.getElementById('ccInputModal').classList.remove('open');
+    };
+
+    renderPins();
+    renderTruths();
+    renderRack();
+    syncPureUi();
   }
 
-  window.__zyOpenMomentsKit = function(defaultTab) {
-    mountMomentsKit();
-    switchTab(defaultTab || 'peel');
-    document.getElementById('zyMomentsKitOverlay').classList.add('open');
+  window.__zyOpenCoCreate = function() {
+    mountCoCreate();
+    document.getElementById('zyCoCreateOverlay').classList.add('open');
   };
 
-  function bindMineMomentsBanner() {
+  function bindMineCoCreateBanner() {
     const mine = document.getElementById('pg-mine');
-    if (mine && !document.getElementById('zyMineMomentsBanner')) {
+    if (mine && !document.getElementById('zyMineCoCreateBanner')) {
       const target = mine.querySelector('.m-grid, .mine-grid, .mine-quick, .m-tickets') || mine.children[1];
       if (target && target.parentNode) {
         const b = document.createElement('div');
-        b.id = 'zyMineMomentsBanner';
-        b.innerHTML = '<div><strong>2027 跨年暗房相纸</strong><span>撕拉片 · 三格电影 · 杂志主图排版</span></div><em>制作 ›</em>';
-        b.onclick = () => window.__zyOpenMomentsKit('peel');
+        b.id = 'zyMineCoCreateBanner';
+        b.innerHTML = '<div><strong>给同车队友贴标签 · 跨年合照共创</strong><span>@阿泽 刚贴了「全车最怂」· 进来反贴TA</span></div><em>去贴TA ›</em>';
+        b.onclick = () => window.__zyOpenCoCreate();
         target.parentNode.insertBefore(b, target);
       }
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineMomentsBanner);
-  else bindMineMomentsBanner();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineCoCreateBanner);
+  else bindMineCoCreateBanner();
 })();
 </script>
 

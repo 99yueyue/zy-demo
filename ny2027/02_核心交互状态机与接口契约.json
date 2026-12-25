@@ -1,34 +1,51 @@
 {
-  "version": "V23.50",
-  "editorial_darkroom_studio": {
-    "tab_1_peel": {
-      "name": "撕拉片相纸",
-      "stocks": [
-        "ivory",
-        "black",
-        "teal",
-        "forest"
+  "version": "V24.00",
+  "co_create_photo": {
+    "data_model": {
+      "room_photo_id": "string (bound to game session room_id)",
+      "pins": [
+        {
+          "id": "int",
+          "text": "string",
+          "by_uid": "string",
+          "to_uid": "string",
+          "x_pct": "float",
+          "y_pct": "float",
+          "style": "string"
+        }
       ],
-      "ratios": [
-        "wide_3_2",
-        "portrait_4_5"
-      ],
-      "export_png": [
-        "1200x1040",
-        "1080x1440"
+      "truths": [
+        {
+          "by_uid": "string",
+          "text": "string",
+          "ts": "int"
+        }
       ]
     },
-    "tab_2_darkroom": {
-      "name": "暗房电影拼图",
-      "layouts": [
-        "cinema_3strip_235",
-        "magazine_bento_6",
-        "half_frame_400"
+    "tag_banks": {
+      "group_roast": [
+        "全车最怂",
+        "全程闭眼",
+        "嘴强王者",
+        "被NPC追着跑",
+        "尖叫分贝王",
+        "抱大腿挂件",
+        "开门就滑跪"
       ],
-      "export_png": [
-        "1080x1440",
-        "1080x1080"
+      "moments_flex": [
+        "2027暴富担当",
+        "真·铁胆坦克",
+        "年度最佳搭子",
+        "跨年首刷通关",
+        "水逆全踹飞",
+        "颜值天花板",
+        "全员生还"
       ]
-    }
+    },
+    "dual_export": [
+      "co_created_png_1200x924",
+      "pure_cinema_png_1200x800"
+    ],
+    "share_loop": "wechat_native_share_card_with_room_photo_id"
   }
 }
