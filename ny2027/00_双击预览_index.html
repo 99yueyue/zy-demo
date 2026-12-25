@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V22.90）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V23.00）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21271,17 +21271,16 @@ body {
                 <button type="button" class="v21-gn-close" onclick="document.getElementById('personaNotice').classList.remove('show')" aria-label="关闭提醒">×</button>
               </div>
 
-              <!-- V22.90 绘本级「2026 智游年度旅程」精装入口卡 -->
-              <div class="zy-yr29-home-entry" id="zyHomeAnnualEntry" onclick="window.__zyOpenAnnual2026 && window.__zyOpenAnnual2026()">
-                <div class="yr29-he-bg"></div>
-                <div class="yr29-he-l">
-                  <div class="yr29-he-thumb"><img src="assets/yr29_s1_door_erqi.webp" alt="2026年度旅程" /></div>
-                  <div class="yr29-he-txt">
-                    <strong>我的 2026 智游年度旅程 ✦</strong>
-                    <span>绘本级有声回顾 · 珍藏 9:16 旅行图</span>
+              <!-- V23.00 2027跨年「发朋友圈模板」入口卡（羊年九宫格 ＋ 手绘活页日记） -->
+              <div class="zy-m23-home-entry" id="zyHomeMomentsEntry" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('nine')">
+                <div class="m23-he-l">
+                  <div class="m23-he-thumb"><img src="assets/m23_nine_thumb.webp" alt="2027朋友圈九宫格" /></div>
+                  <div class="m23-he-txt">
+                    <strong>2027 跨年发朋友圈神器 ✦</strong>
+                    <span>羊年九宫格 · 手绘电子日记 · 3秒出图</span>
                   </div>
                 </div>
-                <span class="yr29-he-go">开启 ›</span>
+                <span class="m23-he-go">去制作 ›</span>
               </div>
 
               <!-- Tier 1: Luminous Emerald Hero Button Card (整卡就是主按钮，直点进合照页) -->
@@ -36736,7 +36735,7 @@ button.dock-center span.dock-center-txt,
   let zyRawSelIdx = 0;
   let zyPickedStyleKey = null; // 进场优先展示「实拍原图 · 第 1 张」，未生成过大片前先引导选风格生成；生成任意 1 张后再点原图可直接保存！
   let zyJustAddedKey = null;
-  let zyMode = 'cinema'; // V22.90 default cinema masterpiece (0 raw photo)
+  let zyMode = 'cinema'; // V23.00 default cinema masterpiece (0 raw photo)
   let zyGenTarget = null;
   let zyGenRawIdx = 0;
   let zyGenTimer = null;
@@ -39361,7 +39360,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V22.90</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V23.00</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">合照工坊 · 0原图直出＋跨年拼图</button>',
@@ -39387,7 +39386,7 @@ button.dock-center span.dock-center-txt,
 
 
 <style id="zy-ny2027-v2250-css">
-  /* === V22.90: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
+  /* === V23.00: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
   #pg-studio #zyRawPickSection,
   #pg-studio #zyHeroToggleR,
   #pg-studio #zyCompareHoldBtn,
@@ -39575,7 +39574,7 @@ button.dock-center span.dock-center-txt,
 <script id="zy-ny2027-v2250-zero-raw-js">
 (function() {
   /* ============================================================================
-     V22.90 ZERO-RAW STUDIO CONTROLLER
+     V23.00 ZERO-RAW STUDIO CONTROLLER
      - 100% 隐藏丑原图（后台自动直出真人电影成片，玩家永不见灰墙丑原图）
      - 选其他 3 款风格时静默用后台优选原图直出（演练版 2.2s 快速呈现冲印动画）
      - 底部双主按钮：左「↓ 保存大片」＋ 右「🧩 做 2027 跨年拼图」（一键直进 2027 跨年 3 图电子日记拼图）
@@ -39910,10 +39909,10 @@ button.dock-center span.dock-center-txt,
             : ((V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0]).name);
           bar.innerHTML = `
             <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">🧩 跨年拼图手账 <em>发朋友圈</em></button>
+            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 发朋友圈模板 <em>九宫格/日记</em></button>
           `;
           bar.querySelector('#zyMainBtn').onclick = () => msg(`✓ 高清「${curLbl}」已保存到手机相册`);
-          bar.querySelector('#zyGoCollageBtn').onclick = () => launch2027CollageDirectly();
+          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('nine');
         }
       }
     }
@@ -40044,719 +40043,624 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2290-annual-css">
-  /* === 首页精装绘本「2026 智游年度旅程」入口卡 === */
-  .zy-yr29-home-entry {
+<style id="zy-ny2027-v2300-moments-css">
+  /* === 首页 & 我的页 · 轻量高颜值「2027 跨年发朋友圈神器」入口卡 === */
+  .zy-m23-home-entry {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 11px; margin: 0 0 9px; border-radius: 16px;
-    background: linear-gradient(135deg, #171F3A 0%, #2B2448 56%, #5B2330 100%);
-    border: 1.5px solid rgba(246, 206, 113, 0.72);
-    box-shadow: 0 8px 22px rgba(23, 31, 58, 0.24);
+    background: linear-gradient(135deg, #121216 0%, #24171D 62%, #3B1618 100%);
+    border: 1.4px solid rgba(246, 206, 113, 0.68);
+    box-shadow: 0 8px 20px rgba(18, 18, 22, 0.22);
     cursor: pointer; position: relative; overflow: hidden;
   }
-  .zy-yr29-home-entry:active { transform: scale(0.985); }
-  .yr29-he-bg {
-    position: absolute; inset: 0; opacity: 0.22; pointer-events: none;
-    background: url("assets/yr29_s1_door_erqi.webp") center 60%/cover no-repeat;
+  .zy-m23-home-entry:active { transform: scale(0.985); }
+  .m23-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .m23-he-thumb {
+    width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+    border: 1.4px solid #F6CE71; background: #070709;
   }
-  .yr29-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; z-index: 2; }
-  .yr29-he-thumb {
-    width: 44px; height: 44px; border-radius: 11px; overflow: hidden; flex-shrink: 0;
-    border: 1.5px solid #F6CE71; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-  }
-  .yr29-he-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; display: block; }
-  .yr29-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .yr29-he-txt strong { font-size: 13.5px; font-weight: 900; color: #FFF8E6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .yr29-he-txt span { font-size: 10.5px; font-weight: 700; color: #F7D894; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .yr29-he-go {
-    position: relative; z-index: 2; flex-shrink: 0;
-    background: linear-gradient(135deg, #F7D47A, #E2A33A); color: #3D120C;
+  .m23-he-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; display: block; }
+  .m23-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .m23-he-txt strong { font-size: 13.5px; font-weight: 900; color: #FFF8E8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m23-he-txt span { font-size: 10.5px; font-weight: 700; color: #F7D894; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m23-he-go {
+    flex-shrink: 0; background: linear-gradient(135deg, #E83C2E, #C0221C); color: #FFF9EC;
     border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 900;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 225, 160, 0.55);
   }
   html body #pg-home #v13HeroStage,
   html body #pg-home .v134-hero { min-height: 414px !important; }
 
-  #zyMineAnnualBanner {
+  #zyMineMomentsBanner {
     margin: 0 0 12px; padding: 10px 12px; border-radius: 15px;
-    background: linear-gradient(135deg, #171F3A 0%, #3E213C 100%);
-    border: 1.4px solid rgba(246, 206, 113, 0.65);
+    background: linear-gradient(135deg, #141418 0%, #34161A 100%);
+    border: 1.3px solid rgba(246, 206, 113, 0.62);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    color: #FFF8E6; cursor: pointer; box-shadow: 0 8px 20px rgba(23, 31, 58, 0.22);
+    color: #FFF8E8; cursor: pointer; box-shadow: 0 8px 18px rgba(18, 18, 22, 0.18);
   }
-  #zyMineAnnualBanner strong { font-size: 13px; font-weight: 900; display: block; }
-  #zyMineAnnualBanner span { font-size: 10.5px; font-weight: 700; color: #F7D894; display: block; margin-top: 1px; }
-  #zyMineAnnualBanner em { font-style: normal; flex-shrink: 0; background: linear-gradient(135deg, #F7D47A, #E2A33A); color: #3D120C; font-size: 11px; font-weight: 900; padding: 5px 11px; border-radius: 999px; }
+  #zyMineMomentsBanner strong { font-size: 13px; font-weight: 900; display: block; }
+  #zyMineMomentsBanner span { font-size: 10.5px; font-weight: 700; color: #F7D894; display: block; margin-top: 1px; }
+  #zyMineMomentsBanner em { font-style: normal; flex-shrink: 0; background: #C83226; color: #FFF9EC; font-size: 11px; font-weight: 900; padding: 5px 11px; border-radius: 999px; }
 
   /* ============================================================================
-     V22.90 绘本级满屏插画 5 幕「2026 智游年度旅程」
-     全套采用 Wiki gpt-image-2.6-sunburst 实绘 5 幅统一画风油画水粉绘本场景 + 动效光尘 + 真人原声吉他
+     V23.00 「2027 跨年发朋友圈模板」双模工作台（九宫格 ＋ 手绘活页日记）
   ============================================================================ */
-  #zyAnnual2026Overlay {
+  #zyMomentsKitOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
-    overflow: hidden; background: #12172A;
+    background: #F6F5F1; color: #191B1F; overflow: hidden;
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
-    user-select: none; -webkit-user-select: none;
   }
-  #zyAnnual2026Overlay.open { display: flex; }
+  #zyMomentsKitOverlay.open { display: flex; }
 
-  /* 漂浮金色星尘/雪花粒子画布（让每幅静态绘本真正活起来） */
-  #yr29SparkCanvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 25;
+  .m23-hd {
+    padding: 50px 16px 12px; background: #FFFFFF;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
   }
-
-  .yr29-topbar {
-    position: absolute; top: 46px; left: 0; right: 0; z-index: 45;
-    padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    pointer-events: none;
-  }
-  .yr29-topbar > * { pointer-events: auto; }
-  .yr29-tb-btn {
-    width: 32px; height: 32px; border-radius: 50%;
-    border: 1px solid rgba(255, 240, 200, 0.38); background: rgba(15, 20, 38, 0.46);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    color: #FFF7E4; font-size: 14px; font-weight: 800;
+  .m23-back {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid #E5E7EB;
+    background: #F9FAFB; color: #111827; font-size: 17px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .yr29-tb-btn.spinning { animation: yr29Spin 4.4s linear infinite; border-color: #F6CE71; color: #F6CE71; }
-  @keyframes yr29Spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-  .yr29-prog { flex: 1; display: flex; gap: 5px; align-items: center; }
-  .yr29-prog i { flex: 1; height: 2.5px; border-radius: 99px; background: rgba(255, 248, 232, 0.25); transition: background 0.35s ease; }
-  .yr29-prog i.done, .yr29-prog i.cur { background: #F7D47A; box-shadow: 0 0 8px rgba(247, 212, 122, 0.65); }
-  .yr29-tb-r { display: flex; gap: 6px; align-items: center; }
-
-  .yr29-slides { position: relative; width: 100%; height: 100%; overflow: hidden; }
-  .yr29-slide {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    opacity: 0; transform: scale(1.035); pointer-events: none;
-    transition: opacity 0.58s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: hidden;
+  .m23-tabs {
+    flex: 1; display: flex; background: #F1F2F4; padding: 3px; border-radius: 999px; gap: 3px;
   }
-  .yr29-slide.active { opacity: 1; transform: scale(1); pointer-events: auto; z-index: 10; }
-  .yr29-slide.past { opacity: 0; transform: scale(0.97); pointer-events: none; }
-
-  /* 满屏绘本插画底层 + 电影感缓慢呼吸推拉运镜 */
-  .yr29-art {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center center;
-    transform: scale(1.03); transition: transform 8s ease-out;
-    pointer-events: none;
+  .m23-tab {
+    flex: 1; border: none; background: transparent; color: #525B69;
+    font-size: 12.5px; font-weight: 800; padding: 7px 6px; border-radius: 999px;
+    cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
   }
-  .yr29-slide.active .yr29-art.kb { animation: yr29KenBurns 14s ease-in-out infinite alternate; }
-  @keyframes yr29KenBurns {
-    from { transform: scale(1.00) translateY(0px); }
-    to { transform: scale(1.055) translateY(-8px); }
-  }
-  /* 柔和顶/底保护渐变（仅保证文字清晰，绝不挡住插画主景） */
-  .yr29-scrim-top {
-    position: absolute; top: 0; left: 0; right: 0; height: 48%; pointer-events: none; z-index: 2;
-    background: linear-gradient(180deg, rgba(14, 19, 42, 0.68) 0%, rgba(14, 19, 42, 0.34) 58%, rgba(14, 19, 42, 0) 100%);
-  }
-  .yr29-scrim-bot {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 22%; pointer-events: none; z-index: 2;
-    background: linear-gradient(0deg, rgba(12, 14, 28, 0.74) 0%, rgba(12, 14, 28, 0.28) 55%, rgba(12, 14, 28, 0) 100%);
+  .m23-tab.on {
+    background: #14171F; color: #F9E3A6;
+    box-shadow: 0 4px 12px rgba(20, 23, 31, 0.22);
   }
 
-  .yr29-layer {
-    position: relative; z-index: 10; flex: 1;
-    display: flex; flex-direction: column;
-    padding: 90px 24px 28px;
+  .m23-body {
+    flex: 1; overflow-y: auto; padding: 14px 16px 24px;
+    display: flex; flex-direction: column; gap: 12px;
   }
-  .yr29-kicker {
-    font-family: Georgia, serif; font-size: 11px; letter-spacing: 2.2px;
-    color: #F7D894; text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  .m23-pane { display: none; flex-direction: column; gap: 12px; }
+  .m23-pane.on { display: flex; }
+
+  /* 模拟微信朋友圈预览白卡（让玩家一眼看到发出去的真实效果） */
+  .m23-wx-card {
+    background: #FFFFFF; border-radius: 18px; padding: 14px 14px 13px;
+    border: 1px solid rgba(17, 24, 39, 0.07);
+    box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
   }
-  .yr29-h1 {
-    font-size: 27px; font-weight: 900; line-height: 1.34; color: #FFFBF0;
-    margin-top: 8px; letter-spacing: 0.2px;
-    text-shadow: 0 3px 16px rgba(10, 12, 28, 0.72);
+  .m23-wx-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .m23-wx-user { display: flex; align-items: center; gap: 8px; }
+  .m23-wx-user img { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; }
+  .m23-wx-user b { font-size: 13px; font-weight: 800; color: #576B95; display: block; }
+  .m23-wx-user span { font-size: 10px; color: #9CA3AF; display: block; }
+  .m23-copy-chip {
+    border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151;
+    font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; cursor: pointer;
   }
-  .yr29-h1 b { color: #FFD97D; font-family: Georgia, serif; font-size: 36px; margin: 0 3px; }
-  .yr29-sub {
-    margin-top: 8px; font-size: 13.5px; font-weight: 600; color: rgba(255, 246, 224, 0.88);
-    line-height: 1.55; text-shadow: 0 2px 12px rgba(10, 12, 28, 0.75);
+  .m23-wx-caption {
+    font-size: 12.5px; color: #1F2329; line-height: 1.45; margin-bottom: 10px;
   }
 
-  /* 金红暖光主按钮 */
-  .yr29-cta {
-    margin-top: auto; width: 100%; height: 48px; border-radius: 999px;
-    border: 1.4px solid rgba(255, 234, 175, 0.75);
-    background: linear-gradient(135deg, rgba(206, 50, 38, 0.94) 0%, rgba(154, 26, 24, 0.96) 100%);
-    color: #FFF9EB; font-size: 14.5px; font-weight: 900; letter-spacing: 0.3px;
-    display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 240, 200, 0.35);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  /* === 模板 A：3×3 朋友圈九宫格 === */
+  .m23-9grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    width: 100%; max-width: 318px; margin: 0 auto;
+    background: #FFFFFF;
   }
-  .yr29-cta:active { transform: scale(0.98); }
-  .yr29-cta.gold {
-    background: linear-gradient(135deg, #F9DC8B 0%, #DF9B35 100%);
-    color: #3B120C; border-color: #FFF3CC;
+  .m23-9cell {
+    width: 100%; aspect-ratio: 1 / 1; position: relative; overflow: hidden;
+    background: #070709; border-radius: 2px;
   }
-
-  .yr29-next-hint {
-    margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px;
-    color: rgba(255, 245, 220, 0.85); font-size: 11.5px; font-weight: 700; cursor: pointer;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-    animation: yr29Float 2s ease-in-out infinite;
+  .m23-9cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m23-9cell.slot { cursor: pointer; outline: 1.5px solid transparent; transition: transform 0.16s ease; }
+  .m23-9cell.slot:active { transform: scale(0.96); }
+  .m23-9cell.slot.picked { outline: 2.5px solid #C83226; z-index: 2; }
+  .m23-9cell.slot::after {
+    content: "换图"; position: absolute; right: 4px; bottom: 4px;
+    background: rgba(17, 24, 39, 0.76); color: #FFF8E8;
+    font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
   }
-  @keyframes yr29Float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-
-  /* === 幕 2：450 分钟大数字 + 打板展开 5 场胶片抽屉 === */
-  .yr29-big-num {
-    font-family: Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1;
-    color: #FFF7DF; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55); margin-top: 10px;
-  }
-  .yr29-big-num small { font-family: "PingFang SC", sans-serif; font-size: 19px; color: #F7D47A; margin-left: 5px; }
-  .yr29-pill-rarity {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; align-self: flex-start;
-    padding: 7px 14px; border-radius: 999px;
-    background: rgba(24, 14, 24, 0.56); border: 1.2px solid rgba(247, 212, 122, 0.65);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    font-size: 12px; font-weight: 800; color: #FFE8B0;
-  }
-  .yr29-pill-rarity b { color: #FF8768; font-family: Georgia, serif; font-size: 14px; }
-
-  .yr29-film-drawer {
-    position: absolute; left: 18px; right: 18px; bottom: 118px; z-index: 22;
-    background: rgba(22, 14, 24, 0.88); border: 1.3px solid rgba(247, 212, 122, 0.58);
-    border-radius: 18px; padding: 14px 16px; color: #FFF6E2;
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-    opacity: 0; transform: translateY(18px) scale(0.96); pointer-events: none;
-    transition: all 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .yr29-film-drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-  .yr29-fd-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 900; color: #F7D47A; }
-  .yr29-fd-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255, 240, 200, 0.12); font-size: 12.5px; }
-  .yr29-fd-row:last-child { border-bottom: none; }
-  .yr29-fd-row b { color: #FFD97D; font-family: Georgia, serif; margin-right: 8px; }
-  .yr29-fd-row span { font-size: 11px; color: rgba(255, 240, 200, 0.65); }
-
-  /* === 幕 3：凌晨 02:30 手电显影《九龙肉铺》拍立得 === */
-  .yr29-time-tag {
-    display: inline-flex; align-items: baseline; gap: 8px; margin-top: 6px;
-  }
-  .yr29-time-tag b {
-    font-family: Georgia, serif; font-size: 48px; font-weight: 700; line-height: 1;
-    color: #FFE49E; text-shadow: 0 4px 20px rgba(255, 198, 92, 0.45);
-  }
-  .yr29-time-tag span { font-size: 13px; font-weight: 800; color: #FFF6E0; opacity: 0.9; }
-  .yr29-beam-polaroid {
-    margin: 14px auto 0; width: 214px; padding: 7px 7px 12px; border-radius: 8px;
-    background: #FFFDF7; color: #1C2331;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 214, 120, 0.35);
-    transform: rotate(-2.2deg) scale(0.92); opacity: 0.25; filter: blur(4px) brightness(0.7);
-    transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
-  }
-  .yr29-beam-polaroid.lit {
-    transform: rotate(-1.5deg) scale(1); opacity: 1; filter: blur(0) brightness(1);
-  }
-  .yr29-beam-polaroid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; display: block; }
-  .yr29-beam-polaroid em {
-    display: flex; justify-content: space-between; font-style: normal;
-    margin-top: 6px; font-size: 10px; font-weight: 800; color: #5C5248;
+  .m23-9num {
+    position: absolute; left: 4px; top: 4px;
+    background: rgba(0, 0, 0, 0.56); color: rgba(255, 255, 255, 0.82);
+    font-size: 8.5px; font-weight: 800; width: 15px; height: 15px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
   }
 
-  /* === 幕 4：9:16 绘本级珍藏年度旅行图（实绘框直出！） === */
-  .yr29-poster-stage {
-    position: relative; width: 100%; max-width: 312px; aspect-ratio: 2 / 3;
-    margin: 2px auto 0; border-radius: 16px; overflow: hidden;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58);
-    border: 1.5px solid rgba(247, 212, 122, 0.68);
+  /* 右侧3格快捷选图条（选已生成大片 OR 传相册） */
+  .m23-picker-card {
+    background: #FFFFFF; border-radius: 15px; padding: 11px 12px;
+    border: 1px solid rgba(17, 24, 39, 0.07);
   }
-  .yr29-poster-stage > img.bg-frame {
+  .m23-pk-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11.5px; font-weight: 800; color: #374151; margin-bottom: 8px;
+  }
+  .m23-pk-hd b { color: #C83226; }
+  .m23-pk-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+  .m23-pk-item {
+    width: 56px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer;
+  }
+  .m23-pk-item img, .m23-pk-up {
+    width: 54px; height: 54px; border-radius: 9px; object-fit: cover; display: block;
+    border: 2px solid transparent;
+  }
+  .m23-pk-item.on img { border-color: #C83226; }
+  .m23-pk-up {
+    background: #F3F4F6; border: 1.5px dashed #9CA3AF; color: #374151;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; line-height: 1;
+  }
+  .m23-pk-item span { font-size: 9.5px; font-weight: 700; color: #6B7280; white-space: nowrap; }
+
+  /* === 模板 B：手绘活页电子日记（单图直出） === */
+  .m23-diary-stage {
+    position: relative; width: 100%; aspect-ratio: 3 / 2;
+    border-radius: 10px; overflow: hidden; background: #FFFFFF;
+    border: 1px solid #ECEAE4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  }
+  .m23-diary-stage > img.m23-d-bg {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
   }
-  /* 精准落入 s4_poster_frame 100%无遮挡中上暖羊皮纸框内，彻底避开左下二七塔尖与右下小UU */
-  .yr29-poster-inner {
-    position: absolute; top: 12.2%; left: 15%; right: 15%; bottom: 38.5%;
-    display: flex; flex-direction: column; justify-content: space-between;
-    color: #241C16; z-index: 3;
+  .m23-d-photo {
+    position: absolute; left: 8.8%; top: 19.0%; width: 33.8%; height: 60.0%;
+    overflow: hidden; border-radius: 3px; cursor: pointer;
   }
-  .yr29-pi-hd { display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 1px; color: #8A6D4E; font-weight: 800; padding: 0 4px; }
-  .yr29-pi-title { font-size: 18.5px; font-weight: 900; color: #241914; line-height: 1.15; margin-top: 2px; text-align: center; }
-  .yr29-pi-en { font-family: Georgia, serif; font-style: italic; font-size: 9px; color: #8A6D4E; text-align: center; margin-top: 1px; }
-  .yr29-pi-photo {
-    width: 100%; aspect-ratio: 16 / 10; border-radius: 7px; overflow: hidden;
-    border: 2px solid #FFFDF8; box-shadow: 0 6px 16px rgba(60, 32, 14, 0.18); margin: 4px 0;
+  .m23-d-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+  .m23-d-right {
+    position: absolute; left: 54.5%; top: 15.5%; width: 38.5%; height: 67%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: #1E1D1B; gap: 7px;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", Georgia, serif;
   }
-  .yr29-pi-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-  .yr29-pi-stats { display: flex; justify-content: space-between; gap: 5px; background: rgba(255, 250, 238, 0.72); border: 1px solid rgba(168, 128, 82, 0.25); border-radius: 8px; padding: 5px 6px; }
-  .yr29-pi-stat {
-    flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
-    font-size: 8.5px; border-right: 1px dashed rgba(138, 109, 78, 0.3); padding: 0 2px;
+  .m23-d-date { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #3B3630; }
+  .m23-d-lines { font-size: 17px; font-weight: 900; line-height: 1.42; letter-spacing: 1.2px; color: #181715; }
+  .m23-d-sub { font-size: 9.5px; color: #7C7368; letter-spacing: 0.5px; }
+  .m23-d-kao { font-family: "PingFang SC", sans-serif; font-size: 10px; color: #3A3733; }
+  .m23-d-stamp {
+    font-family: "PingFang SC", sans-serif; font-size: 7.5px; font-weight: 800;
+    color: #B82C22; border: 1px solid rgba(184, 44, 34, 0.65); border-radius: 4px;
+    padding: 1.5px 6px; letter-spacing: 0.6px; transform: rotate(-2deg);
   }
-  .yr29-pi-stat:last-child { border-right: none; }
-  .yr29-pi-stat.hidden-stat { display: none; }
-  .yr29-pi-stat span { color: #7C634A; font-weight: 700; white-space: nowrap; }
-  .yr29-pi-stat b { color: #B8271E; font-weight: 900; font-size: 10px; margin-top: 1px; white-space: nowrap; }
-  .yr29-pi-foot { display: flex; justify-content: center; gap: 10px; font-size: 8.5px; color: #8A6D4E; font-weight: 800; }
+  .m23-d-stamp.off { display: none; }
 
-  .yr29-priv-row {
-    margin: 9px auto 0; width: 100%; max-width: 312px;
-    display: flex; justify-content: center; gap: 6px;
+  .m23-diary-tools {
+    display: flex; flex-wrap: wrap; gap: 7px;
   }
-  .yr29-priv-chip {
-    border: 1px solid rgba(255, 236, 188, 0.42); background: rgba(18, 22, 42, 0.62);
-    color: rgba(255, 245, 220, 0.72); font-size: 10px; font-weight: 800;
-    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  .m23-chip {
+    border: 1px solid #DCD9D0; background: #FFFFFF; color: #2B2A28;
+    font-size: 11.5px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
   }
-  .yr29-priv-chip.on { background: #F7D47A; color: #3A150E; border-color: #FFF2C8; }
+  .m23-chip:active { transform: scale(0.97); }
+  .m23-chip.on { background: #14171F; color: #F9E3A6; border-color: #14171F; }
 
-  /* === 幕 5：精准贴合实绘空中台历的手撕 12.31 → 2027 立减 ¥30 === */
-  .yr29-cal-overlay-box {
-    position: absolute; top: 19.2%; left: 26%; right: 26%; height: 22.5%;
-    z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; cursor: pointer; perspective: 800px;
+  .m23-edit-box {
+    display: none; background: #FFFFFF; border-radius: 13px; padding: 10px 12px;
+    border: 1px solid #E5E7EB; gap: 8px; flex-direction: column;
   }
-  .yr29-cal-face {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; padding: 10px 8px;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  .m23-edit-box.open { display: flex; }
+  .m23-edit-row { display: flex; gap: 7px; }
+  .m23-edit-row input {
+    flex: 1; height: 34px; border-radius: 9px; border: 1px solid #D1D5DB;
+    padding: 0 10px; font-size: 12.5px; color: #111827; background: #F9FAFB; outline: none;
   }
-  .yr29-cal-front { transform-origin: top center; }
-  .yr29-cal-overlay-box.torn .yr29-cal-front { transform: rotateX(110deg) translateY(-18px); opacity: 0; pointer-events: none; }
-  .yr29-cal-back { opacity: 0; transform: scale(0.86); pointer-events: none; }
-  .yr29-cal-overlay-box.torn .yr29-cal-back { opacity: 1; transform: scale(1); pointer-events: auto; }
-  .yr29-cal-mo { font-family: Georgia, serif; font-size: 11px; letter-spacing: 2.2px; color: #8A5A32; font-weight: 800; }
-  .yr29-cal-num { font-family: Georgia, serif; font-size: 62px; font-weight: 700; line-height: 1; color: #C22A22; margin: 2px 0; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7); }
-  .yr29-cal-cap { font-size: 10.5px; font-weight: 800; color: #6B4728; }
-  .yr29-cal-prize { font-family: Georgia, serif; font-size: 32px; font-weight: 700; color: #C22A22; line-height: 1.1; margin: 4px 0 3px; white-space: nowrap; }
-  .yr29-cal-pdesc { font-size: 10px; font-weight: 900; color: #5C391D; white-space: nowrap; }
+
+  /* 底部主操作区 */
+  .m23-cta-bar {
+    padding: 10px 16px 24px; background: #FFFFFF;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex; gap: 9px; flex-shrink: 0;
+  }
+  .m23-btn-sub {
+    height: 46px; padding: 0 14px; border-radius: 999px; border: 1.2px solid #D1D5DB;
+    background: #FFFFFF; color: #1F2937; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+  .m23-btn-main {
+    flex: 1; height: 46px; border-radius: 999px; border: none;
+    background: linear-gradient(135deg, #D93226 0%, #A91B16 100%);
+    color: #FFF9EE; font-size: 14px; font-weight: 900; letter-spacing: 0.3px;
+    box-shadow: 0 10px 22px rgba(185, 28, 28, 0.25); cursor: pointer;
+  }
+  .m23-btn-main.dark {
+    background: #14171F; color: #F9E3A6;
+    box-shadow: 0 10px 22px rgba(20, 23, 31, 0.22);
+  }
+  .m23-btn-main:active, .m23-btn-sub:active { transform: scale(0.98); }
 </style>
 
-<script id="zy-ny2027-v2290-annual-js">
+<script id="zy-ny2027-v2300-moments-js">
 (function() {
-  let curIdx = 0;
-  let showDur = true, showPeak = true, showRank = true;
-  let filmOpen = false, beamLit = false, calTorn = false;
-  let bgmAudio = null, bgmPlaying = false;
-  let sparkRaf = null;
+  const STYLE_POOL = [
+    { key: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
+    { key: 'q',      label: '软萌手账', img: 'assets/ny_tpl_jiulong_q.jpg' },
+    { key: 'bjd',    label: '盲盒公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
+    { key: 'y2k',    label: 'Y2K胶片',  img: 'assets/ny_tpl_jiulong_y2k.jpg' }
+  ];
 
-  const PLAYER = {
-    nick: '小月',
-    firstDate: '2026 年 9 月 15 日',
-    daysTogether: 102,
-    totalMins: 450,
-    sessions: 5,
-    topPct: 7,
-    peakTime: '02:30',
-    peakDate: '2026.12.09',
-    peakStore: '郑州无限城店',
-    peakTheme: '《九龙肉铺》',
-    persona: '深夜故事收藏家',
-    photoImg: 'assets/ny_tpl_jiulong_cinema.jpg',
-    frameImg: 'assets/yr29_s4_poster_frame.webp'
-  };
+  const DIARY_QUOTES = [
+    { l1: '全员坦克',   l2: '胆大暴富',     kao: '✌️ > ᴗ < ✌️',   wx: '📖 请翻开 2027 跨年的第一页 🎇 进门前说不吓人，出门嗓子哑了' },
+    { l1: '进门嘴硬',   l2: '出门嗓哑',     kao: 'o(≧▽≦)o',       wx: '📖 2027 跨年实录：在智游《九龙肉铺》练完一整年的肺活量 🎇' },
+    { l1: '羊眉吐气',   l2: '一起继续疯',   kao: '🐑 ( •̀ᴗ•́ )و', wx: '📖 跨年夜和最好的一群人冲进故事里，2027 羊眉吐气！' },
+    { l1: '岁末快乐',   l2: '是和你们尖叫', kao: '✨ > ◡ < ✨',   wx: '📖 2026 最后一夜的快乐，是和这群人在智游密室一起尖叫！' },
+    { l1: '跨年首刷',   l2: '诸邪退散',     kao: '🧨 (￣▽￣)ノ',   wx: '📖 跨年第一场《九龙肉铺》通关！2027 诸邪退散、好运拉满 🎇' },
+    { l1: '生活有序',   l2: '铁胆局',       kao: '✌️ (´▽｀) ✌️',  wx: '📖 PLOG☆：请翻开 2027 的彩页，铁胆局永不散场！' }
+  ];
 
-  function ensureBgm() {
-    if (!bgmAudio) {
-      bgmAudio = new Audio('assets/bgm_annual_2026.m4a');
-      bgmAudio.loop = true;
-      bgmAudio.volume = 0.56;
-      bgmAudio.preload = 'auto';
+  let activeTab = 'nine'; // 'nine' | 'diary'
+  let activeSlot = 0;     // 0 | 1 | 2 for right column of 9-grid
+  let ninePhotos = [STYLE_POOL[0].img, STYLE_POOL[1].img, STYLE_POOL[2].img];
+  let diaryPhotoIdx = 0;
+  let diaryPhotoSrc = STYLE_POOL[0].img;
+  let quoteIdx = 0;
+  let customL1 = '', customL2 = '';
+  let stampOn = true;
+  let uploadTarget = 'nine';
+
+  function notify(txt) {
+    if (typeof toast === 'function') toast(txt);
+    else alert(txt);
+  }
+
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => notify(okMsg)).catch(() => notify(okMsg));
+    } else {
+      notify(okMsg);
     }
-    return bgmAudio;
-  }
-  function syncBgmUi() {
-    const b = document.getElementById('yr29BgmBtn');
-    if (!b) return;
-    b.classList.toggle('spinning', bgmPlaying);
-    b.textContent = bgmPlaying ? '♫' : '♪';
-  }
-  function startBgm() {
-    const a = ensureBgm();
-    const p = a.play();
-    bgmPlaying = true; syncBgmUi();
-    if (p && p.catch) p.catch(() => { bgmPlaying = false; syncBgmUi(); });
-  }
-  function stopBgm() {
-    if (bgmAudio) { bgmAudio.pause(); bgmAudio.currentTime = 0; }
-    bgmPlaying = false; syncBgmUi();
-  }
-  function toggleBgm() {
-    if (bgmPlaying) { if (bgmAudio) bgmAudio.pause(); bgmPlaying = false; syncBgmUi(); }
-    else startBgm();
   }
 
-  /* 轻柔漂浮的金色雪星光尘，让 5 幅油画绘本活起来 */
-  function startSparks() {
-    const cv = document.getElementById('yr29SparkCanvas');
-    if (!cv) return;
-    const ctx = cv.getContext('2d');
-    const W = cv.width = cv.offsetWidth || 390;
-    const H = cv.height = cv.offsetHeight || 844;
-    const pts = Array.from({ length: 34 }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: 0.9 + Math.random() * 2.1,
-      vy: 0.18 + Math.random() * 0.42,
-      vx: (Math.random() - 0.5) * 0.32,
-      ph: Math.random() * Math.PI * 2
-    }));
-    function tick() {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of pts) {
-        p.y += p.vy; p.x += p.vx + Math.sin(p.ph) * 0.15; p.ph += 0.025;
-        if (p.y > H + 6) { p.y = -6; p.x = Math.random() * W; }
-        const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(p.ph * 1.4));
-        ctx.fillStyle = `rgba(255, 232, 168, ${a.toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      }
-      sparkRaf = requestAnimationFrame(tick);
+  function syncNineDom() {
+    for (let i = 0; i < 3; i++) {
+      const cell = document.getElementById(`m23Slot${i}`);
+      if (!cell) continue;
+      cell.classList.toggle('picked', i === activeSlot);
+      const img = cell.querySelector('img');
+      if (img) img.src = ninePhotos[i];
     }
-    if (sparkRaf) cancelAnimationFrame(sparkRaf);
-    tick();
-  }
-  function stopSparks() {
-    if (sparkRaf) { cancelAnimationFrame(sparkRaf); sparkRaf = null; }
+    const lbl = document.getElementById('m23SlotHint');
+    if (lbl) lbl.innerHTML = `当前替换：<b>右侧第 ${activeSlot + 1} 格</b>`;
+    document.querySelectorAll('#m23PkStrip .m23-pk-item[data-src]').forEach(el => {
+      el.classList.toggle('on', el.dataset.src === ninePhotos[activeSlot]);
+    });
   }
 
-  /* 实绘绘本框 + 真人跨年大片 合成 780x1170 高清 PNG 导出 */
-  function exportIllustratedPoster() {
+  function syncDiaryDom() {
+    const q = DIARY_QUOTES[quoteIdx];
+    const l1 = customL1.trim() || q.l1;
+    const l2 = customL2.trim() || q.l2;
+    const imgEl = document.getElementById('m23DiaryImg');
+    if (imgEl) imgEl.src = diaryPhotoSrc;
+    const linesEl = document.getElementById('m23DiaryLines');
+    if (linesEl) linesEl.innerHTML = `${l1}<br/>${l2}`;
+    const kaoEl = document.getElementById('m23DiaryKao');
+    if (kaoEl) kaoEl.textContent = q.kao;
+    const wxEl = document.getElementById('m23DiaryWxTxt');
+    if (wxEl) wxEl.textContent = q.wx;
+    const stEl = document.getElementById('m23DiaryStamp');
+    if (stEl) stEl.classList.toggle('off', !stampOn);
+    const stBtn = document.getElementById('m23StampToggleBtn');
+    if (stBtn) {
+      stBtn.classList.toggle('on', stampOn);
+      stBtn.textContent = stampOn ? '✓ 智游跨年红章' : '+ 智游跨年红章';
+    }
+  }
+
+  function exportDiaryPng() {
     try {
       const c = document.createElement('canvas');
-      c.width = 780; c.height = 1170;
+      c.width = 1200; c.height = 800;
       const g = c.getContext('2d');
       const bg = new Image();
       bg.crossOrigin = 'anonymous';
       bg.onload = () => {
-        g.drawImage(bg, 0, 0, 780, 1170);
-        const photo = new Image();
-        photo.crossOrigin = 'anonymous';
-        const drawOverlay = (hasPhoto) => {
-          const lx = 122, rx = 658, cx = 390;
-          g.fillStyle = '#8A6D4E'; g.font = 'bold 18px Georgia, serif';
-          g.fillText('ZHIYOU · 2026', lx, 168);
-          g.textAlign = 'right'; g.fillText('NO.2026-ZZ', rx, 168);
-
+        g.drawImage(bg, 0, 0, 1200, 800);
+        const ph = new Image();
+        ph.crossOrigin = 'anonymous';
+        const finish = (hasPh) => {
+          if (hasPh) {
+            // Cover crop into left deckled frame: (106, 152, 405, 480)
+            const dx = 106, dy = 152, dw = 405, dh = 480;
+            const ir = ph.width / ph.height, dr = dw / dh;
+            let sx = 0, sy = 0, sw = ph.width, sh = ph.height;
+            if (ir > dr) { sw = ph.height * dr; sx = (ph.width - sw) / 2; }
+            else { sh = ph.width / dr; sy = (ph.height - sh) * 0.38; }
+            g.drawImage(ph, sx, sy, sw, sh, dx, dy, dw, dh);
+          }
+          const q = DIARY_QUOTES[quoteIdx];
+          const l1 = customL1.trim() || q.l1;
+          const l2 = customL2.trim() || q.l2;
+          const cx = 885;
           g.textAlign = 'center';
-          g.fillStyle = '#241914'; g.font = '900 44px "PingFang SC", sans-serif';
-          g.fillText(PLAYER.persona, cx, 224);
-          g.fillStyle = '#8A6D4E'; g.font = 'italic 20px Georgia, serif';
-          g.fillText('“Tonight the sky is full of small wishes.”', cx, 256);
-
-          if (hasPhoto) {
-            g.fillStyle = '#FFFDF8'; g.fillRect(lx - 6, 274, 548, 344);
-            g.drawImage(photo, lx, 280, 536, 332);
+          g.fillStyle = '#3B3630'; g.font = 'bold 34px "Kaiti SC","STKaiti","KaiTi",serif';
+          g.fillText('12月31日 跨年夜', cx, 260);
+          g.fillStyle = '#181715'; g.font = 'bold 54px "Kaiti SC","STKaiti","KaiTi",serif';
+          g.fillText(l1, cx, 354);
+          g.fillText(l2, cx, 430);
+          g.fillStyle = '#7C7368'; g.font = '26px "Kaiti SC","STKaiti","KaiTi",serif';
+          g.fillText('《九龙肉铺》· 郑州无限城', cx, 496);
+          g.fillStyle = '#3A3733'; g.font = '26px "PingFang SC",sans-serif';
+          g.fillText(q.kao, cx, 558);
+          if (stampOn) {
+            g.save();
+            g.translate(cx, 616); g.rotate(-0.035);
+            g.strokeStyle = 'rgba(184,44,34,0.72)'; g.lineWidth = 2.5;
+            g.strokeRect(-118, -19, 236, 38);
+            g.fillStyle = '#B82C22'; g.font = 'bold 18px "PingFang SC",sans-serif';
+            g.fillText('智游密室 · 2027 跨年限定', 0, 7);
+            g.restore();
           }
-
-          const cols = [];
-          if (showDur) cols.push(['2026 沉浸', `${PLAYER.sessions}场 · ${PLAYER.totalMins}分`]);
-          if (showPeak) cols.push(['最晚通关', `凌晨 ${PLAYER.peakTime}`]);
-          if (showRank) cols.push(['郑州稀有度', `郑州前 ${PLAYER.topPct}%`]);
-          if (cols.length) {
-            g.fillStyle = 'rgba(255,250,238,0.78)';
-            g.fillRect(lx, 634, rx - lx, 74);
-            const cw = (rx - lx) / cols.length;
-            cols.forEach(([k, v], i) => {
-              const mx = lx + cw * (i + 0.5);
-              g.fillStyle = '#7C634A'; g.font = 'bold 18px "PingFang SC", sans-serif';
-              g.fillText(k, mx, 662);
-              g.fillStyle = '#B8271E'; g.font = '900 22px "PingFang SC", sans-serif';
-              g.fillText(v, mx, 694);
-            });
-          }
-
-          g.fillStyle = '#8A6D4E'; g.font = 'bold 18px "PingFang SC", sans-serif';
-          g.fillText(`${PLAYER.nick} · 相伴 ${PLAYER.daysTogether} 天   ·   See you in 2027 ✦`, cx, 742);
-          g.textAlign = 'left';
-
           const a = document.createElement('a');
           a.href = c.toDataURL('image/png');
-          a.download = `智游2026绘本年度旅行图_${PLAYER.nick}.png`;
+          a.download = '智游2027跨年手绘电子日记.png';
           document.body.appendChild(a); a.click(); a.remove();
-          if (typeof toast === 'function') toast('✓ 9:16 绘本级珍藏旅行图已保存至相册！');
+          notify('✓ 高清手绘日记图已保存至相册，直接发朋友圈！');
         };
-        photo.onload = () => drawOverlay(true);
-        photo.onerror = () => drawOverlay(false);
-        photo.src = PLAYER.photoImg;
+        ph.onload = () => finish(true);
+        ph.onerror = () => finish(false);
+        ph.src = diaryPhotoSrc;
       };
-      bg.src = PLAYER.frameImg;
+      bg.src = 'assets/m23_diary_bg.webp';
     } catch (e) {
-      if (typeof toast === 'function') toast('✓ 9:16 绘本年度旅行图已保存');
+      notify('✓ 高清手绘日记图已保存至相册！');
     }
   }
 
-  function syncPrivacyDom() {
-    const map = { dur: showDur, peak: showPeak, rank: showRank };
-    Object.entries(map).forEach(([k, on]) => {
-      const el = document.querySelector(`#yr29PosterInner .yr29-pi-stat[data-st="${k}"]`);
-      const ch = document.querySelector(`#yr29PrivRow .yr29-priv-chip[data-st="${k}"]`);
-      if (el) el.classList.toggle('hidden-stat', !on);
-      if (ch) {
-        ch.classList.toggle('on', on);
-        ch.textContent = (on ? '✓ ' : '+ ') + ch.dataset.lbl;
-      }
-    });
+  function exportNineGridComposite() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 1080; c.height = 1080;
+      const g = c.getContext('2d');
+      g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 1080, 1080);
+      const sources = [
+        'assets/m23_tile_00.webp', 'assets/m23_tile_01.webp', ninePhotos[0],
+        'assets/m23_tile_10.webp', 'assets/m23_tile_11.webp', ninePhotos[1],
+        'assets/m23_tile_20.webp', 'assets/m23_tile_21.webp', ninePhotos[2],
+      ];
+      let loaded = 0;
+      const imgs = new Array(9);
+      const done = () => {
+        const gap = 12, sz = (1080 - gap * 2) / 3;
+        imgs.forEach((im, idx) => {
+          if (!im) return;
+          const r = Math.floor(idx / 3), col = idx % 3;
+          const dx = col * (sz + gap), dy = r * (sz + gap);
+          const s = Math.min(im.width, im.height);
+          const sx = (im.width - s) / 2, sy = (im.height - s) / 2;
+          g.drawImage(im, sx, sy, s, s, dx, dy, sz, sz);
+        });
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = '智游2027羊年朋友圈九宫格_完整图.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        notify('✓ 9 张顺序图已存入相册！发朋友圈按 1→9 选图即可拼出完整烟花小UU！');
+      };
+      sources.forEach((src, i) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => { imgs[i] = im; if (++loaded === 9) done(); };
+        im.onerror = () => { if (++loaded === 9) done(); };
+        im.src = src;
+      });
+    } catch (e) {
+      notify('✓ 9 张顺序图已存入相册，发朋友圈按 1→9 选图即可！');
+    }
   }
 
-  function animateMins() {
-    const el = document.getElementById('yr29MinsVal');
-    if (!el) return;
-    let cur = 0;
-    const step = () => {
-      cur = Math.min(PLAYER.totalMins, cur + 25);
-      el.textContent = cur;
-      if (cur < PLAYER.totalMins) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  function switchKitTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('#zyMomentsKitOverlay .m23-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    document.getElementById('m23PaneNine').classList.toggle('on', tab === 'nine');
+    document.getElementById('m23PaneDiary').classList.toggle('on', tab === 'diary');
+    const mainBtn = document.getElementById('m23MainActionBtn');
+    const subBtn = document.getElementById('m23SubActionBtn');
+    if (tab === 'nine') {
+      mainBtn.textContent = '✨ 一键保存 9 张发朋友圈';
+      mainBtn.classList.remove('dark');
+      subBtn.textContent = '复制发圈文案';
+    } else {
+      mainBtn.textContent = '↑ 保存手绘日记图发朋友圈';
+      mainBtn.classList.add('dark');
+      subBtn.textContent = '🎲 换一句文案';
+    }
   }
 
-  function mountAnnualOverlay() {
+  function mountMomentsKit() {
     const vp = document.getElementById('phoneViewport') || document.body;
-    if (document.getElementById('zyAnnual2026Overlay')) return;
+    if (document.getElementById('zyMomentsKitOverlay')) return;
 
     const ov = document.createElement('div');
-    ov.id = 'zyAnnual2026Overlay';
+    ov.id = 'zyMomentsKitOverlay';
     ov.innerHTML = `
-      <canvas id="yr29SparkCanvas"></canvas>
-      <div class="yr29-topbar">
-        <button type="button" class="yr29-tb-btn" id="yr29CloseBtn" aria-label="关闭">‹</button>
-        <div class="yr29-prog" id="yr29Prog"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="yr29-tb-r">
-          <button type="button" class="yr29-tb-btn" id="yr29BgmBtn" title="原声吉他配乐">♫</button>
-          <button type="button" class="yr29-tb-btn" id="yr29JumpBtn" title="直达年度旅行图">↗</button>
+      <input type="file" id="m23FileInput" accept="image/*" style="display:none;" />
+      <div class="m23-hd">
+        <button type="button" class="m23-back" id="m23CloseBtn" aria-label="返回">‹</button>
+        <div class="m23-tabs">
+          <button type="button" class="m23-tab on" data-tab="nine">🎇 2027羊年九宫格</button>
+          <button type="button" class="m23-tab" data-tab="diary">📖 手绘电子日记</button>
         </div>
       </div>
 
-      <div class="yr29-slides" id="yr29Slides">
-        <!-- 幕 0：推开智游的门 · 初次相遇 102 天（实绘二七塔雪夜门廊） -->
-        <section class="yr29-slide" data-idx="0">
-          <img class="yr29-art kb" src="assets/yr29_s1_door_erqi.webp" alt="2026跨年雪夜门廊" />
-          <div class="yr29-scrim-top"></div>
-          <div class="yr29-scrim-bot"></div>
-          <div class="yr29-layer">
-            <div class="yr29-kicker">ZHIYOU · 2026 ANNUAL JOURNEY</div>
-            <div class="yr29-h1">${PLAYER.firstDate}<br/>你第一次推开智游的门<br/>至今已相伴 <b>${PLAYER.daysTogether}</b> 天</div>
-            <div class="yr29-sub">这一年的每一场心跳与大笑，小UU都替你收好了。</div>
-            <button type="button" class="yr29-cta" id="yr29StartBtn"><span>♫</span> 推开门 · 戴上耳机开启 2026 ›</button>
-          </div>
-        </section>
-
-        <!-- 幕 1：450 分钟 = 4 部院线悬疑大片 + 打板展开 5 场片单（实绘剧场胶片） -->
-        <section class="yr29-slide" data-idx="1">
-          <img class="yr29-art kb" src="assets/yr29_s2_cinema_magic.webp" alt="450分钟奇幻剧场" />
-          <div class="yr29-scrim-top"></div>
-          <div class="yr29-scrim-bot"></div>
-          <div class="yr29-layer">
-            <div class="yr29-kicker">CHAPTER 01 · IMMERSION</div>
-            <div class="yr29-big-num"><span id="yr29MinsVal">450</span><small>分钟</small></div>
-            <div class="yr29-sub" style="font-size:16px;font-weight:800;color:#FFFBF0;">约等于演完 4 部院线悬疑大片，<br/>而且每一部的主角，都是你。</div>
-            <div class="yr29-pill-rarity"><span>✦ 郑州铁胆玩家稀有度</span><b>TOP ${PLAYER.topPct}%</b></div>
-
-            <div class="yr29-film-drawer" id="yr29FilmDrawer">
-              <div class="yr29-fd-hd"><span>🎞️ 你的 2026 通关片单（共 5 场）</span><span style="cursor:pointer;" id="yr29CloseFilm">收起 ✕</span></div>
-              <div class="yr29-fd-row"><div><b>01</b>《九龙肉铺》· 无限城</div><span>12.09 · 02:30</span></div>
-              <div class="yr29-fd-row"><div><b>02</b>《少年》· 无限城</div><span>12.05</span></div>
-              <div class="yr29-fd-row"><div><b>03</b>《青川鬼校 2.0》· 无限城</div><span>11.22</span></div>
-              <div class="yr29-fd-row"><div><b>04</b>《HOTEL 1408》· 大卫城</div><span>10.18</span></div>
-              <div class="yr29-fd-row"><div><b>05</b>《安和医院》· 无限城</div><span>09.15 · 初遇</span></div>
+      <div class="m23-body">
+        <!-- TAB 1: 2027 智游羊年朋友圈九宫格 -->
+        <div class="m23-pane on" id="m23PaneNine">
+          <div class="m23-wx-card">
+            <div class="m23-wx-top">
+              <div class="m23-wx-user">
+                <img src="assets/ny_tpl_jiulong_bjd.jpg" alt="头像" />
+                <div><b>小月 · 朋友圈预览</b><span>发圈按 1→9 选图自动拼完整画</span></div>
+              </div>
+              <button type="button" class="m23-copy-chip" id="m23CopyNineBtn">复制文案</button>
             </div>
+            <div class="m23-wx-caption" id="m23NineWxTxt">2027 羊眉吐气！跨年夜和这群铁胆在智游把《九龙肉铺》刷通了 🎇🐑</div>
+            <div class="m23-9grid">
+              <div class="m23-9cell"><img src="assets/m23_tile_00.webp" /><span class="m23-9num">1</span></div>
+              <div class="m23-9cell"><img src="assets/m23_tile_01.webp" /><span class="m23-9num">2</span></div>
+              <div class="m23-9cell slot picked" id="m23Slot0" data-slot="0"><img src="${ninePhotos[0]}" /><span class="m23-9num">3</span></div>
 
-            <button type="button" class="yr29-cta gold" id="yr29ToggleFilmBtn">🎬 轻点打板 · 查看我的 5 场片单</button>
-            <div class="yr29-next-hint" onclick="window.__zyAnnualGo(2)"><span>⌃</span><span>上滑 · 看看今年最晚那一刻</span></div>
-          </div>
-        </section>
+              <div class="m23-9cell"><img src="assets/m23_tile_10.webp" /><span class="m23-9num">4</span></div>
+              <div class="m23-9cell"><img src="assets/m23_tile_11.webp" /><span class="m23-9num">5</span></div>
+              <div class="m23-9cell slot" id="m23Slot1" data-slot="1"><img src="${ninePhotos[1]}" /><span class="m23-9num">6</span></div>
 
-        <!-- 幕 2：凌晨 02:30 手电显影《九龙肉铺》（实绘屋顶星空） -->
-        <section class="yr29-slide" data-idx="2">
-          <img class="yr29-art kb" src="assets/yr29_s3_midnight_rooftop.webp" alt="凌晨02:30屋顶星空" />
-          <div class="yr29-scrim-top" style="height:56%;"></div>
-          <div class="yr29-scrim-bot"></div>
-          <div class="yr29-layer">
-            <div class="yr29-kicker">CHAPTER 02 · PEAK MOMENT</div>
-            <div class="yr29-time-tag"><b>${PLAYER.peakTime}</b><span>${PLAYER.peakDate} · ${PLAYER.peakStore}</span></div>
-            <div class="yr29-sub" style="font-size:15.5px;font-weight:800;color:#FFFBF0;">全城睡着的时候，你在故事里醒着。</div>
-
-            <div class="yr29-beam-polaroid" id="yr29BeamPolaroid" title="点击手电显影">
-              <img src="${PLAYER.photoImg}" alt="九龙肉铺跨年大片" />
-              <em><span>${PLAYER.peakTheme} · 年度最难忘</span><span>02:30</span></em>
+              <div class="m23-9cell"><img src="assets/m23_tile_20.webp" /><span class="m23-9num">7</span></div>
+              <div class="m23-9cell"><img src="assets/m23_tile_21.webp" /><span class="m23-9num">8</span></div>
+              <div class="m23-9cell slot" id="m23Slot2" data-slot="2"><img src="${ninePhotos[2]}" /><span class="m23-9num">9</span></div>
             </div>
-
-            <button type="button" class="yr29-cta gold" id="yr29LightBeamBtn">🔦 点亮手电 · 显影凌晨 02:30 现场</button>
-            <div class="yr29-next-hint" onclick="window.__zyAnnualGo(3)"><span>⌃</span><span>上滑 · 生成 9:16 绘本旅行图</span></div>
           </div>
-        </section>
 
-        <!-- 幕 3：9:16 绘本级珍藏年度旅行图（整幅实绘海报框 + 真照片 + 3 项隐私开关） -->
-        <section class="yr29-slide" data-idx="3" style="background:radial-gradient(circle at 50% 25%, #232A4A 0%, #111528 100%);">
-          <div class="yr29-layer" style="padding:84px 18px 18px;">
-            <div class="yr29-poster-stage" id="yr29PosterStage">
-              <img class="bg-frame" src="${PLAYER.frameImg}" alt="绘本珍藏海报底框" />
-              <div class="yr29-poster-inner" id="yr29PosterInner">
-                <div>
-                  <div class="yr29-pi-hd"><span>ZHIYOU · 2026</span><span>NO.2026-ZZ</span></div>
-                  <div class="yr29-pi-title">${PLAYER.persona}</div>
-                  <div class="yr29-pi-en">“Tonight the sky is full of small wishes.”</div>
-                </div>
-                <div class="yr29-pi-photo"><img src="${PLAYER.photoImg}" alt="2026珍藏大片" /></div>
-                <div class="yr29-pi-stats">
-                  <div class="yr29-pi-stat" data-st="dur"><span>2026 沉浸</span><b>${PLAYER.sessions}场·${PLAYER.totalMins}分</b></div>
-                  <div class="yr29-pi-stat" data-st="peak"><span>最晚通关</span><b>凌晨 ${PLAYER.peakTime}</b></div>
-                  <div class="yr29-pi-stat" data-st="rank"><span>郑州稀有</span><b>前 ${PLAYER.topPct}%</b></div>
-                </div>
-                <div class="yr29-pi-foot"><span>${PLAYER.nick} · 相伴 ${PLAYER.daysTogether} 天</span><span>·</span><span>See you in 2027 ✦</span></div>
+          <div class="m23-picker-card">
+            <div class="m23-pk-hd"><span id="m23SlotHint">当前替换：<b>右侧第 1 格</b></span><span style="white-space:nowrap;color:#9CA3AF;">点右侧格子切位</span></div>
+            <div class="m23-pk-strip" id="m23PkStrip">
+              ${STYLE_POOL.map(s => `<div class="m23-pk-item" data-src="${s.img}"><img src="${s.img}" /><span>${s.label}</span></div>`).join('')}
+              <div class="m23-pk-item" id="m23NineUploadBtn"><div class="m23-pk-up">＋</div><span>传相册照</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 手绘活页电子日记（单图直出） -->
+        <div class="m23-pane" id="m23PaneDiary">
+          <div class="m23-wx-card">
+            <div class="m23-wx-top">
+              <div class="m23-wx-user">
+                <img src="assets/ny_tpl_jiulong_bjd.jpg" alt="头像" />
+                <div><b>小月 · 单图朋友圈预览</b><span>哪怕只领 1 张免费照也能直接出图</span></div>
+              </div>
+              <button type="button" class="m23-copy-chip" id="m23CopyDiaryBtn">复制文案</button>
+            </div>
+            <div class="m23-wx-caption" id="m23DiaryWxTxt"></div>
+
+            <div class="m23-diary-stage">
+              <img class="m23-d-bg" src="assets/m23_diary_bg.webp" alt="手绘活页本" />
+              <div class="m23-d-photo" id="m23DiaryPhotoBox" title="点一下换左页照片">
+                <img id="m23DiaryImg" src="${diaryPhotoSrc}" alt="跨年大片" />
+              </div>
+              <div class="m23-d-right">
+                <div class="m23-d-date">12月31日 跨年夜</div>
+                <div class="m23-d-lines" id="m23DiaryLines">全员坦克<br/>胆大暴富</div>
+                <div class="m23-d-sub">《九龙肉铺》· 郑州无限城</div>
+                <div class="m23-d-kao" id="m23DiaryKao">✌️ > ᴗ < ✌️</div>
+                <div class="m23-d-stamp" id="m23DiaryStamp">智游密室 · 2027 跨年限定</div>
               </div>
             </div>
-
-            <div class="yr29-priv-row" id="yr29PrivRow">
-              <button type="button" class="yr29-priv-chip on" data-st="dur" data-lbl="总时长">✓ 总时长</button>
-              <button type="button" class="yr29-priv-chip on" data-st="peak" data-lbl="凌晨记录">✓ 凌晨记录</button>
-              <button type="button" class="yr29-priv-chip on" data-st="rank" data-lbl="前7%排名">✓ 前7%排名</button>
-            </div>
-
-            <button type="button" class="yr29-cta" id="yr29SaveBtn" style="max-width:312px;margin:10px auto 0;height:44px;font-size:13.5px;">↑ 保存 9:16 绘本珍藏旅行图</button>
-            <div class="yr29-next-hint" onclick="window.__zyAnnualGo(4)"><span>⌃</span><span>撕掉 2026 最后一页 · 领跨年礼</span></div>
-          </div>
-        </section>
-
-        <!-- 幕 4：亲手撕开实绘空中台历 · 领 2027 立减 ¥30（实绘烟花庭院） -->
-        <section class="yr29-slide" data-idx="4">
-          <img class="yr29-art kb" src="assets/yr29_s5_newyear_courtyard.webp" alt="2027烟花灯笼庭院" />
-          <div class="yr29-scrim-bot"></div>
-
-          <div class="yr29-cal-overlay-box" id="yr29CalBox" title="点击撕掉2026最后一页">
-            <div class="yr29-cal-face yr29-cal-front">
-              <div class="yr29-cal-mo">2026 · DEC</div>
-              <div class="yr29-cal-num">31</div>
-              <div class="yr29-cal-cap">轻点撕掉这一页 ⌄</div>
-            </div>
-            <div class="yr29-cal-face yr29-cal-back">
-              <div class="yr29-cal-mo" style="color:#C22A22;">2027 · JAN · 01</div>
-              <div class="yr29-cal-prize">立减 ¥30</div>
-              <div class="yr29-cal-pdesc">智游跨年老友券 · 5店通用</div>
-            </div>
           </div>
 
-          <div class="yr29-layer" style="pointer-events:none;">
-            <button type="button" class="yr29-cta" id="yr29TearOrGoBtn" style="pointer-events:auto;">🗓️ 撕掉 2026 最后一页 · 拆开跨年礼 ›</button>
+          <div class="m23-diary-tools">
+            <button type="button" class="m23-chip on" id="m23RollQuoteBtn">🎲 换一句手写文案</button>
+            <button type="button" class="m23-chip" id="m23SwapDiaryPicBtn">🖼️ 换左页照片</button>
+            <button type="button" class="m23-chip" id="m23UploadDiaryPicBtn">📷 传相册</button>
+            <button type="button" class="m23-chip" id="m23EditQuoteBtn">✏️ 自己写一句</button>
+            <button type="button" class="m23-chip on" id="m23StampToggleBtn">✓ 智游跨年红章</button>
           </div>
-        </section>
+
+          <div class="m23-edit-box" id="m23EditBox">
+            <div style="font-size:11px;font-weight:800;color:#6B7280;">写两行短词（每行 4～6 字最有手账高级感）：</div>
+            <div class="m23-edit-row">
+              <input type="text" id="m23InL1" maxlength="8" placeholder="第一行，如：全员坦克" />
+              <input type="text" id="m23InL2" maxlength="8" placeholder="第二行，如：胆大暴富" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m23-cta-bar">
+        <button type="button" class="m23-btn-sub" id="m23SubActionBtn">复制发圈文案</button>
+        <button type="button" class="m23-btn-main" id="m23MainActionBtn">✨ 一键保存 9 张发朋友圈</button>
       </div>
     `;
     vp.appendChild(ov);
 
-    document.getElementById('yr29CloseBtn').onclick = () => { ov.classList.remove('open'); stopBgm(); stopSparks(); };
-    document.getElementById('yr29BgmBtn').onclick = toggleBgm;
-    document.getElementById('yr29JumpBtn').onclick = () => goSlide(3);
-    document.getElementById('yr29StartBtn').onclick = () => { if (!bgmPlaying) startBgm(); goSlide(1); };
-    document.getElementById('yr29SaveBtn').onclick = exportIllustratedPoster;
+    document.getElementById('m23CloseBtn').onclick = () => ov.classList.remove('open');
+    ov.querySelectorAll('.m23-tab').forEach(b => b.onclick = () => switchKitTab(b.dataset.tab));
 
-    const filmDrawer = document.getElementById('yr29FilmDrawer');
-    const toggleFilmBtn = document.getElementById('yr29ToggleFilmBtn');
-    const setFilm = (open) => {
-      filmOpen = open;
-      filmDrawer.classList.toggle('open', open);
-      toggleFilmBtn.textContent = open ? '收起片单 · 继续旅程 ›' : '🎬 轻点打板 · 查看我的 5 场片单';
-    };
-    toggleFilmBtn.onclick = () => { if (filmOpen) { setFilm(false); goSlide(2); } else setFilm(true); };
-    document.getElementById('yr29CloseFilm').onclick = () => setFilm(false);
+    // Nine-grid slot & picker wiring
+    [0, 1, 2].forEach(i => {
+      document.getElementById(`m23Slot${i}`).onclick = () => { activeSlot = i; syncNineDom(); };
+    });
+    ov.querySelectorAll('#m23PkStrip .m23-pk-item[data-src]').forEach(el => {
+      el.onclick = () => { ninePhotos[activeSlot] = el.dataset.src; syncNineDom(); };
+    });
 
-    const beamCard = document.getElementById('yr29BeamPolaroid');
-    const lightBtn = document.getElementById('yr29LightBeamBtn');
-    const doLightBeam = () => {
-      if (beamLit) { goSlide(3); return; }
-      beamLit = true;
-      beamCard.classList.add('lit');
-      lightBtn.textContent = '✨ 已显影 · 生成我的 9:16 绘本旅行图 ›';
-    };
-    beamCard.onclick = doLightBeam;
-    lightBtn.onclick = doLightBeam;
-
-    document.querySelectorAll('#yr29PrivRow .yr29-priv-chip').forEach(ch => {
-      ch.onclick = () => {
-        const k = ch.dataset.st;
-        if (k === 'dur') showDur = !showDur;
-        if (k === 'peak') showPeak = !showPeak;
-        if (k === 'rank') showRank = !showRank;
-        syncPrivacyDom();
+    const fileIn = document.getElementById('m23FileInput');
+    document.getElementById('m23NineUploadBtn').onclick = () => { uploadTarget = 'nine'; fileIn.click(); };
+    document.getElementById('m23UploadDiaryPicBtn').onclick = () => { uploadTarget = 'diary'; fileIn.click(); };
+    fileIn.onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        if (uploadTarget === 'nine') { ninePhotos[activeSlot] = r.result; syncNineDom(); }
+        else { diaryPhotoSrc = r.result; syncDiaryDom(); }
+        notify('✓ 已换上你的相册照片！');
       };
-    });
-
-    const calBox = document.getElementById('yr29CalBox');
-    const tearBtn = document.getElementById('yr29TearOrGoBtn');
-    const doTear = () => {
-      if (calTorn) {
-        ov.classList.remove('open'); stopBgm(); stopSparks();
-        if (typeof switchTab === 'function') switchTab('themes');
-        return;
-      }
-      calTorn = true;
-      calBox.classList.add('torn');
-      tearBtn.textContent = '马上用券约跨年场，立减 ¥30 ›';
-      if (typeof toast === 'function') toast('🎉 2027 跨年老友券（立减 ¥30）已放进你的卡券包！');
+      r.readAsDataURL(f);
+      fileIn.value = '';
     };
-    calBox.onclick = doTear;
-    tearBtn.onclick = doTear;
 
-    let sy = 0;
-    const slidesEl = document.getElementById('yr29Slides');
-    slidesEl.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
-    slidesEl.addEventListener('touchend', e => {
-      const dy = e.changedTouches[0].clientY - sy;
-      if (dy < -42 && curIdx < 4) goSlide(curIdx + 1);
-      else if (dy > 42 && curIdx > 0) goSlide(curIdx - 1);
-    }, { passive: true });
-    slidesEl.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaY) < 24) return;
-      if (e.deltaY > 0 && curIdx < 4) goSlide(curIdx + 1);
-      else if (e.deltaY < 0 && curIdx > 0) goSlide(curIdx - 1);
-    }, { passive: true });
+    // Diary quick actions
+    document.getElementById('m23RollQuoteBtn').onclick = () => {
+      customL1 = ''; customL2 = '';
+      document.getElementById('m23InL1').value = '';
+      document.getElementById('m23InL2').value = '';
+      quoteIdx = (quoteIdx + 1) % DIARY_QUOTES.length;
+      syncDiaryDom();
+    };
+    const swapDiaryPic = () => {
+      diaryPhotoIdx = (diaryPhotoIdx + 1) % STYLE_POOL.length;
+      diaryPhotoSrc = STYLE_POOL[diaryPhotoIdx].img;
+      syncDiaryDom();
+    };
+    document.getElementById('m23SwapDiaryPicBtn').onclick = swapDiaryPic;
+    document.getElementById('m23DiaryPhotoBox').onclick = swapDiaryPic;
+
+    document.getElementById('m23EditQuoteBtn').onclick = () => {
+      document.getElementById('m23EditBox').classList.toggle('open');
+    };
+    document.getElementById('m23InL1').oninput = (e) => { customL1 = e.target.value; syncDiaryDom(); };
+    document.getElementById('m23InL2').oninput = (e) => { customL2 = e.target.value; syncDiaryDom(); };
+
+    document.getElementById('m23StampToggleBtn').onclick = () => { stampOn = !stampOn; syncDiaryDom(); };
+
+    document.getElementById('m23CopyNineBtn').onclick = () => copyText(document.getElementById('m23NineWxTxt').textContent, '✓ 九宫格发圈文案已复制！');
+    document.getElementById('m23CopyDiaryBtn').onclick = () => copyText(document.getElementById('m23DiaryWxTxt').textContent, '✓ 电子日记发圈文案已复制！');
+
+    document.getElementById('m23SubActionBtn').onclick = () => {
+      if (activeTab === 'nine') copyText(document.getElementById('m23NineWxTxt').textContent, '✓ 九宫格发圈文案已复制！');
+      else { document.getElementById('m23RollQuoteBtn').click(); }
+    };
+    document.getElementById('m23MainActionBtn').onclick = () => {
+      if (activeTab === 'nine') exportNineGridComposite();
+      else exportDiaryPng();
+    };
+
+    syncNineDom();
+    syncDiaryDom();
   }
 
-  function goSlide(idx) {
-    curIdx = Math.max(0, Math.min(4, idx));
-    const slides = document.querySelectorAll('#yr29Slides .yr29-slide');
-    slides.forEach((s, i) => {
-      s.classList.toggle('active', i === curIdx);
-      s.classList.toggle('past', i < curIdx);
-    });
-    const bars = document.querySelectorAll('#yr29Prog i');
-    bars.forEach((b, i) => {
-      b.classList.toggle('done', i < curIdx);
-      b.classList.toggle('cur', i === curIdx);
-    });
-    if (curIdx === 1) animateMins();
-    if (curIdx === 2 && !beamLit) {
-      // 自动轻柔显影或等用户点手电，保留 0.9s 后微亮提示可点
-    }
-  }
-  window.__zyAnnualGo = goSlide;
-
-  window.__zyOpenAnnual2026 = function() {
-    mountAnnualOverlay();
-    filmOpen = false; beamLit = false; calTorn = false;
-    const fd = document.getElementById('yr29FilmDrawer'); if (fd) fd.classList.remove('open');
-    const tb = document.getElementById('yr29ToggleFilmBtn'); if (tb) tb.textContent = '🎬 轻点打板 · 查看我的 5 场片单';
-    const bp = document.getElementById('yr29BeamPolaroid'); if (bp) bp.classList.remove('lit');
-    const lb = document.getElementById('yr29LightBeamBtn'); if (lb) lb.textContent = '🔦 点亮手电 · 显影凌晨 02:30 现场';
-    const cb = document.getElementById('yr29CalBox'); if (cb) cb.classList.remove('torn');
-    const cr = document.getElementById('yr29TearOrGoBtn'); if (cr) cr.textContent = '🗓️ 撕掉 2026 最后一页 · 拆开跨年礼 ›';
-    syncPrivacyDom();
-    document.getElementById('zyAnnual2026Overlay').classList.add('open');
-    goSlide(0);
-    startSparks();
+  window.__zyOpenMomentsKit = function(defaultTab) {
+    mountMomentsKit();
+    switchKitTab(defaultTab || 'nine');
+    document.getElementById('zyMomentsKitOverlay').classList.add('open');
   };
 
-  function bindMineBanner() {
+  function bindMineMomentsBanner() {
     const mine = document.getElementById('pg-mine');
-    if (mine && !document.getElementById('zyMineAnnualBanner')) {
+    if (mine && !document.getElementById('zyMineMomentsBanner')) {
       const target = mine.querySelector('.m-grid, .mine-grid, .mine-quick, .m-tickets') || mine.children[1];
       if (target && target.parentNode) {
         const b = document.createElement('div');
-        b.id = 'zyMineAnnualBanner';
-        b.innerHTML = '<div><strong>我的 2026 智游年度旅程 ✦</strong><span>5 幕绘本插画 · 实录原声吉他 · 领 ¥30 跨年礼</span></div><em>开启 ›</em>';
-        b.onclick = () => window.__zyOpenAnnual2026();
+        b.id = 'zyMineMomentsBanner';
+        b.innerHTML = '<div><strong>2027 跨年发朋友圈神器 ✦</strong><span>羊年九宫格 · 手绘电子日记 · 3秒出图</span></div><em>去制作 ›</em>';
+        b.onclick = () => window.__zyOpenMomentsKit('nine');
         target.parentNode.insertBefore(b, target);
       }
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineBanner);
-  else bindMineBanner();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineMomentsBanner);
+  else bindMineMomentsBanner();
 })();
 </script>
 

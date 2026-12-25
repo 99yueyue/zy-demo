@@ -1,33 +1,30 @@
 {
-  "version": "V22.90",
-  "annual_journey_v2290": {
-    "style": "gpt-image-2.6-sunburst unified 5-scene illustrated storybook + live Ken Burns + golden stardust canvas",
-    "bgm_asset": "assets/bgm_annual_2026.m4a",
-    "screens": [
+  "version": "V23.00",
+  "annual_journey_removed": true,
+  "moments_kit_v2300": {
+    "entries": [
+      "#zyHomeMomentsEntry",
+      "#zyGoCollageBtn (in #pg-studio)",
+      "#zyMineMomentsBanner"
+    ],
+    "tabs": [
       {
-        "idx": 0,
-        "art": "assets/yr29_s1_door_erqi.webp",
-        "interaction": "push_door_start_bgm"
+        "key": "nine",
+        "name": "2027羊年九宫格",
+        "tiles": 6,
+        "editable_slots": 3,
+        "upload_album": true,
+        "copy_caption": true,
+        "save_9_tiles": true
       },
       {
-        "idx": 1,
-        "art": "assets/yr29_s2_cinema_magic.webp",
-        "interaction": "countup_450_and_clapperboard_5_sessions_drawer"
-      },
-      {
-        "idx": 2,
-        "art": "assets/yr29_s3_midnight_rooftop.webp",
-        "interaction": "flashlight_develop_jiulong_polaroid"
-      },
-      {
-        "idx": 3,
-        "art": "assets/yr29_s4_poster_frame.webp",
-        "interaction": "privacy_toggles_and_illustrated_poster_png_export"
-      },
-      {
-        "idx": 4,
-        "art": "assets/yr29_s5_newyear_courtyard.webp",
-        "interaction": "tear_painted_floating_calendar_dec31_to_30yuan"
+        "key": "diary",
+        "name": "手绘电子日记",
+        "bg": "assets/m23_diary_bg.webp",
+        "preset_quotes": 6,
+        "custom_edit": true,
+        "stamp_toggle": true,
+        "export_png": "1200x800"
       }
     ]
   }
