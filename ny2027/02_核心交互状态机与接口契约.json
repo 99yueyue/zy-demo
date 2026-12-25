@@ -1,24 +1,34 @@
 {
-  "version": "V23.40",
-  "moments_studio": {
-    "tab_1": {
-      "name": "酷黑涂鸦九宫格",
-      "row1": "3_clean_fullbleed_photos_with_minimal_active_ring",
-      "row2_banners": [
-        "gz2_a (2027, 你好 hand-drawn chalk)",
-        "gz2_b (HELLO 2027 hand-drawn chalk)"
+  "version": "V23.50",
+  "editorial_darkroom_studio": {
+    "tab_1_peel": {
+      "name": "撕拉片相纸",
+      "stocks": [
+        "ivory",
+        "black",
+        "teal",
+        "forest"
       ],
-      "row3": "2359_sparkler_0000",
-      "picker_layout": "5_col_equal_grid_zero_clip"
+      "ratios": [
+        "wide_3_2",
+        "portrait_4_5"
+      ],
+      "export_png": [
+        "1200x1040",
+        "1080x1440"
+      ]
     },
-    "tab_2": {
-      "name": "2026.zip 拼贴",
-      "modes": [
-        "korean_paperclip_scrapbook",
-        "35mm_triple_film"
+    "tab_2_darkroom": {
+      "name": "暗房电影拼图",
+      "layouts": [
+        "cinema_3strip_235",
+        "magazine_bento_6",
+        "half_frame_400"
       ],
-      "notes": 4,
-      "export_png": "900x1200"
+      "export_png": [
+        "1080x1440",
+        "1080x1080"
+      ]
     }
   }
 }
