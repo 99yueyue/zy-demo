@@ -1,20 +1,19 @@
 {
-  "version": "V23.20",
-  "xhs_viral_moments_studio": {
+  "version": "V23.30",
+  "genz_moments_studio": {
     "tab_1": {
-      "name": "酒红水墨九宫格",
-      "modes": [
-        "clock_2359_0000",
-        "three_user_photos"
-      ],
-      "assets_kb": 346
+      "name": "酷黑涂鸦九宫格",
+      "row1": "3_editable_photos",
+      "row2": "chalk_doodle_2027_nihao",
+      "row3": "2359_sparkler_0000"
     },
     "tab_2": {
-      "name": "弥散氛围 Plog",
-      "styles": [
-        "blur_calendar_plog",
-        "the_best_of_2026_magazine"
+      "name": "2026.zip 拼贴",
+      "modes": [
+        "korean_paperclip_scrapbook",
+        "35mm_triple_film"
       ],
+      "notes": 4,
       "export_png": "900x1200"
     }
   }
