@@ -1,24 +1,21 @@
 {
-  "version": "V22.70",
+  "version": "V22.80",
   "release_status": "production_final",
-  "campaign": "ny2027_colorful_musical_annual_journey",
+  "campaign": "ny2027_xiaohongshu_editorial_annual_journey",
   "base_version": "V21.00",
   "annual_2026_journey_report": {
     "screens": 6,
-    "palette": "colorful_bright_no_gloomy_black",
+    "aesthetic": "warm_cream_paper_and_midnight_navy_editorial",
     "bgm_asset": "assets/bgm_annual_2026.m4a",
-    "bgm_autoplay_on_open": true,
-    "features": [
-      "douyin_danmu_welcome",
-      "netease_escape_room_chemistry_and_poke_uu",
-      "sunset_polaroid_0230_highlight",
-      "thermal_receipt_and_best_buddies",
-      "3_bright_skins_journey_poster_png_export",
-      "lucky_egg_coupon_draw_up_to_50"
-    ]
+    "bgm_source": "real_acoustic_guitar_studio_recording_night_in_venice",
+    "privacy_stat_toggles": [
+      "dur",
+      "peak",
+      "rank"
+    ],
+    "finale_interaction": "tear_off_dec31_to_jan01_calendar"
   },
   "xiaoyou_style": "v2240_lively_doodle_fast_compressed",
   "raw_photo_exposure": false,
-  "video_editor_included": false,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }
