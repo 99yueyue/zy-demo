@@ -1,24 +1,26 @@
 {
-  "version": "V22.50",
+  "version": "V22.60",
   "release_status": "production_final",
-  "campaign": "ny2027_production_final_zero_raw",
+  "campaign": "ny2027_annual_journey_and_zero_raw",
   "base_version": "V21.00",
+  "annual_2026_journey_report": {
+    "screens": 6,
+    "features": [
+      "guess_wheel_to_waveform",
+      "pixel_peak_flag_climb",
+      "thermal_receipt_printer_and_monthly_chart",
+      "radar_title_reveal",
+      "shareable_journey_poster_3_skins_png_export",
+      "swipe_up_lucky_coupon_draw_up_to_50"
+    ],
+    "entries": [
+      "home_top_card",
+      "mine_page_banner",
+      "outside_demo_bar"
+    ]
+  },
+  "xiaoyou_style": "v2240_lively_doodle_fast_compressed",
   "raw_photo_exposure": false,
-  "default_studio_asset": "backend_pregenerated_real_cinema_free",
-  "on_demand_styles": [
-    "bjd_chibi",
-    "y2k_3d",
-    "qcartoon"
-  ],
-  "studio_primary_ctas": [
-    "save_masterpiece",
-    "launch_2027_collage_journal"
-  ],
-  "collage_year_stats_stamp": true,
-  "chubby_xiaoyou_restored": true,
-  "hero_webp_lazy_prefetch": true,
-  "carousel_exact_single_cycle_ms": 6450,
-  "interactive_fortune_draw": true,
   "video_editor_included": false,
   "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
 }
