@@ -1,11 +1,15 @@
 {
-  "version": "V23.30",
-  "genz_moments_studio": {
+  "version": "V23.40",
+  "moments_studio": {
     "tab_1": {
       "name": "酷黑涂鸦九宫格",
-      "row1": "3_editable_photos",
-      "row2": "chalk_doodle_2027_nihao",
-      "row3": "2359_sparkler_0000"
+      "row1": "3_clean_fullbleed_photos_with_minimal_active_ring",
+      "row2_banners": [
+        "gz2_a (2027, 你好 hand-drawn chalk)",
+        "gz2_b (HELLO 2027 hand-drawn chalk)"
+      ],
+      "row3": "2359_sparkler_0000",
+      "picker_layout": "5_col_equal_grid_zero_clip"
     },
     "tab_2": {
       "name": "2026.zip 拼贴",
