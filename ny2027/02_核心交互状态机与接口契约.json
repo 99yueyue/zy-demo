@@ -1,21 +1,34 @@
 {
-  "version": "V22.80",
-  "release_status": "production_final",
-  "campaign": "ny2027_xiaohongshu_editorial_annual_journey",
-  "base_version": "V21.00",
-  "annual_2026_journey_report": {
-    "screens": 6,
-    "aesthetic": "warm_cream_paper_and_midnight_navy_editorial",
+  "version": "V22.90",
+  "annual_journey_v2290": {
+    "style": "gpt-image-2.6-sunburst unified 5-scene illustrated storybook + live Ken Burns + golden stardust canvas",
     "bgm_asset": "assets/bgm_annual_2026.m4a",
-    "bgm_source": "real_acoustic_guitar_studio_recording_night_in_venice",
-    "privacy_stat_toggles": [
-      "dur",
-      "peak",
-      "rank"
-    ],
-    "finale_interaction": "tear_off_dec31_to_jan01_calendar"
-  },
-  "xiaoyou_style": "v2240_lively_doodle_fast_compressed",
-  "raw_photo_exposure": false,
-  "live_demo_url": "https://99yueyue.github.io/zy-demo/ny2027/"
+    "screens": [
+      {
+        "idx": 0,
+        "art": "assets/yr29_s1_door_erqi.webp",
+        "interaction": "push_door_start_bgm"
+      },
+      {
+        "idx": 1,
+        "art": "assets/yr29_s2_cinema_magic.webp",
+        "interaction": "countup_450_and_clapperboard_5_sessions_drawer"
+      },
+      {
+        "idx": 2,
+        "art": "assets/yr29_s3_midnight_rooftop.webp",
+        "interaction": "flashlight_develop_jiulong_polaroid"
+      },
+      {
+        "idx": 3,
+        "art": "assets/yr29_s4_poster_frame.webp",
+        "interaction": "privacy_toggles_and_illustrated_poster_png_export"
+      },
+      {
+        "idx": 4,
+        "art": "assets/yr29_s5_newyear_courtyard.webp",
+        "interaction": "tear_painted_floating_calendar_dec31_to_30yuan"
+      }
+    ]
+  }
 }
