@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.20）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.30）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21271,19 +21271,16 @@ body {
                 <button type="button" class="v21-gn-close" onclick="document.getElementById('personaNotice').classList.remove('show')" aria-label="关闭提醒">×</button>
               </div>
 
-              <!-- V24.20 拆 2027 跨年大片盲盒入口卡 -->
-              <div class="zy-bb-home-entry" id="zyHomeBlindboxEntry" onclick="window.__zyOpenBlindbox && window.__zyOpenBlindbox()">
-                <div class="bb-he-l">
-                  <div class="bb-he-thumb">
-                    <img src="assets/bb_home_thumb.webp" alt="2027跨年大片盲盒" />
-                    <span class="bb-he-tag">免费</span>
-                  </div>
-                  <div class="bb-he-txt">
-                    <strong>拆 2027 跨年大片盲盒</strong>
-                    <span>4 款画风已封印 · 亲手撕封条变出大片</span>
+              <!-- V24.30 2027 跨年朋友圈模板入口卡（零盲盒、零助力，直出发圈模板） -->
+              <div class="zy-ed-home-entry" id="zyHomeMomentsEntry" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel')">
+                <div class="ed-he-l">
+                  <div class="ed-he-thumb"><img src="assets/ed_home_thumb.webp" alt="2027跨年朋友圈模板" /></div>
+                  <div class="ed-he-txt">
+                    <strong>2027 跨年朋友圈模板</strong>
+                    <span>撕拉片 · 三格电影 · 杂志主图 · 半格胶片</span>
                   </div>
                 </div>
-                <span class="bb-he-go">去拆盒 ›</span>
+                <span class="ed-he-go">做模板 ›</span>
               </div>
 
               <!-- Tier 1: Luminous Emerald Hero Button Card (整卡就是主按钮，直点进合照页) -->
@@ -21338,7 +21335,7 @@ body {
                 <span class="sp-caret">▾</span>
               </button>
               <div class="studio-top-actions">
-                <button type="button" class="zy-top-collage-pill" id="zyTopCollageBtn" onclick="if(typeof setV48StudioMode==='function')setV48StudioMode('collage');">拼图 ›</button>
+                <button type="button" class="zy-top-collage-pill" id="zyTopCollageBtn" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel');">朋友圈模板 ›</button>
                 <button type="button" class="v36-stage1-album-pill" onclick="openWorksLibrary('studio')" title="打开独立成品库">
                   <img id="v36Stage1AlbumImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="" />
                   <span>成品库 <b id="v36Stage1AlbumCnt">4</b></span>
@@ -36738,7 +36735,7 @@ button.dock-center span.dock-center-txt,
   let zyRawSelIdx = 0;
   let zyPickedStyleKey = null; // 进场优先展示「实拍原图 · 第 1 张」，未生成过大片前先引导选风格生成；生成任意 1 张后再点原图可直接保存！
   let zyJustAddedKey = null;
-  let zyMode = 'cinema'; // V24.20 default cinema masterpiece (0 raw photo)
+  let zyMode = 'cinema'; // V24.30 default cinema masterpiece (0 raw photo)
   let zyGenTarget = null;
   let zyGenRawIdx = 0;
   let zyGenTimer = null;
@@ -39363,7 +39360,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.20</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.30</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">合照工坊 · 0原图直出＋跨年拼图</button>',
@@ -39389,7 +39386,7 @@ button.dock-center span.dock-center-txt,
 
 
 <style id="zy-ny2027-v2250-css">
-  /* === V24.20: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
+  /* === V24.30: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
   #pg-studio #zyRawPickSection,
   #pg-studio #zyHeroToggleR,
   #pg-studio #zyCompareHoldBtn,
@@ -39577,7 +39574,7 @@ button.dock-center span.dock-center-txt,
 <script id="zy-ny2027-v2250-zero-raw-js">
 (function() {
   /* ============================================================================
-     V24.20 ZERO-RAW STUDIO CONTROLLER
+     V24.30 ZERO-RAW STUDIO CONTROLLER
      - 100% 隐藏丑原图（后台自动直出真人电影成片，玩家永不见灰墙丑原图）
      - 选其他 3 款风格时静默用后台优选原图直出（演练版 2.2s 快速呈现冲印动画）
      - 底部双主按钮：左「↓ 保存大片」＋ 右「🧩 做 2027 跨年拼图」（一键直进 2027 跨年 3 图电子日记拼图）
@@ -39847,7 +39844,7 @@ button.dock-center span.dock-center-txt,
       }
       guide.innerHTML = `
         <span class="zng-l"><i class="zng-dot"></i>真人电影大片已自动精修免费送达</span>
-        <span class="zng-r">✦ 跨年限定</span>
+        <button type="button" class="zy-studio-teammate-pill" id="zyStudioShareBtn" onclick="event.stopPropagation(); window.__zyOpenTeammateShare && window.__zyOpenTeammateShare();">发给队友 ›</button>
       `;
     }
 
@@ -39912,10 +39909,10 @@ button.dock-center span.dock-center-txt,
             : ((V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0]).name);
           bar.innerHTML = `
             <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">🎁 拆 2027 大片盲盒 <em>第1盒免费</em></button>
+            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 朋友圈模板 <em>撕拉片 · 电影拼图</em></button>
           `;
           bar.querySelector('#zyMainBtn').onclick = () => msg(`✓ 高清「${curLbl}」已保存到手机相册`);
-          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenBlindbox && window.__zyOpenBlindbox();
+          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel', document.getElementById('zyHeroOverlayImg')?.src);
         }
       }
     }
@@ -40029,7 +40026,7 @@ button.dock-center span.dock-center-txt,
     // 4. 拦截工坊右上角「拼图 ›」按钮，直达 2027 跨年 3 图模板（不再多绕选图空页）
     const topColBtn = document.getElementById('zyTopCollageBtn');
     if (topColBtn) {
-      topColBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); launch2027CollageDirectly(); };
+      topColBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel'); };
     }
 
     renderZeroRawStudio();
@@ -40046,674 +40043,1014 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2420-blindbox-css">
-  /* === 首页 & 我的页 · 拆 2027 跨年大片盲盒入口卡 === */
-  .zy-bb-home-entry {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 11px; margin: 0 0 9px; border-radius: 16px;
-    background: #FFFDF7; border: 2px solid #161618; box-shadow: 0 3px 0 #161618;
+<style id="zy-ny2027-v2430-editorial-css">
+  /* === 首页 & 我的页 · 2027 跨年朋友圈模板入口卡 === */
+  .zy-ed-home-entry {
+    display: flex; align-items: center; justify-content: space-between; gap: 11px;
+    padding: 9px 11px; margin: 0 0 9px; border-radius: 15px;
+    background: #161618;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 8px 20px rgba(18, 18, 22, 0.14);
     cursor: pointer; position: relative;
   }
-  .zy-bb-home-entry:active { transform: translateY(2px); box-shadow: 0 1px 0 #161618; }
-  .bb-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .bb-he-thumb { width: 46px; height: 46px; position: relative; flex-shrink: 0; }
-  .bb-he-thumb img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; display: block; border: 1.6px solid #161618; }
-  .bb-he-tag {
-    position: absolute; top: -6px; right: -6px; background: #FF3B4E; color: #FFFFFF;
-    font-size: 9px; font-weight: 900; padding: 1.5px 5px; border-radius: 999px; border: 1.5px solid #FFFDF7;
+  .zy-ed-home-entry:active { transform: scale(0.985); }
+  .ed-he-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .ed-he-thumb {
+    width: 44px; height: 44px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14); background: #EBE8DF;
   }
-  .bb-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .bb-he-txt strong { font-size: 13.5px; font-weight: 900; color: #161618; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bb-he-txt span { font-size: 10.5px; font-weight: 700; color: #7C776E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bb-he-go {
-    flex-shrink: 0; background: #FFE135; color: #161618;
-    border: 1.8px solid #161618; box-shadow: 0 2px 0 #161618;
-    border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 900;
+  .ed-he-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ed-he-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ed-he-txt strong { font-size: 13px; font-weight: 700; color: #F5F2EB; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ed-he-txt span { font-size: 10.5px; color: rgba(245, 242, 235, 0.62); letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ed-he-go {
+    flex-shrink: 0; background: #F5F2EB; color: #161618;
+    border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
   }
   html body #pg-home #v13HeroStage,
   html body #pg-home .v134-hero { min-height: 414px !important; }
 
-  #zyMineBlindboxBanner {
-    margin: 0 0 12px; padding: 10px 12px; border-radius: 15px;
-    background: #FFFDF7; border: 2px solid #161618; box-shadow: 0 3px 0 #161618;
+  #zyMineMomentsBanner {
+    margin: 0 0 12px; padding: 11px 13px; border-radius: 15px;
+    background: #161618; border: 1px solid rgba(255, 255, 255, 0.08);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    color: #161618; cursor: pointer;
+    color: #F5F2EB; cursor: pointer;
   }
-  #zyMineBlindboxBanner strong { font-size: 13px; font-weight: 900; display: block; }
-  #zyMineBlindboxBanner span { font-size: 10.5px; font-weight: 700; color: #7C776E; display: block; margin-top: 2px; }
-  #zyMineBlindboxBanner em { font-style: normal; flex-shrink: 0; background: #FFE135; color: #161618; border: 1.6px solid #161618; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
+  #zyMineMomentsBanner strong { font-size: 13px; font-weight: 700; display: block; letter-spacing: 0.3px; }
+  #zyMineMomentsBanner span { font-size: 10.5px; color: rgba(245, 242, 235, 0.58); display: block; margin-top: 2px; }
+  #zyMineMomentsBanner em { font-style: normal; flex-shrink: 0; background: #F5F2EB; color: #161618; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+
+  /* === 照片页（pg-studio）今晚定版升级：首屏直出成品 + 下排低调「本场原图底片」微缩略条 + 轻量发给队友 === */
+  #zyNoRawGuideStrip {
+    display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important;
+  }
+  .zy-studio-teammate-pill {
+    flex-shrink: 0; border: 1px solid rgba(22, 22, 24, 0.14); background: #FFFFFF;
+    color: #1A1D1B; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  .zy-studio-teammate-pill:active { transform: scale(0.97); }
+
+  #zyRawNegBar {
+    margin: 6px 0 2px;
+    padding: 6px 9px;
+    border-radius: 12px;
+    background: #F4F5F3;
+    border: 1px solid rgba(14, 19, 17, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #pg-studio.collage-mode #zyRawNegBar,
+  #pg-studio.v49-col-mode #zyRawNegBar { display: none !important; }
+  .zy-rn-meta { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
+  .zy-rn-meta b { font-size: 11px; font-weight: 800; color: #2F3733; letter-spacing: 0.2px; }
+  .zy-rn-meta span { font-size: 9.5px; font-weight: 600; color: #7C8781; }
+  .zy-rn-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .zy-rn-strip::-webkit-scrollbar { display: none; }
+  .zy-rn-th {
+    position: relative; width: 48px; height: 34px; border-radius: 7px; overflow: hidden;
+    border: 1.8px solid rgba(14, 19, 17, 0.12); background: #141715;
+    padding: 0; cursor: pointer; flex-shrink: 0; transition: all 0.16s ease;
+  }
+  .zy-rn-th img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
+  .zy-rn-th em {
+    position: absolute; left: 0; right: 0; bottom: 0; font-style: normal;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+    color: rgba(255, 255, 255, 0.92); font-size: 8.5px; font-weight: 700;
+    line-height: 1.3; text-align: center; padding: 1px 0;
+  }
+  .zy-rn-th.on { border-color: #00C853; box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.22); }
+  .zy-rn-th.on img { opacity: 1; }
+  .zy-rn-back-ai {
+    flex-shrink: 0; border: 1px solid rgba(0, 168, 70, 0.3); background: rgba(0, 200, 83, 0.1);
+    color: #008A3A; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+    cursor: pointer; white-space: nowrap; display: none;
+  }
+  #zyRawNegBar.viewing-raw .zy-rn-back-ai { display: inline-flex; align-items: center; }
 
   /* ============================================================================
-     V24.20 「2027 跨年大片盲盒」实体撕封条拆盒体验
+     V24.30 「2027 跨年朋友圈模板」高定暗房工坊（撕拉片模板 + 朋友圈拼图）
   ============================================================================ */
-  #zyBlindboxOverlay {
+  #zyMomentsKitOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
-    background: #121215; color: #F5F2EB; overflow: hidden;
+    background: #EBE8DF; color: #1C1C1E; overflow: hidden;
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    transition: background 0.28s ease, color 0.28s ease;
   }
-  #zyBlindboxOverlay.open { display: flex; }
+  #zyMomentsKitOverlay.open { display: flex; }
+  #zyMomentsKitOverlay.darkroom { background: #0E0E10; color: #F2EFE7; }
 
-  .bb-hd {
-    padding: 50px 16px 10px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  .ed-hd {
+    padding: 50px 14px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     flex-shrink: 0;
   }
-  .bb-hd-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .bb-back {
+  .ed-back {
     width: 32px; height: 32px; border-radius: 50%;
-    border: 1.2px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
-    color: #FFFFFF; font-size: 18px; font-weight: 600;
+    border: 1px solid rgba(28, 28, 30, 0.14); background: rgba(255, 255, 255, 0.6);
+    color: #1C1C1E; font-size: 18px; font-weight: 500;
     display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
-  .bb-hd-tit b { display: block; font-size: 14.5px; font-weight: 900; color: #FFFFFF; }
-  .bb-hd-tit span { display: block; font-size: 10px; color: rgba(245, 242, 235, 0.56); margin-top: 1px; }
-  .bb-count-pill {
-    flex-shrink: 0; background: rgba(255, 225, 53, 0.14); color: #FFE135;
-    border: 1px solid rgba(255, 225, 53, 0.36); border-radius: 999px;
-    padding: 4px 10px; font-size: 11px; font-weight: 800;
+  #zyMomentsKitOverlay.darkroom .ed-back {
+    border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); color: #F2EFE7;
+  }
+  .ed-tabs {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    background: rgba(28, 28, 30, 0.07); padding: 3px; border-radius: 999px;
+  }
+  #zyMomentsKitOverlay.darkroom .ed-tabs { background: rgba(255, 255, 255, 0.08); }
+  .ed-tab {
+    height: 31px; border: none; border-radius: 999px; background: transparent;
+    color: rgba(28, 28, 30, 0.56); font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .ed-tab.on { background: #FFFFFF; color: #161618; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+  #zyMomentsKitOverlay.darkroom .ed-tab { color: rgba(242, 239, 231, 0.55); }
+  #zyMomentsKitOverlay.darkroom .ed-tab.on { background: #26262A; color: #FFFFFF; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+  .ed-share-pill {
+    flex-shrink: 0; height: 32px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid rgba(28, 28, 30, 0.14); background: rgba(255, 255, 255, 0.72);
+    color: #161618; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  #zyMomentsKitOverlay.darkroom .ed-share-pill {
+    border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08); color: #F2EFE7;
   }
 
-  .bb-body {
-    flex: 1; overflow-y: auto; padding: 8px 16px 14px;
-    display: flex; flex-direction: column; gap: 13px;
+  .ed-body {
+    flex: 1; overflow-y: auto; padding: 4px 16px 14px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .ed-pane { display: none; flex-direction: column; gap: 13px; }
+  .ed-pane.on { display: flex; }
+
+  .ed-exhibit-hd { text-align: center; padding: 2px 0 0; }
+  .ed-exhibit-tag {
+    display: inline-block; font-family: Menlo, monospace; font-size: 9.5px; letter-spacing: 2.2px;
+    color: rgba(28, 28, 30, 0.48); margin-bottom: 3px;
+  }
+  .ed-exhibit-title {
+    font-family: "Songti SC", "STSong", Georgia, serif;
+    font-size: 16.5px; font-weight: 600; color: #22211E; letter-spacing: 1.5px;
   }
 
-  /* 中央主盲盒舞台（未拆封：实体礼盒封套 + 可滑动/点击撕封条；已拆封：100%干净大片绽放！） */
-  .bb-stage {
-    position: relative; width: 100%; aspect-ratio: 4 / 4.35; max-height: 396px;
-    border-radius: 22px; overflow: hidden;
-    background: linear-gradient(155deg, #1E1D22 0%, #141418 100%);
-    border: 1.5px solid rgba(255, 225, 53, 0.24);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
-    display: flex; flex-direction: column;
-  }
-
-  /* --- 状态 A：未拆封实体盲盒封套 --- */
-  .bb-sealed {
-    position: absolute; inset: 0; z-index: 6;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 18px 18px 20px;
-    background:
-      radial-gradient(circle at 82% 16%, rgba(255, 75, 92, 0.22), transparent 46%),
-      radial-gradient(circle at 18% 84%, rgba(255, 225, 53, 0.14), transparent 48%),
-      linear-gradient(160deg, #212026 0%, #131317 100%);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .bb-stage.opened .bb-sealed { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
-  .bb-stage.tearing .bb-sealed { animation: bbShake 0.38s ease; }
-  @keyframes bbShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px) rotate(-0.8deg); }
-    50% { transform: translateX(4px) rotate(0.8deg); }
-    75% { transform: translateX(-2px); }
-  }
-
-  .bb-pack-top { display: flex; align-items: center; justify-content: space-between; }
-  .bb-pack-code {
-    font-family: Menlo, monospace; font-size: 9.5px; letter-spacing: 1.6px;
-    color: rgba(245, 242, 235, 0.52);
-  }
-  .bb-pack-badge {
-    background: #FF4255; color: #FFFFFF; font-size: 10px; font-weight: 900;
-    padding: 3px 9px; border-radius: 999px; letter-spacing: 0.4px;
-  }
-  .bb-pack-badge.locked { background: rgba(255, 255, 255, 0.12); color: #F0CB73; border: 1px solid rgba(240, 203, 115, 0.35); }
-
-  .bb-pack-mid { text-align: center; padding: 6px 0; }
-  .bb-pack-eyebrow {
-    font-size: 11px; font-weight: 700; color: #F0CB73; letter-spacing: 2px; margin-bottom: 6px;
-  }
-  .bb-pack-title {
-    font-size: 26px; font-weight: 900; color: #FFFFFF; letter-spacing: 1px; line-height: 1.2;
-  }
-  .bb-pack-desc {
-    margin-top: 8px; font-size: 12px; color: rgba(245, 242, 235, 0.68); line-height: 1.45;
-  }
-  /* 神秘模糊预览光窗（让人心痒想撕开，但绝对看不见丑原图！） */
-  .bb-mystery-peek {
-    width: 156px; height: 98px; margin: 14px auto 0; border-radius: 12px; overflow: hidden;
-    position: relative; border: 1.5px solid rgba(255, 225, 53, 0.32);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
-  }
-  .bb-mystery-peek img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: blur(11px) brightness(0.75) saturate(1.2); transform: scale(1.16);
-  }
-  .bb-mystery-peek::after {
-    content: "？"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 30px; font-weight: 900; color: #FFE135; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
-  }
-
-  /* 实体锯齿撕拉封条（可拖拽向右划开，也可直接点击一键爆拆！） */
-  .bb-tear-track {
-    position: relative; height: 50px; border-radius: 14px;
-    background: rgba(255, 225, 53, 0.12);
-    border: 1.6px dashed rgba(255, 225, 53, 0.65);
+  .ed-peel-stage {
+    position: relative; width: 100%; padding: 8px 0 10px;
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden; cursor: pointer; touch-action: none; user-select: none;
   }
-  .bb-tear-fill {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
-    background: linear-gradient(90deg, #FFE135 0%, #FFB800 100%);
-    transition: width 0.08s linear;
+  .ed-peel-ghost {
+    position: absolute; width: 185px; aspect-ratio: 4 / 5;
+    border-radius: 3px; background: #DEDAD0; border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 9px 9px 30px; box-shadow: 0 10px 26px rgba(34, 30, 22, 0.1);
+    pointer-events: none; overflow: hidden;
   }
-  .bb-tear-handle {
-    position: absolute; left: 4px; top: 4px; bottom: 4px; width: 46px; border-radius: 10px;
-    background: #FFE135; color: #141417; font-size: 16px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center; z-index: 3;
-    box-shadow: 0 4px 12px rgba(255, 225, 53, 0.4);
-  }
-  .bb-tear-label {
-    position: relative; z-index: 2; padding-left: 34px;
-    font-size: 13px; font-weight: 900; color: #FFE135; letter-spacing: 0.6px;
-  }
-  .bb-tear-track.locked-track {
-    background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.25);
-  }
-  .bb-tear-track.locked-track .bb-tear-handle { background: #2D2D33; color: #F0CB73; box-shadow: none; }
-  .bb-tear-track.locked-track .bb-tear-label { color: #F0CB73; }
+  .ed-peel-ghost img { width: 100%; height: 100%; object-fit: cover; opacity: 0.42; filter: grayscale(28%) contrast(0.92); display: block; }
+  .ed-peel-ghost.g-left { left: 10px; top: 18px; transform: rotate(-9deg); }
+  .ed-peel-ghost.g-right { right: 10px; top: 16px; transform: rotate(8deg); }
 
-  /* --- 状态 B：拆封后的 100% 干净大片揭晓态 --- */
-  .bb-revealed {
-    position: absolute; inset: 0; z-index: 4;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 14px; background: #141418;
-    opacity: 0; transform: scale(0.95); pointer-events: none;
-    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  .ed-peel-card {
+    position: relative; z-index: 3; width: 100%; max-width: 316px;
+    padding: 13px 13px 16px; border-radius: 4px;
+    background-color: #F4F1E9;
+    background-image: url("assets/ed_paper_grain.png");
+    background-size: 240px 240px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.65) inset,
+      0 22px 46px rgba(24, 22, 18, 0.22),
+      0 4px 12px rgba(24, 22, 18, 0.1);
+    transition: background-color 0.26s ease, max-width 0.26s ease;
   }
-  .bb-stage.opened .bb-revealed { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .ed-peel-card.ratio-portrait { max-width: 262px; }
+  .ed-peel-card.stock-ivory  { background-color: #F4F1E9; color: #262522; }
+  .ed-peel-card.stock-black  { background-color: #16171A; color: #ECE9E0; box-shadow: 0 24px 52px rgba(0,0,0,0.42), 0 1px 0 rgba(255,255,255,0.08) inset; }
+  .ed-peel-card.stock-teal   { background-color: #1A2C2F; color: #EAE6DA; box-shadow: 0 24px 52px rgba(14,26,28,0.38), 0 1px 0 rgba(255,255,255,0.09) inset; }
+  .ed-peel-card.stock-forest { background-color: #1D2C23; color: #EAE6DA; box-shadow: 0 24px 52px rgba(15,28,20,0.38), 0 1px 0 rgba(255,255,255,0.09) inset; }
 
-  .bb-rev-top {
+  .ed-peel-frame {
+    width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: #0E0E10; position: relative;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    transition: aspect-ratio 0.26s ease;
+  }
+  .ed-peel-card.ratio-portrait .ed-peel-frame { aspect-ratio: 4 / 5; }
+  .ed-peel-frame img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter 0.55s ease, opacity 0.45s ease;
+  }
+  .ed-peel-frame.developing img { filter: brightness(1.22) contrast(0.76) saturate(0.75) blur(1.2px); opacity: 0.78; }
+
+  .ed-peel-chin { padding: 15px 3px 2px; display: flex; flex-direction: column; gap: 8px; }
+  .ed-peel-line {
+    font-family: "Songti SC", "STSong", Georgia, serif;
+    font-size: 13.5px; font-weight: 500; letter-spacing: 1px; line-height: 1.4;
+    color: currentColor; cursor: pointer;
+  }
+  .ed-peel-meta {
     display: flex; align-items: center; justify-content: space-between;
-  }
-  .bb-rev-tag {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(255, 225, 53, 0.14); color: #FFE135;
-    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-  }
-  .bb-rev-reopen {
-    border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: rgba(255, 255, 255, 0.62);
-    font-size: 10px; font-weight: 700; padding: 3.5px 9px; border-radius: 999px; cursor: pointer;
+    font-family: Menlo, "SF Mono", monospace; font-size: 9px; letter-spacing: 1.2px;
+    opacity: 0.52;
   }
 
-  .bb-rev-photo-wrap {
-    position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12);
-    background: #0A0A0C;
-  }
-  .bb-rev-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* 极克制的电影片尾式底角微印记（不挡任何人的脸，可 1 键关掉） */
-  .bb-corner-stamp {
-    position: absolute; right: 10px; bottom: 8px; z-index: 3; pointer-events: none;
-    background: rgba(14, 14, 18, 0.62); color: rgba(255, 245, 222, 0.92);
-    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
-    padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);
-    border: 0.8px solid rgba(255, 225, 160, 0.28);
-  }
-  .bb-corner-stamp.hide { display: none; }
-
-  .bb-rev-foot {
+  .ed-ctrl-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 11px; color: rgba(245, 242, 235, 0.65);
+    background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(28, 28, 30, 0.08);
+    border-radius: 14px; padding: 8px 11px;
   }
-  .bb-rev-foot b { color: #FFFFFF; }
+  .ed-swatches { display: flex; align-items: center; gap: 8px; }
+  .ed-sw-lbl { font-size: 10.5px; font-weight: 600; color: #6E6B64; margin-right: 2px; }
+  .ed-sw {
+    width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
+    border: 1.5px solid rgba(0, 0, 0, 0.16); transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .ed-sw.on { transform: scale(1.12); box-shadow: 0 0 0 2px #EBE8DF, 0 0 0 3.6px #1C1C1E; }
+  .ed-mini-group { display: flex; align-items: center; gap: 5px; }
+  .ed-mini-btn {
+    border: 1px solid rgba(28, 28, 30, 0.14); background: transparent; color: #4A4843;
+    font-size: 10.5px; font-weight: 600; padding: 4px 8.5px; border-radius: 999px; cursor: pointer;
+  }
+  .ed-mini-btn.on { background: #1C1C1E; color: #F5F2EB; border-color: #1C1C1E; }
 
-  /* 1 秒轻定制：本场底角印记词（不挡脸、不打字） */
-  .bb-stamp-bar {
-    display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  }
-  .bb-stamp-bar::-webkit-scrollbar { display: none; }
-  .bb-st-lbl { font-size: 11px; font-weight: 700; color: rgba(245, 242, 235, 0.52); flex-shrink: 0; }
-  .bb-st-chip {
-    flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05);
-    color: rgba(245, 242, 235, 0.78); font-size: 11px; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px; cursor: pointer;
-  }
-  .bb-st-chip.on { background: #FFE135; color: #141417; border-color: #FFE135; font-weight: 900; }
-
-  /* 4 盒跨年画风盲盒托盘（严格 4 列等宽，0 截断！） */
-  .bb-shelf-hd {
+  .ed-picker-box { display: flex; flex-direction: column; gap: 7px; }
+  .ed-pk-hd {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 11.5px; font-weight: 800; color: rgba(245, 242, 235, 0.85); margin-bottom: 8px;
+    font-size: 11px; font-weight: 600; color: rgba(28, 28, 30, 0.62);
   }
-  .bb-shelf-hd span { font-size: 10.5px; font-weight: 600; color: #F0CB73; }
-  .bb-shelf {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  #zyMomentsKitOverlay.darkroom .ed-pk-hd { color: rgba(242, 239, 231, 0.62); }
+  .ed-pk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .ed-pk-it { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; min-width: 0; }
+  .ed-pk-th {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden;
+    border: 1.8px solid transparent; background: #1E1E22; transition: all 0.15s ease;
   }
-  .bb-box-it {
-    display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; min-width: 0;
-  }
-  .bb-box-card {
-    width: 100%; aspect-ratio: 1 / 1.05; border-radius: 12px; overflow: hidden;
-    position: relative; border: 1.8px solid rgba(255, 255, 255, 0.12);
-    background: linear-gradient(155deg, #24232B 0%, #16161B 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: all 0.18s ease;
-  }
-  .bb-box-it.sel .bb-box-card { border-color: #FFE135; box-shadow: 0 0 0 2px rgba(255, 225, 53, 0.22); }
-  .bb-box-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bb-box-card.sealed-mini img { filter: blur(6px) brightness(0.42); transform: scale(1.15); }
-  .bb-box-ov {
-    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 3px; text-align: center; padding: 4px;
-  }
-  .bb-box-ov i { font-style: normal; font-size: 16px; }
-  .bb-box-ov b { font-size: 9.5px; font-weight: 900; color: #FFE135; background: rgba(18, 18, 22, 0.78); padding: 2px 6px; border-radius: 999px; }
-  .bb-box-ov b.done { background: #1EE67A; color: #121215; }
-  .bb-box-it > span {
-    font-size: 10.5px; font-weight: 700; color: rgba(245, 242, 235, 0.68);
+  .ed-pk-it.on .ed-pk-th { border-color: #1C1C1E; box-shadow: 0 0 0 1px #1C1C1E; }
+  #zyMomentsKitOverlay.darkroom .ed-pk-it.on .ed-pk-th { border-color: #F2EFE7; box-shadow: 0 0 0 1px #F2EFE7; }
+  .ed-pk-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ed-pk-it span {
+    font-size: 9.5px; font-weight: 600; color: rgba(28, 28, 30, 0.68);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
   }
-  .bb-box-it.sel > span { color: #FFFFFF; font-weight: 800; }
+  #zyMomentsKitOverlay.darkroom .ed-pk-it span { color: rgba(242, 239, 231, 0.64); }
+  .ed-pk-up {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 9px;
+    border: 1.3px dashed rgba(28, 28, 30, 0.3); background: rgba(255, 255, 255, 0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #3A3936;
+  }
+  #zyMomentsKitOverlay.darkroom .ed-pk-up {
+    border-color: rgba(242, 239, 231, 0.28); background: rgba(255, 255, 255, 0.05); color: #F2EFE7;
+  }
 
-  /* 底部双核 CTA */
-  .bb-cta-bar {
-    padding: 10px 16px 24px; background: rgba(18, 18, 22, 0.96);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  .ed-sub-nav { display: flex; justify-content: center; gap: 6px; padding-top: 2px; }
+  .ed-sub-pill {
+    border: 1px solid rgba(255, 255, 255, 0.14); background: transparent;
+    color: rgba(242, 239, 231, 0.62); font-size: 11.5px; font-weight: 600;
+    padding: 5px 13px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
+  }
+  .ed-sub-pill.on { background: #F2EFE7; color: #121214; border-color: #F2EFE7; font-weight: 700; }
+
+  .ed-dark-stage { width: 100%; display: flex; align-items: center; justify-content: center; padding: 4px 0; }
+  .ed-m-cinema {
+    width: 100%; max-width: 274px; background: #060607;
+    display: none; flex-direction: column; gap: 3px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72); border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .ed-dark-stage[data-mode="cinema"] .ed-m-cinema { display: flex; }
+  .ed-cin-slot { position: relative; width: 100%; aspect-ratio: 2.22 / 1; overflow: hidden; cursor: pointer; }
+  .ed-cin-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ed-cin-slot.sel::after { content: ""; position: absolute; inset: 0; border: 1.8px solid rgba(242, 239, 231, 0.85); pointer-events: none; }
+  .ed-cin-vig { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, transparent 48%); }
+  .ed-cin-sub {
+    position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; pointer-events: none;
+    font-family: "Songti SC", "STSong", Georgia, serif; font-size: 11px; letter-spacing: 1.4px;
+    color: rgba(248, 243, 230, 0.94); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  }
+  .ed-cin-sub small { display: block; font-family: Menlo, monospace; font-size: 7px; letter-spacing: 1.6px; opacity: 0.62; margin-top: 2px; }
+
+  .ed-m-bento {
+    width: 100%; max-width: 312px; aspect-ratio: 1 / 1;
+    display: none; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3.5px;
+    background: #0D0D0F; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  }
+  .ed-dark-stage[data-mode="bento"] .ed-m-bento { display: grid; }
+  .ed-ben-cell { position: relative; overflow: hidden; background: #1A1A1E; cursor: pointer; }
+  .ed-ben-cell.hero { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .ed-ben-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ed-ben-cell.sel::after { content: ""; position: absolute; inset: 0; border: 1.8px solid #F2EFE7; pointer-events: none; }
+
+  .ed-m-half {
+    width: 100%; max-width: 324px; background: #070708; padding: 14px 12px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: none; flex-direction: column; gap: 7px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+  }
+  .ed-dark-stage[data-mode="half"] .ed-m-half { display: flex; }
+  .ed-half-code {
+    display: flex; justify-content: space-between;
+    font-family: Menlo, monospace; font-size: 8.5px; letter-spacing: 1.5px;
+    color: rgba(235, 198, 138, 0.58); padding: 0 2px;
+  }
+  .ed-half-frames { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ed-half-slot { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #161619; cursor: pointer; }
+  .ed-half-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ed-half-slot.sel::after { content: ""; position: absolute; inset: 0; border: 1.8px solid rgba(242, 239, 231, 0.85); pointer-events: none; }
+  .ed-half-foot {
+    display: flex; justify-content: space-between;
+    font-family: Menlo, monospace; font-size: 8px; letter-spacing: 1.2px;
+    color: rgba(242, 239, 231, 0.42); padding: 2px 2px 0;
+  }
+
+  .ed-dark-cap-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; padding: 8px 11px;
+  }
+  .ed-dark-cap {
+    font-family: "Songti SC", "STSong", Georgia, serif; font-size: 12px;
+    color: rgba(242, 239, 231, 0.85); letter-spacing: 0.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ed-dark-roll {
+    flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.16); background: transparent;
+    color: #F2EFE7; font-size: 10.5px; font-weight: 600; padding: 3.5px 9px; border-radius: 999px; cursor: pointer;
+  }
+
+  .ed-cta-bar {
+    padding: 10px 16px 24px;
     display: flex; gap: 9px; flex-shrink: 0;
+    border-top: 1px solid rgba(28, 28, 30, 0.08);
+    background: rgba(235, 232, 223, 0.94);
   }
-  .bb-btn-sub {
-    height: 46px; padding: 0 16px; border-radius: 999px;
-    border: 1.2px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06);
-    color: #FFFFFF; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  #zyMomentsKitOverlay.darkroom .ed-cta-bar {
+    border-top-color: rgba(255, 255, 255, 0.08); background: rgba(14, 14, 16, 0.96);
   }
-  .bb-btn-main {
-    flex: 1; height: 46px; border-radius: 999px; border: none;
-    background: #FFE135; color: #141417; font-size: 14px; font-weight: 900;
-    box-shadow: 0 10px 22px rgba(255, 225, 53, 0.24); cursor: pointer;
+  .ed-btn-sub {
+    height: 45px; padding: 0 18px; border-radius: 999px;
+    border: 1px solid rgba(28, 28, 30, 0.18); background: transparent;
+    color: #1C1C1E; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
   }
-  .bb-btn-main.green { background: #1EE67A; box-shadow: 0 10px 22px rgba(30, 230, 122, 0.24); }
+  #zyMomentsKitOverlay.darkroom .ed-btn-sub { border-color: rgba(255, 255, 255, 0.2); color: #F2EFE7; }
+  .ed-btn-main {
+    flex: 1; height: 45px; border-radius: 999px; border: none;
+    background: #161618; color: #F5F2EB; font-size: 13.5px; font-weight: 700; letter-spacing: 0.4px;
+    cursor: pointer; box-shadow: 0 10px 22px rgba(22, 22, 24, 0.18);
+  }
+  #zyMomentsKitOverlay.darkroom .ed-btn-main {
+    background: #F2EFE7; color: #121214; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  }
 
-  /* 微信好友助力解锁弹窗 */
-  .bb-modal-mask {
-    position: absolute; inset: 0; z-index: 60; background: rgba(8, 8, 10, 0.78);
+  /* 轻量「发给同车队友」转发预览卡（零助力锁，纯自然分享 + session_id 回流埋点） */
+  #zyTeammateShareMask {
+    position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.72);
     display: none; align-items: flex-end; justify-content: center; padding: 14px;
     backdrop-filter: blur(5px);
   }
-  .bb-modal-mask.open { display: flex; }
-  .bb-sheet {
+  #zyTeammateShareMask.open { display: flex; }
+  .ts-sheet {
     width: 100%; background: #FAF8F4; color: #161618; border-radius: 22px; padding: 16px 15px 18px;
+    font-family: "PingFang SC", -apple-system, sans-serif;
   }
-  .bb-sh-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .bb-sh-hd b { font-size: 14.5px; font-weight: 900; }
-  .bb-sh-x {
+  .ts-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+  .ts-hd b { font-size: 14.5px; font-weight: 900; }
+  .ts-x {
     width: 28px; height: 28px; border-radius: 50%; border: 1px solid #DCD8CE;
     background: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
   }
-  .bb-wx-card {
-    background: #FFFFFF; border: 1px solid #E5E2D9; border-radius: 12px; padding: 11px; margin-bottom: 13px;
-  }
-  .bb-wx-app { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7C7870; font-weight: 700; margin-bottom: 6px; }
-  .bb-wx-app i { width: 15px; height: 15px; border-radius: 50%; background: #07C160; display: inline-block; }
-  .bb-wx-tit { font-size: 13.5px; font-weight: 800; color: #161618; line-height: 1.4; margin-bottom: 8px; }
-  .bb-wx-thumb {
-    width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; position: relative; background: #141417;
-  }
-  .bb-wx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bb-wx-foot { margin-top: 7px; padding-top: 6px; border-top: 1px solid #F0EDE5; font-size: 10px; color: #9A968E; }
-  .bb-sh-go {
+  .ts-wx { background: #FFFFFF; border: 1px solid #E5E2D9; border-radius: 12px; padding: 11px; margin-bottom: 12px; }
+  .ts-wx-app { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7C7870; font-weight: 700; margin-bottom: 6px; }
+  .ts-wx-app i { width: 14px; height: 14px; border-radius: 50%; background: #07C160; display: inline-block; }
+  .ts-wx-tit { font-size: 13.5px; font-weight: 800; color: #161618; line-height: 1.4; margin-bottom: 8px; }
+  .ts-wx-thumb { width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: #141417; }
+  .ts-wx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ts-wx-foot { margin-top: 7px; padding-top: 6px; border-top: 1px solid #F0EDE5; font-size: 10px; color: #9A968E; }
+  .ts-go {
     width: 100%; height: 44px; border-radius: 999px; border: none;
-    background: #07C160; color: #FFFFFF; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-bottom: 8px;
-  }
-  .bb-sh-sim {
-    width: 100%; height: 42px; border-radius: 999px; border: none;
-    background: #161618; color: #FFE135; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    background: #07C160; color: #FFFFFF; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
 </style>
 
-<script id="zy-ny2027-v2420-blindbox-js">
+<script id="zy-ny2027-v2430-editorial-js">
 (function() {
-  const BOXES = [
-    { id: 0, name: '真人电影', sub: '港风暗调 · 电影剧照级', img: 'assets/ny_tpl_jiulong_cinema.jpg', unlocked: true,  opened: false },
-    { id: 1, name: '胶片烟花', sub: '零点星火 · 复古胶片感', img: 'assets/bb_y2k_clean.webp',          unlocked: false, opened: false },
-    { id: 2, name: '软萌手账', sub: 'Q版全员 · 跨年手绘风',  img: 'assets/ny_tpl_jiulong_q.jpg',       unlocked: false, opened: false },
-    { id: 3, name: '盲盒公仔', sub: '潮玩3D · 全员变手办',   img: 'assets/ny_tpl_jiulong_bjd.jpg',     unlocked: false, opened: false }
+  const RAW_NEGATIVES = [
+    { id: 'raw_1', label: '原图 1', img: 'assets/s14_jiulong_raw.jpg' },
+    { id: 'raw_2', label: '原图 2', img: 'assets/ny_raw_group_1.jpg' },
+    { id: 'raw_3', label: '原图 3', img: 'assets/ny_raw_group_2.jpg' }
   ];
 
-  const STAMPS = ['2027 暴富局', '铁胆通关局', '全员生还', '不加字'];
-
-  let curIdx = 0;
-  let stampIdx = 0;
+  let viewingRawId = null;
 
   function notify(txt) {
     if (typeof toast === 'function') toast(txt);
     else alert(txt);
   }
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => notify(okMsg)).catch(() => notify(okMsg));
+    } else notify(okMsg);
+  }
 
-  function openedCount() { return BOXES.filter(b => b.opened).length; }
-
-  function renderBlindbox() {
-    const b = BOXES[curIdx];
-    const stage = document.getElementById('bbStage');
-    if (!stage) return;
-
-    document.getElementById('bbCountPill').textContent = `已拆 ${openedCount()} / 4 盒`;
-    stage.classList.toggle('opened', b.opened);
-
-    // Sealed cover state
-    document.getElementById('bbPackCode').textContent = `BOX 0${curIdx + 1} · 2027 LIMITED`;
-    const badge = document.getElementById('bbPackBadge');
-    badge.textContent = b.unlocked ? '免费可拆' : '喊 1 位队友免费解锁';
-    badge.classList.toggle('locked', !b.unlocked);
-    document.getElementById('bbPackTitle').textContent = `《九龙肉铺》· ${b.name}`;
-    document.getElementById('bbPackDesc').textContent = `${b.sub} · 已为本车 8 人专属精修`;
-    document.getElementById('bbPeekImg').src = b.img;
-
-    const track = document.getElementById('bbTearTrack');
-    track.classList.toggle('locked-track', !b.unlocked);
-    document.getElementById('bbTearFill').style.width = '0%';
-    document.getElementById('bbTearHandle').style.left = '4px';
-    document.getElementById('bbTearHandle').textContent = b.unlocked ? '»' : '🔒';
-    document.getElementById('bbTearLabel').textContent = b.unlocked
-      ? '向右划开封条 · 亲手拆出大片'
-      : '喊 1 位同车队友点一下 · 免费解锁拆盒';
-
-    // Revealed HD photo state
-    document.getElementById('bbRevTag').textContent = `✓ 已拆出 · ${b.name}版`;
-    document.getElementById('bbRevImg').src = b.img;
-    const stText = STAMPS[stampIdx];
-    const stEl = document.getElementById('bbCornerStamp');
-    stEl.classList.toggle('hide', stText === '不加字');
-    stEl.textContent = `${stText} · 智游密室 2027`;
-
-    // Stamp bar
-    document.querySelectorAll('#bbStampBar .bb-st-chip').forEach(el => {
-      el.classList.toggle('on', Number(el.dataset.si) === stampIdx);
-    });
-
-    // 4-box shelf
-    const shelf = document.getElementById('bbShelf');
-    shelf.innerHTML = BOXES.map((it, idx) => {
-      const sel = idx === curIdx ? 'sel' : '';
-      const miniCls = it.opened ? '' : 'sealed-mini';
-      const ovHtml = it.opened
-        ? `<div class="bb-box-ov" style="justify-content:flex-end;"><b class="done">已拆 ✓</b></div>`
-        : `<div class="bb-box-ov"><i>${it.unlocked ? '🎁' : '🔒'}</i><b>${it.unlocked ? '免费拆' : '喊1人'}</b></div>`;
-      return `
-        <div class="bb-box-it ${sel}" data-bi="${idx}">
-          <div class="bb-box-card ${miniCls}">
-            <img src="${it.img}" alt="${it.name}" />
-            ${ovHtml}
+  function openTeammateShare(imgSrc) {
+    const vp = document.getElementById('phoneViewport') || document.body;
+    let mask = document.getElementById('zyTeammateShareMask');
+    if (!mask) {
+      mask = document.createElement('div');
+      mask.id = 'zyTeammateShareMask';
+      mask.innerHTML = `
+        <div class="ts-sheet">
+          <div class="ts-hd">
+            <b>发给同车队友 · 直接存图</b>
+            <button type="button" class="ts-x" id="tsCloseBtn">×</button>
           </div>
-          <span>${it.name}</span>
-        </div>`;
-    }).join('');
-    shelf.querySelectorAll('.bb-box-it').forEach(el => {
-      el.onclick = () => { curIdx = Number(el.dataset.bi); renderBlindbox(); };
+          <div class="ts-wx">
+            <div class="ts-wx-app"><i></i><span>智游密室 · 通关合照</span></div>
+            <div class="ts-wx-tit">咱们刚通关《九龙肉铺》的 2027 跨年大片修好了，点开直接存图（下面也有原图）</div>
+            <div class="ts-wx-thumb"><img id="tsWxImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="" /></div>
+            <div class="ts-wx-foot">小程序 · 队友点开免操作直达本场合照（带 session_id 分享统计）</div>
+          </div>
+          <button type="button" class="ts-go" id="tsSendBtn">转发给微信好友 / 同车群</button>
+        </div>
+      `;
+      vp.appendChild(mask);
+      document.getElementById('tsCloseBtn').onclick = () => mask.classList.remove('open');
+      mask.onclick = (e) => { if (e.target === mask) mask.classList.remove('open'); };
+      document.getElementById('tsSendBtn').onclick = () => {
+        mask.classList.remove('open');
+        notify('✓ 已拉起微信转发卡（已记 share_click）');
+      };
+    }
+    const im = document.getElementById('tsWxImg');
+    if (im) im.src = imgSrc || document.getElementById('zyHeroOverlayImg')?.src || 'assets/ny_tpl_jiulong_cinema.jpg';
+    mask.classList.add('open');
+  }
+  window.__zyOpenTeammateShare = openTeammateShare;
+
+  function applyStudioRawPatch() {
+    const pg = document.getElementById('pg-studio');
+    if (!pg) return;
+
+    const guide = document.getElementById('zyNoRawGuideStrip');
+    if (guide && !guide.querySelector('.zy-studio-teammate-pill')) {
+      const rightTag = guide.querySelector('.zng-r');
+      if (rightTag) {
+        rightTag.outerHTML = `<button type="button" class="zy-studio-teammate-pill" id="zyStudioShareBtn">发给队友 ›</button>`;
+        const sb = document.getElementById('zyStudioShareBtn');
+        if (sb) sb.onclick = (e) => { e.stopPropagation(); openTeammateShare(); };
+      }
+    }
+
+    const tplWrap = document.getElementById('v18SlimTplWrap');
+    if (tplWrap && !document.getElementById('zyRawNegBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'zyRawNegBar';
+      bar.innerHTML = `
+        <div class="zy-rn-meta">
+          <b>本场原图底片</b>
+          <span>3张 · 看原图/换底片</span>
+        </div>
+        <div class="zy-rn-strip" id="zyRawNegStrip">
+          ${RAW_NEGATIVES.map(r => `
+            <button type="button" class="zy-rn-th" data-rid="${r.id}" title="查看或保存${r.label}">
+              <img src="${r.img}" alt="${r.label}" />
+              <em>${r.label}</em>
+            </button>
+          `).join('')}
+        </div>
+        <button type="button" class="zy-rn-back-ai" id="zyRawBackAiBtn">看大片</button>
+      `;
+      const actionRow = document.getElementById('zyStudioActionRow');
+      if (actionRow && actionRow.parentNode === tplWrap) {
+        tplWrap.insertBefore(bar, actionRow);
+      } else {
+        tplWrap.appendChild(bar);
+      }
+
+      bar.querySelectorAll('.zy-rn-th').forEach(btn => {
+        btn.onclick = () => {
+          const rid = btn.dataset.rid;
+          viewingRawId = (viewingRawId === rid) ? null : rid;
+          syncStudioRawState();
+        };
+      });
+      document.getElementById('zyRawBackAiBtn').onclick = () => {
+        viewingRawId = null;
+        syncStudioRawState();
+      };
+    }
+
+    pg.querySelectorAll('.v55-ed-card, .zy-done-thumb').forEach(el => {
+      if (!el.dataset.v2430Bound) {
+        el.dataset.v2430Bound = '1';
+        el.addEventListener('click', () => { viewingRawId = null; }, true);
+      }
     });
 
-    // Bottom CTAs
-    const subBtn = document.getElementById('bbSubCta');
-    const mainBtn = document.getElementById('bbMainCta');
-    const nextLocked = BOXES.find(x => !x.opened && x.id !== curIdx);
-    if (!b.opened) {
-      subBtn.style.display = 'none';
-      if (b.unlocked) {
-        mainBtn.textContent = '一键撕开封条 · 拆出大片';
-        mainBtn.classList.remove('green');
-      } else {
-        mainBtn.textContent = '喊 1 位队友点一下 · 免费拆这盒 ›';
-        mainBtn.classList.add('green');
+    syncStudioRawState();
+  }
+
+  function syncStudioRawState() {
+    const bar = document.getElementById('zyRawNegBar');
+    if (!bar) return;
+    bar.classList.toggle('viewing-raw', !!viewingRawId);
+    bar.querySelectorAll('.zy-rn-th').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.rid === viewingRawId);
+    });
+
+    const ovImg = document.getElementById('zyHeroOverlayImg');
+    const pillL = document.getElementById('zyHeroPillL');
+    const mainBtn = document.getElementById('zyMainBtn');
+    const dlIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+
+    if (viewingRawId) {
+      const r = RAW_NEGATIVES.find(x => x.id === viewingRawId) || RAW_NEGATIVES[0];
+      if (ovImg) { ovImg.src = r.img; ovImg.style.opacity = '1'; }
+      if (pillL) {
+        pillL.className = 'zy-hero-pill-l ref';
+        pillL.innerHTML = `<em>门店原图</em>${r.label} · 可直接保存或重套画风`;
       }
-    } else {
-      subBtn.style.display = 'inline-flex';
-      subBtn.style.alignItems = 'center';
-      subBtn.textContent = '保存高清大片';
-      if (nextLocked) {
-        mainBtn.textContent = `喊队友帮点 · 再拆「${nextLocked.name}」›`;
-        mainBtn.classList.add('green');
-      } else {
-        mainBtn.textContent = '4 款盲盒已全拆 · 存全部大片';
-        mainBtn.classList.remove('green');
+      if (mainBtn) {
+        mainBtn.innerHTML = `${dlIcon}保存这张原图`;
+        mainBtn.onclick = () => notify(`✓ 门店「${r.label}」高清原图已保存到手机相册`);
       }
+    } else if (typeof window.__zyV2250Render === 'function' && !window.__zyV2430InRender) {
+      window.__zyV2430InRender = true;
+      window.__zyV2250Render();
+      window.__zyV2430InRender = false;
     }
   }
 
-  function doTearUnbox() {
-    const b = BOXES[curIdx];
-    if (!b.unlocked) { openHelpModal(curIdx); return; }
-    if (b.opened) return;
-    const stage = document.getElementById('bbStage');
-    document.getElementById('bbTearFill').style.width = '100%';
-    stage.classList.add('tearing');
-    setTimeout(() => {
-      stage.classList.remove('tearing');
-      b.opened = true;
-      renderBlindbox();
-      notify(`🎉 拆盒成功！你的《九龙肉铺》${b.name}大片已出炉`);
-    }, 360);
+  function wrapStudioRender() {
+    if (typeof window.__zyV2250Render === 'function' && !window.__zyV2430Wrapped) {
+      window.__zyV2430Wrapped = true;
+      const orig = window.__zyV2250Render;
+      window.__zyV2250Render = function() {
+        const res = orig.apply(this, arguments);
+        if (!window.__zyV2430InRender) {
+          applyStudioRawPatch();
+        }
+        return res;
+      };
+    }
+    applyStudioRawPatch();
   }
 
-  function exportCurrentPhoto() {
-    const b = BOXES[curIdx];
-    const c = document.createElement('canvas'); c.width = 1200; c.height = 800;
-    const g = c.getContext('2d');
-    const im = new Image(); im.crossOrigin = 'anonymous';
-    im.onload = () => {
-      const ir = im.width / im.height, dr = 1200 / 800;
-      let sx = 0, sy = 0, sw = im.width, sh = im.height;
-      if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
-      else { sh = im.width / dr; sy = (im.height - sh) / 2; }
-      g.drawImage(im, sx, sy, sw, sh, 0, 0, 1200, 800);
-      const stText = STAMPS[stampIdx];
-      if (stText !== '不加字') {
-        const label = `${stText} · 智游密室 2027`;
-        g.font = '700 24px "PingFang SC", sans-serif';
-        const tw = g.measureText(label).width;
-        g.fillStyle = 'rgba(14,14,18,0.65)';
-        g.beginPath(); g.roundRect(1200 - tw - 54, 800 - 58, tw + 34, 40, 10); g.fill();
-        g.fillStyle = 'rgba(255,245,222,0.94)';
-        g.fillText(label, 1200 - tw - 37, 800 - 30);
+  const PHOTO_POOL = [
+    { key: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
+    { key: 'y2k',    label: '胶片烟花', img: 'assets/ed_y2k_wide.webp' },
+    { key: 'q',      label: '软萌手账', img: 'assets/ny_tpl_jiulong_q.jpg' },
+    { key: 'bjd',    label: '3D公仔',   img: 'assets/ny_tpl_jiulong_bjd.jpg' },
+    { key: 'raw',    label: '本场原图', img: 'assets/s14_jiulong_raw.jpg' }
+  ];
+
+  const PEEL_LINES = [
+    '二零二七 · 跨年夜第一场',
+    '岁末暗房 · 与旧友同行',
+    '零点烟火 · 此时此刻',
+    '新岁序开 · 保持热爱'
+  ];
+
+  const CINEMA_SUBS = [
+    { zh: '二零二七，新年快乐', en: 'HAPPY NEW YEAR · 2027' },
+    { zh: '把这一年的光影，留在暗房里', en: 'FINALE OF 2026 · ZHIYOU 400' },
+    { zh: '幸好跨年夜，还是和这群人在一起', en: 'STILL WITH MY FAVORITE PEOPLE' }
+  ];
+
+  const PEEL_STOCKS = {
+    ivory:  { bg: '#F4F1E9', fg: '#262522', meta: 'rgba(38,37,34,0.52)', name: '象牙相纸' },
+    black:  { bg: '#16171A', fg: '#ECE9E0', meta: 'rgba(236,233,224,0.52)', name: '暗房炭黑' },
+    teal:   { bg: '#1A2C2F', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '电影深青' },
+    forest: { bg: '#1D2C23', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '复古墨绿' }
+  };
+
+  let activeTab = 'peel';
+  let peelStock = 'ivory';
+  let peelRatio = 'wide';
+  let peelLineIdx = 0;
+  let peelPhoto = PHOTO_POOL[0].img;
+
+  let darkMode = 'cinema';
+  let darkSubIdx = 0;
+  let darkSelIdx = 0;
+  let cinemaImgs = [PHOTO_POOL[0].img, 'assets/ed_sparkler_wide.webp', PHOTO_POOL[1].img];
+  let bentoImgs  = [PHOTO_POOL[0].img, 'assets/ed_clk_2359.webp', 'assets/ed_clk_0000.webp', PHOTO_POOL[1].img, 'assets/ed_sparkler_sq.webp', PHOTO_POOL[2].img];
+  let halfImgs   = [PHOTO_POOL[0].img, 'assets/ed_sparkler_sq.webp'];
+  let uploadTarget = 'peel';
+
+  function triggerDevelop() {
+    const fr = document.getElementById('edPeelFrame');
+    if (!fr) return;
+    fr.classList.add('developing');
+    setTimeout(() => fr.classList.remove('developing'), 180);
+  }
+
+  function syncPeelDom() {
+    const card = document.getElementById('edPeelCard');
+    if (!card) return;
+    card.className = `ed-peel-card stock-${peelStock}` + (peelRatio === 'portrait' ? ' ratio-portrait' : '');
+    document.getElementById('edPeelImg').src = peelPhoto;
+    document.getElementById('edPeelLine').textContent = PEEL_LINES[peelLineIdx];
+    document.querySelectorAll('#edSwatches .ed-sw').forEach(s => s.classList.toggle('on', s.dataset.st === peelStock));
+    document.querySelectorAll('#edRatioGroup .ed-mini-btn[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === peelRatio));
+    document.querySelectorAll('#edPeelPicker .ed-pk-it[data-src]').forEach(el => {
+      el.classList.toggle('on', el.dataset.src === peelPhoto);
+    });
+  }
+
+  function syncDarkDom() {
+    const st = document.getElementById('edDarkStage');
+    if (!st) return;
+    st.dataset.mode = darkMode;
+    document.querySelectorAll('#edDarkSubNav .ed-sub-pill').forEach(b => b.classList.toggle('on', b.dataset.dm === darkMode));
+
+    cinemaImgs.forEach((src, i) => {
+      const slot = document.getElementById(`edCin${i}`);
+      if (slot) {
+        slot.querySelector('img').src = src;
+        slot.classList.toggle('sel', darkMode === 'cinema' && darkSelIdx === i);
       }
+    });
+    const sub = CINEMA_SUBS[darkSubIdx];
+    document.getElementById('edCinSubTxt').innerHTML = `${sub.zh}<small>${sub.en}</small>`;
+
+    bentoImgs.forEach((src, i) => {
+      const cell = document.getElementById(`edBen${i}`);
+      if (cell) {
+        cell.querySelector('img').src = src;
+        cell.classList.toggle('sel', darkMode === 'bento' && darkSelIdx === i);
+      }
+    });
+
+    halfImgs.forEach((src, i) => {
+      const cell = document.getElementById(`edHalf${i}`);
+      if (cell) {
+        cell.querySelector('img').src = src;
+        cell.classList.toggle('sel', darkMode === 'half' && darkSelIdx === i);
+      }
+    });
+
+    document.getElementById('edDarkCapTxt').textContent = sub.zh;
+    const rollBtn = document.getElementById('edDarkRollBtn');
+    if (rollBtn) rollBtn.textContent = darkMode === 'cinema' ? '换字幕' : '换文案';
+    const activeArr = darkMode === 'cinema' ? cinemaImgs : (darkMode === 'bento' ? bentoImgs : halfImgs);
+    const curImg = activeArr[darkSelIdx] || activeArr[0];
+    document.getElementById('edDarkSlotLbl').textContent = `当前替换：第 ${darkSelIdx + 1} 格`;
+    document.querySelectorAll('#edDarkPicker .ed-pk-it[data-src]').forEach(el => {
+      el.classList.toggle('on', el.dataset.src === curImg);
+    });
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    const ov = document.getElementById('zyMomentsKitOverlay');
+    ov.classList.toggle('darkroom', tab === 'dark');
+    ov.querySelectorAll('.ed-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    document.getElementById('edPanePeel').classList.toggle('on', tab === 'peel');
+    document.getElementById('edPaneDark').classList.toggle('on', tab === 'dark');
+    document.getElementById('edMainCta').textContent = tab === 'peel' ? '保存撕拉片发圈' : '保存电影拼图发圈';
+  }
+
+  function loadImg(src) {
+    return new Promise(res => {
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+    });
+  }
+  function drawCover(g, im, x, y, w, h) {
+    if (!im) return;
+    const ir = im.width / im.height, dr = w / h;
+    let sx = 0, sy = 0, sw = im.width, sh = im.height;
+    if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
+    else { sh = im.width / dr; sy = (im.height - sh) / 2; }
+    g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  function exportPeel() {
+    const st = PEEL_STOCKS[peelStock];
+    const isWide = peelRatio === 'wide';
+    const W = isWide ? 1200 : 1080, H = isWide ? 1040 : 1440;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    Promise.all([loadImg(peelPhoto), loadImg('assets/ed_paper_grain.png')]).then(([im, gr]) => {
+      g.fillStyle = st.bg; g.fillRect(0, 0, W, H);
+      if (gr) {
+        const pat = g.createPattern(gr, 'repeat');
+        if (pat) { g.fillStyle = pat; g.fillRect(0, 0, W, H); }
+      }
+      const pad = isWide ? 54 : 52;
+      const fw = W - pad * 2;
+      const fh = isWide ? Math.round(fw * 2 / 3) : Math.round(fw * 5 / 4);
+      g.fillStyle = '#0E0E10'; g.fillRect(pad, pad, fw, fh);
+      drawCover(g, im, pad, pad, fw, fh);
+      g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 2; g.strokeRect(pad, pad, fw, fh);
+
+      g.fillStyle = st.fg;
+      g.font = '500 38px "Songti SC", "STSong", Georgia, serif';
+      g.fillText(PEEL_LINES[peelLineIdx], pad + 4, pad + fh + (isWide ? 94 : 110));
+
+      g.fillStyle = st.meta;
+      g.font = '24px Menlo, "SF Mono", monospace';
+      g.fillText('ZHIYOU FILM 400', pad + 4, H - pad + 4);
+      g.textAlign = 'right';
+      g.fillText('2027.01.01', W - pad - 4, H - pad + 4);
+
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png');
-      a.download = `智游2027_${b.name}跨年大片.png`;
+      a.download = `智游2027朋友圈撕拉片_${st.name}.png`;
       document.body.appendChild(a); a.click(); a.remove();
-      notify(`✓ 「${b.name}」高清大片已保存，直接发朋友圈/微信群！`);
-    };
-    im.src = b.img;
+      notify(`✓ 高清「${st.name}」撕拉片已保存，直接发朋友圈！`);
+    });
   }
 
-  let helpTargetIdx = 1;
-  function openHelpModal(targetIdx) {
-    helpTargetIdx = targetIdx;
-    const target = BOXES[targetIdx];
-    const previewOpened = BOXES.find(x => x.opened) || BOXES[0];
-    document.getElementById('bbWxTit').textContent =
-      `帮我点一下！免费一起拆咱们《九龙肉铺》的「${target.name}版」跨年大片盲盒 🎁`;
-    document.getElementById('bbWxImg').src = previewOpened.img;
-    document.getElementById('bbHelpModal').classList.add('open');
+  function exportDark() {
+    const c = document.createElement('canvas');
+    const g = c.getContext('2d');
+    const sub = CINEMA_SUBS[darkSubIdx];
+    if (darkMode === 'cinema') {
+      c.width = 1080; c.height = 1440;
+      Promise.all(cinemaImgs.map(loadImg)).then(imgs => {
+        g.fillStyle = '#060607'; g.fillRect(0, 0, 1080, 1440);
+        const gap = 8, fh = (1440 - gap * 2) / 3;
+        imgs.forEach((im, i) => drawCover(g, im, 0, i * (fh + gap), 1080, fh));
+        const grad = g.createLinearGradient(0, 1220, 0, 1440);
+        grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,0.62)');
+        g.fillStyle = grad; g.fillRect(0, 1220, 1080, 220);
+        g.textAlign = 'center'; g.fillStyle = 'rgba(248,243,230,0.94)';
+        g.font = '500 34px "Songti SC", "STSong", Georgia, serif';
+        g.fillText(sub.zh, 540, 1368);
+        g.fillStyle = 'rgba(248,243,230,0.62)'; g.font = '20px Menlo, monospace';
+        g.fillText(sub.en, 540, 1404);
+        const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '智游2027_朋友圈三格电影.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        notify('✓ 三格电影感高清成片已保存，直接发朋友圈！');
+      });
+    } else if (darkMode === 'bento') {
+      c.width = 1080; c.height = 1080;
+      Promise.all(bentoImgs.map(loadImg)).then(imgs => {
+        g.fillStyle = '#0D0D0F'; g.fillRect(0, 0, 1080, 1080);
+        const gap = 9, cell = (1080 - gap * 2) / 3;
+        const rects = [
+          [0, 0, cell * 2 + gap, cell * 2 + gap],
+          [(cell + gap) * 2, 0, cell, cell],
+          [(cell + gap) * 2, cell + gap, cell, cell],
+          [0, (cell + gap) * 2, cell, cell],
+          [cell + gap, (cell + gap) * 2, cell, cell],
+          [(cell + gap) * 2, (cell + gap) * 2, cell, cell]
+        ];
+        rects.forEach((r, i) => drawCover(g, imgs[i], r[0], r[1], r[2], r[3]));
+        const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '智游2027_朋友圈杂志主图.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        notify('✓ 杂志主图 6 格拼图已保存，直接发朋友圈！');
+      });
+    } else {
+      c.width = 1080; c.height = 1080;
+      Promise.all(halfImgs.map(loadImg)).then(imgs => {
+        g.fillStyle = '#070708'; g.fillRect(0, 0, 1080, 1080);
+        const padX = 40, topY = 78, botY = 72, gap = 16;
+        const w = (1080 - padX * 2 - gap) / 2, h = 1080 - topY - botY;
+        drawCover(g, imgs[0], padX, topY, w, h);
+        drawCover(g, imgs[1], padX + w + gap, topY, w, h);
+        g.fillStyle = 'rgba(235,198,138,0.62)'; g.font = '22px Menlo, monospace';
+        g.fillText('26A', padX + 6, 52);
+        g.textAlign = 'right'; g.fillText('27A', 1080 - padX - 6, 52);
+        g.textAlign = 'left'; g.fillStyle = 'rgba(242,239,232,0.48)';
+        g.fillText('ZHIYOU FILM 400', padX + 6, 1052);
+        g.textAlign = 'right'; g.fillText('2027.01.01', 1080 - padX - 6, 1052);
+        const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '智游2027_朋友圈半格胶片.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        notify('✓ 半格胶片 400 成片已保存，直接发朋友圈！');
+      });
+    }
   }
 
-  function mountBlindbox() {
+  function mountMomentsKit() {
     const vp = document.getElementById('phoneViewport') || document.body;
-    if (document.getElementById('zyBlindboxOverlay')) return;
+    if (document.getElementById('zyMomentsKitOverlay')) return;
+
+    const pickerHtml = (id, uploadId) => `
+      <div class="ed-pk-grid" id="${id}">
+        ${PHOTO_POOL.map(s => `<div class="ed-pk-it" data-src="${s.img}"><div class="ed-pk-th"><img src="${s.img}" /></div><span>${s.label}</span></div>`).join('')}
+        <div class="ed-pk-it" id="${uploadId}"><div class="ed-pk-up">＋</div><span>传相册</span></div>
+      </div>
+    `;
 
     const ov = document.createElement('div');
-    ov.id = 'zyBlindboxOverlay';
+    ov.id = 'zyMomentsKitOverlay';
     ov.innerHTML = `
-      <div class="bb-hd">
-        <div class="bb-hd-l">
-          <button type="button" class="bb-back" id="bbCloseBtn" aria-label="返回">‹</button>
-          <div class="bb-hd-tit">
-            <b>《九龙肉铺》2027 大片盲盒</b>
-            <span>0 丑原图 · 亲手撕封条变出高清跨年大片</span>
-          </div>
+      <input type="file" id="edFileInput" accept="image/*" style="display:none;" />
+      <div class="ed-hd">
+        <button type="button" class="ed-back" id="edCloseBtn" aria-label="返回">‹</button>
+        <div class="ed-tabs">
+          <button type="button" class="ed-tab on" data-tab="peel">撕拉片模板</button>
+          <button type="button" class="ed-tab" data-tab="dark">朋友圈拼图</button>
         </div>
-        <span class="bb-count-pill" id="bbCountPill">已拆 0 / 4 盒</span>
+        <button type="button" class="ed-share-pill" id="edShareBtn">发队友</button>
       </div>
 
-      <div class="bb-body">
-        <div class="bb-stage" id="bbStage">
-          <!-- 未拆封态 -->
-          <div class="bb-sealed">
-            <div class="bb-pack-top">
-              <span class="bb-pack-code" id="bbPackCode">BOX 01 · 2027 LIMITED</span>
-              <span class="bb-pack-badge" id="bbPackBadge">免费可拆</span>
-            </div>
-            <div class="bb-pack-mid">
-              <div class="bb-pack-eyebrow">ZHIYOU NEW YEAR BLIND BOX</div>
-              <div class="bb-pack-title" id="bbPackTitle">《九龙肉铺》· 真人电影</div>
-              <div class="bb-pack-desc" id="bbPackDesc">港风暗调 · 电影剧照级 · 已为本车 8 人专属精修</div>
-              <div class="bb-mystery-peek"><img id="bbPeekImg" src="${BOXES[0].img}" alt="" /></div>
-            </div>
-            <div class="bb-tear-track" id="bbTearTrack">
-              <div class="bb-tear-fill" id="bbTearFill"></div>
-              <div class="bb-tear-handle" id="bbTearHandle">»</div>
-              <span class="bb-tear-label" id="bbTearLabel">向右划开封条 · 亲手拆出大片</span>
+      <div class="ed-body">
+        <div class="ed-pane on" id="edPanePeel">
+          <div class="ed-exhibit-hd">
+            <span class="ed-exhibit-tag">MOMENTS 2027 · FILM ARCHIVE</span>
+            <div class="ed-exhibit-title">把跨年夜，放进朋友圈相纸</div>
+          </div>
+
+          <div class="ed-peel-stage">
+            <div class="ed-peel-ghost g-left"><img src="assets/ed_y2k_wide.webp" alt="" /></div>
+            <div class="ed-peel-ghost g-right"><img src="assets/ed_sparkler_sq.webp" alt="" /></div>
+            <div class="ed-peel-card stock-ivory" id="edPeelCard">
+              <div class="ed-peel-frame" id="edPeelFrame">
+                <img id="edPeelImg" src="${peelPhoto}" alt="跨年相纸" />
+              </div>
+              <div class="ed-peel-chin">
+                <div class="ed-peel-line" id="edPeelLine">${PEEL_LINES[0]}</div>
+                <div class="ed-peel-meta">
+                  <span>ZHIYOU FILM 400</span>
+                  <span>2027.01.01</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- 已拆封态（100%干净无遮挡大片） -->
-          <div class="bb-revealed">
-            <div class="bb-rev-top">
-              <span class="bb-rev-tag" id="bbRevTag">✓ 已拆出 · 真人电影版</span>
-              <button type="button" class="bb-rev-reopen" id="bbResealBtn">再玩一次撕封条</button>
+          <div class="ed-ctrl-bar">
+            <div class="ed-swatches" id="edSwatches">
+              <span class="ed-sw-lbl">相纸</span>
+              <div class="ed-sw on" data-st="ivory"  title="象牙相纸" style="background:#F4F1E9;"></div>
+              <div class="ed-sw"    data-st="black"  title="暗房炭黑" style="background:#16171A;"></div>
+              <div class="ed-sw"    data-st="teal"   title="电影深青" style="background:#1A2C2F;"></div>
+              <div class="ed-sw"    data-st="forest" title="复古墨绿" style="background:#1D2C23;"></div>
             </div>
-            <div class="bb-rev-photo-wrap">
-              <img id="bbRevImg" src="${BOXES[0].img}" alt="拆出的跨年大片" />
-              <div class="bb-corner-stamp" id="bbCornerStamp">2027 暴富局 · 智游密室 2027</div>
+            <div class="ed-mini-group" id="edRatioGroup">
+              <button type="button" class="ed-mini-btn on" data-rt="wide">宽幅</button>
+              <button type="button" class="ed-mini-btn" data-rt="portrait">竖幅</button>
+              <button type="button" class="ed-mini-btn" id="edPeelRollLine">换字</button>
             </div>
-            <div class="bb-rev-foot">
-              <span><b>100% 干净不挡脸</b> · 专属高清成片</span>
-              <span>点下方换拆其他画风</span>
-            </div>
+          </div>
+
+          <div class="ed-picker-box">
+            <div class="ed-pk-hd"><span>换照片（大片 / 本场原图均可）</span><span style="font-weight:500;opacity:0.7;">自动适配相纸光影</span></div>
+            ${pickerHtml('edPeelPicker', 'edPeelUploadBtn')}
           </div>
         </div>
 
-        <!-- 1秒底角微印记 -->
-        <div class="bb-stamp-bar" id="bbStampBar">
-          <span class="bb-st-lbl">底角印记</span>
-          ${STAMPS.map((s, i) => `<button type="button" class="bb-st-chip ${i === 0 ? 'on' : ''}" data-si="${i}">${s}</button>`).join('')}
-        </div>
+        <div class="ed-pane" id="edPaneDark">
+          <div class="ed-sub-nav" id="edDarkSubNav">
+            <button type="button" class="ed-sub-pill on" data-dm="cinema">三格电影</button>
+            <button type="button" class="ed-sub-pill" data-dm="bento">杂志主图</button>
+            <button type="button" class="ed-sub-pill" data-dm="half">半格胶片</button>
+          </div>
 
-        <!-- 4 盒盲盒托盘 -->
-        <div>
-          <div class="bb-shelf-hd">4 款跨年画风盲盒 <span>第 1 盒免费 · 喊队友点 1 下解锁更多</span></div>
-          <div class="bb-shelf" id="bbShelf"></div>
+          <div class="ed-dark-stage" id="edDarkStage" data-mode="cinema">
+            <div class="ed-m-cinema">
+              <div class="ed-cin-slot sel" id="edCin0" data-di="0"><img src="${cinemaImgs[0]}" /></div>
+              <div class="ed-cin-slot" id="edCin1" data-di="1"><img src="${cinemaImgs[1]}" /></div>
+              <div class="ed-cin-slot" id="edCin2" data-di="2">
+                <img src="${cinemaImgs[2]}" />
+                <div class="ed-cin-vig"></div>
+                <div class="ed-cin-sub" id="edCinSubTxt">${CINEMA_SUBS[0].zh}<small>${CINEMA_SUBS[0].en}</small></div>
+              </div>
+            </div>
+
+            <div class="ed-m-bento">
+              <div class="ed-ben-cell hero sel" id="edBen0" data-di="0"><img src="${bentoImgs[0]}" /></div>
+              <div class="ed-ben-cell" id="edBen1" data-di="1"><img src="${bentoImgs[1]}" /></div>
+              <div class="ed-ben-cell" id="edBen2" data-di="2"><img src="${bentoImgs[2]}" /></div>
+              <div class="ed-ben-cell" id="edBen3" data-di="3"><img src="${bentoImgs[3]}" /></div>
+              <div class="ed-ben-cell" id="edBen4" data-di="4"><img src="${bentoImgs[4]}" /></div>
+              <div class="ed-ben-cell" id="edBen5" data-di="5"><img src="${bentoImgs[5]}" /></div>
+            </div>
+
+            <div class="ed-m-half">
+              <div class="ed-half-code"><span>26A</span><span>HALF-FRAME</span><span>27A</span></div>
+              <div class="ed-half-frames">
+                <div class="ed-half-slot sel" id="edHalf0" data-di="0"><img src="${halfImgs[0]}" /></div>
+                <div class="ed-half-slot" id="edHalf1" data-di="1"><img src="${halfImgs[1]}" /></div>
+              </div>
+              <div class="ed-half-foot"><span>ZHIYOU FILM 400</span><span>2027.01.01</span></div>
+            </div>
+          </div>
+
+          <div class="ed-dark-cap-row">
+            <span class="ed-dark-cap" id="edDarkCapTxt">${CINEMA_SUBS[0].zh}</span>
+            <button type="button" class="ed-dark-roll" id="edDarkRollBtn">换字幕</button>
+          </div>
+
+          <div class="ed-picker-box">
+            <div class="ed-pk-hd"><span id="edDarkSlotLbl">当前替换：第 1 格</span><span style="font-weight:500;opacity:0.62;">点画面任意格切位</span></div>
+            ${pickerHtml('edDarkPicker', 'edDarkUploadBtn')}
+          </div>
         </div>
       </div>
 
-      <div class="bb-cta-bar">
-        <button type="button" class="bb-btn-sub" id="bbSubCta" style="display:none;">保存高清大片</button>
-        <button type="button" class="bb-btn-main" id="bbMainCta">一键撕开封条 · 拆出大片</button>
-      </div>
-
-      <!-- 微信助力解锁弹窗 -->
-      <div class="bb-modal-mask" id="bbHelpModal">
-        <div class="bb-sheet">
-          <div class="bb-sh-hd">
-            <b>甩给同车群 · 喊 1 位队友免费解锁</b>
-            <button type="button" class="bb-sh-x" id="bbHelpClose">×</button>
-          </div>
-          <div class="bb-wx-card">
-            <div class="bb-wx-app"><i></i><span>智游密室 · 2027跨年大片盲盒</span></div>
-            <div class="bb-wx-tit" id="bbWxTit">帮我点一下！免费一起拆咱们《九龙肉铺》的「胶片烟花版」跨年大片盲盒 🎁</div>
-            <div class="bb-wx-thumb"><img id="bbWxImg" src="${BOXES[0].img}" alt="" /></div>
-            <div class="bb-wx-foot">小程序 · 任意 1 位队友点开，全车免费多拆 1 套画风</div>
-          </div>
-          <button type="button" class="bb-sh-go" id="bbDoWxShare">转发给微信群 / 同车队友</button>
-          <button type="button" class="bb-sh-sim" id="bbDoSimUnlock">⚡ 演练：队友已帮点 → 立刻免费拆这盒</button>
-        </div>
+      <div class="ed-cta-bar">
+        <button type="button" class="ed-btn-sub" id="edSubCta">复制文案</button>
+        <button type="button" class="ed-btn-main" id="edMainCta">保存撕拉片发圈</button>
       </div>
     `;
     vp.appendChild(ov);
 
-    document.getElementById('bbCloseBtn').onclick = () => ov.classList.remove('open');
-    document.getElementById('bbResealBtn').onclick = () => { BOXES[curIdx].opened = false; renderBlindbox(); };
+    document.getElementById('edCloseBtn').onclick = () => ov.classList.remove('open');
+    document.getElementById('edShareBtn').onclick = () => openTeammateShare(activeTab === 'peel' ? peelPhoto : cinemaImgs[0]);
+    ov.querySelectorAll('.ed-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-    // Stamp selection
-    ov.querySelectorAll('#bbStampBar .bb-st-chip').forEach(b => {
-      b.onclick = () => { stampIdx = Number(b.dataset.si); renderBlindbox(); };
+    ov.querySelectorAll('#edSwatches .ed-sw').forEach(s => {
+      s.onclick = () => { peelStock = s.dataset.st; syncPeelDom(); triggerDevelop(); };
+    });
+    ov.querySelectorAll('#edRatioGroup .ed-mini-btn[data-rt]').forEach(b => {
+      b.onclick = () => { peelRatio = b.dataset.rt; syncPeelDom(); };
+    });
+    const rollPeel = () => { peelLineIdx = (peelLineIdx + 1) % PEEL_LINES.length; syncPeelDom(); };
+    document.getElementById('edPeelRollLine').onclick = rollPeel;
+    document.getElementById('edPeelLine').onclick = rollPeel;
+    ov.querySelectorAll('#edPeelPicker .ed-pk-it[data-src]').forEach(el => {
+      el.onclick = () => { peelPhoto = el.dataset.src; syncPeelDom(); triggerDevelop(); };
     });
 
-    // Swipe-to-tear OR click-to-tear on the serrated strip
-    const track = document.getElementById('bbTearTrack');
-    const handle = document.getElementById('bbTearHandle');
-    const fill = document.getElementById('bbTearFill');
-    track.addEventListener('pointerdown', (e) => {
-      const b = BOXES[curIdx];
-      if (!b.unlocked) { openHelpModal(curIdx); return; }
-      const rect = track.getBoundingClientRect();
-      const maxDrag = rect.width - 54;
-      const startX = e.clientX;
-      let dragged = 0;
-      if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
-
-      const onMove = (mv) => {
-        dragged = Math.max(0, Math.min(maxDrag, mv.clientX - startX));
-        const pct = (dragged / maxDrag) * 100;
-        handle.style.left = (4 + dragged) + 'px';
-        fill.style.width = Math.min(100, pct + 14) + '%';
-      };
-      const onUp = () => {
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-        if (dragged < 12 || dragged > maxDrag * 0.45) {
-          doTearUnbox();
-        } else {
-          handle.style.left = '4px';
-          fill.style.width = '0%';
-        }
-      };
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
+    ov.querySelectorAll('#edDarkSubNav .ed-sub-pill').forEach(b => {
+      b.onclick = () => { darkMode = b.dataset.dm; darkSelIdx = 0; syncDarkDom(); };
     });
+    ov.querySelectorAll('.ed-cin-slot, .ed-ben-cell, .ed-half-slot').forEach(slot => {
+      slot.onclick = () => { darkSelIdx = Number(slot.dataset.di); syncDarkDom(); };
+    });
+    ov.querySelectorAll('#edDarkPicker .ed-pk-it[data-src]').forEach(el => {
+      el.onclick = () => {
+        if (darkMode === 'cinema') cinemaImgs[darkSelIdx] = el.dataset.src;
+        else if (darkMode === 'bento') bentoImgs[darkSelIdx] = el.dataset.src;
+        else halfImgs[darkSelIdx] = el.dataset.src;
+        syncDarkDom();
+      };
+    });
+    document.getElementById('edDarkRollBtn').onclick = () => {
+      darkSubIdx = (darkSubIdx + 1) % CINEMA_SUBS.length; syncDarkDom();
+    };
 
-    document.getElementById('bbSubCta').onclick = () => exportCurrentPhoto();
-    document.getElementById('bbMainCta').onclick = () => {
-      const b = BOXES[curIdx];
-      if (!b.opened) {
-        if (b.unlocked) doTearUnbox();
-        else openHelpModal(curIdx);
-      } else {
-        const nextLocked = BOXES.find(x => !x.opened && x.id !== curIdx);
-        if (nextLocked) {
-          curIdx = nextLocked.id;
-          renderBlindbox();
-          if (!nextLocked.unlocked) openHelpModal(nextLocked.id);
-        } else {
-          exportCurrentPhoto();
+    const fileIn = document.getElementById('edFileInput');
+    document.getElementById('edPeelUploadBtn').onclick = () => { uploadTarget = 'peel'; fileIn.click(); };
+    document.getElementById('edDarkUploadBtn').onclick = () => { uploadTarget = 'dark'; fileIn.click(); };
+    fileIn.onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        if (uploadTarget === 'peel') { peelPhoto = r.result; syncPeelDom(); triggerDevelop(); }
+        else {
+          if (darkMode === 'cinema') cinemaImgs[darkSelIdx] = r.result;
+          else if (darkMode === 'bento') bentoImgs[darkSelIdx] = r.result;
+          else halfImgs[darkSelIdx] = r.result;
+          syncDarkDom();
         }
-      }
+        notify('✓ 已换上你的相册照片');
+      };
+      r.readAsDataURL(f); fileIn.value = '';
     };
 
-    document.getElementById('bbHelpClose').onclick = () => document.getElementById('bbHelpModal').classList.remove('open');
-    document.getElementById('bbDoWxShare').onclick = () => {
-      document.getElementById('bbHelpModal').classList.remove('open');
-      notify('✓ 已拉起微信转发卡，队友点一下即刻免费解锁！');
+    document.getElementById('edSubCta').onclick = () => {
+      const txt = activeTab === 'peel'
+        ? `${PEEL_LINES[peelLineIdx]}｜2027.01.01`
+        : `${CINEMA_SUBS[darkSubIdx].zh}｜${CINEMA_SUBS[darkSubIdx].en}`;
+      copyText(txt, '✓ 发圈文案已复制');
     };
-    document.getElementById('bbDoSimUnlock').onclick = () => {
-      document.getElementById('bbHelpModal').classList.remove('open');
-      BOXES[helpTargetIdx].unlocked = true;
-      curIdx = helpTargetIdx;
-      renderBlindbox();
-      setTimeout(() => doTearUnbox(), 220);
+    document.getElementById('edMainCta').onclick = () => {
+      if (activeTab === 'peel') exportPeel();
+      else exportDark();
     };
 
-    renderBlindbox();
+    syncPeelDom();
+    syncDarkDom();
   }
 
-  window.__zyOpenBlindbox = function() {
-    mountBlindbox();
-    document.getElementById('zyBlindboxOverlay').classList.add('open');
+  window.__zyOpenMomentsKit = function(defaultTab, initialPhotoSrc) {
+    mountMomentsKit();
+    if (initialPhotoSrc) {
+      peelPhoto = initialPhotoSrc;
+      cinemaImgs[0] = initialPhotoSrc;
+      bentoImgs[0] = initialPhotoSrc;
+      halfImgs[0] = initialPhotoSrc;
+      syncPeelDom();
+      syncDarkDom();
+    }
+    switchTab(defaultTab || 'peel');
+    document.getElementById('zyMomentsKitOverlay').classList.add('open');
   };
 
-  function bindMineBlindboxBanner() {
+  function bindMineMomentsBanner() {
     const mine = document.getElementById('pg-mine');
-    if (mine && !document.getElementById('zyMineBlindboxBanner')) {
+    if (mine && !document.getElementById('zyMineMomentsBanner')) {
       const target = mine.querySelector('.m-grid, .mine-grid, .mine-quick, .m-tickets') || mine.children[1];
       if (target && target.parentNode) {
         const b = document.createElement('div');
-        b.id = 'zyMineBlindboxBanner';
-        b.innerHTML = '<div><strong>拆 2027 跨年大片盲盒</strong><span>4 款画风已封印 · 亲手撕封条变大片</span></div><em>去拆盒 ›</em>';
-        b.onclick = () => window.__zyOpenBlindbox();
+        b.id = 'zyMineMomentsBanner';
+        b.innerHTML = '<div><strong>2027 跨年朋友圈模板</strong><span>撕拉片 · 三格电影 · 杂志主图 · 半格胶片</span></div><em>做模板 ›</em>';
+        b.onclick = () => window.__zyOpenMomentsKit('peel');
         target.parentNode.insertBefore(b, target);
       }
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMineBlindboxBanner);
-  else bindMineBlindboxBanner();
+
+  function bootV2430() {
+    bindMineMomentsBanner();
+    wrapStudioRender();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bootV2430, 260));
+  else setTimeout(bootV2430, 260);
+  setTimeout(bootV2430, 750);
 })();
 </script>
 
