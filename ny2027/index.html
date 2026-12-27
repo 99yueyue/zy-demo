@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.90）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V25.00）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -36718,7 +36718,7 @@ button.dock-center span.dock-center-txt,
     { key: 'q',      styleId: 'qcartoon',    name: '软萌Q版',  shortLbl: 'Q版',  leftTxt: '一键变Q版',  img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' }
   ];
   const RAW_IMG = 'assets/ny_raw_group_1.jpg';
-  // V24.90：保留原版大片排版，进场优先展示第 1 张免费成品图（真人电影 · 原图1），同时完整保留原图选择与生图步骤
+  // V25.00：保留原版大片排版，进场优先展示第 1 张免费成品图（真人电影 · 原图1），同时完整保留原图选择与生图步骤
   const zyDoneMap = {
     'sess_jiulong_0_cinema': {
       sessId: 'sess_jiulong',
@@ -38846,7 +38846,7 @@ button.dock-center span.dock-center-txt,
   .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
   .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* ==================== V24.90 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
+  /* ==================== V25.00 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
   #zyNyFortuneModal {
     position: fixed; inset: 0; z-index: 99999; display: none;
     align-items: center; justify-content: center;
@@ -39039,7 +39039,7 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  // ==================== V24.90 真互动「2027 智游上上签」抽签引擎 ====================
+  // ==================== V25.00 真互动「2027 智游上上签」抽签引擎 ====================
   const NY_FORTUNES = [
     { no: "NO.01", main: "暴富来财",   sub: "— 万 事 顺 意 —", yi: "约搭子通宵刷密室 · 领跨年大片", ji: "一个人宅家跨年",         quote: "2027 钱包鼓鼓，想玩的本全不排队" },
     { no: "NO.02", main: "今年不加班", sub: "— 准 点 下 班 —", yi: "班味退散 · 周末组局撒欢",       ji: "回工作消息 · 精神内耗",   quote: "2027 工资照涨，下班永远比天黑早" },
@@ -39369,7 +39369,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.90</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V25.00</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">修图工坊 · 4 套跨年大片</button>',
@@ -39394,8 +39394,7 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2490-css">
-  /* === 合照页高辨识度「朋友圈模板」顶栏胶囊 + 底部并排双主按钮 === */
+<style id="zy-ny2027-v2500-css">
   #pg-studio #zyTopCollageBtn.zy-top-moments-bright {
     background: linear-gradient(135deg, rgba(255, 224, 130, 0.22) 0%, rgba(255, 196, 86, 0.14) 100%) !important;
     border: 1.2px solid rgba(255, 218, 128, 0.68) !important;
@@ -39419,9 +39418,6 @@ button.dock-center span.dock-center-txt,
   .zy-act-moments:active { transform: scale(0.975); }
   .zy-act-moments em { font-style: normal; background: #FFE07A; color: #1A160B; font-size: 9.5px; font-weight: 900; padding: 1.5px 6px; border-radius: 999px; }
 
-  /* ============================================================================
-     V24.90 「2027 朋友圈模板」—— 红金跨格2027（小红书爆款中横幅三明治）＋ 二七跨年实拍
-  ============================================================================ */
   #zyMomentsKitOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
     background: #101113; color: #F5F2EB; overflow: hidden;
@@ -39440,7 +39436,6 @@ button.dock-center span.dock-center-txt,
   }
   #zyMomentsKitOverlay.theme-redgold .m9-back { border-color: rgba(114, 24, 34, 0.15); background: rgba(255, 255, 255, 0.85); color: #3D1A1E; }
 
-  /* 顶栏中央：清晰仅 2 套高颜值朋友圈风格切换 */
   .m9-style-seg {
     flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
     background: rgba(255, 255, 255, 0.09); padding: 3px; border-radius: 999px;
@@ -39466,7 +39461,6 @@ button.dock-center span.dock-center-txt,
 
   .m9-body { flex: 1; overflow-y: auto; padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 
-  /* 宫格数自由切换行：四宫格 / 六宫格 / 九宫格 */
   .m9-cnt-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .m9-cnt-pills { display: inline-flex; gap: 6px; }
   .m9-cnt-p {
@@ -39480,7 +39474,6 @@ button.dock-center span.dock-center-txt,
   .m9-cnt-tip { font-size: 10.5px; color: rgba(245, 242, 235, 0.52); }
   #zyMomentsKitOverlay.theme-redgold .m9-cnt-tip { color: #8A7677; }
 
-  /* 逼真微信朋友圈预览卡片 */
   .m9-wx-feed {
     border-radius: 17px; padding: 12px 12px 12px;
     background: #191A1E; border: 1px solid rgba(255, 255, 255, 0.08);
@@ -39504,7 +39497,6 @@ button.dock-center span.dock-center-txt,
   .m9-wx-cap { margin-top: 2px; font-size: 12.2px; line-height: 1.44; color: rgba(245, 242, 235, 0.92); }
   #zyMomentsKitOverlay.theme-redgold .m9-wx-cap { color: #1E1A1A; }
 
-  /* 自适应 4宫格(2x2) / 6宫格(3x2) / 9宫格(3x3) 真实微信排版！ */
   .m9-grid {
     display: grid; gap: 4px; width: 100%; margin: 0 auto;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -39538,7 +39530,6 @@ button.dock-center span.dock-center-txt,
   .m9-wx-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: rgba(245, 242, 235, 0.48); }
   #zyMomentsKitOverlay.theme-redgold .m9-wx-foot { color: #918283; }
 
-  /* 选图条：我的合照 + 跨年氛围库 + 传相册 */
   .m9-picker-box { display: flex; flex-direction: column; gap: 6px; }
   .m9-pk-hd { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(245, 242, 235, 0.8); }
   #zyMomentsKitOverlay.theme-redgold .m9-pk-hd { color: #543D3F; }
@@ -39564,7 +39555,6 @@ button.dock-center span.dock-center-txt,
   .m9-pk-up { width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; border: 1.3px dashed rgba(245, 242, 235, 0.3); background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; font-size: 16px; color: #F5F2EB; }
   #zyMomentsKitOverlay.theme-redgold .m9-pk-up { border-color: rgba(114, 24, 34, 0.28); background: rgba(255, 255, 255, 0.75); color: #7A1620; }
 
-  /* 底部微信绿「去发朋友圈」CTA */
   .m9-cta-bar { padding: 10px 14px 24px; display: flex; gap: 9px; flex-shrink: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(16, 17, 19, 0.96); }
   #zyMomentsKitOverlay.theme-redgold .m9-cta-bar { border-top-color: rgba(114, 24, 34, 0.09); background: rgba(247, 244, 238, 0.96); }
   .m9-btn-sub { height: 45px; padding: 0 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; color: #F5F2EB; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -39576,7 +39566,6 @@ button.dock-center span.dock-center-txt,
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
 
-  /* 一键去发朋友圈 · 微信直通浮层 */
   #zyMomentsGoModal {
     position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.78);
     display: none; align-items: flex-end; justify-content: center; padding: 14px; backdrop-filter: blur(6px);
@@ -39592,7 +39581,6 @@ button.dock-center span.dock-center-txt,
   .mg-note { font-size: 10.5px; color: #7C7972; line-height: 1.45; margin-bottom: 12px; }
   .mg-btn { width: 100%; height: 44px; border-radius: 999px; border: none; background: #07C160; color: #FFF; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 
-  /* 发队友弹窗 */
   #zyTeammateShareMask { position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.72); display: none; align-items: flex-end; justify-content: center; padding: 14px; backdrop-filter: blur(5px); }
   #zyTeammateShareMask.open { display: flex; }
   .ts-sheet { width: 100%; background: #FAF8F4; color: #161618; border-radius: 22px; padding: 16px 15px 18px; }
@@ -39609,7 +39597,7 @@ button.dock-center span.dock-center-txt,
   .ts-go { width: 100%; height: 44px; border-radius: 999px; border: none; background: #07C160; color: #FFF; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 </style>
 
-<script id="zy-ny2027-v2490-js">
+<script id="zy-ny2027-v2500-js">
 (function() {
   const CARD_ID_MAP = { cinema: 'p_cinema', bjd: 'p_bjd', y2k: 'p_comic', q: 'p_qver' };
 
@@ -39621,12 +39609,13 @@ button.dock-center span.dock-center-txt,
     { key: 'raw1',   styleKey: null,     label: '本场原图', img: 'assets/ny_raw_group_1.jpg' }
   ];
 
+  // 100% 真实相机/4K实拍配图库（0 AI 塑料渲染图！）
   const VIBE_STOCK = [
-    { key: 'v_erqi',   styleKey: null, label: '二七塔',   img: 'assets/erqi_tower_real.webp' },
-    { key: 'v_cake',   styleKey: null, label: '2027蛋糕', img: 'assets/nye_cake_candle.webp' },
-    { key: 'v_toast',  styleKey: null, label: '暖光碰杯', img: 'assets/nye_toast_warm.webp' },
-    { key: 'v_fw',     styleKey: null, label: '金色烟花', img: 'assets/nye_firework_sky.webp' },
-    { key: 'v_win',    styleKey: null, label: '雾窗灯海', img: 'assets/nye_winter_window.webp' }
+    { key: 'v_erqi',   styleKey: null, label: '真·二七塔', img: 'assets/real_erqi_tower.webp' },
+    { key: 'v_toast',  styleKey: null, label: '举杯烟花',  img: 'assets/real_toast_fw.webp' },
+    { key: 'v_cheers', styleKey: null, label: '朋友碰杯',  img: 'assets/real_cheers_4k.webp' },
+    { key: 'v_fw',     styleKey: null, label: '实拍烟花',  img: 'assets/real_fw_redgold.webp' },
+    { key: 'v_sp',     styleKey: null, label: '仙女棒',    img: 'assets/real_sparkler.webp' }
   ];
 
   const CAPTIONS = {
@@ -39637,73 +39626,73 @@ button.dock-center span.dock-center-txt,
     ],
     real: [
       '在郑州二七跨的年 🎆 2027，祝我们都好在新的一年！',
-      '二七塔的零点烟火＋和这群人的跨年合照，2026 杀青，2027 见 ✨',
+      '二七塔的零点灯光＋和这群人的跨年合照，2026 杀青，2027 见 ✨',
       '今年跨年没白来，把郑州的烟花和好心情都接住了 🥂'
     ]
   };
 
-  let gridStyle = 'redgold'; // 'redgold' (红金跨格2027 · 小红书爆款中横幅) | 'real' (二七跨年实拍)
-  let gridCount = 9;         // 4 | 6 | 9
-  let pickerTab = 'mine';    // 'mine' | 'vibe'
+  let gridStyle = 'redgold';
+  let gridCount = 9;
+  let pickerTab = 'mine';
   let capIdx = 0;
-  let selIdx = 1;            // Defaults to user's AI photo slot
+  let selIdx = 1;
   let pendingReturnAfterGen = false;
 
-  // 风格 1：「红金跨格2027」（小红书高赞组 5 三明治混搭：无缝酒红烫金「你好 Happy New Year. 2027」横幅＋高颜值实拍）
+  // 风格 1：「红金跨格2027」（酒红烫金无缝中横幅 + 100% 真实相机摄影配图）
   const redgoldPools = {
     4: [
-      'assets/rg_banner_2_1.webp',        // 1: 酒红烫金二连横幅 · 左
-      'assets/rg_banner_2_2.webp',        // 2: 酒红烫金二连横幅 · 右
-      'assets/ny_tpl_jiulong_cinema.jpg', // 3: 玩家跨年大片
-      'assets/erqi_tower_real.webp'       // 4: 郑州二七塔夜景烟花（唯一 1 张）
+      'assets/rg_banner_2_1.webp',
+      'assets/rg_banner_2_2.webp',
+      'assets/ny_tpl_jiulong_cinema.jpg',
+      'assets/real_erqi_tower.webp'
     ],
     6: [
-      'assets/rg_banner_3_1.webp',        // 1: 酒红烫金三连横幅 · 左
-      'assets/rg_banner_3_2.webp',        // 2: 酒红烫金三连横幅 · 中
-      'assets/rg_banner_3_3.webp',        // 3: 酒红烫金三连横幅 · 右
-      'assets/ny_tpl_jiulong_cinema.jpg', // 4: 玩家跨年大片
-      'assets/erqi_tower_real.webp',      // 5: 郑州二七塔夜景烟花（唯一 1 张）
-      'assets/nye_cake_candle.webp'       // 6: 2027 烛光小蛋糕
+      'assets/rg_banner_3_1.webp',
+      'assets/rg_banner_3_2.webp',
+      'assets/rg_banner_3_3.webp',
+      'assets/ny_tpl_jiulong_cinema.jpg',
+      'assets/real_erqi_tower.webp',
+      'assets/real_toast_fw.webp'
     ],
     9: [
-      'assets/erqi_street_real.webp',     // 1: 郑州二七冬夜红灯笼街头
+      'assets/real_toast_fw.webp',        // 1: 真实闪光灯举杯敬烟花
       'assets/ny_tpl_jiulong_cinema.jpg', // 2: 玩家跨年大片
-      'assets/nye_toast_warm.webp',       // 3: 暖光香槟碰杯特写
-      'assets/rg_banner_3_1.webp',        // 4: 正中酒红烫金三连横幅 · 左（烟花＋你）
-      'assets/rg_banner_3_2.webp',        // 5: 正中酒红烫金三连横幅 · 中（好＋Happy New Year.）
-      'assets/rg_banner_3_3.webp',        // 6: 正中酒红烫金三连横幅 · 右（2027＋烟花）
-      'assets/nye_cake_candle.webp',      // 7: 2027 烛光小蛋糕
-      'assets/erqi_tower_real.webp',      // 8: 郑州二七塔夜景烟花（唯一 1 张）
-      'assets/nye_firework_sky.webp'      // 9: 香槟金烟花雨
+      'assets/real_cheers_4k.webp',       // 3: 真实 4K 朋友香槟碰杯
+      'assets/rg_banner_3_1.webp',        // 4: 正中酒红烫金三连横幅 · 左
+      'assets/rg_banner_3_2.webp',        // 5: 正中酒红烫金三连横幅 · 中
+      'assets/rg_banner_3_3.webp',        // 6: 正中酒红烫金三连横幅 · 右
+      'assets/real_sparkler.webp',        // 7: 真实暗夜手持仙女棒
+      'assets/real_erqi_tower.webp',      // 8: 真实双塔郑州二七纪念塔夜景（唯一 1 张）
+      'assets/real_fw_redgold.webp'       // 9: 真实 4K 红金夜空烟花
     ]
   };
 
-  // 风格 2：「二七跨年实拍」（暗夜全实拍，9 格零重复、二七塔正中 C 位唯一 1 张）
+  // 风格 2：「二七跨年实拍」（100% 真实相机/4K实拍，正中 C 位唯一 1 张真·二七塔）
   const realPools = {
     4: [
       'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/erqi_tower_real.webp',
-      'assets/nye_cake_candle.webp',
-      'assets/nye_firework_sky.webp'
+      'assets/real_erqi_tower.webp',
+      'assets/real_toast_fw.webp',
+      'assets/real_sparkler.webp'
     ],
     6: [
-      'assets/erqi_street_real.webp',
+      'assets/real_erqi_sunset.webp',
       'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/nye_toast_warm.webp',
-      'assets/nye_cake_candle.webp',
-      'assets/erqi_tower_real.webp',
-      'assets/nye_firework_sky.webp'
+      'assets/real_toast_fw.webp',
+      'assets/real_cheers_4k.webp',
+      'assets/real_erqi_tower.webp',
+      'assets/real_fw_redgold.webp'
     ],
     9: [
-      'assets/erqi_street_real.webp',
-      'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/nye_winter_window.webp',
-      'assets/nye_toast_warm.webp',
-      'assets/erqi_tower_real.webp',
-      'assets/nye_cake_candle.webp',
-      'assets/ed_clk_0000.webp',
-      'assets/nye_firework_sky.webp',
-      'assets/ed_sparkler_sq.webp'
+      'assets/real_erqi_sunset.webp',     // 1: 郑州冬日二七大道落日真拍
+      'assets/ny_tpl_jiulong_cinema.jpg', // 2: 玩家跨年大片
+      'assets/real_toast_fw.webp',        // 3: 真实闪光灯举杯敬烟花
+      'assets/real_cheers_4k.webp',       // 4: 真实 4K 朋友香槟碰杯
+      'assets/real_erqi_tower.webp',      // 5: 正中 C 位 · 真双塔郑州二七纪念塔夜景（唯一 1 张）
+      'assets/real_sparkler.webp',        // 6: 真实暗夜手持仙女棒
+      'assets/real_crowd_nye.webp',       // 7: 真实跨年倒数欢呼举手灯光
+      'assets/real_fw_redgold.webp',      // 8: 真实 4K 红金夜空烟花
+      'assets/real_city_bokeh.webp'       // 9: 真实冬夜城市暖金灯海
     ]
   };
 
@@ -39961,7 +39950,7 @@ button.dock-center span.dock-center-txt,
             <span id="m9SlotHint">点中第 2 格 · 9 格均可自由换图</span>
             <div class="m9-pk-src-tabs" id="m9PkSrcTabs">
               <button type="button" class="m9-pk-stab on" data-pt="mine">我的合照</button>
-              <button type="button" class="m9-pk-stab" data-pt="vibe">高颜值配图</button>
+              <button type="button" class="m9-pk-stab" data-pt="vibe">实拍配图库</button>
             </div>
           </div>
           <div class="m9-pk-grid" id="m9GridPicker"></div>
