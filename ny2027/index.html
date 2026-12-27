@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V26.27）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V26.28）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -4540,7 +4540,7 @@ body {
   aspect-ratio: 16 / 10 !important;
 }
 
-/* 1. Classic White Instax Wide Polaroid (经典白拍立得) */
+/* 1. Classic White Instax Wide Polaroid (经典白画册) */
 .studio-canvas-frame.frame-pol_white {
   background: #FFFFFF;
   padding: 10px 10px 38px;
@@ -4556,7 +4556,7 @@ body {
   display: flex; justify-content: space-between; align-items: baseline; z-index: 6;
 }
 
-/* 2. Warm Cream Vintage Polaroid (奶油复古拍立得) */
+/* 2. Warm Cream Vintage Polaroid (奶油复古画册) */
 .studio-canvas-frame.frame-pol_cream {
   background: linear-gradient(175deg, #FAF6ED 0%, #F2EBDC 100%);
   padding: 10px 10px 38px;
@@ -4572,7 +4572,7 @@ body {
   display: flex; justify-content: space-between; align-items: baseline; z-index: 6;
 }
 
-/* 3. Matte Obsidian Black Polaroid (黑胶暗夜拍立得) */
+/* 3. Matte Obsidian Black Polaroid (黑胶暗夜画册) */
 .studio-canvas-frame.frame-pol_black {
   background: linear-gradient(170deg, #1B1E1D 0%, #111312 100%);
   padding: 10px 10px 38px;
@@ -4663,7 +4663,7 @@ body {
       -> Theme Art-Title + ZY Logo + Unlocked Q-NPC sit cleanly OUTSIDE faces!
       -> Even after converting to Q-3D or Hand-drawn Anime, brand & theme stay 100% visible!
    2) 3 XIAOHONGSHU PHOTO-BOOTH FRAMES (黑白漫画风 / 游戏主题联动 / 万圣萌趣风)
-      + 3 TIMELESS MINIMALIST FRAMES (经典白拍立得 / 简约电影框 / 暗夜黑拍立得)
+      + 3 TIMELESS MINIMALIST FRAMES (经典白画册 / 简约电影框 / 暗夜黑画册)
    ========================================================= */
 
 /* Dedicated Brand+Theme Safe-Zone Bar inside Photo-Booth & Polaroid Frames */
@@ -7677,7 +7677,7 @@ body {
 /* =========================================================
    V11.1 FLAGSHIP VISUAL CRAFT POLISH:
    1) ZERO-DEFORMATION CHUBBY OFFICIAL 小UU ON LUMINOUS EMERALD-JADE ORB
-   2) CALIBRATED WINDOWS FOR UPGRADED 青川鬼校Y2K / 冥想者镜渊银 / 小UU拍立得
+   2) CALIBRATED WINDOWS FOR UPGRADED 青川鬼校Y2K / 冥想者镜渊银 / 小UU画册
    3) EXQUISITE MAGAZINE-LEVEL JOURNEY POSTER TEMPLATES (草坪小UU / 午后书桌 / 星夜胶片 / 精致票根)
    ========================================================= */
 
@@ -22128,7 +22128,7 @@ const SESSIONS = {
     cover: 'assets/ny_tpl_jiulong_cinema.jpg',
     generated: [
       { style: '真人电影·2027元旦', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-      { style: '真人拍立得·2027元旦', img: 'assets/ny_tpl_jiulong_q.jpg' },
+      { style: '真人画册·2027元旦', img: 'assets/ny_tpl_jiulong_q.jpg' },
       { style: '唯美漫改·2027元旦', img: 'assets/ny_tpl_jiulong_y2k.jpg' },
       { style: '立体公仔·2027元旦', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
       { style: '实景原片', img: 'assets/ny_raw_group_1.jpg' }
@@ -22314,7 +22314,7 @@ const SESSIONS = {
 
 const STYLES = [
   { id: 'real_cinema', name: '真人电影',   cat: 'real_cinema', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-  { id: 'qcartoon',    name: '真人拍立得', cat: 'q',           img: 'assets/ny_tpl_jiulong_q.jpg' },
+  { id: 'qcartoon',    name: '真人画册', cat: 'q',           img: 'assets/ny_tpl_jiulong_q.jpg' },
   { id: 'y2k_3d',      name: '唯美漫改',   cat: 'y2k',         img: 'assets/ny_tpl_jiulong_y2k.jpg' },
   { id: 'bjd_chibi',   name: '立体公仔',   cat: 'bjd',         img: 'assets/ny_tpl_jiulong_bjd.jpg' },
   { id: 'raw',         name: '门店原图',   cat: 'real',        img: 'assets/ny_raw_group_1.jpg' }
@@ -22592,7 +22592,7 @@ let xfStore = {
   journey: [
     { uid: 'jn_init_1', src: 'assets/stk_deco_waxseal.png',   name: '智游火漆邮票',  x: 85, y: 31, w: 68, scale: 1.0, rot: 8,  op: 1, flip: false },
     { uid: 'jn_init_2', src: 'assets/stk_npc_shaonian.png',   name: '少年·班长NPC',  x: 13, y: 42, w: 60, scale: 1.0, rot: -5, op: 1, flip: false },
-    { uid: 'jn_init_3', src: 'assets/stk_deco_camera.png',    name: '复古拍立得',    x: 86, y: 71, w: 64, scale: 1.0, rot: 6,  op: 1, flip: false }
+    { uid: 'jn_init_3', src: 'assets/stk_deco_camera.png',    name: '复古画册',    x: 86, y: 71, w: 64, scale: 1.0, rot: 6,  op: 1, flip: false }
   ],
   collage: []
 };
@@ -24877,7 +24877,7 @@ const V18_PRESET_HOOK_MAP = {
 // 带官方示范样图 + 简明中文描述，看清画风再决定要不要花30积分生成
 const V187_STYLES = [
   { id: 'real_cinema', name: '真人电影',   sub: '无框大片', demoImg: 'assets/ny_tpl_jiulong_cinema.jpg', defaultCover: 'none', desc: '无框满屏 2027 跨年烟花电影剧照：100% 保留真人原脸与实拍细节，融入漫天红金烟花与仙女棒光影。', sessionOnly: true },
-  { id: 'qcartoon',    name: '真人拍立得', sub: '有框拍立得', demoImg: 'assets/ny_tpl_jiulong_q.jpg', defaultCover: 'none', desc: '高定暖白撕拉拍立得（有框真人）：100% 保留真人原脸与直闪质感，配 2027 新年快乐与通关成功印章边框。' },
+  { id: 'qcartoon',    name: '真人画册', sub: '有框画册', demoImg: 'assets/ny_tpl_jiulong_q.jpg', defaultCover: 'none', desc: '高定暖白撕拉画册（有框真人）：100% 保留真人原脸与直闪质感，配 2027 新年快乐与通关成功印章边框。' },
   { id: 'y2k_3d',      name: '唯美漫改',   sub: '酷感番剧', demoImg: 'assets/ny_tpl_jiulong_y2k.jpg', defaultCover: 'none', desc: '酷感日漫番剧 × 密室监控取景框：保留神态动作与穿搭，叠加 HELLO 2027 霓虹灯牌与跨年烟花。' },
   { id: 'bjd_chibi',   name: '立体公仔',   sub: 'BJD盲盒',  demoImg: 'assets/ny_tpl_jiulong_bjd.jpg', defaultCover: 'none', desc: '2027 新年限定密室盲盒橱窗：全员化身 Q 版大头精致 BJD 盲盒娃娃站在专属烟花舞台，配隐藏款盲盒边框。' }
 ];
@@ -25523,7 +25523,7 @@ const V51_TEXT_TPLS = [
 ];
 const V52_UNIFIED_CARDS = [
   { id: 'p_cinema', kind: 'ai', styleId: 'real_cinema', frameId: 'none',           name: '真人电影',   sub: '无框满屏烟花大片', hot: true },
-  { id: 'p_qver',   kind: 'ai', styleId: 'qcartoon',    frameId: 'xt_gallery_min', name: '真人拍立得', sub: '暗黑炭黑鎏金拍立得' },
+  { id: 'p_qver',   kind: 'ai', styleId: 'qcartoon',    frameId: 'xt_gallery_min', name: '真人画册', sub: '暗黑炭黑鎏金画册' },
   { id: 'p_comic',  kind: 'ai', styleId: 'y2k_3d',      frameId: 'xt_ccd_date',    name: '唯美漫改',   sub: '酷感密室监控番剧' },
   { id: 'p_bjd',    kind: 'ai', styleId: 'bjd_chibi',   frameId: 'xt_vogue',       name: '立体公仔',   sub: 'Q版精致BJD娃娃' }
 ];
@@ -28075,7 +28075,7 @@ function openUuAvatarDiySheet() {
 /* ==================== V5 XIAOHONGSHU EDITORIAL SCRAPBOOK POSTER & WYSIWYG LIVE DIY ==================== */
 const JOURNEY_RECIPES = [
   { id: 'manga',   name: '漫画拼格',   sub: '日漫分镜网点', preview: "background:repeating-linear-gradient(45deg,#FFFFFF,#FFFFFF 6px,#ECF8F0 6px,#ECF8F0 12px);border:2px solid #101613;" },
-  { id: 'gallery', name: '小红书拼图', sub: '杂志感拍立得', preview: "background:linear-gradient(135deg,#FFFFFF 0%,#EDF6F0 100%);border:1px solid rgba(0,180,72,0.22);" },
+  { id: 'gallery', name: '小红书拼图', sub: '杂志感画册', preview: "background:linear-gradient(135deg,#FFFFFF 0%,#EDF6F0 100%);border:1px solid rgba(0,180,72,0.22);" },
   { id: 'ticket',  name: '电影票根',   sub: '实景打孔票夹', preview: "background:linear-gradient(135deg,#101613 0%,#1E3B2B 100%);border:1px dashed #00E05E;" }
 ];
 
@@ -28205,7 +28205,7 @@ function renderJourneyDiyDock() {
     bodyHtml = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px;">
         <div>
-          <div style="font-size:12px;font-weight:900;">拍立得手账微倾排版</div>
+          <div style="font-size:12px;font-weight:900;">画册手账微倾排版</div>
           <div style="font-size:10px;color:rgba(255,255,255,0.58);margin-top:2px;">开启后横版合照呈手账错落倾角，关闭为整齐画报</div>
         </div>
         <button class="xf-done-pill" style="padding:6px 14px;" onclick="setJourneyDiyOpt('tiltOn', ${!journeyDiy.tiltOn})">${journeyDiy.tiltOn ? '已开启 · 手账微倾' : '已关闭 · 整齐排布'}</button>
@@ -29177,7 +29177,7 @@ function renderHomeRecipes() {
             ${r.frameOverlay ? `<img class="rcp-frame-ov" src="${r.frameOverlay}" alt="" />` : ''}
             <img class="rcp-mini-stk" src="${r.badgeSticker}" alt="" />
           </div>
-          ${isPol ? `<div class="rcp-pol-chin"><span>${r.frameId === 'pol_black' ? 'ZHIYOU · 暗夜' : '智游密室 · 拍立得'}</span><i>2026</i></div>` : ''}
+          ${isPol ? `<div class="rcp-pol-chin"><span>${r.frameId === 'pol_black' ? 'ZHIYOU · 暗夜' : '智游密室 · 画册'}</span><i>2026</i></div>` : ''}
         </div>
         <div class="rcp-meta">
           <div class="rcp-title">${r.title}</div>
@@ -32365,7 +32365,7 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
         { id: 't2_film',    mode: 'poster', name: '电影胶片', aspect: '2 / 3', src: 'assets/col_tpl_film_2.png',    color: '#111511', bw: 768, bh: 1152, slots: [[86,156,596,404],[86,590,596,404]] },
         { id: 't2_2027',    mode: 'poster', name: '墨绿金典', aspect: '2 / 3', src: 'assets/col_tpl_2027_2.png',    color: '#15362A', bw: 768, bh: 1152, slots: [[62,172,644,378],[62,578,644,378]] },
         { id: 't2_gallery', mode: 'poster', name: '留白画廊', aspect: '2 / 3', src: 'assets/col_tpl_gallery_2.png', color: '#F5F5F3', bw: 768, bh: 1152, slots: [[48,172,672,396],[48,594,672,396]] },
-        { id: 't2_pol',     mode: 'poster', name: '拍立得',   special: 'polaroid2', aspect: '2 / 3', color: '#F4EFE6', slots: [[80,140,720,380],[200,500,720,380]] },
+        { id: 't2_pol',     mode: 'poster', name: '画册',   special: 'polaroid2', aspect: '2 / 3', color: '#F4EFE6', slots: [[80,140,720,380],[200,500,720,380]] },
         // 无底色布局 (Pure Xingtu Geometric Grids)
         { id: 'g2_stack',   mode: 'grid',   name: '上下双拼', aspect: '3 / 4', color: '#FFFFFF', slots: _v63MakePureGrid([1, 1]) },
         { id: 'g2_hero',    mode: 'grid',   name: '上大下小', aspect: '3 / 4', color: '#FFFFFF', slots: _v63MakePureGrid([1, 1], [1.45, 1]) },
@@ -32395,7 +32395,7 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
         { id: 't4_film',    mode: 'poster', name: '电影胶片', aspect: '2 / 3', src: 'assets/col_tpl_film_4.png',    color: '#111511', bw: 768, bh: 1152, slots: [[86,148,596,208],[86,372,596,208],[86,596,596,208],[86,820,596,208]] },
         { id: 't4_2027',    mode: 'poster', name: '墨绿金典', aspect: '2 / 3', src: 'assets/col_tpl_2027_4.png',    color: '#15362A', bw: 768, bh: 1152, slots: [[62,170,644,308],[62,496,313,214],[393,496,313,214],[62,728,644,234]] },
         { id: 't4_gallery', mode: 'poster', name: '留白画廊', aspect: '2 / 3', src: 'assets/col_tpl_gallery_4.png', color: '#F5F5F3', bw: 768, bh: 1152, slots: [[48,168,672,324],[48,510,327,220],[393,510,327,220],[48,748,672,246]] },
-        { id: 't4_pol',     mode: 'poster', name: '拍立得',   special: 'polaroid4', aspect: '3 / 4', color: '#F4EFE6', slots: [[40,80,460,400],[500,110,460,400],[40,510,460,400],[500,540,460,400]] },
+        { id: 't4_pol',     mode: 'poster', name: '画册',   special: 'polaroid4', aspect: '3 / 4', color: '#F4EFE6', slots: [[40,80,460,400],[500,110,460,400],[40,510,460,400],[500,540,460,400]] },
         // 无底色布局
         { id: 'g4_2x2',     mode: 'grid',   name: '四宫横格', aspect: '3 / 2', color: '#FFFFFF', slots: _v63MakePureGrid([2, 2]) },
         { id: 'g4_121',     mode: 'grid',   name: '1+2+1',    aspect: '2 / 3', color: '#FFFFFF', slots: _v63MakePureGrid([1, 2, 1], [1.3, 1, 1.3]) },
@@ -33522,10 +33522,10 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
 <script id="v68-style-preview-modal-script">
 (function() {
   const STYLE_VIBE_DESC = {
-    real_cinema: '主题实景无框电影大片：100% 还原《九龙肉铺》暗巷实景与真人原脸，门楣暖金灯串与复古 2027 灯牌点缀，发朋友圈高级又带感。',
-    qcartoon: '暗黑高定炭黑拍立得（有框真人）：磨砂炭黑鎏金相纸配复古通关小章与全员生还落款，冷白手电光束切破《九龙肉铺》暗巷寒雾，阴森又高级。',
-    y2k_3d: '暗黑悬疑番剧漫改 × 工业黑钢监控框：REC CAM-01 机位标配 CLEAR·通关暗红方章与暗巷神龛光影，又酷又高级。',
-    bjd_chibi: '黑曜石丝绒暗黑隐藏款盲盒：把《九龙肉铺》微缩暗巷装进黑金丝绒藏品橱窗，全员化身 2.5 头身瓷肌 Q 版 BJD 关节娃娃，暗黑反差萌拉满。'
+    real_cinema: '东方艺术恐怖电影大片（无边框）：骨白枯笔片名配竖排「贰零贰柒」，100% 还原《九龙肉铺》暗巷实景与真人原脸，高级又带感。',
+    qcartoon: '高定视觉大刊极细金线画册框（有框真人）：纤细明体片名配手写金字与 NO.01 刊号，冷白手电光束切破《九龙肉铺》寒雾，杂志封面级出片。',
+    y2k_3d: '港风微光暗黑悬疑剧场版漫改：纤细绯红微光片名配「今夜九龙 · 新岁未眠」，100% 还原暗巷神龛光影，超适合发圈做壁纸。',
+    bjd_chibi: '暗黑浪漫极细烫金画册 × Q版精致娃娃：1:12《九龙肉铺》微缩暗巷配极细星芒烫金细框，全员化身 2.5 头身瓷肌 OB11/BJD 关节娃娃，高级暗黑萌拉满。'
   };
 
   window.closeV68StylePreviewModal = function() {
@@ -34858,7 +34858,7 @@ button.dock-center span.dock-center-txt,
 .npc-w-theme.lit { color: #009B42; }
 .npc-w-theme.dim { color: #8A968F; font-weight: 600; }
 
-/* J. 候场房间定稿单行底栏（实色暖金打闹 + 圣诞限定🍎赠平安果 + 右下角单张倾斜实体迷你拍立得「拍一张/存刚才」） */
+/* J. 候场房间定稿单行底栏（实色暖金打闹 + 圣诞限定🍎赠平安果 + 右下角单张倾斜实体迷你画册「拍一张/存刚才」） */
 #zyRoomMount #zyPhoneScreen .v78-center-cam-dock {
   display: flex !important;
   flex-direction: row !important;
@@ -35228,7 +35228,7 @@ button.dock-center span.dock-center-txt,
   opacity: 0.86;
 }
 
-/* 2.5D 候场房间右上角「挂墙式拍立得通关合照卡」（紧贴九叔下方右侧，0 遮挡红灯笼与柜台、无双下巴横幅广告感、一眼就是合照！） */
+/* 2.5D 候场房间右上角「挂墙式画册通关合照卡」（紧贴九叔下方右侧，0 遮挡红灯笼与柜台、无双下巴横幅广告感、一眼就是合照！） */
 #zyRoomMount #zyPhoneScreen #zyRoomPhotoBanner {
   position: absolute;
   top: 146px;
@@ -36662,7 +36662,7 @@ button.dock-center span.dock-center-txt,
   50% { transform: translateY(5px) rotate(16deg); opacity: 0.95; }
 }
 
-/* 抓拍打闹拍立得弹窗 */
+/* 抓拍打闹画册弹窗 */
 #zySnapMask {
   position: fixed;
   inset: 0;
@@ -36713,12 +36713,12 @@ button.dock-center span.dock-center-txt,
 (function() {
   const STYLES = [
     { key: 'cinema', styleId: 'real_cinema', name: '真人电影',   shortLbl: '电影',   leftTxt: '一键变电影', img: 'assets/ny_tpl_jiulong_cinema.jpg', rawImgs: ['assets/ny_tpl_jiulong_cinema.jpg', 'assets/ny_tpl_jiulong_cinema.jpg', 'assets/ny_tpl_jiulong_cinema.jpg'], verb: '30积分' },
-    { key: 'q',      styleId: 'qcartoon',    name: '真人拍立得', shortLbl: '拍立得', leftTxt: '一键拍立得', img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' },
+    { key: 'q',      styleId: 'qcartoon',    name: '真人画册', shortLbl: '画册', leftTxt: '一键画册', img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' },
     { key: 'y2k',    styleId: 'y2k_3d',      name: '唯美漫改',   shortLbl: '漫改',   leftTxt: '一键变漫改', img: 'assets/ny_tpl_jiulong_y2k.jpg',    rawImgs: ['assets/ny_tpl_jiulong_y2k.jpg', 'assets/ny_tpl_jiulong_y2k.jpg', 'assets/ny_tpl_jiulong_y2k.jpg'], verb: '30积分' },
     { key: 'bjd',    styleId: 'bjd_chibi',   name: '立体公仔',   shortLbl: '公仔',   leftTxt: '一键变公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg',    rawImgs: ['assets/ny_tpl_jiulong_bjd.jpg', 'assets/ny_tpl_jiulong_bjd.jpg', 'assets/ny_tpl_jiulong_bjd.jpg'], verb: '30积分' }
   ];
   const RAW_IMG = 'assets/ny_raw_group_1.jpg';
-  // V26.27 极简止血定版（2 真人［01 无框满屏保底 + 02 有框暖白拍立得］＋ 2 动漫/公仔［03 酷感红外监控漫改 + 04 精致 BJD 盲盒娃娃］）
+  // V26.28 极简止血定版（2 真人［01 无框满屏保底 + 02 有框暖白画册］＋ 2 动漫/公仔［03 酷感红外监控漫改 + 04 精致 BJD 盲盒娃娃］）
   const zyDoneMap = {
     'sess_jiulong_0_cinema': {
       sessId: 'sess_jiulong',
@@ -37472,7 +37472,7 @@ button.dock-center span.dock-center-txt,
             <span>真人电影 · 2027跨年限定</span>
           </div>
           <div class="zy-as-side">
-            <div class="zy-as-mini" data-k="q"><img src="assets/ny_tpl_jiulong_q.jpg" alt="" /><span>拍立得</span></div>
+            <div class="zy-as-mini" data-k="q"><img src="assets/ny_tpl_jiulong_q.jpg" alt="" /><span>画册</span></div>
             <div class="zy-as-mini" data-k="y2k"><img src="assets/ny_tpl_jiulong_y2k.jpg" alt="" /><span>漫改</span></div>
             <div class="zy-as-mini" data-k="bjd"><img src="assets/ny_tpl_jiulong_bjd.jpg" alt="" /><span>公仔</span></div>
           </div>
@@ -38052,7 +38052,7 @@ button.dock-center span.dock-center-txt,
     };
     m.querySelector('#zySnapSave').onclick = () => {
       close();
-      showMsg('✓ 这一张拍立得已存进手机相册');
+      showMsg('✓ 这一张画册已存进手机相册');
     };
   }
 
@@ -38833,7 +38833,7 @@ button.dock-center span.dock-center-txt,
   .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
   .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* ==================== V26.27 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
+  /* ==================== V26.28 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
   #zyNyFortuneModal {
     position: fixed; inset: 0; z-index: 99999; display: none;
     align-items: center; justify-content: center;
@@ -39026,7 +39026,7 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  // ==================== V26.27 真互动「2027 智游上上签」抽签引擎 ====================
+  // ==================== V26.28 真互动「2027 智游上上签」抽签引擎 ====================
   const NY_FORTUNES = [
     { no: "NO.01", main: "暴富来财",   sub: "— 万 事 顺 意 —", yi: "约搭子通宵刷密室 · 领跨年大片", ji: "一个人宅家跨年",         quote: "2027 钱包鼓鼓，想玩的本全不排队" },
     { no: "NO.02", main: "今年不加班", sub: "— 准 点 下 班 —", yi: "班味退散 · 周末组局撒欢",       ji: "回工作消息 · 精神内耗",   quote: "2027 工资照涨，下班永远比天黑早" },
@@ -39356,7 +39356,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V26.27</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V26.28</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">修图工坊 · 4 套跨年大片</button>',
