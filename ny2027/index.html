@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V26.21）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V26.22）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -22128,9 +22128,9 @@ const SESSIONS = {
     cover: 'assets/ny_tpl_jiulong_cinema.jpg',
     generated: [
       { style: '真人电影·2027元旦', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-      { style: '立体公仔·2027元旦', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
+      { style: '真人拍立得·2027元旦', img: 'assets/ny_tpl_jiulong_q.jpg' },
       { style: '唯美漫改·2027元旦', img: 'assets/ny_tpl_jiulong_y2k.jpg' },
-      { style: '软萌Q版·2027元旦', img: 'assets/ny_tpl_jiulong_q.jpg' },
+      { style: '立体公仔·2027元旦', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
       { style: '实景原片', img: 'assets/ny_raw_group_1.jpg' }
     ]
   },
@@ -22313,11 +22313,11 @@ const SESSIONS = {
 };
 
 const STYLES = [
-  { id: 'real_cinema', name: '真人电影', cat: 'real_cinema', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-  { id: 'bjd_chibi', name: '立体公仔',   cat: 'bjd',  img: 'assets/ny_tpl_jiulong_bjd.jpg' },
-  { id: 'y2k_3d',    name: '唯美漫改',   cat: 'y2k',  img: 'assets/ny_tpl_jiulong_y2k.jpg' },
-  { id: 'qcartoon',  name: '软萌手账',  cat: 'q',    img: 'assets/ny_tpl_jiulong_q.jpg' },
-  { id: 'raw',       name: '门店原图',   cat: 'real', img: 'assets/ny_raw_group_1.jpg' }
+  { id: 'real_cinema', name: '真人电影',   cat: 'real_cinema', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
+  { id: 'qcartoon',    name: '真人拍立得', cat: 'q',           img: 'assets/ny_tpl_jiulong_q.jpg' },
+  { id: 'y2k_3d',      name: '唯美漫改',   cat: 'y2k',         img: 'assets/ny_tpl_jiulong_y2k.jpg' },
+  { id: 'bjd_chibi',   name: '立体公仔',   cat: 'bjd',         img: 'assets/ny_tpl_jiulong_bjd.jpg' },
+  { id: 'raw',         name: '门店原图',   cat: 'real',        img: 'assets/ny_raw_group_1.jpg' }
 ];
 
 const FEAR_META = {
@@ -24876,10 +24876,10 @@ const V18_PRESET_HOOK_MAP = {
 
 // 带官方示范样图 + 简明中文描述，看清画风再决定要不要花30积分生成
 const V187_STYLES = [
-  { id: 'real_cinema', name: '真人电影', sub: '跨年剧照', demoImg: 'assets/ny_tpl_jiulong_cinema.jpg', defaultCover: 'none', desc: '2027 跨年限定 · 100% 保留真人原脸与主题实景，融入复古红灯笼、暖金烟花火星与 2027 铭牌。', sessionOnly: true },
-  { id: 'bjd_chibi', name: '立体公仔', sub: '元旦潮玩', demoImg: 'assets/ny_tpl_jiulong_bjd.jpg', defaultCover: 'none', desc: '2027 元旦限定 · 全员变身 3D 盲盒立体公仔，配 2027 发箍、红金围巾、手拿仙女棒与主题铭牌。' },
-  { id: 'y2k_3d',    name: '唯美漫改', sub: '跨年宽幕', demoImg: 'assets/ny_tpl_jiulong_y2k.jpg', defaultCover: 'none', desc: '2027 跨年限定 · 院线宽银幕唯美漫改，手持燃烧仙女棒＋港风街景跨年烟花与红灯笼。' },
-  { id: 'qcartoon',  name: '软萌手账', sub: '元旦手绘', demoImg: 'assets/ny_tpl_jiulong_q.jpg', defaultCover: 'none', desc: '2027 元旦限定 · 温暖水彩绘本 Q 版群像，配 2027 横幅、福字红包、红贝雷帽与小烟花。' }
+  { id: 'real_cinema', name: '真人电影',   sub: '无框大片', demoImg: 'assets/ny_tpl_jiulong_cinema.jpg', defaultCover: 'none', desc: '无框满屏 2027 跨年烟花电影剧照：100% 保留真人原脸与实拍细节，融入漫天红金烟花与仙女棒光影。', sessionOnly: true },
+  { id: 'qcartoon',    name: '真人拍立得', sub: '有框拍立得', demoImg: 'assets/ny_tpl_jiulong_q.jpg', defaultCover: 'none', desc: '高定暖白撕拉拍立得（有框真人）：100% 保留真人原脸与直闪质感，配 2027 新年快乐与通关成功印章边框。' },
+  { id: 'y2k_3d',      name: '唯美漫改',   sub: '酷感番剧', demoImg: 'assets/ny_tpl_jiulong_y2k.jpg', defaultCover: 'none', desc: '酷感日漫番剧 × 密室监控取景框：保留神态动作与穿搭，叠加 HELLO 2027 霓虹灯牌与跨年烟花。' },
+  { id: 'bjd_chibi',   name: '立体公仔',   sub: 'BJD盲盒',  demoImg: 'assets/ny_tpl_jiulong_bjd.jpg', defaultCover: 'none', desc: '2027 新年限定密室盲盒橱窗：全员化身精致 BJD 立体公仔站在专属烟花舞台，配隐藏款盲盒边框。' }
 ];
 
 const V187_COVER_TPLS = [
@@ -25522,10 +25522,10 @@ const V51_TEXT_TPLS = [
   { frameId: 'xt_ccd_date',    name: '潮流画报', tag: '电影底条' }
 ];
 const V52_UNIFIED_CARDS = [
-  { id: 'p_cinema', kind: 'ai', styleId: 'real_cinema', frameId: 'none',           name: '真人电影',  sub: '真场地实景大片', hot: true },
-  { id: 'p_bjd',    kind: 'ai', styleId: 'bjd_chibi',   frameId: 'xt_vogue',       name: '立体公仔',  sub: '3D 潮玩质感' },
-  { id: 'p_comic',  kind: 'ai', styleId: 'y2k_3d',      frameId: 'xt_ccd_date',    name: '唯美漫改',  sub: '韩漫电影氛围' },
-  { id: 'p_qver',   kind: 'ai', styleId: 'qcartoon',    frameId: 'xt_gallery_min', name: '软萌手账', sub: '手绘暗光显白' }
+  { id: 'p_cinema', kind: 'ai', styleId: 'real_cinema', frameId: 'none',           name: '真人电影',   sub: '无框满屏烟花大片', hot: true },
+  { id: 'p_qver',   kind: 'ai', styleId: 'qcartoon',    frameId: 'xt_gallery_min', name: '真人拍立得', sub: '暖白撕拉拍立得框' },
+  { id: 'p_comic',  kind: 'ai', styleId: 'y2k_3d',      frameId: 'xt_ccd_date',    name: '唯美漫改',   sub: '酷感密室监控番剧' },
+  { id: 'p_bjd',    kind: 'ai', styleId: 'bjd_chibi',   frameId: 'xt_vogue',       name: '立体公仔',   sub: '精致BJD盲盒娃娃' }
 ];
 let v52SelectedCardId = 'p_cinema';
 let v52GeneratedCardId = null;
@@ -33523,9 +33523,9 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
 (function() {
   const STYLE_VIBE_DESC = {
     real_cinema: '无框满屏 2027 跨年烟花电影剧照：100% 保留真人原脸与实拍细节，融入漫天红金烟花与仙女棒光影，发朋友圈高级不尴尬。',
-    bjd_chibi: '2027 新年限定密室盲盒橱窗：全员化身精致立体公仔站在专属烟花舞台，配齐新年盲盒边框与隐藏款贴标，萌趣出片。',
-    y2k_3d: '港风暗恐番剧漫改 × 密室监控取景框：保留神态动作与穿搭，叠加 HELLO 2027 霓虹灯牌与跨年烟花，超适合发圈和做壁纸。',
-    qcartoon: '清爽奶油撕纸手账插画：柔和手绘质感配 2027 红金气球与迷你小鬼通关印章，多人合照温馨百搭。'
+    qcartoon: '高定暖白撕拉拍立得（有框真人）：100% 保留真人原脸与直闪质感，配 2027 新年快乐与通关成功印章边框，仪式感拉满。',
+    y2k_3d: '酷感日漫番剧 × 密室监控取景框：保留神态动作与穿搭，叠加 HELLO 2027 霓虹灯牌与跨年烟花，超适合发圈和做壁纸。',
+    bjd_chibi: '2027 新年限定密室盲盒橱窗：全员化身精致 BJD 立体公仔站在专属烟花舞台，配齐新年盲盒边框与隐藏款贴标，萌趣出片。'
   };
 
   window.closeV68StylePreviewModal = function() {
@@ -36712,13 +36712,13 @@ button.dock-center span.dock-center-txt,
 <script id="zy-minimal-patch-js">
 (function() {
   const STYLES = [
-    { key: 'cinema', styleId: 'real_cinema', name: '真人电影', shortLbl: '电影', leftTxt: '一键变电影', img: 'assets/ny_tpl_jiulong_cinema.jpg', rawImgs: ['assets/ny_tpl_jiulong_cinema.jpg', 'assets/ny_tpl_jiulong_cinema.jpg', 'assets/ny_tpl_jiulong_cinema.jpg'], verb: '30积分' },
-    { key: 'bjd',    styleId: 'bjd_chibi',   name: '立体公仔', shortLbl: '公仔', leftTxt: '一键变公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg',    rawImgs: ['assets/ny_tpl_jiulong_bjd.jpg', 'assets/ny_tpl_jiulong_bjd.jpg', 'assets/ny_tpl_jiulong_bjd.jpg'], verb: '30积分' },
-    { key: 'y2k',    styleId: 'y2k_3d',      name: '唯美漫改', shortLbl: '漫改', leftTxt: '一键变漫改', img: 'assets/ny_tpl_jiulong_y2k.jpg',    rawImgs: ['assets/ny_tpl_jiulong_y2k.jpg', 'assets/ny_tpl_jiulong_y2k.jpg', 'assets/ny_tpl_jiulong_y2k.jpg'], verb: '30积分' },
-    { key: 'q',      styleId: 'qcartoon',    name: '软萌手账',  shortLbl: 'Q版',  leftTxt: '一键变Q版',  img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' }
+    { key: 'cinema', styleId: 'real_cinema', name: '真人电影',   shortLbl: '电影',   leftTxt: '一键变电影', img: 'assets/ny_tpl_jiulong_cinema.jpg', rawImgs: ['assets/ny_tpl_jiulong_cinema.jpg', 'assets/ny_tpl_jiulong_cinema.jpg', 'assets/ny_tpl_jiulong_cinema.jpg'], verb: '30积分' },
+    { key: 'q',      styleId: 'qcartoon',    name: '真人拍立得', shortLbl: '拍立得', leftTxt: '一键拍立得', img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' },
+    { key: 'y2k',    styleId: 'y2k_3d',      name: '唯美漫改',   shortLbl: '漫改',   leftTxt: '一键变漫改', img: 'assets/ny_tpl_jiulong_y2k.jpg',    rawImgs: ['assets/ny_tpl_jiulong_y2k.jpg', 'assets/ny_tpl_jiulong_y2k.jpg', 'assets/ny_tpl_jiulong_y2k.jpg'], verb: '30积分' },
+    { key: 'bjd',    styleId: 'bjd_chibi',   name: '立体公仔',   shortLbl: '公仔',   leftTxt: '一键变公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg',    rawImgs: ['assets/ny_tpl_jiulong_bjd.jpg', 'assets/ny_tpl_jiulong_bjd.jpg', 'assets/ny_tpl_jiulong_bjd.jpg'], verb: '30积分' }
   ];
   const RAW_IMG = 'assets/ny_raw_group_1.jpg';
-  // V26.21 极简止血定版（1 无框满屏跨年烟花电影大片保底 ＋ 3 V7 有框风格赛马）：进场直接展示无框满屏免费成片
+  // V26.22 极简止血定版（2 真人［01 无框满屏保底 + 02 有框暖白拍立得］＋ 2 动漫/公仔［03 酷感红外监控漫改 + 04 精致 BJD 盲盒娃娃］）
   const zyDoneMap = {
     'sess_jiulong_0_cinema': {
       sessId: 'sess_jiulong',
@@ -37472,9 +37472,9 @@ button.dock-center span.dock-center-txt,
             <span>真人电影 · 2027跨年限定</span>
           </div>
           <div class="zy-as-side">
-            <div class="zy-as-mini" data-k="bjd"><img src="assets/ny_tpl_jiulong_bjd.jpg" alt="" /><span>公仔</span></div>
+            <div class="zy-as-mini" data-k="q"><img src="assets/ny_tpl_jiulong_q.jpg" alt="" /><span>拍立得</span></div>
             <div class="zy-as-mini" data-k="y2k"><img src="assets/ny_tpl_jiulong_y2k.jpg" alt="" /><span>漫改</span></div>
-            <div class="zy-as-mini" data-k="q"><img src="assets/ny_tpl_jiulong_q.jpg" alt="" /><span>Q版</span></div>
+            <div class="zy-as-mini" data-k="bjd"><img src="assets/ny_tpl_jiulong_bjd.jpg" alt="" /><span>公仔</span></div>
           </div>
         </div>
         <button type="button" class="zy-as-btn" id="zyAsSaveFree">✦ 免费再存一张电影版</button>
@@ -38833,7 +38833,7 @@ button.dock-center span.dock-center-txt,
   .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
   .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* ==================== V26.21 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
+  /* ==================== V26.22 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
   #zyNyFortuneModal {
     position: fixed; inset: 0; z-index: 99999; display: none;
     align-items: center; justify-content: center;
@@ -39026,7 +39026,7 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  // ==================== V26.21 真互动「2027 智游上上签」抽签引擎 ====================
+  // ==================== V26.22 真互动「2027 智游上上签」抽签引擎 ====================
   const NY_FORTUNES = [
     { no: "NO.01", main: "暴富来财",   sub: "— 万 事 顺 意 —", yi: "约搭子通宵刷密室 · 领跨年大片", ji: "一个人宅家跨年",         quote: "2027 钱包鼓鼓，想玩的本全不排队" },
     { no: "NO.02", main: "今年不加班", sub: "— 准 点 下 班 —", yi: "班味退散 · 周末组局撒欢",       ji: "回工作消息 · 精神内耗",   quote: "2027 工资照涨，下班永远比天黑早" },
@@ -39356,7 +39356,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V26.21</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V26.22</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">修图工坊 · 4 套跨年大片</button>',
