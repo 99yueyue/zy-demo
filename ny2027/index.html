@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V25.00）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V25.10）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21323,7 +21323,7 @@ body {
                 <span class="sp-caret">▾</span>
               </button>
               <div class="studio-top-actions">
-                <button type="button" class="zy-top-collage-pill zy-top-moments-bright" id="zyTopCollageBtn" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit(window.__zyGetActiveDisplayImg ? window.__zyGetActiveDisplayImg() : null);">✦ 朋友圈模板 ›</button>
+                <button type="button" class="zy-top-collage-pill zy-top-moments-bright" id="zyTopCollageBtn" onclick="window.__zyOpenPolaroidKit && window.__zyOpenPolaroidKit(window.__zyGetActiveDisplayImg ? window.__zyGetActiveDisplayImg() : null);">✦ 跨年拍立得 ›</button>
                 <button type="button" class="v36-stage1-album-pill" onclick="openWorksLibrary('studio')" title="打开独立成品库">
                   <img id="v36Stage1AlbumImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="" />
                   <span>成品库 <b id="v36Stage1AlbumCnt">4</b></span>
@@ -36718,7 +36718,7 @@ button.dock-center span.dock-center-txt,
     { key: 'q',      styleId: 'qcartoon',    name: '软萌Q版',  shortLbl: 'Q版',  leftTxt: '一键变Q版',  img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' }
   ];
   const RAW_IMG = 'assets/ny_raw_group_1.jpg';
-  // V25.00：保留原版大片排版，进场优先展示第 1 张免费成品图（真人电影 · 原图1），同时完整保留原图选择与生图步骤
+  // V25.10：保留原版大片排版，进场优先展示第 1 张免费成品图（真人电影 · 原图1），同时完整保留原图选择与生图步骤
   const zyDoneMap = {
     'sess_jiulong_0_cinema': {
       sessId: 'sess_jiulong',
@@ -36985,15 +36985,15 @@ button.dock-center span.dock-center-txt,
           bar.innerHTML = `
             <div class="zy-act-dual">
               <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存图片</button>
-              <button type="button" class="zy-act-moments" id="zyMomentsDualBtn"><span>✦ 朋友圈模板</span><em>4/6/9格</em></button>
+              <button type="button" class="zy-act-moments" id="zyPolaroidDualBtn"><span>✦ 跨年拍立得</span><em>3张手绘</em></button>
             </div>
           `;
           bar.querySelector('#zyMainBtn').onclick = () => {
             if (zyMode === 'raw') showMsg(`✓ 原图 ${zyRawSelIdx + 1} 已保存到手机相册`);
             else showMsg(`✓ 「${pickedSt ? pickedSt.name : '合照'} · 原图 ${zyRawSelIdx + 1}」已保存到手机相册`);
           };
-          bar.querySelector('#zyMomentsDualBtn').onclick = () => {
-            window.__zyOpenMomentsKit && window.__zyOpenMomentsKit(window.__zyGetActiveDisplayImg ? window.__zyGetActiveDisplayImg() : null);
+          bar.querySelector('#zyPolaroidDualBtn').onclick = () => {
+            window.__zyOpenPolaroidKit && window.__zyOpenPolaroidKit(window.__zyGetActiveDisplayImg ? window.__zyGetActiveDisplayImg() : null);
           };
         }
       }
@@ -38846,7 +38846,7 @@ button.dock-center span.dock-center-txt,
   .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
   .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* ==================== V25.00 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
+  /* ==================== V25.10 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
   #zyNyFortuneModal {
     position: fixed; inset: 0; z-index: 99999; display: none;
     align-items: center; justify-content: center;
@@ -39039,7 +39039,7 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  // ==================== V25.00 真互动「2027 智游上上签」抽签引擎 ====================
+  // ==================== V25.10 真互动「2027 智游上上签」抽签引擎 ====================
   const NY_FORTUNES = [
     { no: "NO.01", main: "暴富来财",   sub: "— 万 事 顺 意 —", yi: "约搭子通宵刷密室 · 领跨年大片", ji: "一个人宅家跨年",         quote: "2027 钱包鼓鼓，想玩的本全不排队" },
     { no: "NO.02", main: "今年不加班", sub: "— 准 点 下 班 —", yi: "班味退散 · 周末组局撒欢",       ji: "回工作消息 · 精神内耗",   quote: "2027 工资照涨，下班永远比天黑早" },
@@ -39369,7 +39369,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V25.00</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V25.10</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">修图工坊 · 4 套跨年大片</button>',
@@ -39394,7 +39394,8 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2500-css">
+<style id="zy-ny2027-v2510-css">
+  /* === 合照页顶栏「跨年拍立得」胶囊 + 底部并排双主按钮 === */
   #pg-studio #zyTopCollageBtn.zy-top-moments-bright {
     background: linear-gradient(135deg, rgba(255, 224, 130, 0.22) 0%, rgba(255, 196, 86, 0.14) 100%) !important;
     border: 1.2px solid rgba(255, 218, 128, 0.68) !important;
@@ -39418,169 +39419,195 @@ button.dock-center span.dock-center-txt,
   .zy-act-moments:active { transform: scale(0.975); }
   .zy-act-moments em { font-style: normal; background: #FFE07A; color: #1A160B; font-size: 9.5px; font-weight: 900; padding: 1.5px 6px; border-radius: 999px; }
 
-  #zyMomentsKitOverlay {
+  /* ============================================================================
+     V25.10 「2027 跨年拍立得（3张手绘白边）」—— 100% 玩家本场真实照片 · 零假网图
+  ============================================================================ */
+  #zyPolaroidOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
-    background: #101113; color: #F5F2EB; overflow: hidden;
+    background: radial-gradient(circle at 50% 24%, #282320 0%, #161413 78%);
+    color: #F6F2EA; overflow: hidden;
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
     transition: background 0.24s ease, color 0.24s ease;
   }
-  #zyMomentsKitOverlay.open { display: flex; }
-  #zyMomentsKitOverlay.theme-redgold { background: #F7F4EE; color: #1E1818; }
+  #zyPolaroidOverlay.open { display: flex; }
+  #zyPolaroidOverlay.theme-ink {
+    background: radial-gradient(circle at 50% 22%, #F3EFE8 0%, #E7E1D6 85%);
+    color: #1F1D1A;
+  }
 
-  .m9-hd { padding: 48px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
-  .m9-back {
+  .pld-hd { padding: 48px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+  .pld-back {
     width: 32px; height: 32px; border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08);
-    color: #F5F2EB; font-size: 18px; font-weight: 500;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    color: #F6F2EA; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
-  #zyMomentsKitOverlay.theme-redgold .m9-back { border-color: rgba(114, 24, 34, 0.15); background: rgba(255, 255, 255, 0.85); color: #3D1A1E; }
+  #zyPolaroidOverlay.theme-ink .pld-back { border-color: rgba(31, 29, 26, 0.14); background: rgba(255, 255, 255, 0.85); color: #1F1D1A; }
 
-  .m9-style-seg {
+  .pld-seg {
     flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
     background: rgba(255, 255, 255, 0.09); padding: 3px; border-radius: 999px;
   }
-  #zyMomentsKitOverlay.theme-redgold .m9-style-seg { background: rgba(114, 24, 34, 0.09); }
-  .m9-seg-btn {
+  #zyPolaroidOverlay.theme-ink .pld-seg { background: rgba(31, 29, 26, 0.08); }
+  .pld-seg-btn {
     height: 31px; border: none; border-radius: 999px; background: transparent;
-    color: rgba(245, 242, 235, 0.62); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.18s ease;
+    color: rgba(246, 242, 234, 0.65); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.18s ease;
   }
-  .m9-seg-btn.on { background: #FFE07A; color: #161410; font-weight: 900; }
-  #zyMomentsKitOverlay.theme-redgold .m9-seg-btn { color: rgba(62, 26, 30, 0.62); }
-  #zyMomentsKitOverlay.theme-redgold .m9-seg-btn.on {
-    background: linear-gradient(135deg, #7A1620 0%, #590E16 100%);
-    color: #FCE6B0; font-weight: 900; box-shadow: 0 3px 10px rgba(102, 18, 28, 0.24);
-  }
+  .pld-seg-btn.on { background: #FFF8EC; color: #7C1922; font-weight: 900; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+  #zyPolaroidOverlay.theme-ink .pld-seg-btn { color: rgba(31, 29, 26, 0.56); }
+  #zyPolaroidOverlay.theme-ink .pld-seg-btn.on { background: #1F1D1A; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
 
-  .m9-share-btn {
+  .pld-share-btn {
     flex-shrink: 0; height: 32px; padding: 0 10px; border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08);
-    color: #F5F2EB; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    color: #F6F2EA; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  #zyMomentsKitOverlay.theme-redgold .m9-share-btn { border-color: rgba(114, 24, 34, 0.15); background: rgba(255, 255, 255, 0.85); color: #3D1A1E; }
+  #zyPolaroidOverlay.theme-ink .pld-share-btn { border-color: rgba(31, 29, 26, 0.14); background: rgba(255, 255, 255, 0.85); color: #1F1D1A; }
 
-  .m9-body { flex: 1; overflow-y: auto; padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
-
-  .m9-cnt-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .m9-cnt-pills { display: inline-flex; gap: 6px; }
-  .m9-cnt-p {
-    height: 29px; padding: 0 13px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05);
-    color: rgba(245, 242, 235, 0.72); font-size: 11.5px; font-weight: 700; cursor: pointer;
+  /* 核心视觉区：3 张厚白边手绘拍立得一屏完整呈现，真实微倾＋柔和纸张阴影 */
+  .pld-stage {
+    flex: 1; min-height: 0; overflow-y: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4px 16px 6px; gap: 10px;
   }
-  .m9-cnt-p.on { background: #F5F2EB; color: #141417; border-color: #F5F2EB; font-weight: 800; }
-  #zyMomentsKitOverlay.theme-redgold .m9-cnt-p { border-color: rgba(114, 24, 34, 0.15); background: rgba(255, 255, 255, 0.82); color: #5B3E40; }
-  #zyMomentsKitOverlay.theme-redgold .m9-cnt-p.on { background: #7A1620; color: #FCE6B0; border-color: #7A1620; font-weight: 800; }
-  .m9-cnt-tip { font-size: 10.5px; color: rgba(245, 242, 235, 0.52); }
-  #zyMomentsKitOverlay.theme-redgold .m9-cnt-tip { color: #8A7677; }
-
-  .m9-wx-feed {
-    border-radius: 17px; padding: 12px 12px 12px;
-    background: #191A1E; border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  .pld-stack {
+    width: 100%; max-width: 244px;
+    display: flex; flex-direction: column; align-items: center; gap: 9px;
   }
-  #zyMomentsKitOverlay.theme-redgold .m9-wx-feed {
-    background: #FFFFFF; border-color: rgba(114, 24, 34, 0.08);
-    box-shadow: 0 10px 28px rgba(84, 26, 32, 0.09);
+  .pld-card {
+    position: relative; width: 100%;
+    background: #FDFBF6;
+    border-radius: 4px;
+    padding: 8px 8px 5px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.24);
+    cursor: pointer; user-select: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .m9-wx-user { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 9px; }
-  .m9-wx-ava { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
-  .m9-wx-meta { flex: 1; min-width: 0; }
-  .m9-wx-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .m9-wx-name { font-size: 12.5px; font-weight: 700; color: #7DA2CE; }
-  #zyMomentsKitOverlay.theme-redgold .m9-wx-name { color: #576B95; }
-  .m9-wx-roll {
-    border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: rgba(245, 242, 235, 0.72);
-    font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+  #zyPolaroidOverlay.theme-ink .pld-card {
+    background: #FFFFFF;
+    box-shadow: 0 9px 22px rgba(56, 48, 36, 0.16), 0 1.5px 4px rgba(56, 48, 36, 0.08);
   }
-  #zyMomentsKitOverlay.theme-redgold .m9-wx-roll { border-color: rgba(114, 24, 34, 0.18); color: #6E3238; }
-  .m9-wx-cap { margin-top: 2px; font-size: 12.2px; line-height: 1.44; color: rgba(245, 242, 235, 0.92); }
-  #zyMomentsKitOverlay.theme-redgold .m9-wx-cap { color: #1E1A1A; }
-
-  .m9-grid {
-    display: grid; gap: 4px; width: 100%; margin: 0 auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 312px;
+  .pld-card[data-pidx="0"] { transform: rotate(-1.5deg) translateX(-4px); }
+  .pld-card[data-pidx="1"] { transform: rotate(1.3deg) translateX(5px); }
+  .pld-card[data-pidx="2"] { transform: rotate(-1.0deg) translateX(-2px); }
+  .pld-card.sel {
+    box-shadow: 0 0 0 2.2px #F0C46C, 0 14px 30px rgba(0, 0, 0, 0.52);
+    z-index: 4;
   }
-  .m9-grid.cnt-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 244px;
-    gap: 5px;
-  }
-  .m9-cell {
-    position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 3px;
-    background: #0D0E10; cursor: pointer; user-select: none;
-  }
-  #zyMomentsKitOverlay.theme-redgold .m9-cell { background: #5E1018; }
-  .m9-cell.sel::after {
-    content: ""; position: absolute; inset: 0;
-    border: 2.2px solid #FFE07A; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
-    pointer-events: none; z-index: 8;
-  }
-  #zyMomentsKitOverlay.theme-redgold .m9-cell.sel::after { border-color: #8A1824; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
-  .m9-cell img.m9-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .m9-sel-pill {
-    position: absolute; left: 4px; top: 4px; z-index: 9;
-    background: rgba(16, 16, 18, 0.84); color: #FFE07A;
-    font-size: 8px; font-weight: 800; padding: 1.5px 5px; border-radius: 4px; pointer-events: none;
-  }
-  #zyMomentsKitOverlay.theme-redgold .m9-sel-pill { background: #7A1620; color: #FCE6B0; }
-
-  .m9-wx-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: rgba(245, 242, 235, 0.48); }
-  #zyMomentsKitOverlay.theme-redgold .m9-wx-foot { color: #918283; }
-
-  .m9-picker-box { display: flex; flex-direction: column; gap: 6px; }
-  .m9-pk-hd { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(245, 242, 235, 0.8); }
-  #zyMomentsKitOverlay.theme-redgold .m9-pk-hd { color: #543D3F; }
-  .m9-pk-src-tabs { display: flex; gap: 5px; }
-  .m9-pk-stab {
-    border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: rgba(245, 242, 235, 0.65);
-    font-size: 10px; font-weight: 700; padding: 2.5px 9px; border-radius: 999px; cursor: pointer;
-  }
-  .m9-pk-stab.on { background: #F5F2EB; color: #161618; border-color: #F5F2EB; }
-  #zyMomentsKitOverlay.theme-redgold .m9-pk-stab { border-color: rgba(114, 24, 34, 0.18); color: #6B4D50; }
-  #zyMomentsKitOverlay.theme-redgold .m9-pk-stab.on { background: #7A1620; color: #FCE6B0; border-color: #7A1620; }
-
-  .m9-pk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  .m9-pk-it { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; min-width: 0; }
-  .m9-pk-th { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden; border: 1.8px solid transparent; background: #1D1E22; }
-  .m9-pk-it.on .m9-pk-th { border-color: #FFE07A; }
-  #zyMomentsKitOverlay.theme-redgold .m9-pk-it.on .m9-pk-th { border-color: #7A1620; }
-  .m9-pk-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .m9-pk-it.need-gen .m9-pk-th img { opacity: 0.55; }
-  .m9-pk-badge { position: absolute; left: 2px; right: 2px; bottom: 2px; border-radius: 4px; background: rgba(14, 18, 16, 0.86); color: #79F7AC; font-size: 7.5px; font-weight: 800; text-align: center; padding: 1px 0; }
-  .m9-pk-it span { font-size: 9.5px; font-weight: 600; color: rgba(245, 242, 235, 0.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-  #zyMomentsKitOverlay.theme-redgold .m9-pk-it span { color: #543D3F; }
-  .m9-pk-up { width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; border: 1.3px dashed rgba(245, 242, 235, 0.3); background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; font-size: 16px; color: #F5F2EB; }
-  #zyMomentsKitOverlay.theme-redgold .m9-pk-up { border-color: rgba(114, 24, 34, 0.28); background: rgba(255, 255, 255, 0.75); color: #7A1620; }
-
-  .m9-cta-bar { padding: 10px 14px 24px; display: flex; gap: 9px; flex-shrink: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(16, 17, 19, 0.96); }
-  #zyMomentsKitOverlay.theme-redgold .m9-cta-bar { border-top-color: rgba(114, 24, 34, 0.09); background: rgba(247, 244, 238, 0.96); }
-  .m9-btn-sub { height: 45px; padding: 0 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; color: #F5F2EB; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  #zyMomentsKitOverlay.theme-redgold .m9-btn-sub { border-color: rgba(114, 24, 34, 0.22); color: #4A2428; background: rgba(255, 255, 255, 0.72); }
-  .m9-btn-main {
-    flex: 1; height: 45px; border-radius: 999px; border: none;
-    background: #07C160; color: #FFFFFF; font-size: 13.5px; font-weight: 800;
-    cursor: pointer; box-shadow: 0 8px 20px rgba(7, 193, 96, 0.28);
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  #zyPolaroidOverlay.theme-ink .pld-card.sel {
+    box-shadow: 0 0 0 2.2px #22201E, 0 14px 28px rgba(48, 40, 28, 0.22);
   }
 
-  #zyMomentsGoModal {
-    position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.78);
-    display: none; align-items: flex-end; justify-content: center; padding: 14px; backdrop-filter: blur(6px);
+  /* 拍立得顶部小小半透明和纸胶带装饰（自然不抢戏） */
+  .pld-tape {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+    width: 44px; height: 12px; border-radius: 1.5px;
+    background: rgba(240, 212, 168, 0.52);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
   }
-  #zyMomentsGoModal.open { display: flex; }
-  .mg-sheet { width: 100%; background: #FAF8F4; color: #161618; border-radius: 22px; padding: 16px 15px 18px; }
-  .mg-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .mg-hd b { font-size: 15px; font-weight: 900; color: #07C160; }
-  .mg-x { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #DCD8CE; background: #FFF; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .mg-steps { background: #FFFFFF; border: 1px solid #E5E2D9; border-radius: 13px; padding: 11px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #2D2C29; }
-  .mg-st { display: flex; align-items: center; gap: 7px; }
-  .mg-st i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #07C160; color: #FFF; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .mg-note { font-size: 10.5px; color: #7C7972; line-height: 1.45; margin-bottom: 12px; }
-  .mg-btn { width: 100%; height: 44px; border-radius: 999px; border: none; background: #07C160; color: #FFF; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  #zyPolaroidOverlay.theme-ink .pld-tape { background: rgba(185, 224, 178, 0.56); }
 
+  .pld-photo-box {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    overflow: hidden; border-radius: 1.5px; background: #141416;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  }
+  .pld-photo-box img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+  }
+  .pld-idx-tag {
+    position: absolute; left: 5px; top: 5px;
+    background: rgba(20, 18, 16, 0.78); color: #FFE39A;
+    font-size: 8.5px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px;
+    opacity: 0; transition: opacity 0.15s ease; pointer-events: none;
+  }
+  .pld-card.sel .pld-idx-tag { opacity: 1; }
+  #zyPolaroidOverlay.theme-ink .pld-idx-tag { background: #1F1D1A; color: #FFFFFF; }
+
+  /* 拍立得底部白色宽留白区：专属手绘 2027 跨年涂鸦图案（绝不挡人脸！） */
+  .pld-chin {
+    height: 36px; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 3px 2px 0; box-sizing: border-box;
+  }
+  .pld-chin img {
+    max-width: 100%; max-height: 33px; width: auto; height: auto;
+    object-fit: contain; display: block; pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* 底部换图区：100% 玩家本场真实照片＋传手机相册（0 假网图！） */
+  .pld-picker {
+    flex-shrink: 0; padding: 8px 14px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(18, 16, 15, 0.72);
+  }
+  #zyPolaroidOverlay.theme-ink .pld-picker {
+    border-top-color: rgba(31, 29, 26, 0.08);
+    background: rgba(246, 243, 237, 0.84);
+  }
+  .pld-pk-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 700; color: rgba(246, 242, 234, 0.84); margin-bottom: 6px;
+  }
+  #zyPolaroidOverlay.theme-ink .pld-pk-hd { color: #3D3832; }
+  .pld-pk-sub { font-size: 10px; font-weight: 500; opacity: 0.6; }
+
+  .pld-pk-row {
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .pld-pk-row::-webkit-scrollbar { display: none; }
+  .pld-pk-it {
+    flex: 0 0 54px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+  }
+  .pld-pk-th {
+    position: relative; width: 54px; height: 54px; border-radius: 9px; overflow: hidden;
+    border: 1.8px solid transparent; background: #221F1D;
+  }
+  .pld-pk-it.on .pld-pk-th { border-color: #F0C46C; }
+  #zyPolaroidOverlay.theme-ink .pld-pk-it.on .pld-pk-th { border-color: #1F1D1A; }
+  .pld-pk-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pld-pk-it.need-gen .pld-pk-th img { opacity: 0.56; }
+  .pld-pk-badge {
+    position: absolute; left: 2px; right: 2px; bottom: 2px; border-radius: 4px;
+    background: rgba(14, 18, 16, 0.86); color: #79F7AC; font-size: 7.5px; font-weight: 800; text-align: center; padding: 1px 0;
+  }
+  .pld-pk-it span {
+    font-size: 9.5px; font-weight: 600; color: rgba(246, 242, 234, 0.76);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56px;
+  }
+  #zyPolaroidOverlay.theme-ink .pld-pk-it span { color: #4A443D; }
+  .pld-pk-up {
+    width: 54px; height: 54px; border-radius: 9px;
+    border: 1.3px dashed rgba(246, 242, 234, 0.34); background: rgba(255, 255, 255, 0.06);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; color: #F6F2EA;
+  }
+  #zyPolaroidOverlay.theme-ink .pld-pk-up { border-color: rgba(31, 29, 26, 0.3); background: rgba(255, 255, 255, 0.8); color: #1F1D1A; }
+
+  /* 底部双保存按钮（诚实直给：存3张单图 / 保存三联拍立得） */
+  .pld-cta-bar {
+    padding: 9px 14px 24px; display: flex; gap: 9px; flex-shrink: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(16, 14, 13, 0.96);
+  }
+  #zyPolaroidOverlay.theme-ink .pld-cta-bar {
+    border-top-color: rgba(31, 29, 26, 0.08); background: rgba(242, 237, 229, 0.96);
+  }
+  .pld-btn-sub {
+    height: 44px; padding: 0 15px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22); background: transparent;
+    color: #F6F2EA; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  #zyPolaroidOverlay.theme-ink .pld-btn-sub { border-color: rgba(31, 29, 26, 0.2); color: #1F1D1A; background: rgba(255, 255, 255, 0.72); }
+  .pld-btn-main {
+    flex: 1; height: 44px; border-radius: 999px; border: none;
+    background: linear-gradient(135deg, #07C160 0%, #05A952 100%);
+    color: #FFFFFF; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 7px 18px rgba(7, 193, 96, 0.28);
+  }
+
+  /* 发队友弹窗 */
   #zyTeammateShareMask { position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.72); display: none; align-items: flex-end; justify-content: center; padding: 14px; backdrop-filter: blur(5px); }
   #zyTeammateShareMask.open { display: flex; }
   .ts-sheet { width: 100%; background: #FAF8F4; color: #161618; border-radius: 22px; padding: 16px 15px 18px; }
@@ -39597,119 +39624,40 @@ button.dock-center span.dock-center-txt,
   .ts-go { width: 100%; height: 44px; border-radius: 999px; border: none; background: #07C160; color: #FFF; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 </style>
 
-<script id="zy-ny2027-v2500-js">
+<script id="zy-ny2027-v2510-js">
 (function() {
   const CARD_ID_MAP = { cinema: 'p_cinema', bjd: 'p_bjd', y2k: 'p_comic', q: 'p_qver' };
 
-  const MY_PHOTOS = [
+  // 100% 玩家本场真实照片池（0 假网图！把「传相册」放进首屏可见位，左滑看其余原图与画风）
+  const PLAYER_PHOTOS = [
     { key: 'cinema', styleKey: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
+    { key: 'raw1',   styleKey: null,     label: '原图 1',   img: 'assets/ny_raw_group_1.jpg' },
+    { key: 'raw2',   styleKey: null,     label: '原图 2',   img: 'assets/ny_raw_group_2.jpg' },
     { key: 'y2k',    styleKey: 'y2k',    label: '唯美漫改', img: 'assets/ed_y2k_wide.webp' },
-    { key: 'q',      styleKey: 'q',      label: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg' },
     { key: 'bjd',    styleKey: 'bjd',    label: '立体公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
-    { key: 'raw1',   styleKey: null,     label: '本场原图', img: 'assets/ny_raw_group_1.jpg' }
+    { key: 'UPLOAD', styleKey: null,     label: '传相册',   img: '' },
+    { key: 'q',      styleKey: 'q',      label: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg' },
+    { key: 'raw3',   styleKey: null,     label: '原图 3',   img: 'assets/ny_raw_group_3.jpg' },
+    { key: 'snap',   styleKey: null,     label: '候场抓拍', img: 'assets/snap_default_jiulong.jpg' }
   ];
 
-  // 100% 真实相机/4K实拍配图库（0 AI 塑料渲染图！）
-  const VIBE_STOCK = [
-    { key: 'v_erqi',   styleKey: null, label: '真·二七塔', img: 'assets/real_erqi_tower.webp' },
-    { key: 'v_toast',  styleKey: null, label: '举杯烟花',  img: 'assets/real_toast_fw.webp' },
-    { key: 'v_cheers', styleKey: null, label: '朋友碰杯',  img: 'assets/real_cheers_4k.webp' },
-    { key: 'v_fw',     styleKey: null, label: '实拍烟花',  img: 'assets/real_fw_redgold.webp' },
-    { key: 'v_sp',     styleKey: null, label: '仙女棒',    img: 'assets/real_sparkler.webp' }
-  ];
-
-  const CAPTIONS = {
-    redgold: [
-      'Hello 2027 🧨 诸事皆顺遂，祝我们都好在新的一年！',
-      '岁岁安澜，2027 好事正在抵达 ✨ 在郑州二七和最合拍的队友跨年 🥂',
-      '翻开属于我们的崭新篇章 🎆 2027，平安喜乐，钱包鼓鼓！'
-    ],
-    real: [
-      '在郑州二七跨的年 🎆 2027，祝我们都好在新的一年！',
-      '二七塔的零点灯光＋和这群人的跨年合照，2026 杀青，2027 见 ✨',
-      '今年跨年没白来，把郑州的烟花和好心情都接住了 🥂'
-    ]
+  const DOODLE_SETS = {
+    rg:  ['assets/pld_rg_1.webp',  'assets/pld_rg_2.webp',  'assets/pld_rg_3.webp'],
+    ink: ['assets/pld_ink_1.webp', 'assets/pld_ink_2.webp', 'assets/pld_ink_3.webp']
   };
 
-  let gridStyle = 'redgold';
-  let gridCount = 9;
-  let pickerTab = 'mine';
-  let capIdx = 0;
-  let selIdx = 1;
+  let pldStyle = 'rg'; // 'rg' (红金手绘款) | 'ink' (马克笔涂鸦)
+  let selSlot = 0;     // 0 | 1 | 2
   let pendingReturnAfterGen = false;
 
-  // 风格 1：「红金跨格2027」（酒红烫金无缝中横幅 + 100% 真实相机摄影配图）
-  const redgoldPools = {
-    4: [
-      'assets/rg_banner_2_1.webp',
-      'assets/rg_banner_2_2.webp',
-      'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/real_erqi_tower.webp'
-    ],
-    6: [
-      'assets/rg_banner_3_1.webp',
-      'assets/rg_banner_3_2.webp',
-      'assets/rg_banner_3_3.webp',
-      'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/real_erqi_tower.webp',
-      'assets/real_toast_fw.webp'
-    ],
-    9: [
-      'assets/real_toast_fw.webp',        // 1: 真实闪光灯举杯敬烟花
-      'assets/ny_tpl_jiulong_cinema.jpg', // 2: 玩家跨年大片
-      'assets/real_cheers_4k.webp',       // 3: 真实 4K 朋友香槟碰杯
-      'assets/rg_banner_3_1.webp',        // 4: 正中酒红烫金三连横幅 · 左
-      'assets/rg_banner_3_2.webp',        // 5: 正中酒红烫金三连横幅 · 中
-      'assets/rg_banner_3_3.webp',        // 6: 正中酒红烫金三连横幅 · 右
-      'assets/real_sparkler.webp',        // 7: 真实暗夜手持仙女棒
-      'assets/real_erqi_tower.webp',      // 8: 真实双塔郑州二七纪念塔夜景（唯一 1 张）
-      'assets/real_fw_redgold.webp'       // 9: 真实 4K 红金夜空烟花
-    ]
-  };
-
-  // 风格 2：「二七跨年实拍」（100% 真实相机/4K实拍，正中 C 位唯一 1 张真·二七塔）
-  const realPools = {
-    4: [
-      'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/real_erqi_tower.webp',
-      'assets/real_toast_fw.webp',
-      'assets/real_sparkler.webp'
-    ],
-    6: [
-      'assets/real_erqi_sunset.webp',
-      'assets/ny_tpl_jiulong_cinema.jpg',
-      'assets/real_toast_fw.webp',
-      'assets/real_cheers_4k.webp',
-      'assets/real_erqi_tower.webp',
-      'assets/real_fw_redgold.webp'
-    ],
-    9: [
-      'assets/real_erqi_sunset.webp',     // 1: 郑州冬日二七大道落日真拍
-      'assets/ny_tpl_jiulong_cinema.jpg', // 2: 玩家跨年大片
-      'assets/real_toast_fw.webp',        // 3: 真实闪光灯举杯敬烟花
-      'assets/real_cheers_4k.webp',       // 4: 真实 4K 朋友香槟碰杯
-      'assets/real_erqi_tower.webp',      // 5: 正中 C 位 · 真双塔郑州二七纪念塔夜景（唯一 1 张）
-      'assets/real_sparkler.webp',        // 6: 真实暗夜手持仙女棒
-      'assets/real_crowd_nye.webp',       // 7: 真实跨年倒数欢呼举手灯光
-      'assets/real_fw_redgold.webp',      // 8: 真实 4K 红金夜空烟花
-      'assets/real_city_bokeh.webp'       // 9: 真实冬夜城市暖金灯海
-    ]
-  };
-
-  function getActivePool() {
-    return (gridStyle === 'redgold' ? redgoldPools : realPools)[gridCount];
-  }
-  function defaultSelFor(style, cnt) {
-    if (style === 'redgold') return cnt === 4 ? 2 : (cnt === 6 ? 3 : 1);
-    return cnt === 4 ? 0 : 1;
-  }
+  // 默认 3 张拍立得全为玩家自己本场的真实照片
+  const slots = [
+    'assets/ny_tpl_jiulong_cinema.jpg',
+    'assets/ny_raw_group_1.jpg',
+    'assets/ny_raw_group_2.jpg'
+  ];
 
   function notify(txt) { if (typeof toast === 'function') toast(txt); else alert(txt); }
-  function copyText(txt, okMsg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => { if (okMsg) notify(okMsg); }).catch(() => { if (okMsg) notify(okMsg); });
-    } else if (okMsg) notify(okMsg);
-  }
 
   function openTeammateShare() {
     const vp = document.getElementById('phoneViewport') || document.body;
@@ -39719,12 +39667,12 @@ button.dock-center span.dock-center-txt,
       mask.id = 'zyTeammateShareMask';
       mask.innerHTML = `
         <div class="ts-sheet">
-          <div class="ts-hd"><b>发给同车队友 · 一起发跨年朋友圈</b><button type="button" class="ts-x" id="tsCloseBtn">×</button></div>
+          <div class="ts-hd"><b>发给同车队友 · 领跨年手绘拍立得</b><button type="button" class="ts-x" id="tsCloseBtn">×</button></div>
           <div class="ts-wx">
-            <div class="ts-wx-app"><i></i><span>智游密室 · 2027跨年合照</span></div>
-            <div class="ts-wx-tit">咱们刚通关《九龙肉铺》的跨年大片和朋友圈四/六/九宫格配图好了，点开直接存！</div>
-            <div class="ts-wx-thumb"><img id="tsWxImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="" /></div>
-            <div class="ts-wx-foot">小程序 · 队友点开免操作直达合照与发圈模板</div>
+            <div class="ts-wx-app"><i></i><span>智游密室 · 2027跨年拍立得</span></div>
+            <div class="ts-wx-tit">咱们刚通关《九龙肉铺》的 3 张跨年手绘白边拍立得好了，点开直接存！</div>
+            <div class="ts-wx-thumb"><img src="assets/ny_tpl_jiulong_cinema.jpg" alt="" /></div>
+            <div class="ts-wx-foot">小程序 · 队友点开免操作直达合照与拍立得</div>
           </div>
           <button type="button" class="ts-go" id="tsSendBtn">转发给微信好友 / 同车群</button>
         </div>
@@ -39737,120 +39685,78 @@ button.dock-center span.dock-center-txt,
     mask.classList.add('open');
   }
 
-  function openMomentsHandoffGuide() {
-    const vp = document.getElementById('phoneViewport') || document.body;
-    let modal = document.getElementById('zyMomentsGoModal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'zyMomentsGoModal';
-      modal.innerHTML = `
-        <div class="mg-sheet">
-          <div class="mg-hd"><b id="mgTitle">✓ 已按顺序存好 9 张图 · 文案已复制</b><button type="button" class="mg-x" id="mgCloseBtn">×</button></div>
-          <div class="mg-steps">
-            <div class="mg-st"><i>1</i><span id="mgS1">9 张高清方图已按 1→9 顺序写入手机相册</span></div>
-            <div class="mg-st"><i>2</i><span>跨年朋友圈文案已自动复制到剪贴板</span></div>
-            <div class="mg-st"><i>3</i><span id="mgS3">切回微信「发现 → 朋友圈」，勾选相册前 9 张、长按粘贴文案即发！</span></div>
-          </div>
-          <div class="mg-note">说明：受微信官方小程序规则限制，无法直接跳入多图朋友圈编辑页；一键按序存图＋自动复制文案是小红书/醒图同款最快发圈闭环。</div>
-          <button type="button" class="mg-btn" id="mgOkBtn">我知道了，现在去发朋友圈</button>
+  function renderPolaroids() {
+    const ov = document.getElementById('zyPolaroidOverlay');
+    if (!ov) return;
+    ov.classList.toggle('theme-ink', pldStyle === 'ink');
+    ov.querySelectorAll('#pldSeg .pld-seg-btn').forEach(b => b.classList.toggle('on', b.dataset.ps === pldStyle));
+
+    const doodles = DOODLE_SETS[pldStyle] || DOODLE_SETS.rg;
+    const stack = document.getElementById('pldStackBox');
+    stack.innerHTML = slots.map((src, i) => `
+      <div class="pld-card ${selSlot === i ? 'sel' : ''}" data-pidx="${i}">
+        <div class="pld-tape"></div>
+        <div class="pld-photo-box">
+          <img src="${src}" alt="拍立得第${i + 1}张" />
+          <span class="pld-idx-tag">正在换第 ${i + 1} 张</span>
         </div>
-      `;
-      vp.appendChild(modal);
-      document.getElementById('mgCloseBtn').onclick = () => modal.classList.remove('open');
-      document.getElementById('mgOkBtn').onclick = () => modal.classList.remove('open');
-      modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
-    }
-    document.getElementById('mgTitle').textContent = `✓ 已存好 ${gridCount} 张图 · 文案已复制`;
-    document.getElementById('mgS1').textContent = `${gridCount} 张高清方图已按 1→${gridCount} 顺序写入手机相册`;
-    document.getElementById('mgS3').textContent = `切回微信「发现 → 朋友圈」，直接勾选相册前 ${gridCount} 张、粘贴文案即发！`;
-    modal.classList.add('open');
-  }
+        <div class="pld-chin">
+          <img src="${doodles[i]}" alt="2027手绘涂鸦" />
+        </div>
+      </div>
+    `).join('');
 
-  function buildGridHtml() {
-    const arr = getActivePool();
-    return arr.map((src, i) => {
-      const isSel = selIdx === i;
-      const selBadge = isSel ? `<span class="m9-sel-pill">第 ${i + 1} 格</span>` : '';
-      return `
-        <div class="m9-cell ${isSel ? 'sel' : ''}" data-cidx="${i}">
-          <img class="m9-img" src="${src}" alt="第${i + 1}格" />
-          ${selBadge}
-        </div>`;
-    }).join('');
-  }
+    stack.querySelectorAll('.pld-card[data-pidx]').forEach(c => {
+      c.onclick = () => { selSlot = Number(c.dataset.pidx); renderPolaroids(); };
+    });
 
-  function renderPicker() {
-    const box = document.getElementById('m9GridPicker');
-    if (!box) return;
-    const pool = pickerTab === 'vibe' ? VIBE_STOCK : MY_PHOTOS;
-    const activeSrc = getActivePool()[selIdx];
-    box.innerHTML = pool.map(s => {
+    document.getElementById('pldHintTxt').textContent = `点中第 ${selSlot + 1} 张拍立得 · 换我的照片`;
+
+    const row = document.getElementById('pldPickerRow');
+    const curSrc = slots[selSlot];
+    row.innerHTML = PLAYER_PHOTOS.map(s => {
+      if (s.key === 'UPLOAD') return `<div class="pld-pk-it" id="pldUpBtn"><div class="pld-pk-up">＋</div><span>传相册</span></div>`;
       const done = !s.styleKey || (window.__zyHasStyleGenerated ? window.__zyHasStyleGenerated(s.styleKey) : s.styleKey === 'cinema');
       return `
-        <div class="m9-pk-it ${s.img === activeSrc ? 'on' : ''} ${!done ? 'need-gen' : ''}" data-src="${s.img}" data-stkey="${s.styleKey || ''}">
-          <div class="m9-pk-th">
+        <div class="pld-pk-it ${s.img === curSrc ? 'on' : ''} ${!done ? 'need-gen' : ''}" data-src="${s.img}" data-stkey="${s.styleKey || ''}">
+          <div class="pld-pk-th">
             <img src="${s.img}" alt="${s.label}" />
-            ${!done ? '<i class="m9-pk-badge" style="font-style:normal;">去生成</i>' : ''}
+            ${!done ? '<i class="pld-pk-badge" style="font-style:normal;">去生成</i>' : ''}
           </div>
           <span>${s.label}</span>
         </div>`;
-    }).join('') + `<div class="m9-pk-it" id="m9GridUpBtn"><div class="m9-pk-up">＋</div><span>传相册</span></div>`;
+    }).join('');
 
-    box.querySelectorAll('.m9-pk-it[data-src]').forEach(el => {
+    row.querySelectorAll('.pld-pk-it[data-src]').forEach(el => {
       el.onclick = () => {
         const sk = el.dataset.stkey;
         const done = !sk || (window.__zyHasStyleGenerated ? window.__zyHasStyleGenerated(sk) : sk === 'cinema');
         if (!done) {
           pendingReturnAfterGen = true;
-          document.getElementById('zyMomentsKitOverlay').classList.remove('open');
+          ov.classList.remove('open');
           if (typeof window.enterStudio === 'function') window.enterStudio('sess_jiulong', 'real_cinema');
           setTimeout(() => {
             const cid = CARD_ID_MAP[sk] || 'p_bjd';
             if (typeof window.openV68StylePreviewModal === 'function') window.openV68StylePreviewModal(cid);
           }, 220);
-          notify('该画风还未生成，先在合照页生成后自动带回朋友圈模板');
+          notify('该画风还未生成，先在合照页生成后自动放进拍立得');
           return;
         }
-        getActivePool()[selIdx] = el.dataset.src;
-        renderAll();
+        slots[selSlot] = el.dataset.src;
+        renderPolaroids();
       };
     });
-    const up = document.getElementById('m9GridUpBtn');
-    if (up) up.onclick = () => document.getElementById('m9FileInput').click();
-  }
-
-  function renderAll() {
-    const ov = document.getElementById('zyMomentsKitOverlay');
-    if (!ov) return;
-    ov.classList.toggle('theme-redgold', gridStyle === 'redgold');
-
-    ov.querySelectorAll('#m9StyleSeg .m9-seg-btn').forEach(b => b.classList.toggle('on', b.dataset.gs === gridStyle));
-    ov.querySelectorAll('#m9CntPills .m9-cnt-p').forEach(b => b.classList.toggle('on', Number(b.dataset.cnt) === gridCount));
-    ov.querySelectorAll('#m9PkSrcTabs .m9-pk-stab').forEach(b => b.classList.toggle('on', b.dataset.pt === pickerTab));
-
-    if (selIdx >= gridCount) selIdx = defaultSelFor(gridStyle, gridCount);
-    const capArr = CAPTIONS[gridStyle] || CAPTIONS.redgold;
-    document.getElementById('m9WxCap').textContent = capArr[capIdx % capArr.length];
-
-    const gridEl = document.getElementById('m9GridBox');
-    gridEl.className = `m9-grid cnt-${gridCount}`;
-    gridEl.innerHTML = buildGridHtml();
-    gridEl.querySelectorAll('.m9-cell[data-cidx]').forEach(c => {
-      c.onclick = () => { selIdx = Number(c.dataset.cidx); renderAll(); };
-    });
-
-    document.getElementById('m9SlotHint').textContent = `点中第 ${selIdx + 1} 格 · ${gridCount} 格均可自由换图`;
-    document.getElementById('m9MainCta').textContent = `一键存 ${gridCount} 图 · 去发朋友圈`;
-    renderPicker();
+    const up = document.getElementById('pldUpBtn');
+    if (up) up.onclick = () => document.getElementById('pldFileIn').click();
   }
 
   window.__zyOnGenFinished = function(styleKey, imgSrc) {
     if (pendingReturnAfterGen) {
       pendingReturnAfterGen = false;
-      getActivePool()[selIdx] = imgSrc;
-      setTimeout(() => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit(imgSrc), 260);
+      slots[selSlot] = imgSrc;
+      setTimeout(() => window.__zyOpenPolaroidKit && window.__zyOpenPolaroidKit(imgSrc), 260);
     } else {
-      renderAll();
+      renderPolaroids();
     }
   };
 
@@ -39860,167 +39766,146 @@ button.dock-center span.dock-center-txt,
       im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
     });
   }
-  function drawCover(g, im, x, y, w, h) {
+  function drawCover(g, im, x, y, w, h, yBias) {
     if (!im) return;
     const ir = im.width / im.height, dr = w / h;
     let sx = 0, sy = 0, sw = im.width, sh = im.height;
     if (ir > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
-    else { sh = im.width / dr; sy = (im.height - sh) / 2; }
+    else { sh = im.width / dr; sy = (im.height - sh) * (yBias != null ? yBias : 0.22); }
     g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
   }
 
-  function exportAndGoMoments() {
-    const capArr = CAPTIONS[gridStyle] || CAPTIONS.redgold;
-    const capTxt = capArr[capIdx % capArr.length];
-    copyText(capTxt, '');
+  function exportStrip(mode) {
+    const doodles = DOODLE_SETS[pldStyle] || DOODLE_SETS.rg;
+    Promise.all([...slots.map(loadImg), ...doodles.map(loadImg)]).then(all => {
+      const pImgs = all.slice(0, 3), dImgs = all.slice(3, 6);
+      const paperBg = pldStyle === 'ink' ? '#FFFFFF' : '#FDFBF6';
 
-    const cols = gridCount === 4 ? 2 : 3;
-    const rows = gridCount === 4 ? 2 : (gridCount === 6 ? 2 : 3);
-    const gap = 12, sz = 360;
-    const c = document.createElement('canvas');
-    c.width = cols * sz + (cols - 1) * gap;
-    c.height = rows * sz + (rows - 1) * gap;
-    const g = c.getContext('2d');
-    g.fillStyle = gridStyle === 'redgold' ? '#FFFFFF' : '#111215';
-    g.fillRect(0, 0, c.width, c.height);
+      if (mode === 'single3') {
+        pImgs.forEach((im, i) => {
+          const cw = 900, ch = 680;
+          const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          const g = c.getContext('2d');
+          g.fillStyle = paperBg; g.fillRect(0, 0, cw, ch);
+          drawCover(g, im, 36, 36, cw - 72, 466, 0.20);
+          if (dImgs[i]) {
+            const dw = 760, dh = 142;
+            g.drawImage(dImgs[i], (cw - dw) / 2, 518, dw, dh);
+          }
+          const a = document.createElement('a');
+          a.href = c.toDataURL('image/png');
+          a.download = `智游2027_手绘拍立得_${pldStyle}_第${i + 1}张.png`;
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+        notify('✓ 3 张独立手绘白边拍立得已保存到手机相册');
+        return;
+      }
 
-    const srcs = getActivePool().slice(0, gridCount);
-    Promise.all(srcs.map(loadImg)).then(imgs => {
-      imgs.forEach((im, i) => {
-        const x = (i % cols) * (sz + gap), y = Math.floor(i / cols) * (sz + gap);
-        drawCover(g, im, x, y, sz, sz);
+      // Export collector's 3-Polaroid vertical strip (1080 x 2100)
+      const cw = 1080, ch = 2100;
+      const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+      const g = c.getContext('2d');
+      g.fillStyle = pldStyle === 'ink' ? '#ECE7DF' : '#1A1716';
+      g.fillRect(0, 0, cw, ch);
+
+      const angles = [-0.026, 0.022, -0.018];
+      const offsetsX = [-12, 14, -8];
+      const cardW = 840, cardH = 610, gapY = 58;
+      const startY = (ch - (cardH * 3 + gapY * 2)) / 2;
+
+      pImgs.forEach((im, i) => {
+        const cx = cw / 2 + offsetsX[i];
+        const cy = startY + i * (cardH + gapY) + cardH / 2;
+        g.save();
+        g.translate(cx, cy);
+        g.rotate(angles[i]);
+        g.shadowColor = pldStyle === 'ink' ? 'rgba(56,48,36,0.22)' : 'rgba(0,0,0,0.55)';
+        g.shadowBlur = 34; g.shadowOffsetY = 16;
+        g.fillStyle = paperBg;
+        g.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
+        g.shadowColor = 'transparent';
+        drawCover(g, im, -cardW / 2 + 28, -cardH / 2 + 28, cardW - 56, 440, 0.20);
+        if (dImgs[i]) {
+          g.drawImage(dImgs[i], -350, -cardH / 2 + 478, 700, 126);
+        }
+        g.restore();
       });
+
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png');
-      a.download = `智游2027_朋友圈${gridCount}宫格_${gridStyle}.png`;
+      a.download = `智游2027_三联手绘拍立得_${pldStyle}.png`;
       document.body.appendChild(a); a.click(); a.remove();
-      openMomentsHandoffGuide();
+      notify('✓ 「2027 跨年三联手绘拍立得」已保存到手机相册');
     });
   }
 
-  function mountMomentsKit() {
+  function mountPolaroidKit() {
     const vp = document.getElementById('phoneViewport') || document.body;
-    if (document.getElementById('zyMomentsKitOverlay')) return;
+    if (document.getElementById('zyPolaroidOverlay')) return;
 
     const ov = document.createElement('div');
-    ov.id = 'zyMomentsKitOverlay';
+    ov.id = 'zyPolaroidOverlay';
     ov.innerHTML = `
-      <input type="file" id="m9FileInput" accept="image/*" style="display:none;" />
-      <div class="m9-hd">
-        <button type="button" class="m9-back" id="m9CloseBtn" aria-label="返回">‹</button>
-        <div class="m9-style-seg" id="m9StyleSeg">
-          <button type="button" class="m9-seg-btn on" data-gs="redgold">红金跨格2027</button>
-          <button type="button" class="m9-seg-btn" data-gs="real">二七跨年实拍</button>
+      <input type="file" id="pldFileIn" accept="image/*" style="display:none;" />
+      <div class="pld-hd">
+        <button type="button" class="pld-back" id="pldCloseBtn" aria-label="返回">‹</button>
+        <div class="pld-seg" id="pldSeg">
+          <button type="button" class="pld-seg-btn on" data-ps="rg">红金手绘款</button>
+          <button type="button" class="pld-seg-btn" data-ps="ink">马克笔涂鸦</button>
         </div>
-        <button type="button" class="m9-share-btn" id="m9ShareBtn">发队友</button>
+        <button type="button" class="pld-share-btn" id="pldShareBtn">发队友</button>
       </div>
 
-      <div class="m9-body">
-        <div class="m9-cnt-bar">
-          <div class="m9-cnt-pills" id="m9CntPills">
-            <button type="button" class="m9-cnt-p" data-cnt="4">四宫格</button>
-            <button type="button" class="m9-cnt-p" data-cnt="6">六宫格</button>
-            <button type="button" class="m9-cnt-p on" data-cnt="9">九宫格</button>
-          </div>
-          <span class="m9-cnt-tip">点任意格自由换图</span>
-        </div>
-
-        <div class="m9-wx-feed">
-          <div class="m9-wx-user">
-            <img class="m9-wx-ava" src="assets/ava_v16_xiaoyue.jpg" alt="头像" />
-            <div class="m9-wx-meta">
-              <div class="m9-wx-top">
-                <span class="m9-wx-name">小月</span>
-                <button type="button" class="m9-wx-roll" id="m9RollCapBtn">换一句文案</button>
-              </div>
-              <div class="m9-wx-cap" id="m9WxCap"></div>
-            </div>
-          </div>
-
-          <div class="m9-grid cnt-9" id="m9GridBox"></div>
-
-          <div class="m9-wx-foot">
-            <span>郑州 · 二七广场</span>
-            <span>刚刚 · 朋友圈效果实时预览</span>
-          </div>
-        </div>
-
-        <div class="m9-picker-box">
-          <div class="m9-pk-hd">
-            <span id="m9SlotHint">点中第 2 格 · 9 格均可自由换图</span>
-            <div class="m9-pk-src-tabs" id="m9PkSrcTabs">
-              <button type="button" class="m9-pk-stab on" data-pt="mine">我的合照</button>
-              <button type="button" class="m9-pk-stab" data-pt="vibe">实拍配图库</button>
-            </div>
-          </div>
-          <div class="m9-pk-grid" id="m9GridPicker"></div>
-        </div>
+      <div class="pld-stage">
+        <div class="pld-stack" id="pldStackBox"></div>
       </div>
 
-      <div class="m9-cta-bar">
-        <button type="button" class="m9-btn-sub" id="m9CopyBtn">仅复制文案</button>
-        <button type="button" class="m9-btn-main" id="m9MainCta">一键存 9 图 · 去发朋友圈</button>
+      <div class="pld-picker">
+        <div class="pld-pk-hd">
+          <span id="pldHintTxt">点中第 1 张拍立得 · 换我的照片</span>
+          <span class="pld-pk-sub">全部用你自己的真照片</span>
+        </div>
+        <div class="pld-pk-row" id="pldPickerRow"></div>
+      </div>
+
+      <div class="pld-cta-bar">
+        <button type="button" class="pld-btn-sub" id="pldSave3Btn">存 3 张单图</button>
+        <button type="button" class="pld-btn-main" id="pldSaveStripBtn">保存三联拍立得</button>
       </div>
     `;
     vp.appendChild(ov);
 
-    document.getElementById('m9CloseBtn').onclick = () => ov.classList.remove('open');
-    document.getElementById('m9ShareBtn').onclick = () => openTeammateShare();
-    ov.querySelectorAll('#m9StyleSeg .m9-seg-btn').forEach(b => {
-      b.onclick = () => {
-        gridStyle = b.dataset.gs;
-        capIdx = 0;
-        selIdx = defaultSelFor(gridStyle, gridCount);
-        renderAll();
-      };
+    document.getElementById('pldCloseBtn').onclick = () => ov.classList.remove('open');
+    document.getElementById('pldShareBtn').onclick = () => openTeammateShare();
+    ov.querySelectorAll('#pldSeg .pld-seg-btn').forEach(b => {
+      b.onclick = () => { pldStyle = b.dataset.ps; renderPolaroids(); };
     });
-    ov.querySelectorAll('#m9CntPills .m9-cnt-p').forEach(b => {
-      b.onclick = () => {
-        gridCount = Number(b.dataset.cnt);
-        selIdx = defaultSelFor(gridStyle, gridCount);
-        renderAll();
-      };
-    });
-    ov.querySelectorAll('#m9PkSrcTabs .m9-pk-stab').forEach(b => {
-      b.onclick = () => { pickerTab = b.dataset.pt; renderAll(); };
-    });
-    document.getElementById('m9RollCapBtn').onclick = () => { capIdx++; renderAll(); };
 
-    const fileIn = document.getElementById('m9FileInput');
+    const fileIn = document.getElementById('pldFileIn');
     fileIn.onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        getActivePool()[selIdx] = r.result;
-        renderAll();
+        slots[selSlot] = r.result;
+        renderPolaroids();
         notify('✓ 已换上你的相册照片');
       };
       r.readAsDataURL(f); fileIn.value = '';
     };
 
-    document.getElementById('m9CopyBtn').onclick = () => {
-      const capArr = CAPTIONS[gridStyle] || CAPTIONS.redgold;
-      copyText(capArr[capIdx % capArr.length], '✓ 朋友圈文案已复制');
-    };
-    document.getElementById('m9MainCta').onclick = () => exportAndGoMoments();
+    document.getElementById('pldSave3Btn').onclick = () => exportStrip('single3');
+    document.getElementById('pldSaveStripBtn').onclick = () => exportStrip('strip');
 
-    selIdx = defaultSelFor(gridStyle, gridCount);
-    renderAll();
+    renderPolaroids();
   }
 
-  window.__zyOpenMomentsKit = function(initialPhotoSrc) {
-    mountMomentsKit();
-    if (initialPhotoSrc) {
-      redgoldPools[4][2] = initialPhotoSrc;
-      redgoldPools[6][3] = initialPhotoSrc;
-      redgoldPools[9][1] = initialPhotoSrc;
-      realPools[4][0] = initialPhotoSrc;
-      realPools[6][1] = initialPhotoSrc;
-      realPools[9][1] = initialPhotoSrc;
-    }
-    renderAll();
-    document.getElementById('zyMomentsKitOverlay').classList.add('open');
+  window.__zyOpenPolaroidKit = function(initialPhotoSrc) {
+    mountPolaroidKit();
+    if (initialPhotoSrc) slots[0] = initialPhotoSrc;
+    selSlot = 0;
+    renderPolaroids();
+    document.getElementById('zyPolaroidOverlay').classList.add('open');
   };
 })();
 </script>
