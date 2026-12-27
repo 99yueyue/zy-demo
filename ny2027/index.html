@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.40）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.50）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -21271,7 +21271,8 @@ body {
                 <button type="button" class="v21-gn-close" onclick="document.getElementById('personaNotice').classList.remove('show')" aria-label="关闭提醒">×</button>
               </div>
 
-              <!-- V24.40 2027 跨年朋友圈模板入口卡 -->
+              <!-- Tier 1: Luminous Emerald Hero Button Card (整卡就是主按钮，直点进合照页) -->
+              <!-- V24.50 2027 跨年朋友圈模板入口卡（彻底取消盲盒与助力） -->
               <div class="zy-ed-home-entry" id="zyHomeMomentsEntry" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel')">
                 <div class="ed-he-l">
                   <div class="ed-he-thumb"><img src="assets/ed_home_thumb.webp" alt="2027跨年朋友圈模板" /></div>
@@ -21283,7 +21284,6 @@ body {
                 <span class="ed-he-go">做模板 ›</span>
               </div>
 
-              <!-- Tier 1: Luminous Emerald Hero Button Card (整卡就是主按钮，直点进合照页) -->
               <div class="v134-wide-card" onclick="enterStudio('sess_jiulong','real_cinema')">
                 <div class="v134-wc-left">
                   <div class="zy-patch-stack">
@@ -21335,12 +21335,12 @@ body {
                 <span class="sp-caret">▾</span>
               </button>
               <div class="studio-top-actions">
-                <button type="button" class="zy-top-collage-pill" id="zyTopCollageBtn" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel');">朋友圈模板 ›</button>
+                <button type="button" class="zy-top-collage-pill" id="zyTopCollageBtn" onclick="window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel', window.__zyGetActiveDisplayImg ? window.__zyGetActiveDisplayImg() : null);">朋友圈模板 ›</button>
                 <button type="button" class="v36-stage1-album-pill" onclick="openWorksLibrary('studio')" title="打开独立成品库">
                   <img id="v36Stage1AlbumImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="" />
                   <span>成品库 <b id="v36Stage1AlbumCnt">4</b></span>
                 </button>
-                <button class="studio-save-primary" id="v43TopSaveBtn" onclick="handleV50TopSave()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="v43TopSaveLbl">保存大片</span></button>
+                <button class="studio-save-primary" id="v43TopSaveBtn" onclick="handleV50TopSave()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="v43TopSaveLbl">保存原图</span></button>
               </div>
             </div>
 
@@ -21399,7 +21399,7 @@ body {
                 <img class="uudoor-peek-top" src="assets/uu_peek_real.png" alt="小UU拱门" />
                 <div class="studio-frame-top" id="studioFrameTop"></div>
                 <div class="studio-photo-window" id="studioPhotoWindow" onpointerdown="startDiyPhotoDrag(event, 'move')">
-                  <img id="studioCanvasImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="本场通关大片" />
+                  <img id="studioCanvasImg" src="assets/ny_raw_group_1.jpg" alt="本场整场合照" />
                   <div class="studio-fx-overlay"></div>
                   <div class="ai-theme-scrim" id="aiThemeScrim"></div>
                   <img class="ai-theme-cover-ov" id="aiThemeCoverOv" src="" alt="" style="display:none" />
@@ -27405,12 +27405,12 @@ const VIP_TIERS = [
   {
     lv: 'LV.1', name: '智游新友', cls: 'v19-lv1', status: '已解锁', unlocked: true,
     cutout: 'assets/uu_v13_classic.png',
-    sub: '首玩即启 · 电影成片免费领 + 消费1:1攒分',
+    sub: '首玩即启 · 原图免费领 + 消费1:1攒分',
     pct: 100, needTxt: '已超越此等级',
     highlights: [
       { val: '1.0×', lbl: '消费积分倍率' },
       { val: '30分/次', lbl: 'AI主题大片' },
-      { val: '免费领', lbl: '真人电影成片' }
+      { val: '免费领', lbl: '高清实拍原图' }
     ]
   },
   {
@@ -27460,7 +27460,7 @@ const VIP_TIERS = [
 ];
 
 const VIP_PERKS = [
-  { svg: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/>', title: '电影成片免领', shortSub: '散场30分直推', sub: '离店 30 分钟内后台直出高清真人电影成片并微信推送，免费保存到相册。', minLv: 1 },
+  { svg: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/>', title: '高清原图免领', shortSub: '散场30分直推', sub: '离店 30 分钟内微信推送本场全部高清实拍原图，免费保存到相册。', minLv: 1 },
   { svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', title: '阶梯积分加速', shortSub: '最高2.0×返分', sub: 'LV.1 享 1.0×，LV.2 升 1.2×，LV.4 升 1.5×，LV.5 享全场 2.0× 双倍返分。', minLv: 2 },
   { svg: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>', title: '组队立减券', shortSub: '晋级赠¥30/¥50', sub: 'LV.2 赠 ¥30 满4人组队券，LV.3 起每升一级再赠 ¥50 组队立减券。', minLv: 2 },
   { svg: '<path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>', title: '大片折价/免单', shortSub: '20分起/月免3次', sub: 'LV.3 起 AI 大片由 30 分降至 20 分；LV.4 每月免费 1 次，LV.5 每月免费 3 次。', minLv: 3 },
@@ -27533,7 +27533,7 @@ const V53_VIP_LEVELS = [
   { name: '智游黑金', from: 12, art: 'assets/uu_v13_obsidian.png',  rate: '2 倍',   discount: '¥50', bonus: '6 张', light: false }
 ];
 const V53_VIP_PRIVS = [
-  { name: '电影成片', minLv: 1, svg: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15l-4.5-4.5L7 20"/>' },
+  { name: '高清原图', minLv: 1, svg: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15l-4.5-4.5L7 20"/>' },
   { name: '专属徽章', minLv: 1, svg: '<path d="M4 17l2-9 6 4 6-4 2 9H4z"/><line x1="4" y1="20" x2="20" y2="20"/>' },
   { name: '组队礼券', minLv: 2, svg: '<path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2.5a1.5 1.5 0 000 3V16a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a1.5 1.5 0 000-3V8z"/><line x1="10" y1="6" x2="10" y2="18"/>' },
   { name: '生日礼遇', minLv: 3, svg: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 010 5"/>' },
@@ -33657,8 +33657,8 @@ if (window.ZY_ROOM_DATA && Array.isArray(window.ZY_ROOM_DATA.waitingRoom9Actions
         </div>
         <div class="v68-sm-body">
           <div class="v68-sm-head">
-            <strong>${escHtml(card.name)} · 2027跨年限定</strong>
-            <span class="v68-sm-cost">${hasWork ? '✓ 已免费出片 · 直接查看' : `后台直出 · 消耗 30 积分（余 ${state.pts}）`}</span>
+            <strong>${escHtml(card.name)} · 原图 ${rawNum}</strong>
+            <span class="v68-sm-cost">${hasWork ? '✓ 已生成 · 免费查看' : ((typeof window.__zyIsFirstGenFree === 'function' && window.__zyIsFirstGenFree()) ? '🎁 首张免费 · 不扣积分' : `消耗 30 积分 · 余 ${state.pts}`)}</span>
           </div>
           <div class="v68-sm-desc">${escHtml(desc)}</div>
           <div class="v68-sm-acts">
@@ -36730,12 +36730,28 @@ button.dock-center span.dock-center-txt,
     { key: 'q',      styleId: 'qcartoon',    name: '软萌Q版',  shortLbl: 'Q版',  leftTxt: '一键变Q版',  img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' }
   ];
   const RAW_IMG = 'assets/ny_raw_group_1.jpg';
-  // 按「原图序号 + 风格」独立记录已生成成片：默认不替顾客预生成真人电影，由玩家自己挑选喜欢的风格免费生成第 1 张后解锁直接存原图！
-  const zyDoneMap = {};
+  // V24.50：保留原版排版，进场默认优先给 1 张已免费生成的「真人电影 · 原图1」成品图（同时保留下方原图选择与完整生图步骤！）
+  const zyDoneMap = {
+    'sess_jiulong_0_cinema': {
+      sessId: 'sess_jiulong',
+      rawIdx: 0,
+      key: 'cinema',
+      lbl: '电影·原1',
+      img: 'assets/ny_tpl_jiulong_cinema.jpg',
+      freeGift: true
+    }
+  };
   let zyRawSelIdx = 0;
-  let zyPickedStyleKey = null; // 进场优先展示「实拍原图 · 第 1 张」，未生成过大片前先引导选风格生成；生成任意 1 张后再点原图可直接保存！
+  let zyPickedStyleKey = 'cinema'; // 进场默认优先展示第 1 张成品图（真人电影 · 原图 1）
   let zyJustAddedKey = null;
-  let zyMode = 'cinema'; // V24.40 default cinema masterpiece (0 raw photo)
+  let zyMode = 'cinema'; // 'raw' | 'cinema' | 'bjd' | 'y2k' | 'q' | 'snap' | 'generating'
+  window.__zyHasStyleGenerated = (sk) => Object.values(zyDoneMap).some(d => d.key === sk);
+  window.__zyGetActiveDisplayImg = () => {
+    const ov = document.getElementById('zyHeroOverlayImg');
+    if (zyMode !== 'raw' && ov && ov.src) return ov.getAttribute('src') || ov.src;
+    const rawIm = document.getElementById('studioCanvasImg');
+    return (rawIm && (rawIm.getAttribute('src') || rawIm.src)) || 'assets/ny_tpl_jiulong_cinema.jpg';
+  };
   let zyGenTarget = null;
   let zyGenRawIdx = 0;
   let zyGenTimer = null;
@@ -36789,7 +36805,6 @@ button.dock-center span.dock-center-txt,
   };
 
   function renderStudioState() {
-    if (typeof window.__zyV2250Render === 'function') { window.__zyV2250Render(); return; }
     const pg = document.getElementById('pg-studio');
     if (!pg) return;
     const raws = getSessionRaws();
@@ -37170,7 +37185,7 @@ button.dock-center span.dock-center-txt,
 
   let zyGenPctTimer = null;
   let zyVlogBeatTimer = null;
-  const ZY_GEN_DURATION_SEC = 80;
+  const ZY_GEN_DURATION_SEC = 3.5;
 
   // 智游专属「翠绿复古 DV」手绘小UU涂鸦卡点序列（单一统一风格、全智游绿系、100% 密室通关合照剧情！）
   const ZY_DV_SLIDES = [
@@ -37359,7 +37374,7 @@ button.dock-center span.dock-center-txt,
       if (window.__syncZyZoomOverlay) window.__syncZyZoomOverlay();
       renderStudioState();
       setTimeout(() => { zyJustAddedKey = null; }, 900);
-      showMsg(`✓ 「${st.name} · 原图 ${targetRawIdx + 1}」已生成并加入上方「已生成」`);
+      showMsg(`✓ 「${st.name} · 原图 ${targetRawIdx + 1}」已生成并加入上方「已生成」`); if (window.__zyOnGenFinished) window.__zyOnGenFinished(st.key, getStyleImgForRaw(st, targetRawIdx));
     };
     zyCompleteActiveJob = completeJob;
     // 最长 80 秒兜底完成；若后台提前出片，调用 window.__zyFinishGenEarly() 会立刻直冲 100% 提前结束！
@@ -37534,6 +37549,7 @@ button.dock-center span.dock-center-txt,
       <div class="zy-zo-dock">
         <div class="zy-zo-dhead">✦ 放大也能直接换画风<span id="zyZoPts">余 180 积分</span></div>
         <div class="zy-zo-styles">
+          <button type="button" class="zy-zo-st" data-k="raw" data-free="1" data-name="原图" data-img="${RAW_IMG}"><img src="${RAW_IMG}" alt="" /><b>原图</b><small class="p">直出</small></button>
           <button type="button" class="zy-zo-st on" data-k="cinema" data-free="1" data-name="电影海报" data-img="${STYLES[0].img}"><img src="${STYLES[0].img}" alt="" /><b>电影</b><small class="zy-zo-sm"></small></button>
           <button type="button" class="zy-zo-st" data-k="bjd" data-free="0" data-name="立体公仔" data-img="${STYLES[1].img}"><img src="${STYLES[1].img}" alt="" /><b>公仔</b><small class="p zy-zo-sm">30分</small></button>
           <button type="button" class="zy-zo-st" data-k="y2k" data-free="0" data-name="唯美漫改" data-img="${STYLES[2].img}"><img src="${STYLES[2].img}" alt="" /><b>漫改</b><small class="p zy-zo-sm">30分</small></button>
@@ -38383,8 +38399,19 @@ button.dock-center span.dock-center-txt,
       const r = _origEnter.apply(this, arguments);
       if (sessId && sessId !== prevSid) {
         zyRawSelIdx = 0;
-        zyPickedStyleKey = null;
-        zyMode = 'raw';
+        const firstKey = `${sessId}_0_cinema`;
+        if (!zyDoneMap[firstKey]) {
+          zyDoneMap[firstKey] = {
+            sessId,
+            rawIdx: 0,
+            key: 'cinema',
+            lbl: '电影·原1',
+            img: getStyleImgForRaw(STYLES[0], 0),
+            freeGift: true
+          };
+        }
+        zyPickedStyleKey = 'cinema';
+        zyMode = 'cinema';
       }
       setTimeout(() => {
         if (typeof renderStudioState === 'function') renderStudioState();
@@ -38830,7 +38857,7 @@ button.dock-center span.dock-center-txt,
   .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
   .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* ==================== V22.40 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
+  /* ==================== V24.50 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
   #zyNyFortuneModal {
     position: fixed; inset: 0; z-index: 99999; display: none;
     align-items: center; justify-content: center;
@@ -39002,18 +39029,11 @@ button.dock-center span.dock-center-txt,
   let activeBlobUrl = null;
   function preloadHeroBlobs() {
     if (typeof V13_HOME_SLIDES === "undefined") return;
-    const first = V13_HOME_SLIDES[0];
-    if (first && first.img && !heroBlobCache[first.img]) {
-      fetch(first.img).then(r => r.ok ? r.blob() : null).then(b => { if (b) heroBlobCache[first.img] = b; }).catch(() => {});
-    }
-    setTimeout(() => {
-      V13_HOME_SLIDES.slice(1).forEach((sl, idx) => {
-        setTimeout(() => {
-          if (!sl || !sl.img || heroBlobCache[sl.img]) return;
-          fetch(sl.img).then(r => r.ok ? r.blob() : null).then(b => { if (b) heroBlobCache[sl.img] = b; }).catch(() => {});
-        }, idx * 450);
-      });
-    }, 1100);
+    V13_HOME_SLIDES.forEach(sl => {
+      fetch(sl.img).then(r => r.ok ? r.blob() : null).then(b => {
+        if (b) heroBlobCache[sl.img] = b;
+      }).catch(() => {});
+    });
   }
   function restartHeroAnimFromFrame0(slideImgPath) {
     const hi = document.getElementById("v13HeroImg");
@@ -39030,7 +39050,7 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  // ==================== V22.40 真互动「2027 智游上上签」抽签引擎 ====================
+  // ==================== V24.50 真互动「2027 智游上上签」抽签引擎 ====================
   const NY_FORTUNES = [
     { no: "NO.01", main: "暴富来财",   sub: "— 万 事 顺 意 —", yi: "约搭子通宵刷密室 · 领跨年大片", ji: "一个人宅家跨年",         quote: "2027 钱包鼓鼓，想玩的本全不排队" },
     { no: "NO.02", main: "今年不加班", sub: "— 准 点 下 班 —", yi: "班味退散 · 周末组局撒欢",       ji: "回工作消息 · 精神内耗",   quote: "2027 工资照涨，下班永远比天黑早" },
@@ -39360,10 +39380,10 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.40</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.50</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
-      '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">合照工坊 · 0原图直出＋跨年拼图</button>',
+      '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">修图工坊 · 4 套跨年大片</button>',
       '<button type="button" onclick="window.openCurrentRoomSheet && window.openCurrentRoomSheet()">进房间 · 持续烟花＋锦鲤6.6折</button>',
       '<button type="button" onclick="window.goPage && window.goPage(\'journey\')">看「我的」红金跨年页</button>'
     ].join("");
@@ -39385,665 +39405,7 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2250-css">
-  /* === V24.40: 彻底隐藏丑原图 & 放大「跨年拼图手账」参与感 === */
-  #pg-studio #zyRawPickSection,
-  #pg-studio #zyHeroToggleR,
-  #pg-studio #zyCompareHoldBtn,
-  #pg-studio #v51RawMicrobar,
-  #pg-studio #v19RestoreRawBtn {
-    display: none !important;
-  }
-
-  /* 合照工坊右上角「放大看脸」轻量磨砂按钮 */
-  #zyHeroZoomPill {
-    position: absolute;
-    right: 10px;
-    top: 10px;
-    z-index: 16;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    background: rgba(14, 22, 18, 0.54);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 5px 10px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-  }
-  #zyHeroZoomPill:active { transform: scale(0.95); }
-
-  /* 隐藏原图后，操作台更通透：底部双按钮用 Grid 强制单行并排（左：保存大片 / 右：红金跨年拼图手账） */
-  #pg-studio #zyStudioActionRow {
-    display: grid !important;
-    grid-template-columns: 0.92fr 1.22fr !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 10px 14px 14px !important;
-  }
-  #pg-studio #zyStudioActionRow.single-btn {
-    grid-template-columns: 1fr !important;
-  }
-  #pg-studio #zyStudioActionRow .zy-act-main {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 45px !important;
-    font-size: 13.5px !important;
-    padding: 0 10px !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-  }
-  #pg-studio #zyStudioActionRow .zy-act-collage {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 45px !important;
-    margin: 0 !important;
-    border: 1.5px solid #F4C869 !important;
-    border-radius: 999px !important;
-    background: linear-gradient(135deg, #D92626 0%, #A91018 100%) !important;
-    color: #FFF7DF !important;
-    font-size: 13px !important;
-    font-weight: 900 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    cursor: pointer !important;
-    box-shadow: 0 8px 18px rgba(178, 20, 28, 0.30) !important;
-    white-space: nowrap !important;
-    padding: 0 10px !important;
-  }
-  #pg-studio #zyStudioActionRow .zy-act-collage:active { transform: scale(0.97); }
-  #pg-studio #zyStudioActionRow .zy-act-collage em {
-    font-style: normal;
-    font-size: 9.5px;
-    font-weight: 900;
-    background: rgba(255, 232, 160, 0.22);
-    border: 1px solid rgba(255, 224, 140, 0.55);
-    color: #FFE99E;
-    padding: 1px 5px;
-    border-radius: 999px;
-  }
-
-  /* 零原图说明轻提示条（安静且安心：后台已自动精修，换风格直接出片） */
-  #zyNoRawGuideStrip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 0 0 10px;
-    padding: 8px 11px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #F3FBF6 0%, #FFF9EE 100%);
-    border: 1px solid rgba(16, 185, 84, 0.16);
-  }
-  #zyNoRawGuideStrip .zng-l {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #163322;
-    min-width: 0;
-  }
-  #zyNoRawGuideStrip .zng-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #10B954; box-shadow: 0 0 0 3px rgba(16, 185, 84, 0.18); flex-shrink: 0;
-  }
-  #zyNoRawGuideStrip .zng-r {
-    font-size: 10.5px; font-weight: 800; color: #B45309;
-    background: rgba(251, 191, 36, 0.18);
-    padding: 2px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
-  }
-
-  /* 拼图工坊内「✨ 2026 年度密室战绩印章」独立悬浮开关（位于海报正上方暗区，绝不遮挡 HELLO 2027 标题！） */
-  #pg-collage-v55 .v55-col-stage { position: relative !important; padding-top: 34px !important; }
-  #zyYearStatsToggleBtn {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 4px;
-    z-index: 30;
-    border: 1px solid rgba(246, 206, 113, 0.85);
-    background: rgba(20, 30, 24, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #FFE9A8;
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 3.5px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-    white-space: nowrap;
-  }
-  #zyYearStatsToggleBtn.on {
-    background: linear-gradient(135deg, #C81D25 0%, #9E0E16 100%);
-    color: #FFF3CC;
-    border-color: #F6CE71;
-  }
-  #v57ColPlate { position: relative !important; }
-  .zy-col-year-stamp {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 8px;
-    z-index: 25;
-    padding: 6px 9px;
-    border-radius: 9px;
-    background: rgba(10, 20, 15, 0.86);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(246, 206, 113, 0.72);
-    color: #FFF7E4;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    pointer-events: none;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
-  }
-  .zy-col-year-stamp .ycys-l {
-    display: flex; flex-direction: column; gap: 1px; min-width: 0;
-  }
-  .zy-col-year-stamp .ycys-t {
-    font-size: 10.5px; font-weight: 900; color: #FFE394; letter-spacing: 0.04em;
-  }
-  .zy-col-year-stamp .ycys-s {
-    font-size: 9.2px; font-weight: 700; color: rgba(255, 247, 228, 0.90);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .zy-col-year-stamp .ycys-tag {
-    flex-shrink: 0;
-    font-size: 9px; font-weight: 900;
-    background: linear-gradient(135deg, #FFE499, #F2B93B);
-    color: #7D0C10;
-    padding: 2px 7px;
-    border-radius: 999px;
-  }
-</style>
-
-<script id="zy-ny2027-v2250-zero-raw-js">
-(function() {
-  /* ============================================================================
-     V24.40 ZERO-RAW STUDIO CONTROLLER
-     - 100% 隐藏丑原图（后台自动直出真人电影成片，玩家永不见灰墙丑原图）
-     - 选其他 3 款风格时静默用后台优选原图直出（演练版 2.2s 快速呈现冲印动画）
-     - 底部双主按钮：左「↓ 保存大片」＋ 右「🧩 做 2027 跨年拼图」（一键直进 2027 跨年 3 图电子日记拼图）
-     - 拼图工坊内置「✨ 印上我的 2026 密室战绩」开关，自动读取玩家通关场次/通宵记录印在拼图卡片上
-  ============================================================================ */
-  const V2250_STYLES = [
-    { key: 'cinema', cardId: 'p_cinema', styleId: 'real_cinema', name: '真人电影', shortLbl: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg', free: true },
-    { key: 'bjd',    cardId: 'p_bjd',    styleId: 'bjd_chibi',   name: '立体公仔', shortLbl: '立体公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg',    free: false },
-    { key: 'y2k',    cardId: 'p_comic',  styleId: 'y2k_3d',      name: '唯美漫改', shortLbl: '唯美漫改', img: 'assets/ny_tpl_jiulong_y2k.jpg',    free: false },
-    { key: 'q',      cardId: 'p_qver',   styleId: 'qcartoon',    name: '软萌Q版',  shortLbl: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg',      free: false }
-  ];
-
-  // 按场次记录已出片：每场默认后台已免费直出「真人电影」成片！
-  const doneBySess = {};
-  let activeKey = 'cinema'; // 'cinema' | 'bjd' | 'y2k' | 'q' | 'snap' | 'generating'
-  let pickedKey = 'cinema';
-  let genTarget = null;
-  let genTimer = null;
-  let genPctTimer = null;
-  let yearStampOn = true; // 拼图默认开启「2026 密室战绩印章」，可一键开关
-
-  const msg = (t) => { if (typeof toast === 'function') toast(t); };
-
-  function getSid() {
-    return (typeof state !== 'undefined' && state.sessionId) ? state.sessionId : 'sess_jiulong';
-  }
-  function getStyleImg(st) {
-    const sess = (typeof SESSIONS !== 'undefined' && typeof state !== 'undefined') ? SESSIONS[state.sessionId] : null;
-    if (sess && sess.styleMap && st.styleId && sess.styleMap[st.styleId]) return sess.styleMap[st.styleId];
-    return st.img;
-  }
-  function ensureSessionSeed(sid) {
-    if (!doneBySess[sid]) doneBySess[sid] = {};
-    if (!doneBySess[sid].cinema) {
-      const st0 = V2250_STYLES[0];
-      doneBySess[sid].cinema = { key: 'cinema', lbl: '真人电影', img: getStyleImg(st0), freeGift: true };
-    }
-    return doneBySess[sid];
-  }
-  function findStByCardId(cid) {
-    if (!cid) return null;
-    if (/cinema|movie/i.test(cid)) return V2250_STYLES[0];
-    if (/bjd/i.test(cid)) return V2250_STYLES[1];
-    if (/comic|y2k|manga/i.test(cid)) return V2250_STYLES[2];
-    if (/qver|qcar|cute/i.test(cid)) return V2250_STYLES[3];
-    return null;
-  }
-
-  // 覆写判定钩子，供 v68StyleModal 正确显示「已免费出片 / 30 积分」
-  window.__zyIsFirstGenFree = () => false;
-  window.__zyIsStyleDoneForCurRaw = (cardId) => {
-    const st = findStByCardId(cardId);
-    if (!st) return false;
-    const bag = ensureSessionSeed(getSid());
-    return !!bag[st.key];
-  };
-
-  function launch2027CollageDirectly() {
-    const sid = getSid();
-    const bag = ensureSessionSeed(sid);
-    const urls = [];
-    // 优先放入当前在看的大片 + 本场其余已出片 + 候场抓拍 + 历史经典大片，凑满 3 张直接开「2027跨年」模板！
-    if (activeKey && bag[activeKey]) urls.push(bag[activeKey].img);
-    Object.values(bag).forEach(it => { if (it && it.img && !urls.includes(it.img)) urls.push(it.img); });
-    const fallbacks = [
-      'assets/ny_tpl_jiulong_bjd.jpg',
-      'assets/snap_default_jiulong.jpg',
-      'assets/ny_tpl_jiulong_y2k.jpg'
-    ];
-    fallbacks.forEach(u => { if (urls.length < 3 && !urls.includes(u)) urls.push(u); });
-    if (typeof window.openV55CollageStudio === 'function') {
-      window.openV55CollageStudio('studio', urls.slice(0, 3));
-      setTimeout(mountYearStatsInCollage, 120);
-      msg('✨ 已套用「2027 跨年电子日记」3图模板，可点换照片加手机生活照！');
-    } else if (typeof window.openV56XingtuPicker === 'function') {
-      window.openV56XingtuPicker('studio', urls.slice(0, 3));
-    }
-  }
-  window.__zyLaunch2027Collage = launch2027CollageDirectly;
-
-  function startFastDemoGenerate(st) {
-    const sid = getSid();
-    const bag = ensureSessionSeed(sid);
-    if (bag[st.key]) {
-      activeKey = st.key;
-      pickedKey = st.key;
-      renderZeroRawStudio();
-      return;
-    }
-    if (typeof state !== 'undefined' && typeof state.pts === 'number' && state.pts < 30) {
-      msg('积分不足（每次风格直出需 30 积分）');
-      return;
-    }
-    clearTimeout(genTimer);
-    clearInterval(genPctTimer);
-    genTarget = st;
-    activeKey = 'generating';
-    renderZeroRawStudio();
-
-    // 复用可爱智游绿 DV 冲印弹窗，但演练态 2.2s 平滑直出，真机体验零等待焦虑！
-    const mask = document.getElementById('zyGenModalMask');
-    const fillEl = mask && mask.querySelector('#zyGmFill');
-    const pctEl = mask && mask.querySelector('#zyGmPct');
-    const titleEl = mask && mask.querySelector('#zyGmTitle');
-    const subEl = mask && mask.querySelector('#zyGmSub');
-    if (mask) {
-      if (titleEl) titleEl.textContent = `后台直出「${st.name} · 2027跨年」`;
-      if (subEl) subEl.textContent = '自动调用本场优选底片 · 锁定全员颜值';
-      if (fillEl) fillEl.style.width = '8%';
-      if (pctEl) pctEl.innerHTML = '8<small>%</small>';
-      mask.classList.add('show');
-    }
-
-    const t0 = Date.now();
-    const dur = 2100;
-    genPctTimer = setInterval(() => {
-      const p = Math.min(99, Math.round(((Date.now() - t0) / dur) * 100));
-      if (fillEl) fillEl.style.width = Math.max(8, p) + '%';
-      if (pctEl) pctEl.innerHTML = `${p}<small>%</small>`;
-      if (subEl && p > 55) subEl.textContent = `精修「${st.name}」光影与 2027 跨年氛围…`;
-    }, 90);
-
-    genTimer = setTimeout(() => {
-      clearInterval(genPctTimer);
-      if (fillEl) fillEl.style.width = '100%';
-      if (pctEl) pctEl.innerHTML = '100<small>%</small>';
-      setTimeout(() => {
-        if (mask) mask.classList.remove('show');
-        const outImg = getStyleImg(st);
-        bag[st.key] = { key: st.key, lbl: st.shortLbl, img: outImg, freeGift: false };
-        if (typeof state !== 'undefined' && typeof state.pts === 'number') {
-          state.pts = Math.max(0, state.pts - 30);
-        }
-        // 同步写入 V50_WORKS 成品库，拼图选图立即可用！
-        if (typeof V50_WORKS !== 'undefined' && Array.isArray(V50_WORKS)) {
-          const sess = (typeof SESSIONS !== 'undefined') ? SESSIONS[sid] : null;
-          if (!V50_WORKS.some(w => w.sessionId === sid && w.styleId === st.styleId)) {
-            V50_WORKS.unshift({
-              id: 'wk_' + Date.now(),
-              sessionId: sid,
-              theme: (sess && sess.theme) || '《九龙肉铺》',
-              cardId: st.cardId,
-              styleId: st.styleId,
-              styleName: st.name,
-              img: outImg,
-              coverId: 'none',
-              date: (sess && sess.date) || '刚刚',
-              kind: 'ai'
-            });
-          }
-        }
-        activeKey = st.key;
-        pickedKey = st.key;
-        genTarget = null;
-        renderZeroRawStudio();
-        msg(`✓ 「${st.name}」已出片（-30积分）· 可直接保存或拿去做 2027 拼图！`);
-      }, 240);
-    }, dur);
-  }
-
-  function renderZeroRawStudio() {
-    const pg = document.getElementById('pg-studio');
-    if (!pg) return;
-    const sid = getSid();
-    const bag = ensureSessionSeed(sid);
-
-    // 确保主图底图永远是真人电影成片（0 毫秒丑原图闪现！）
-    const mainRaw = document.querySelector('#studioPhotoWindow img.studio-main-img, #studioMainImg, #studioCanvasImg');
-    const cinemaImg = bag.cinema.img;
-    if (mainRaw) mainRaw.src = cinemaImg;
-
-    // 1. 顶部大图舞台 + 左上角状态标 + 右上角「放大」
-    const heroBox = document.getElementById('studioPhotoWindow');
-    if (heroBox) {
-      if (getComputedStyle(heroBox).position === 'static') heroBox.style.position = 'relative';
-      let ov = document.getElementById('zyHeroOverlayBar');
-      if (!ov) {
-        ov = document.createElement('div');
-        ov.id = 'zyHeroOverlayBar';
-        ov.innerHTML = `<img id="zyHeroOverlayImg" src="${cinemaImg}" alt="" /><span class="zy-hero-pill-l" id="zyHeroPillL"><em>免费已出片</em>真人电影 · 2027跨年</span>`;
-        heroBox.appendChild(ov);
-      }
-      let ovImg = document.getElementById('zyHeroOverlayImg');
-      let pillL = document.getElementById('zyHeroPillL');
-      if (ovImg && pillL) {
-        if (activeKey === 'snap') {
-          ovImg.src = 'assets/snap_default_jiulong.jpg';
-          ovImg.style.opacity = '1';
-          pillL.className = 'zy-hero-pill-l';
-          pillL.innerHTML = '<em>候场抓拍</em>2027 跨年实景';
-        } else if (activeKey === 'generating' && genTarget) {
-          ovImg.src = getStyleImg(genTarget);
-          ovImg.style.opacity = '0.68';
-          pillL.className = 'zy-hero-pill-l ref';
-          pillL.innerHTML = `<em>后台直出中</em>${genTarget.name}`;
-        } else {
-          const st = V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0];
-          const done = bag[st.key];
-          ovImg.src = done ? done.img : getStyleImg(st);
-          ovImg.style.opacity = '1';
-          pillL.className = done ? 'zy-hero-pill-l' : 'zy-hero-pill-l ref';
-          pillL.innerHTML = done
-            ? (done.freeGift ? `<em>免费已出片</em>${st.name} · 2027跨年` : `<em>已出片</em>${st.name} · 2027跨年`)
-            : `<em>示例预览</em>${st.name}`;
-        }
-      }
-      let zoomPill = document.getElementById('zyHeroZoomPill');
-      if (!zoomPill) {
-        zoomPill = document.createElement('button');
-        zoomPill.type = 'button';
-        zoomPill.id = 'zyHeroZoomPill';
-        zoomPill.innerHTML = '🔍 放大';
-        zoomPill.onclick = (e) => {
-          e.stopPropagation();
-          if (typeof window.__openZyZoomOverlay === 'function') window.__openZyZoomOverlay();
-        };
-        heroBox.appendChild(zoomPill);
-      }
-    }
-
-    // 2. 主图下方「已出片」缩略图轨（只有高清成片＋候场抓拍，0 原图！）
-    const zone = pg.querySelector('.studio-canvas-zone');
-    let strip = document.getElementById('zyUnifiedStrip');
-    if (!strip && zone) {
-      strip = document.createElement('div');
-      strip.id = 'zyUnifiedStrip';
-      zone.appendChild(strip);
-    }
-    if (strip) {
-      const doneList = Object.values(bag).map(d => ({
-        kind: 'style', key: d.key, lbl: d.lbl, img: d.img, on: activeKey === d.key
-      }));
-      doneList.push({
-        kind: 'snap', key: 'snap', lbl: '候场抓拍', img: 'assets/snap_default_jiulong.jpg', on: activeKey === 'snap'
-      });
-      strip.innerHTML = `
-        <div class="zy-done-label-col">
-          <span class="zy-done-title">已出片</span>
-          <i class="zy-done-cnt">${doneList.length} 张</i>
-        </div>
-        <div class="zy-done-rail">
-          ${doneList.map(d => `
-            <button type="button" class="zy-done-thumb ${d.on ? 'on' : ''}" data-kind="${d.kind}" data-k="${d.key}">
-              <img src="${d.img}" alt="${d.lbl}" />
-              <span>${d.lbl}</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
-      strip.querySelectorAll('.zy-done-thumb').forEach(btn => {
-        btn.onclick = () => {
-          activeKey = btn.dataset.k;
-          if (btn.dataset.kind === 'style') pickedKey = btn.dataset.k;
-          renderZeroRawStudio();
-        };
-      });
-    }
-
-    // 3. 白底操作台：顶部轻量安心条 + 「换个 2027 跨年画风」4 风格卡
-    const tplWrap = document.getElementById('v18SlimTplWrap');
-    if (tplWrap) {
-      let guide = document.getElementById('zyNoRawGuideStrip');
-      if (!guide) {
-        guide = document.createElement('div');
-        guide.id = 'zyNoRawGuideStrip';
-        tplWrap.insertBefore(guide, tplWrap.firstChild);
-      }
-      guide.innerHTML = `
-        <span class="zng-l"><i class="zng-dot"></i>真人电影大片已自动精修免费送达</span>
-        <button type="button" class="zy-studio-teammate-pill" id="zyStudioShareBtn" onclick="event.stopPropagation(); window.__zyOpenTeammateShare && window.__zyOpenTeammateShare();">发给队友 ›</button>
-      `;
-    }
-
-    const headTitle = pg.querySelector('#v18SlimTplWrap .v54-sec-hd strong');
-    if (headTitle) {
-      headTitle.innerHTML = `<span class="zy-step-t">换个 2027 跨年画风</span><span class="zy-style-swipe-hint zy-xmas-hint">点卡片后台直出</span>`;
-    }
-
-    const curPts = (typeof state !== 'undefined' && typeof state.pts === 'number') ? state.pts : 180;
-    const ptsPill = pg.querySelector('#v18SlimTplWrap .v53-pts-pill');
-    if (ptsPill) {
-      ptsPill.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/></svg>可用 <b>${curPts}</b> 积分 ›`;
-    }
-
-    pg.querySelectorAll('.v55-ed-card').forEach((c, idx) => {
-      const st = V2250_STYLES[idx];
-      if (!st) return;
-      const thumbImg = c.querySelector('img:first-of-type');
-      const wanted = getStyleImg(st);
-      if (thumbImg && wanted) thumbImg.setAttribute('src', wanted);
-      const isDone = !!bag[st.key];
-      const b = c.querySelector('.v53-card-top-r');
-      if (b) {
-        b.style.display = '';
-        if (isDone) {
-          b.className = 'v53-card-top-r zy-st-done';
-          b.textContent = st.key === 'cinema' ? '✓ 免费已出' : '✓ 已出片';
-        } else {
-          b.className = 'v53-card-top-r zy-st-cost';
-          b.textContent = '30 积分';
-        }
-      }
-      c.classList.toggle('zy-active-card', pickedKey === st.key);
-    });
-
-    // 更新顶栏成品库数量
-    const wkBtn = Array.from(pg.querySelectorAll('button')).find(b => b.textContent.includes('成品库'));
-    if (wkBtn && typeof V50_WORKS !== 'undefined') {
-      const cntEl = wkBtn.querySelector('b') || wkBtn.querySelector('span b');
-      if (cntEl) cntEl.textContent = String(V50_WORKS.length);
-    }
-
-    // 4. 底部双主按钮（左：保存大片 / 右：做 2027 跨年拼图手账）
-    const bar = document.getElementById('zyStudioActionRow');
-    if (bar) {
-      const dlIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
-      if (activeKey === 'generating' && genTarget) {
-        bar.classList.add('single-btn');
-        bar.innerHTML = `<button type="button" class="zy-act-main generating" id="zyMainBtn">⏳ 后台正在直出「${genTarget.name}」…</button>`;
-      } else {
-        const pickedSt = V2250_STYLES.find(s => s.key === pickedKey);
-        if (pickedSt && !bag[pickedSt.key] && activeKey !== 'snap') {
-          bar.classList.add('single-btn');
-          bar.innerHTML = `
-            <button type="button" class="zy-act-main" id="zyMainBtn">✨ 确认直出「${pickedSt.name}」(-30积分)</button>
-          `;
-          bar.querySelector('#zyMainBtn').onclick = () => startFastDemoGenerate(pickedSt);
-        } else {
-          bar.classList.remove('single-btn');
-          const curLbl = activeKey === 'snap'
-            ? '候场抓拍'
-            : ((V2250_STYLES.find(s => s.key === activeKey) || V2250_STYLES[0]).name);
-          bar.innerHTML = `
-            <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-            <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 朋友圈模板 <em>撕拉片 · 电影拼图</em></button>
-          `;
-          bar.querySelector('#zyMainBtn').onclick = () => msg(`✓ 高清「${curLbl}」已保存到手机相册`);
-          bar.querySelector('#zyGoCollageBtn').onclick = () => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel', document.getElementById('zyHeroOverlayImg')?.src);
-        }
-      }
-    }
-  }
-
-  // 在拼图工坊里注入「✨ 2026 密室战绩印章」一键开关（放在画布区右上角，不挤占顶栏标题！）
-  function mountYearStatsInCollage() {
-    const colPg = document.getElementById('pg-collage-v55');
-    if (!colPg) return;
-    const stage = colPg.querySelector('.v55-col-stage');
-    if (stage && !document.getElementById('zyYearStatsToggleBtn')) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'zyYearStatsToggleBtn';
-      btn.className = yearStampOn ? 'on' : '';
-      btn.textContent = yearStampOn ? '✦ 2026战绩印章·开' : '＋ 印上2026战绩';
-      btn.onclick = () => {
-        yearStampOn = !yearStampOn;
-        btn.className = yearStampOn ? 'on' : '';
-        btn.textContent = yearStampOn ? '✦ 2026战绩印章·开' : '＋ 印上2026战绩';
-        syncYearStampOnBoard();
-      };
-      stage.appendChild(btn);
-    }
-    syncYearStampOnBoard();
-  }
-
-  function syncYearStampOnBoard() {
-    const plate = document.getElementById('v57ColPlate');
-    if (!plate) return;
-    let stamp = plate.querySelector('.zy-col-year-stamp');
-    if (!yearStampOn) {
-      if (stamp) stamp.remove();
-      return;
-    }
-    if (!stamp) {
-      stamp = document.createElement('div');
-      stamp.className = 'zy-col-year-stamp';
-      stamp.innerHTML = `
-        <div class="ycys-l">
-          <span class="ycys-t">✦ 小月的 2026 智游密室年度战绩</span>
-          <span class="ycys-s">通关 5 场 · 最晚 02:30 · 郑州无限城</span>
-        </div>
-        <span class="ycys-tag">铁胆玩家</span>
-      `;
-      plate.appendChild(stamp);
-    }
-  }
-  window.__zyV2250Render = renderZeroRawStudio;
-
-  function hookAll() {
-    // 1. 挂钩风格预览弹窗确认按钮：已出片直接切图，未出片直接触发后台直出
-    window.confirmV68StyleGenerate = function(cardId) {
-      if (typeof window.closeV68StylePreviewModal === 'function') window.closeV68StylePreviewModal();
-      const st = findStByCardId(cardId);
-      if (!st) return;
-      const bag = ensureSessionSeed(getSid());
-      pickedKey = st.key;
-      if (bag[st.key]) {
-        activeKey = st.key;
-        renderZeroRawStudio();
-        msg(`已切到「${st.name} · 2027跨年」高清成片`);
-      } else {
-        startFastDemoGenerate(st);
-      }
-    };
-
-    // 2. 挂钩 enterStudio：无论哪里进入工坊，一律默认直出真人电影成片（0 原图！）
-    if (typeof window.enterStudio === 'function' && !window.__zyV2250EnterHooked) {
-      window.__zyV2250EnterHooked = true;
-      const origEnter = window.enterStudio;
-      window.enterStudio = function(sessId, styleId) {
-        const res = origEnter.call(this, sessId, (!styleId || styleId === 'raw') ? 'real_cinema' : styleId);
-        activeKey = 'cinema';
-        pickedKey = 'cinema';
-        setTimeout(renderZeroRawStudio, 30);
-        setTimeout(renderZeroRawStudio, 140);
-        return res;
-      };
-    }
-
-    // 3. 挂钩 renderStudio & openV55CollageStudio & selectV55ColLayout
-    if (typeof window.renderStudio === 'function' && !window.__zyV2250RenderHooked) {
-      window.__zyV2250RenderHooked = true;
-      const origRS = window.renderStudio;
-      window.renderStudio = function() {
-        const res = origRS.apply(this, arguments);
-        setTimeout(renderZeroRawStudio, 10);
-        return res;
-      };
-    }
-    if (typeof window.openV55CollageStudio === 'function' && !window.__zyV2250ColHooked) {
-      window.__zyV2250ColHooked = true;
-      const origCol = window.openV55CollageStudio;
-      window.openV55CollageStudio = function() {
-        const res = origCol.apply(this, arguments);
-        setTimeout(mountYearStatsInCollage, 80);
-        return res;
-      };
-    }
-    if (typeof window.selectV55ColLayout === 'function' && !window.__zyV2250LayHooked) {
-      window.__zyV2250LayHooked = true;
-      const origLay = window.selectV55ColLayout;
-      window.selectV55ColLayout = function() {
-        const res = origLay.apply(this, arguments);
-        setTimeout(syncYearStampOnBoard, 40);
-        return res;
-      };
-    }
-
-    // 4. 拦截工坊右上角「拼图 ›」按钮，直达 2027 跨年 3 图模板（不再多绕选图空页）
-    const topColBtn = document.getElementById('zyTopCollageBtn');
-    if (topColBtn) {
-      topColBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel'); };
-    }
-
-    renderZeroRawStudio();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(hookAll, 220));
-  else setTimeout(hookAll, 220);
-  setTimeout(hookAll, 650);
-  setInterval(() => {
-    const colPg = document.getElementById('pg-collage-v55');
-    if (colPg && colPg.classList.contains('active')) mountYearStatsInCollage();
-  }, 500);
-})();
-</script>
-
-
-<style id="zy-ny2027-v2440-css">
+<style id="zy-ny2027-v2450-moments-css">
   /* === 首页 & 我的页 · 2027 跨年朋友圈模板入口卡 === */
   .zy-ed-home-entry {
     display: flex; align-items: center; justify-content: space-between; gap: 11px;
@@ -40078,141 +39440,7 @@ button.dock-center span.dock-center-txt,
   #zyMineMomentsBanner span { font-size: 10.5px; color: rgba(245, 242, 235, 0.58); display: block; margin-top: 2px; }
   #zyMineMomentsBanner em { font-style: normal; flex-shrink: 0; background: #F5F2EB; color: #161618; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
 
-  /* === 照片页（pg-studio）：首屏直出成品 + 完整生图步骤 + 下排低调原图底片 === */
-  #zyNoRawGuideStrip {
-    display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important;
-  }
-  .zy-studio-teammate-pill {
-    flex-shrink: 0; border: 1px solid rgba(22, 22, 24, 0.14); background: #FFFFFF;
-    color: #1A1D1B; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  }
-  .zy-studio-teammate-pill:active { transform: scale(0.97); }
-
-  #zyRawNegBar {
-    margin: 6px 0 3px;
-    padding: 6px 9px;
-    border-radius: 12px;
-    background: #F4F5F3;
-    border: 1px solid rgba(14, 19, 17, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  #pg-studio.collage-mode #zyRawNegBar,
-  #pg-studio.v49-col-mode #zyRawNegBar { display: none !important; }
-  .zy-rn-meta { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
-  .zy-rn-meta b { font-size: 11px; font-weight: 800; color: #2F3733; letter-spacing: 0.2px; }
-  .zy-rn-meta span { font-size: 9.5px; font-weight: 600; color: #7C8781; }
-  .zy-rn-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-  .zy-rn-strip::-webkit-scrollbar { display: none; }
-  .zy-rn-th {
-    position: relative; width: 48px; height: 34px; border-radius: 7px; overflow: hidden;
-    border: 1.8px solid rgba(14, 19, 17, 0.12); background: #141715;
-    padding: 0; cursor: pointer; flex-shrink: 0; transition: all 0.16s ease;
-  }
-  .zy-rn-th img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
-  .zy-rn-th em {
-    position: absolute; left: 0; right: 0; bottom: 0; font-style: normal;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.76), transparent);
-    color: rgba(255, 255, 255, 0.94); font-size: 8.5px; font-weight: 700;
-    line-height: 1.3; text-align: center; padding: 1px 0;
-  }
-  .zy-rn-th.on { border-color: #00C853; box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.25); }
-  .zy-rn-th.on img { opacity: 1; }
-  .zy-rn-back-ai {
-    flex-shrink: 0; border: 1px solid rgba(0, 168, 70, 0.34); background: rgba(0, 200, 83, 0.12);
-    color: #008A3A; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 8px;
-    cursor: pointer; white-space: nowrap; display: none;
-  }
-  #zyRawNegBar.viewing-raw .zy-rn-back-ai { display: inline-flex; align-items: center; }
-
-  /* 选底片提示胶囊（暗房磨砂风，完美融入确认弹窗） */
-  .zy-modal-raw-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin: 0 0 11px; padding: 7px 10px; border-radius: 12px;
-    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-  .zy-mr-l { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; color: rgba(244, 246, 244, 0.9); }
-  .zy-mr-l img { width: 32px; height: 24px; border-radius: 5px; object-fit: cover; border: 1px solid rgba(255,255,255,0.22); }
-  .zy-mr-pills { display: flex; gap: 4px; }
-  .zy-mr-p {
-    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: rgba(244, 246, 244, 0.78);
-    font-size: 10px; font-weight: 700; padding: 3px 7.5px; border-radius: 999px; cursor: pointer;
-  }
-  .zy-mr-p.on { background: #00E05E; color: #0B120E; border-color: #00E05E; font-weight: 800; }
-  #v68StyleModal .v68-sm-badge { white-space: nowrap !important; flex-shrink: 0 !important; }
-
-  /* === V24.40 真实可见的「AI 生图冲印中」弹窗（彻底修复旧版 modal 为 null 的 bug） === */
-  #zyV2440GenMask {
-    position: absolute; inset: 0; z-index: 99999; display: none;
-    align-items: center; justify-content: center; padding: 18px;
-    background: rgba(8, 12, 10, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    font-family: "PingFang SC", -apple-system, sans-serif;
-  }
-  #zyV2440GenMask.show { display: flex; }
-  .zy-g40-card {
-    width: 100%; max-width: 326px; border-radius: 22px; padding: 18px 16px 16px;
-    background: linear-gradient(165deg, #191E1B 0%, #101311 100%);
-    border: 1.5px solid rgba(0, 224, 96, 0.34);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
-    color: #F4F6F4;
-  }
-  .zy-g40-top {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-  }
-  .zy-g40-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(0, 224, 96, 0.14); color: #5EF098; border: 1px solid rgba(0, 224, 96, 0.3);
-    font-size: 11px; font-weight: 800; padding: 3.5px 10px; border-radius: 999px;
-  }
-  .zy-g40-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: #00E05E;
-    animation: zyPulse40 1s infinite ease-in-out;
-  }
-  @keyframes zyPulse40 { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
-  .zy-g40-pct { font-family: Menlo, monospace; font-size: 20px; font-weight: 900; color: #00E05E; }
-  .zy-g40-pct small { font-size: 11px; color: rgba(255, 255, 255, 0.65); margin-left: 1px; }
-
-  .zy-g40-pair {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-    margin-bottom: 13px;
-  }
-  .zy-g40-shot {
-    position: relative; aspect-ratio: 4 / 3; border-radius: 11px; overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.16); background: #0A0C0B;
-  }
-  .zy-g40-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .zy-g40-shot.target img { filter: blur(4px) brightness(0.78); transition: filter 0.45s ease; }
-  .zy-g40-shot.target.done img { filter: blur(0) brightness(1); }
-  .zy-g40-shot span {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-    color: #FFFFFF; font-size: 10px; font-weight: 700; text-align: center; padding: 4px 4px 3px;
-  }
-  .zy-g40-arrow {
-    font-size: 18px; font-weight: 900; color: #00E05E;
-  }
-  .zy-g40-bar {
-    height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1);
-    overflow: hidden; margin-bottom: 10px;
-  }
-  .zy-g40-fill {
-    height: 100%; width: 0%; border-radius: 999px;
-    background: linear-gradient(90deg, #00C853 0%, #79F7AC 100%);
-    transition: width 0.16s linear;
-  }
-  .zy-g40-steps {
-    display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: rgba(244, 246, 244, 0.56);
-  }
-  .zy-g40-steps div.active { color: #FFFFFF; font-weight: 700; }
-  .zy-g40-steps div.done { color: #5EF098; }
-
-  /* ============================================================================
-     V24.40 「2027 跨年朋友圈模板」高定暗房工坊（联动真实已出大片 + 本场原图）
-  ============================================================================ */
+  /* === 「2027 跨年朋友圈模板」高定暗房工坊 === */
   #zyMomentsKitOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
     background: #EBE8DF; color: #1C1C1E; overflow: hidden;
@@ -40389,35 +39617,51 @@ button.dock-center span.dock-center-txt,
   .ts-go { width: 100%; height: 44px; border-radius: 999px; border: none; background: #07C160; color: #FFFFFF; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 </style>
 
-<script id="zy-ny2027-v2440-js">
+<script id="zy-ny2027-v2450-moments-js">
 (function() {
-  /* ============================================================================
-     PART A: 完整生图状态机（首屏直出原图1真人电影 + 选底片/选画风/真冲印动画）
-  ============================================================================ */
-  const RAW_NEGATIVES = [
-    { id: 'raw_1', label: '原图 1', img: 'assets/s14_jiulong_raw.jpg' },
-    { id: 'raw_2', label: '原图 2', img: 'assets/ny_raw_group_1.jpg' },
-    { id: 'raw_3', label: '原图 3', img: 'assets/ny_raw_group_2.jpg' }
+  const CARD_ID_MAP = { cinema: 'p_cinema', bjd: 'p_bjd', y2k: 'p_comic', q: 'p_qver' };
+  const PHOTO_POOL = [
+    { key: 'cinema', styleKey: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
+    { key: 'y2k',    styleKey: 'y2k',    label: '唯美漫改', img: 'assets/ed_y2k_wide.webp' },
+    { key: 'q',      styleKey: 'q',      label: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg' },
+    { key: 'bjd',    styleKey: 'bjd',    label: '立体公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
+    { key: 'raw',    styleKey: null,     label: '本场原图', img: 'assets/ny_raw_group_1.jpg' }
   ];
 
-  const STYLES_4 = [
-    { key: 'cinema', cardId: 'p_cinema', styleId: 'real_cinema', name: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-    { key: 'bjd',    cardId: 'p_bjd',    styleId: 'bjd_chibi',   name: '立体公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
-    { key: 'y2k',    cardId: 'p_comic',  styleId: 'y2k_3d',      name: '唯美漫改', img: 'assets/ny_tpl_jiulong_y2k.jpg' },
-    { key: 'q',      cardId: 'p_qver',   styleId: 'qcartoon',    name: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg' }
+  const PEEL_LINES = [
+    '二零二七 · 跨年夜第一场',
+    '岁末暗房 · 与旧友同行',
+    '零点烟火 · 此时此刻',
+    '新岁序开 · 保持热爱'
   ];
 
-  // Track generated works keyed by `${rawId}_${styleKey}`
-  // Default: raw_1 + cinema is pre-generated free on first load!
-  const generatedMap = {
-    'raw_1_cinema': { rawId: 'raw_1', rawLabel: '原图 1', styleKey: 'cinema', name: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg', free: true }
+  const CINEMA_SUBS = [
+    { zh: '二零二七，新年快乐', en: 'HAPPY NEW YEAR · 2027' },
+    { zh: '把这一年的光影，留在暗房里', en: 'FINALE OF 2026 · ZHIYOU 400' },
+    { zh: '幸好跨年夜，还是和这群人在一起', en: 'STILL WITH MY FAVORITE PEOPLE' }
+  ];
+
+  const PEEL_STOCKS = {
+    ivory:  { bg: '#F4F1E9', fg: '#262522', meta: 'rgba(38,37,34,0.52)', name: '象牙相纸' },
+    black:  { bg: '#16171A', fg: '#ECE9E0', meta: 'rgba(236,233,224,0.52)', name: '暗房炭黑' },
+    teal:   { bg: '#1A2C2F', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '电影深青' },
+    forest: { bg: '#1D2C23', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '复古墨绿' }
   };
 
-  let activeRawId = 'raw_1';      // currently selected base raw photo for generation
-  let viewingMode = 'ai';         // 'ai' | 'raw' | 'snap'
-  let activeWorkKey = 'raw_1_cinema';
-  let genInProgress = false;
-  let pendingReturnToMoments = false;
+  let activeTab = 'peel';
+  let peelStock = 'ivory';
+  let peelRatio = 'wide';
+  let peelLineIdx = 0;
+  let peelPhoto = PHOTO_POOL[0].img;
+
+  let darkMode = 'cinema';
+  let darkSubIdx = 0;
+  let darkSelIdx = 0;
+  let cinemaImgs = [PHOTO_POOL[0].img, 'assets/ed_sparkler_wide.webp', 'assets/ny_raw_group_1.jpg'];
+  let bentoImgs  = [PHOTO_POOL[0].img, 'assets/ed_clk_2359.webp', 'assets/ed_clk_0000.webp', 'assets/ny_raw_group_1.jpg', 'assets/ed_sparkler_sq.webp', 'assets/snap_default_jiulong.jpg'];
+  let halfImgs   = [PHOTO_POOL[0].img, 'assets/ed_sparkler_sq.webp'];
+  let uploadTarget = 'peel';
+  let pendingReturnAfterGen = false;
 
   function notify(txt) {
     if (typeof toast === 'function') toast(txt);
@@ -40427,16 +39671,6 @@ button.dock-center span.dock-center-txt,
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => notify(okMsg)).catch(() => notify(okMsg));
     } else notify(okMsg);
-  }
-  function getRawObj(rid) {
-    return RAW_NEGATIVES.find(r => r.id === rid) || RAW_NEGATIVES[0];
-  }
-  function findStyle(cidOrKey) {
-    if (!cidOrKey) return STYLES_4[0];
-    return STYLES_4.find(s => s.key === cidOrKey || s.cardId === cidOrKey || s.styleId === cidOrKey) || STYLES_4[0];
-  }
-  function isStyleGeneratedForAnyRaw(styleKey) {
-    return Object.values(generatedMap).some(w => w.styleKey === styleKey);
   }
 
   function openTeammateShare(imgSrc) {
@@ -40469,443 +39703,9 @@ button.dock-center span.dock-center-txt,
       };
     }
     const im = document.getElementById('tsWxImg');
-    if (im) im.src = imgSrc || document.getElementById('zyHeroOverlayImg')?.src || 'assets/ny_tpl_jiulong_cinema.jpg';
+    if (im) im.src = imgSrc || 'assets/ny_tpl_jiulong_cinema.jpg';
     mask.classList.add('open');
   }
-  window.__zyOpenTeammateShare = openTeammateShare;
-
-  /* --- 真实可见的「AI 生图冲印进度弹窗」 --- */
-  function runVisibleGenerate(rawId, st) {
-    if (genInProgress) return;
-    const wkKey = `${rawId}_${st.key}`;
-    if (generatedMap[wkKey]) {
-      viewingMode = 'ai';
-      activeWorkKey = wkKey;
-      activeRawId = rawId;
-      renderV2440Studio();
-      notify(`已切换至「${st.name}（基于${getRawObj(rawId).label}）」`);
-      return;
-    }
-
-    const pts = (typeof state !== 'undefined' && typeof state.pts === 'number') ? state.pts : 180;
-    if (pts < 30) {
-      notify('积分不足（每次生图需 30 积分）');
-      return;
-    }
-
-    genInProgress = true;
-    const rawObj = getRawObj(rawId);
-    const vp = document.getElementById('phoneViewport') || document.body;
-    let mask = document.getElementById('zyV2440GenMask');
-    if (!mask) {
-      mask = document.createElement('div');
-      mask.id = 'zyV2440GenMask';
-      mask.innerHTML = `
-        <div class="zy-g40-card">
-          <div class="zy-g40-top">
-            <span class="zy-g40-badge"><i class="zy-g40-dot"></i>2027 AI 暗房冲印中</span>
-            <span class="zy-g40-pct" id="zyG40Pct">0<small>%</small></span>
-          </div>
-          <div class="zy-g40-pair">
-            <div class="zy-g40-shot"><img id="zyG40RawImg" src="" alt="" /><span id="zyG40RawLbl">原图 1</span></div>
-            <div class="zy-g40-arrow">→</div>
-            <div class="zy-g40-shot target" id="zyG40TgtBox"><img id="zyG40TgtImg" src="" alt="" /><span id="zyG40TgtLbl">立体公仔</span></div>
-          </div>
-          <div class="zy-g40-bar"><div class="zy-g40-fill" id="zyG40Fill"></div></div>
-          <div class="zy-g40-steps" id="zyG40Steps">
-            <div data-s="1">① 识别底片全员五官与光影层次…</div>
-            <div data-s="2">② 渲染 2027 跨年专属画风质感…</div>
-            <div data-s="3">③ 高清成片精修入库…</div>
-          </div>
-        </div>
-      `;
-      vp.appendChild(mask);
-    }
-
-    document.getElementById('zyG40RawImg').src = rawObj.img;
-    document.getElementById('zyG40RawLbl').textContent = `底片 · ${rawObj.label}`;
-    document.getElementById('zyG40TgtImg').src = st.img;
-    document.getElementById('zyG40TgtLbl').textContent = `${st.name} · 2027`;
-    const tgtBox = document.getElementById('zyG40TgtBox');
-    tgtBox.classList.remove('done');
-    const fill = document.getElementById('zyG40Fill');
-    const pctEl = document.getElementById('zyG40Pct');
-    const stepEls = mask.querySelectorAll('#zyG40Steps > div');
-
-    fill.style.width = '4%';
-    pctEl.innerHTML = '4<small>%</small>';
-    stepEls.forEach((el, idx) => { el.className = idx === 0 ? 'active' : ''; });
-    mask.classList.add('show');
-
-    const startTs = Date.now();
-    const totalMs = 2100;
-    const tick = setInterval(() => {
-      const p = Math.min(96, Math.round(((Date.now() - startTs) / totalMs) * 96));
-      fill.style.width = p + '%';
-      pctEl.innerHTML = `${p}<small>%</small>`;
-      stepEls.forEach((el, idx) => {
-        if (p < 35) el.className = idx === 0 ? 'active' : '';
-        else if (p < 75) el.className = idx === 0 ? 'done' : (idx === 1 ? 'active' : '');
-        else el.className = idx < 2 ? 'done' : 'active';
-      });
-    }, 90);
-
-    setTimeout(() => {
-      clearInterval(tick);
-      fill.style.width = '100%';
-      pctEl.innerHTML = '100<small>%</small>';
-      stepEls.forEach(el => { el.className = 'done'; });
-      tgtBox.classList.add('done');
-
-      // Persist new generated photo
-      if (typeof state !== 'undefined' && typeof state.pts === 'number') {
-        state.pts = Math.max(0, state.pts - 30);
-      }
-      generatedMap[wkKey] = {
-        rawId, rawLabel: rawObj.label, styleKey: st.key, name: st.name, img: st.img, free: false
-      };
-      if (typeof V50_WORKS !== 'undefined' && Array.isArray(V50_WORKS)) {
-        V50_WORKS.unshift({
-          id: 'wk_' + Date.now(),
-          sessionId: 'sess_jiulong',
-          theme: '《九龙肉铺》',
-          cardId: st.cardId,
-          styleId: st.styleId,
-          styleName: `${st.name}·${rawObj.label}`,
-          img: st.img,
-          coverId: 'none',
-          date: '刚刚',
-          kind: 'ai'
-        });
-      }
-
-      setTimeout(() => {
-        mask.classList.remove('show');
-        genInProgress = false;
-        viewingMode = 'ai';
-        activeRawId = rawId;
-        activeWorkKey = wkKey;
-        renderV2440Studio();
-        syncMomentsPickers();
-        notify(`✓ 基于「${rawObj.label}」生成「${st.name}」成功（-30积分）！`);
-        if (pendingReturnToMoments) {
-          pendingReturnToMoments = false;
-          setTimeout(() => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel', st.img), 320);
-        }
-      }, 320);
-    }, totalMs);
-  }
-
-  /* --- 渲染照片页完整状态（首屏成品 + 4风格状态按当前底片变化 + 下方低调原图底片条） --- */
-  function renderV2440Studio() {
-    const pg = document.getElementById('pg-studio');
-    if (!pg) return;
-
-    const rawObj = getRawObj(activeRawId);
-    const curWork = generatedMap[activeWorkKey] || generatedMap['raw_1_cinema'];
-
-    // 1. Hero image & badge
-    const ovImg = document.getElementById('zyHeroOverlayImg');
-    const pillL = document.getElementById('zyHeroPillL');
-    if (ovImg && pillL) {
-      if (viewingMode === 'raw') {
-        ovImg.src = rawObj.img;
-        ovImg.style.opacity = '1';
-        pillL.className = 'zy-hero-pill-l ref';
-        pillL.innerHTML = `<em>门店原图</em>${rawObj.label} · 可直存或点下方画风生图`;
-      } else if (viewingMode === 'snap') {
-        ovImg.src = 'assets/snap_default_jiulong.jpg';
-        ovImg.style.opacity = '1';
-        pillL.className = 'zy-hero-pill-l';
-        pillL.innerHTML = '<em>候场抓拍</em>2027 跨年实景';
-      } else {
-        ovImg.src = curWork.img;
-        ovImg.style.opacity = '1';
-        pillL.className = 'zy-hero-pill-l';
-        pillL.innerHTML = curWork.free
-          ? `<em>免费已出片</em>${curWork.name} · 基于${curWork.rawLabel}`
-          : `<em>已出片</em>${curWork.name} · 基于${curWork.rawLabel}`;
-      }
-    }
-
-    // 2. Top "已出片" rail (lists all generated works + 候场抓拍)
-    const strip = document.getElementById('zyUnifiedStrip');
-    if (strip) {
-      const doneArr = Object.entries(generatedMap).map(([k, w]) => ({
-        kind: 'ai', key: k,
-        lbl: w.rawId === 'raw_1' ? w.name : `${w.name}·${w.rawLabel.replace('原图 ', '图')}`,
-        img: w.img,
-        on: viewingMode === 'ai' && activeWorkKey === k
-      }));
-      doneArr.push({
-        kind: 'snap', key: 'snap', lbl: '候场抓拍', img: 'assets/snap_default_jiulong.jpg', on: viewingMode === 'snap'
-      });
-      strip.innerHTML = `
-        <div class="zy-done-label-col">
-          <span class="zy-done-title">已出片</span>
-          <i class="zy-done-cnt">${doneArr.length} 张</i>
-        </div>
-        <div class="zy-done-rail">
-          ${doneArr.map(d => `
-            <button type="button" class="zy-done-thumb ${d.on ? 'on' : ''}" data-kind="${d.kind}" data-k="${d.key}">
-              <img src="${d.img}" alt="${d.lbl}" />
-              <span>${d.lbl}</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
-      strip.querySelectorAll('.zy-done-thumb').forEach(btn => {
-        btn.onclick = () => {
-          if (btn.dataset.kind === 'snap') { viewingMode = 'snap'; }
-          else {
-            viewingMode = 'ai';
-            activeWorkKey = btn.dataset.k;
-            const w = generatedMap[activeWorkKey];
-            if (w) activeRawId = w.rawId;
-          }
-          renderV2440Studio();
-        };
-      });
-    }
-
-    // 3. Points & 4-style cards status (dynamic for activeRawId!)
-    const curPts = (typeof state !== 'undefined' && typeof state.pts === 'number') ? state.pts : 180;
-    const ptsPill = pg.querySelector('#v18SlimTplWrap .v53-pts-pill');
-    if (ptsPill) {
-      ptsPill.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/></svg>可用 <b>${curPts}</b> 积分 ›`;
-    }
-
-    const headTitle = pg.querySelector('#v18SlimTplWrap .v54-sec-hd strong');
-    if (headTitle) {
-      headTitle.innerHTML = `<span class="zy-step-t">选 2027 跨年画风生图</span><span class="zy-style-swipe-hint zy-xmas-hint">基于 ${rawObj.label}</span>`;
-    }
-
-    pg.querySelectorAll('.v55-ed-card').forEach((c, idx) => {
-      const st = STYLES_4[idx];
-      if (!st) return;
-      const wk = generatedMap[`${activeRawId}_${st.key}`];
-      const b = c.querySelector('.v53-card-top-r');
-      if (b) {
-        b.style.display = '';
-        if (wk) {
-          b.className = 'v53-card-top-r zy-st-done';
-          b.textContent = wk.free ? '✓ 免费已出' : '✓ 已出片';
-        } else {
-          b.className = 'v53-card-top-r zy-st-cost';
-          b.textContent = '30积分生图';
-        }
-      }
-      c.classList.toggle('zy-active-card', viewingMode === 'ai' && curWork && curWork.styleKey === st.key && curWork.rawId === activeRawId);
-    });
-
-    // Update top works counter
-    const wkBtn = Array.from(pg.querySelectorAll('button')).find(b => b.textContent.includes('成品库'));
-    if (wkBtn && typeof V50_WORKS !== 'undefined') {
-      const cntEl = wkBtn.querySelector('b') || wkBtn.querySelector('span b');
-      if (cntEl) cntEl.textContent = String(V50_WORKS.length);
-    }
-
-    // 4. Discreet bottom 「本场原图底片」 filmstrip
-    const tplWrap = document.getElementById('v18SlimTplWrap');
-    if (tplWrap && !document.getElementById('zyRawNegBar')) {
-      const bar = document.createElement('div');
-      bar.id = 'zyRawNegBar';
-      bar.innerHTML = `
-        <div class="zy-rn-meta">
-          <b>本场原图底片</b>
-          <span>3张 · 选底片生图 / 存原图</span>
-        </div>
-        <div class="zy-rn-strip" id="zyRawNegStrip">
-          ${RAW_NEGATIVES.map(r => `
-            <button type="button" class="zy-rn-th" data-rid="${r.id}" title="查看或用${r.label}生成大片">
-              <img src="${r.img}" alt="${r.label}" />
-              <em>${r.label}</em>
-            </button>
-          `).join('')}
-        </div>
-        <button type="button" class="zy-rn-back-ai" id="zyRawBackAiBtn">看大片</button>
-      `;
-      const actionRow = document.getElementById('zyStudioActionRow');
-      if (actionRow && actionRow.parentNode === tplWrap) tplWrap.insertBefore(bar, actionRow);
-      else tplWrap.appendChild(bar);
-
-      bar.querySelectorAll('.zy-rn-th').forEach(btn => {
-        btn.onclick = () => {
-          const rid = btn.dataset.rid;
-          if (viewingMode === 'raw' && activeRawId === rid) {
-            viewingMode = 'ai';
-          } else {
-            activeRawId = rid;
-            viewingMode = 'raw';
-          }
-          renderV2440Studio();
-        };
-      });
-      document.getElementById('zyRawBackAiBtn').onclick = () => {
-        viewingMode = 'ai';
-        renderV2440Studio();
-      };
-    }
-
-    const negBar = document.getElementById('zyRawNegBar');
-    if (negBar) {
-      negBar.classList.toggle('viewing-raw', viewingMode === 'raw');
-      negBar.querySelectorAll('.zy-rn-th').forEach(btn => {
-        btn.classList.toggle('on', btn.dataset.rid === activeRawId && viewingMode === 'raw');
-      });
-    }
-
-    // 5. Bottom dual CTAs
-    const actBar = document.getElementById('zyStudioActionRow');
-    if (actBar) {
-      const dlIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
-      actBar.classList.remove('single-btn');
-      if (viewingMode === 'raw') {
-        const nextStyle = STYLES_4.find(s => !generatedMap[`${activeRawId}_${s.key}`]) || STYLES_4[1];
-        actBar.innerHTML = `
-          <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存这张原图</button>
-          <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 用这张生大片 <em>选画风生成</em></button>
-        `;
-        actBar.querySelector('#zyMainBtn').onclick = () => notify(`✓ 门店「${rawObj.label}」高清原图已保存到手机相册`);
-        actBar.querySelector('#zyGoCollageBtn').onclick = () => {
-          if (typeof window.openV68StylePreviewModal === 'function') window.openV68StylePreviewModal(nextStyle.cardId);
-          else runVisibleGenerate(activeRawId, nextStyle);
-        };
-      } else {
-        const curLbl = viewingMode === 'snap' ? '候场抓拍' : `${curWork.name}（${curWork.rawLabel}）`;
-        actBar.innerHTML = `
-          <button type="button" class="zy-act-main" id="zyMainBtn">${dlIcon}保存大片</button>
-          <button type="button" class="zy-act-collage" id="zyGoCollageBtn">✨ 朋友圈模板 <em>撕拉片 · 电影拼图</em></button>
-        `;
-        actBar.querySelector('#zyMainBtn').onclick = () => notify(`✓ 高清「${curLbl}」已保存到手机相册`);
-        actBar.querySelector('#zyGoCollageBtn').onclick = () => {
-          window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel', document.getElementById('zyHeroOverlayImg')?.src);
-        };
-      }
-    }
-  }
-
-  // Enhance v68StylePreviewModal with base raw-photo selector & clear 「确认生成」 button
-  function hookModalAndStudio() {
-    if (typeof window.openV68StylePreviewModal === 'function' && !window.__zyV2440ModalHooked) {
-      window.__zyV2440ModalHooked = true;
-      const origOpen = window.openV68StylePreviewModal;
-      window.openV68StylePreviewModal = function(cardId) {
-        const res = origOpen.apply(this, arguments);
-        setTimeout(() => {
-          const modal = document.getElementById('v68StyleModal');
-          if (!modal) return;
-          const st = findStyle(cardId);
-          const body = modal.querySelector('.v68-sm-card, .v68-sm-body') || modal.firstElementChild;
-          const acts = modal.querySelector('.v68-sm-acts');
-          if (body && acts && !modal.querySelector('.zy-modal-raw-row')) {
-            const row = document.createElement('div');
-            row.className = 'zy-modal-raw-row';
-            const syncRow = () => {
-              const rObj = getRawObj(activeRawId);
-              const already = !!generatedMap[`${activeRawId}_${st.key}`];
-              row.innerHTML = `
-                <div class="zy-mr-l">
-                  <img src="${rObj.img}" alt="" />
-                  <span>生图底片：<b>${rObj.label}</b></span>
-                </div>
-                <div class="zy-mr-pills">
-                  ${RAW_NEGATIVES.map(r => `<button type="button" class="zy-mr-p ${r.id === activeRawId ? 'on' : ''}" data-rid="${r.id}">${r.label}</button>`).join('')}
-                </div>
-              `;
-              row.querySelectorAll('.zy-mr-p').forEach(b => {
-                b.onclick = () => { activeRawId = b.dataset.rid; syncRow(); };
-              });
-              const confBtn = modal.querySelector('.v68-sm-confirm');
-              if (confBtn) {
-                confBtn.textContent = already ? '直接查看成品 ›' : '✨ 立即生成 (-30积分)';
-              }
-              const badgeEl = modal.querySelector('.v68-sm-badge, .v68-sm-price');
-              if (badgeEl) {
-                badgeEl.textContent = already ? '✓ 已出片' : `30 积分生图`;
-              }
-            };
-            acts.parentNode.insertBefore(row, acts);
-            syncRow();
-          }
-        }, 20);
-        return res;
-      };
-    }
-
-    // Override confirmV68StyleGenerate to ALWAYS use our visible generation modal!
-    window.confirmV68StyleGenerate = function(cardId) {
-      if (typeof window.closeV68StylePreviewModal === 'function') window.closeV68StylePreviewModal();
-      const st = findStyle(cardId);
-      runVisibleGenerate(activeRawId, st);
-    };
-
-    if (typeof window.__zyV2250Render === 'function' && !window.__zyV2440WrapRender) {
-      window.__zyV2440WrapRender = true;
-      const orig = window.__zyV2250Render;
-      window.__zyV2250Render = function() {
-        const res = orig.apply(this, arguments);
-        renderV2440Studio();
-        return res;
-      };
-    }
-    if (typeof window.enterStudio === 'function' && !window.__zyV2440EnterHooked) {
-      window.__zyV2440EnterHooked = true;
-      const origE = window.enterStudio;
-      window.enterStudio = function() {
-        const res = origE.apply(this, arguments);
-        setTimeout(renderV2440Studio, 60);
-        setTimeout(renderV2440Studio, 200);
-        return res;
-      };
-    }
-    renderV2440Studio();
-  }
-
-  /* ============================================================================
-     PART B: 「2027 跨年朋友圈模板」高定暗房工坊（联动真实已出大片）
-  ============================================================================ */
-  const PHOTO_POOL = [
-    { key: 'cinema', styleKey: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
-    { key: 'y2k',    styleKey: 'y2k',    label: '唯美漫改', img: 'assets/ed_y2k_wide.webp' },
-    { key: 'q',      styleKey: 'q',      label: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg' },
-    { key: 'bjd',    styleKey: 'bjd',    label: '立体公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
-    { key: 'raw',    styleKey: null,     label: '本场原图', img: 'assets/s14_jiulong_raw.jpg' }
-  ];
-
-  const PEEL_LINES = [
-    '二零二七 · 跨年夜第一场',
-    '岁末暗房 · 与旧友同行',
-    '零点烟火 · 此时此刻',
-    '新岁序开 · 保持热爱'
-  ];
-
-  const CINEMA_SUBS = [
-    { zh: '二零二七，新年快乐', en: 'HAPPY NEW YEAR · 2027' },
-    { zh: '把这一年的光影，留在暗房里', en: 'FINALE OF 2026 · ZHIYOU 400' },
-    { zh: '幸好跨年夜，还是和这群人在一起', en: 'STILL WITH MY FAVORITE PEOPLE' }
-  ];
-
-  const PEEL_STOCKS = {
-    ivory:  { bg: '#F4F1E9', fg: '#262522', meta: 'rgba(38,37,34,0.52)', name: '象牙相纸' },
-    black:  { bg: '#16171A', fg: '#ECE9E0', meta: 'rgba(236,233,224,0.52)', name: '暗房炭黑' },
-    teal:   { bg: '#1A2C2F', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '电影深青' },
-    forest: { bg: '#1D2C23', fg: '#EAE6DA', meta: 'rgba(234,230,218,0.52)', name: '复古墨绿' }
-  };
-
-  let activeTab = 'peel';
-  let peelStock = 'ivory';
-  let peelRatio = 'wide';
-  let peelLineIdx = 0;
-  let peelPhoto = PHOTO_POOL[0].img;
-
-  let darkMode = 'cinema';
-  let darkSubIdx = 0;
-  let darkSelIdx = 0;
-  let cinemaImgs = [PHOTO_POOL[0].img, 'assets/ed_sparkler_wide.webp', 'assets/s14_jiulong_raw.jpg'];
-  let bentoImgs  = [PHOTO_POOL[0].img, 'assets/ed_clk_2359.webp', 'assets/ed_clk_0000.webp', 'assets/s14_jiulong_raw.jpg', 'assets/ed_sparkler_sq.webp', 'assets/snap_default_jiulong.jpg'];
-  let halfImgs   = [PHOTO_POOL[0].img, 'assets/ed_sparkler_sq.webp'];
-  let uploadTarget = 'peel';
 
   function triggerDevelop() {
     const fr = document.getElementById('edPeelFrame');
@@ -40921,7 +39721,7 @@ button.dock-center span.dock-center-txt,
       box.querySelectorAll('.ed-pk-it[data-stkey]').forEach(el => {
         const sk = el.dataset.stkey;
         if (!sk) return;
-        const done = isStyleGeneratedForAnyRaw(sk);
+        const done = window.__zyHasStyleGenerated ? window.__zyHasStyleGenerated(sk) : (sk === 'cinema');
         el.classList.toggle('need-gen', !done);
         let badge = el.querySelector('.ed-pk-gen-badge');
         if (!done) {
@@ -40938,6 +39738,14 @@ button.dock-center span.dock-center-txt,
       });
     });
   }
+
+  window.__zyOnGenFinished = function(styleKey, imgSrc) {
+    syncMomentsPickers();
+    if (pendingReturnAfterGen) {
+      pendingReturnAfterGen = false;
+      setTimeout(() => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit('peel', imgSrc), 300);
+    }
+  };
 
   function syncPeelDom() {
     const card = document.getElementById('edPeelCard');
@@ -41014,8 +39822,7 @@ button.dock-center span.dock-center-txt,
   }
 
   function exportPeel() {
-    const st = PEEL_STOCKS[peelStock];
-    const isWide = peelRatio === 'wide';
+    const st = PEEL_STOCKS[peelStock], isWide = peelRatio === 'wide';
     const W = isWide ? 1200 : 1080, H = isWide ? 1040 : 1440;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
@@ -41088,23 +39895,21 @@ button.dock-center span.dock-center-txt,
 
   function handleMomentsPhotoPick(el, targetMode) {
     const sk = el.dataset.stkey;
-    if (sk && !isStyleGeneratedForAnyRaw(sk)) {
-      const st = findStyle(sk);
-      // Do NOT skip generation! Trigger real generation step and return right back to template!
-      pendingReturnToMoments = true;
+    const done = !sk || (window.__zyHasStyleGenerated ? window.__zyHasStyleGenerated(sk) : sk === 'cinema');
+    if (!done) {
+      pendingReturnAfterGen = true;
       document.getElementById('zyMomentsKitOverlay').classList.remove('open');
       if (typeof window.enterStudio === 'function') window.enterStudio('sess_jiulong', 'real_cinema');
       setTimeout(() => {
-        if (typeof window.openV68StylePreviewModal === 'function') window.openV68StylePreviewModal(st.cardId);
-        else runVisibleGenerate(activeRawId, st);
+        const cid = CARD_ID_MAP[sk] || 'p_bjd';
+        if (typeof window.openV68StylePreviewModal === 'function') window.openV68StylePreviewModal(cid);
       }, 220);
-      notify(`「${st.name}」还未出片，先选底片生成后再自动套入模板`);
+      notify('该画风还未生成，先在合照页生成后自动带回朋友圈模板');
       return;
     }
     const src = el.dataset.src;
-    if (targetMode === 'peel') {
-      peelPhoto = src; syncPeelDom(); triggerDevelop();
-    } else {
+    if (targetMode === 'peel') { peelPhoto = src; syncPeelDom(); triggerDevelop(); }
+    else {
       if (darkMode === 'cinema') cinemaImgs[darkSelIdx] = src;
       else if (darkMode === 'bento') bentoImgs[darkSelIdx] = src;
       else halfImgs[darkSelIdx] = src;
@@ -41327,13 +40132,8 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  function bootV2440() {
-    bindMineMomentsBanner();
-    hookModalAndStudio();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bootV2440, 260));
-  else setTimeout(bootV2440, 260);
-  setTimeout(bootV2440, 750);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bindMineMomentsBanner, 260));
+  else setTimeout(bindMineMomentsBanner, 260);
 })();
 </script>
 
