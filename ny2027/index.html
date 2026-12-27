@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.60）</title>
+<title>智游密室用户端小程序 · 2027跨年元旦正式定版（V24.70）</title>
 <link rel="stylesheet" href="room_module/room-flow.scoped.css?v=24.1" />
 <style>
 :root {
@@ -36718,7 +36718,7 @@ button.dock-center span.dock-center-txt,
     { key: 'q',      styleId: 'qcartoon',    name: '软萌Q版',  shortLbl: 'Q版',  leftTxt: '一键变Q版',  img: 'assets/ny_tpl_jiulong_q.jpg',      rawImgs: ['assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg', 'assets/ny_tpl_jiulong_q.jpg'], verb: '30积分' }
   ];
   const RAW_IMG = 'assets/ny_raw_group_1.jpg';
-  // V24.60：保留原版大片排版，进场优先展示第 1 张免费成品图（真人电影 · 原图1），同时完整保留原图选择与生图步骤
+  // V24.70：保留原版大片排版，进场优先展示第 1 张免费成品图（真人电影 · 原图1），同时完整保留原图选择与生图步骤
   const zyDoneMap = {
     'sess_jiulong_0_cinema': {
       sessId: 'sess_jiulong',
@@ -38851,7 +38851,7 @@ button.dock-center span.dock-center-txt,
   .ny-rrp-foot strong { font-size: 13.5px; font-weight: 900; color: #161616; }
   .ny-rrp-foot span { font-size: 10.5px; font-weight: 700; color: #666; }
 
-  /* ==================== V24.60 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
+  /* ==================== V24.70 新增：第四幕真互动「2027 智游上上签」抽签弹窗 ==================== */
   #zyNyFortuneModal {
     position: fixed; inset: 0; z-index: 99999; display: none;
     align-items: center; justify-content: center;
@@ -39044,7 +39044,7 @@ button.dock-center span.dock-center-txt,
     }
   }
 
-  // ==================== V24.60 真互动「2027 智游上上签」抽签引擎 ====================
+  // ==================== V24.70 真互动「2027 智游上上签」抽签引擎 ====================
   const NY_FORTUNES = [
     { no: "NO.01", main: "暴富来财",   sub: "— 万 事 顺 意 —", yi: "约搭子通宵刷密室 · 领跨年大片", ji: "一个人宅家跨年",         quote: "2027 钱包鼓鼓，想玩的本全不排队" },
     { no: "NO.02", main: "今年不加班", sub: "— 准 点 下 班 —", yi: "班味退散 · 周末组局撒欢",       ji: "回工作消息 · 精神内耗",   quote: "2027 工资照涨，下班永远比天黑早" },
@@ -39374,7 +39374,7 @@ button.dock-center span.dock-center-txt,
     const bar = document.createElement("div");
     bar.id = "zyNyOutsideDemoBar";
     bar.innerHTML = [
-      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.60</span> 2027 跨年正式定版</div>',
+      '<div class="ny-ob-title"><span class="ht-pill-red" style="margin:0;">V24.70</span> 2027 跨年正式定版</div>',
       '<button type="button" class="ny-ob-hot" onclick="window.setV13HeroSlide && window.setV13HeroSlide(((window.v13SlideIdx||0)+1)%4, false)">切换首页 4 幕精修动图</button>',
       '<button type="button" onclick="window.__zyOpenFortuneModal && window.__zyOpenFortuneModal()">🧧 试抽「2027 智游上上签」</button>',
       '<button type="button" onclick="window.enterStudio && window.enterStudio(\'sess_jiulong\',\'real_cinema\')">修图工坊 · 4 套跨年大片</button>',
@@ -39399,8 +39399,8 @@ button.dock-center span.dock-center-txt,
 </script>
 
 
-<style id="zy-ny2027-v2460-css">
-  /* === 1. 合照页高辨识度「朋友圈九宫格」顶栏胶囊 + 底部双主按钮（零高度膨胀，同时修复底部文字微裁切！） === */
+<style id="zy-ny2027-v2470-css">
+  /* === 合照页高辨识度「朋友圈九宫格」顶栏胶囊 + 底部双主按钮 === */
   #pg-studio #zyTopCollageBtn.zy-top-moments-bright {
     background: linear-gradient(135deg, rgba(255, 224, 130, 0.22) 0%, rgba(255, 196, 86, 0.14) 100%) !important;
     border: 1.2px solid rgba(255, 218, 128, 0.68) !important;
@@ -39409,64 +39409,23 @@ button.dock-center span.dock-center-txt,
     padding: 0 11px !important;
     box-shadow: 0 2px 10px rgba(255, 200, 80, 0.16) !important;
   }
-  #pg-studio #zyTopCollageBtn.zy-top-moments-bright:active { transform: scale(0.96); }
-
-  /* 微调操作区呼吸空间，确保「✓ 已生成 / 30积分」100% 完整不被底栏遮挡 */
-  #pg-studio #v18SlimTplWrap {
-    padding-bottom: 10px !important;
-  }
-  #pg-studio #zyRawPickSection {
-    margin-bottom: 6px !important;
-  }
-  #pg-studio #zyStudioActionRow {
-    padding: 6px 12px 10px !important;
-  }
-  .zy-act-dual {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 9px;
-    width: 100%;
-    align-items: center;
-  }
-  .zy-act-dual .zy-act-main {
-    width: 100% !important;
-    height: 44px !important;
-    margin: 0 !important;
-    font-size: 13.5px !important;
-  }
+  #pg-studio #v18SlimTplWrap { padding-bottom: 10px !important; }
+  #pg-studio #zyRawPickSection { margin-bottom: 6px !important; }
+  #pg-studio #zyStudioActionRow { padding: 6px 12px 10px !important; }
+  .zy-act-dual { display: grid; grid-template-columns: 1fr 1.15fr; gap: 9px; width: 100%; align-items: center; }
+  .zy-act-dual .zy-act-main { width: 100% !important; height: 44px !important; margin: 0 !important; font-size: 13.5px !important; }
   .zy-act-moments {
-    width: 100%;
-    height: 44px;
-    border-radius: 999px;
-    border: 1.5px solid #F2C96B;
+    width: 100%; height: 44px; border-radius: 999px; border: 1.5px solid #F2C96B;
     background: linear-gradient(135deg, #1E1D21 0%, #111114 100%);
-    color: #FFF4D2;
-    font-size: 13px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(18, 18, 22, 0.22);
-    white-space: nowrap;
+    color: #FFF4D2; font-size: 13px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; box-shadow: 0 6px 16px rgba(18, 18, 22, 0.22); white-space: nowrap;
   }
   .zy-act-moments:active { transform: scale(0.975); }
-  .zy-act-moments em {
-    font-style: normal;
-    background: #FFE07A;
-    color: #1A160B;
-    font-size: 9.5px;
-    font-weight: 900;
-    padding: 1.5px 6px;
-    border-radius: 999px;
-  }
+  .zy-act-moments em { font-style: normal; background: #FFE07A; color: #1A160B; font-size: 9.5px; font-weight: 900; padding: 1.5px 6px; border-radius: 999px; }
 
   /* ============================================================================
-     V24.60 「2027 朋友圈九宫格模板」—— 对标小红书 3,000–8,200 赞真实爆款
-     Style 1: 电影胶片九宫格（8,257赞暗黑无缝全景切图 + 23:59/2027/00:00 零点带）
-     Style 2: 极简留白九宫格（INS 淡人美术馆白底呼吸感 + 细腻衬线排版）
-     Style 3: 倒数日九宫格（3,067赞 Apple iOS Days Matter 0天卡片 + C位合照）
+     V24.70 「郑州二七跨年朋友圈九宫格」—— 默认真人实拍拼凑感 + 9 格全可替换！
   ============================================================================ */
   #zyMomentsKitOverlay {
     position: absolute; inset: 0; z-index: 99998; display: none; flex-direction: column;
@@ -39477,29 +39436,17 @@ button.dock-center span.dock-center-txt,
   #zyMomentsKitOverlay.open { display: flex; }
   #zyMomentsKitOverlay.theme-light { background: #F4F2EC; color: #1A1A1C; }
 
-  .m9-hd {
-    padding: 48px 14px 10px;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    flex-shrink: 0;
-  }
+  .m9-hd { padding: 48px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
   .m9-back {
     width: 32px; height: 32px; border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08);
     color: #F5F2EB; font-size: 18px; font-weight: 500;
     display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
-  #zyMomentsKitOverlay.theme-light .m9-back {
-    border-color: rgba(26, 26, 28, 0.14); background: rgba(255, 255, 255, 0.75); color: #1A1A1C;
-  }
-  .m9-tabs {
-    flex: 1; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 3px;
-    background: rgba(255, 255, 255, 0.08); padding: 3px; border-radius: 999px;
-  }
+  #zyMomentsKitOverlay.theme-light .m9-back { border-color: rgba(26, 26, 28, 0.14); background: rgba(255, 255, 255, 0.75); color: #1A1A1C; }
+  .m9-tabs { flex: 1; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 3px; background: rgba(255, 255, 255, 0.08); padding: 3px; border-radius: 999px; }
   #zyMomentsKitOverlay.theme-light .m9-tabs { background: rgba(26, 26, 28, 0.07); }
-  .m9-tab {
-    height: 31px; border: none; border-radius: 999px; background: transparent;
-    color: rgba(245, 242, 235, 0.58); font-size: 12px; font-weight: 600; cursor: pointer;
-  }
+  .m9-tab { height: 31px; border: none; border-radius: 999px; background: transparent; color: rgba(245, 242, 235, 0.58); font-size: 12px; font-weight: 600; cursor: pointer; }
   .m9-tab.on { background: #F5F2EB; color: #141417; font-weight: 800; }
   #zyMomentsKitOverlay.theme-light .m9-tab { color: rgba(26, 26, 28, 0.56); }
   #zyMomentsKitOverlay.theme-light .m9-tab.on { background: #161618; color: #FFFFFF; }
@@ -39508,55 +39455,38 @@ button.dock-center span.dock-center-txt,
     border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08);
     color: #F5F2EB; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  #zyMomentsKitOverlay.theme-light .m9-share-btn {
-    border-color: rgba(26, 26, 28, 0.14); background: rgba(255, 255, 255, 0.78); color: #1A1A1C;
-  }
+  #zyMomentsKitOverlay.theme-light .m9-share-btn { border-color: rgba(26, 26, 28, 0.14); background: rgba(255, 255, 255, 0.78); color: #1A1A1C; }
 
-  .m9-body {
-    flex: 1; overflow-y: auto; padding: 4px 15px 14px;
-    display: flex; flex-direction: column; gap: 11px;
-  }
-  .m9-pane { display: none; flex-direction: column; gap: 11px; }
+  .m9-body { flex: 1; overflow-y: auto; padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .m9-pane { display: none; flex-direction: column; gap: 10px; }
   .m9-pane.on { display: flex; }
 
-  /* 3 款小红书高赞九宫格风格切卡 */
-  .m9-style-pills {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-  }
+  /* 4 款跨年九宫格风格切卡（默认首推：二七实拍） */
+  .m9-style-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .m9-sp {
-    height: 33px; border-radius: 999px;
+    height: 31px; border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05);
-    color: rgba(245, 242, 235, 0.72); font-size: 11.5px; font-weight: 700;
-    cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+    color: rgba(245, 242, 235, 0.74); font-size: 11px; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease; white-space: nowrap; padding: 0 4px;
   }
   .m9-sp.on { background: #FFE07A; color: #161410; border-color: #FFE07A; font-weight: 900; }
-  #zyMomentsKitOverlay.theme-light .m9-sp {
-    border-color: rgba(26, 26, 28, 0.14); background: rgba(255, 255, 255, 0.72); color: #4A4945;
-  }
-  #zyMomentsKitOverlay.theme-light .m9-sp.on {
-    background: #161618; color: #F5F2EB; border-color: #161618;
-  }
+  #zyMomentsKitOverlay.theme-light .m9-sp { border-color: rgba(26, 26, 28, 0.14); background: rgba(255, 255, 255, 0.72); color: #4A4945; }
+  #zyMomentsKitOverlay.theme-light .m9-sp.on { background: #161618; color: #F5F2EB; border-color: #161618; }
 
   /* 逼真微信朋友圈预览卡片 */
   .m9-wx-feed {
-    border-radius: 18px; padding: 13px 13px 14px;
+    border-radius: 17px; padding: 12px 12px 12px;
     background: #191A1E; border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
   }
   #zyMomentsKitOverlay.theme-light .m9-wx-feed {
     background: #FFFFFF; border-color: rgba(26, 26, 28, 0.08);
-    box-shadow: 0 12px 30px rgba(26, 24, 20, 0.08);
+    box-shadow: 0 10px 26px rgba(26, 24, 20, 0.08);
   }
-  .m9-wx-user {
-    display: flex; align-items: flex-start; gap: 9px; margin-bottom: 9px;
-  }
-  .m9-wx-ava {
-    width: 34px; height: 34px; border-radius: 7px; object-fit: cover; flex-shrink: 0;
-  }
+  .m9-wx-user { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 8px; }
+  .m9-wx-ava { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
   .m9-wx-meta { flex: 1; min-width: 0; }
-  .m9-wx-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
+  .m9-wx-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .m9-wx-name { font-size: 12.5px; font-weight: 700; color: #7DA2CE; }
   #zyMomentsKitOverlay.theme-light .m9-wx-name { color: #576B95; }
   .m9-wx-roll {
@@ -39564,192 +39494,111 @@ button.dock-center span.dock-center-txt,
     font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; cursor: pointer;
   }
   #zyMomentsKitOverlay.theme-light .m9-wx-roll { border-color: rgba(26, 26, 28, 0.16); color: #5A5854; }
-  .m9-wx-cap {
-    margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: rgba(245, 242, 235, 0.92);
-  }
+  .m9-wx-cap { margin-top: 2px; font-size: 12.2px; line-height: 1.42; color: rgba(245, 242, 235, 0.92); }
   #zyMomentsKitOverlay.theme-light .m9-wx-cap { color: #1A1A1C; }
 
-  /* 3x3 真实微信九宫格容器 */
-  .m9-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    width: 100%;
-    max-width: 312px;
-    margin: 0 auto;
-  }
+  /* 3x3 真实微信九宫格 */
+  .m9-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 312px; margin: 0 auto; }
   .m9-cell {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    border-radius: 3px;
-    background: #0D0E10;
-    cursor: pointer;
-    user-select: none;
+    position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 3px;
+    background: #0D0E10; cursor: pointer; user-select: none;
   }
   .m9-cell.sel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 2px solid #FFE07A;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
-    pointer-events: none;
-    z-index: 8;
+    content: ""; position: absolute; inset: 0;
+    border: 2.2px solid #FFE07A; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+    pointer-events: none; z-index: 8;
   }
   #zyMomentsKitOverlay.theme-light .m9-cell.sel::after { border-color: #161618; }
+  .m9-cell img.m9-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .m9-cell img.m9-img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
+  /* 仅在选中该格时浮出极克制的「第X格 · 替换中」微提示，其余 8 格 100% 干净零遮挡像真朋友圈！ */
+  .m9-sel-pill {
+    position: absolute; left: 4px; top: 4px; z-index: 9;
+    background: rgba(16, 16, 18, 0.82); color: #FFE07A;
+    font-size: 8px; font-weight: 800; padding: 1.5px 5px; border-radius: 4px;
+    pointer-events: none;
   }
-  /* 横向 3 格无缝全景切图（把一张 3:2 大片完美切成格 1·2·3 三连屏！） */
-  .m9-pano-bg {
-    position: absolute; inset: 0;
-    background-size: 300% auto;
-    background-repeat: no-repeat;
-  }
+  #zyMomentsKitOverlay.theme-light .m9-sel-pill { background: #161618; color: #FFFFFF; }
+
+  /* 电影胶片风全景切图 */
+  .m9-pano-bg { position: absolute; inset: 0; background-size: 300% auto; background-repeat: no-repeat; }
   .m9-pano-0 { background-position: 0% 42%; }
   .m9-pano-1 { background-position: 50% 42%; }
   .m9-pano-2 { background-position: 100% 42%; }
 
-  /* 暗房文字卡片格 */
   .m9-dark-card {
-    width: 100%; height: 100%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    background: radial-gradient(circle at 50% 35%, #232429 0%, #0E0F12 100%);
-    color: #F4EFE3; padding: 6px;
+    width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at 50% 35%, #232429 0%, #0E0F12 100%); color: #F4EFE3; padding: 6px;
   }
-  .m9-dark-card .dc-yr {
-    font-family: "Songti SC", "STSong", Georgia, serif;
-    font-size: 26px; font-weight: 500; letter-spacing: 2px; line-height: 1.05; color: #F7F1E2;
-  }
-  .m9-dark-card .dc-en {
-    margin-top: 5px; font-family: Menlo, monospace; font-size: 6.5px; letter-spacing: 1.5px;
-    color: rgba(244, 239, 227, 0.54);
-  }
-  .m9-dark-card .dc-dot {
-    margin-top: 6px; font-size: 8px; letter-spacing: 1.5px; color: #E8C97F;
-  }
+  .m9-dark-card .dc-yr { font-family: "Songti SC", "STSong", Georgia, serif; font-size: 25px; letter-spacing: 2px; color: #F7F1E2; }
+  .m9-dark-card .dc-en { margin-top: 4px; font-family: Menlo, monospace; font-size: 6.5px; letter-spacing: 1.4px; color: rgba(244, 239, 227, 0.54); }
+  .m9-dark-card .dc-dot { margin-top: 5px; font-size: 7.5px; letter-spacing: 1.4px; color: #E8C97F; }
 
-  /* 极简留白 INS 淡人卡片格 */
+  /* 极简留白 INS 淡人卡片 */
   .m9-min-card {
-    width: 100%; height: 100%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    background: #F6F4EE; color: #242320; padding: 8px;
-    border: 0.6px solid rgba(36, 35, 32, 0.08); box-sizing: border-box;
+    width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: #F6F4EE; color: #242320; padding: 7px; border: 0.6px solid rgba(36, 35, 32, 0.08); box-sizing: border-box;
   }
-  .m9-min-card .mc-big {
-    font-family: "Songti SC", "STSong", Georgia, serif;
-    font-size: 25px; font-weight: 500; letter-spacing: 1.8px; color: #1E1D1B; line-height: 1.1;
-  }
-  .m9-min-card .mc-red { color: #A62C2B; font-size: 11px; margin-bottom: 3px; font-family: Menlo, monospace; letter-spacing: 1.2px; }
-  .m9-min-card .mc-poem {
-    font-family: "Songti SC", "STSong", Georgia, serif;
-    font-size: 10.5px; line-height: 1.65; letter-spacing: 1.2px; color: #363430;
-  }
-  .m9-min-card .mc-sub {
-    margin-top: 5px; font-family: Menlo, monospace; font-size: 6.8px; letter-spacing: 1.2px; color: rgba(36, 35, 32, 0.48);
-  }
-  .m9-min-photo {
-    width: 100%; height: 100%; padding: 5px 5px 14px; background: #FAF8F3; box-sizing: border-box;
-    border: 0.6px solid rgba(36, 35, 32, 0.08); display: flex; flex-direction: column;
-  }
+  .m9-min-card .mc-big { font-family: "Songti SC", Georgia, serif; font-size: 24px; letter-spacing: 1.6px; color: #1E1D1B; }
+  .m9-min-card .mc-red { color: #A62C2B; font-size: 10px; margin-bottom: 3px; font-family: Menlo, monospace; letter-spacing: 1.2px; }
+  .m9-min-card .mc-poem { font-family: "Songti SC", Georgia, serif; font-size: 10.5px; line-height: 1.6; letter-spacing: 1px; color: #363430; }
+  .m9-min-card .mc-sub { margin-top: 4px; font-family: Menlo, monospace; font-size: 6.5px; letter-spacing: 1px; color: rgba(36, 35, 32, 0.48); }
+  .m9-min-photo { width: 100%; height: 100%; padding: 5px 5px 13px; background: #FAF8F3; box-sizing: border-box; border: 0.6px solid rgba(36, 35, 32, 0.08); display: flex; flex-direction: column; }
   .m9-min-photo img { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
-  .m9-min-photo i {
-    font-style: normal; font-family: Menlo, monospace; font-size: 6px; letter-spacing: 1px;
-    color: rgba(36, 35, 32, 0.45); text-align: right; margin-top: 3px;
-  }
+  .m9-min-photo i { font-style: normal; font-family: Menlo, monospace; font-size: 6px; letter-spacing: 1px; color: rgba(36, 35, 32, 0.45); text-align: right; margin-top: 2px; }
 
-  /* Apple iOS Days Matter 0天倒数日卡片格（3,067赞同款！） */
-  .m9-ios-card {
-    width: 100%; height: 100%; padding: 6px; box-sizing: border-box;
-    display: flex; flex-direction: column; justify-content: space-between;
-    font-family: -apple-system, "PingFang SC", sans-serif;
-  }
-  .m9-ios-card.c-red  { background: #A82D2B; color: #FFF8F5; }
-  .m9-ios-card.c-gray { background: #ECEEF2; color: #18191C; }
-  .m9-ios-card.c-dark { background: #191B1F; color: #F5F6F8; }
-  .m9-ios-inner {
-    flex: 1; border-radius: 7px; overflow: hidden; display: flex; flex-direction: column;
-    background: rgba(255, 255, 255, 0.96); color: #18191C;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  }
+  /* Apple iOS Days Matter 0天倒数日卡片 */
+  .m9-ios-card { width: 100%; height: 100%; padding: 6px; box-sizing: border-box; display: flex; flex-direction: column; }
+  .m9-ios-card.c-red  { background: #A82D2B; }
+  .m9-ios-card.c-gray { background: #ECEEF2; }
+  .m9-ios-card.c-dark { background: #191B1F; }
+  .m9-ios-inner { flex: 1; border-radius: 7px; overflow: hidden; display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.96); color: #18191C; }
   .m9-ios-card.c-dark .m9-ios-inner { background: #24262C; color: #F5F6F8; }
-  .m9-ios-bar {
-    font-size: 7.2px; font-weight: 700; text-align: center; padding: 3px 2px; letter-spacing: 0.4px;
-    background: #A82D2B; color: #FFFFFF;
-  }
+  .m9-ios-bar { font-size: 7px; font-weight: 700; text-align: center; padding: 3px 2px; background: #A82D2B; color: #FFF; }
   .m9-ios-card.c-gray .m9-ios-bar { background: #3A3D45; }
   .m9-ios-card.c-dark .m9-ios-bar { background: #141519; color: #E5C77B; }
-  .m9-ios-num {
-    flex: 1; display: flex; align-items: center; justify-content: center;
-    font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1;
-  }
-  .m9-ios-num.sm { font-size: 16px; letter-spacing: 0.5px; }
-  .m9-ios-ft {
-    font-family: Menlo, monospace; font-size: 6.5px; text-align: center; padding: 0 2px 4px; opacity: 0.55;
-  }
+  .m9-ios-num { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; line-height: 1; }
+  .m9-ios-num.sm { font-size: 15px; }
+  .m9-ios-ft { font-family: Menlo, monospace; font-size: 6.2px; text-align: center; padding: 0 2px 4px; opacity: 0.55; }
 
-  .m9-slot-tag {
-    position: absolute; right: 4px; top: 4px; z-index: 4;
-    background: rgba(14, 14, 16, 0.72); color: rgba(255, 255, 255, 0.92);
-    font-size: 7.5px; font-weight: 700; padding: 1.5px 4.5px; border-radius: 4px;
-    pointer-events: none;
-  }
-  .m9-wx-foot {
-    margin-top: 8px; display: flex; align-items: center; justify-content: space-between;
-    font-size: 10px; color: rgba(245, 242, 235, 0.45);
-  }
+  .m9-wx-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: rgba(245, 242, 235, 0.48); }
   #zyMomentsKitOverlay.theme-light .m9-wx-foot { color: #8A8882; }
 
-  /* 选图轨（联动本场已出大片 + 本场原图 + 传相册） */
+  /* 双分类选图条：我的合照/大片 + 二七氛围实拍库 + 传相册（点上面任意1格都能替换！） */
   .m9-picker-box { display: flex; flex-direction: column; gap: 6px; }
-  .m9-pk-hd {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 11px; font-weight: 600; color: rgba(245, 242, 235, 0.7);
+  .m9-pk-hd { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(245, 242, 235, 0.78); }
+  #zyMomentsKitOverlay.theme-light .m9-pk-hd { color: #52504B; }
+  .m9-pk-src-tabs { display: flex; gap: 5px; }
+  .m9-pk-stab {
+    border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: rgba(245, 242, 235, 0.65);
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; cursor: pointer;
   }
-  #zyMomentsKitOverlay.theme-light .m9-pk-hd { color: #5E5C57; }
+  .m9-pk-stab.on { background: #F5F2EB; color: #161618; border-color: #F5F2EB; }
+  #zyMomentsKitOverlay.theme-light .m9-pk-stab { border-color: rgba(26, 26, 28, 0.16); color: #5A5854; }
+  #zyMomentsKitOverlay.theme-light .m9-pk-stab.on { background: #161618; color: #FFF; border-color: #161618; }
+
   .m9-pk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   .m9-pk-it { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; min-width: 0; }
-  .m9-pk-th {
-    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden;
-    border: 1.8px solid transparent; background: #1D1E22;
-  }
+  .m9-pk-th { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden; border: 1.8px solid transparent; background: #1D1E22; }
   .m9-pk-it.on .m9-pk-th { border-color: #FFE07A; }
   #zyMomentsKitOverlay.theme-light .m9-pk-it.on .m9-pk-th { border-color: #161618; }
   .m9-pk-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .m9-pk-it.need-gen .m9-pk-th img { opacity: 0.55; }
-  .m9-pk-badge {
-    position: absolute; left: 2px; right: 2px; bottom: 2px; border-radius: 4px;
-    background: rgba(14, 18, 16, 0.86); color: #79F7AC;
-    font-size: 7.5px; font-weight: 800; text-align: center; padding: 1px 0;
-  }
-  .m9-pk-it span {
-    font-size: 9.5px; font-weight: 600; color: rgba(245, 242, 235, 0.7);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
-  }
+  .m9-pk-badge { position: absolute; left: 2px; right: 2px; bottom: 2px; border-radius: 4px; background: rgba(14, 18, 16, 0.86); color: #79F7AC; font-size: 7.5px; font-weight: 800; text-align: center; padding: 1px 0; }
+  .m9-pk-it span { font-size: 9.5px; font-weight: 600; color: rgba(245, 242, 235, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   #zyMomentsKitOverlay.theme-light .m9-pk-it span { color: #52504B; }
-  .m9-pk-up {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 9px;
-    border: 1.3px dashed rgba(245, 242, 235, 0.3); background: rgba(255, 255, 255, 0.05);
-    display: flex; align-items: center; justify-content: center; font-size: 16px; color: #F5F2EB;
-  }
-  #zyMomentsKitOverlay.theme-light .m9-pk-up {
-    border-color: rgba(26, 26, 28, 0.28); background: rgba(255, 255, 255, 0.65); color: #1A1A1C;
-  }
+  .m9-pk-up { width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; border: 1.3px dashed rgba(245, 242, 235, 0.3); background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; font-size: 16px; color: #F5F2EB; }
+  #zyMomentsKitOverlay.theme-light .m9-pk-up { border-color: rgba(26, 26, 28, 0.28); background: rgba(255, 255, 255, 0.65); color: #1A1A1C; }
 
   /* 副 Tab：单图撕拉片 */
   .ed-peel-stage { position: relative; width: 100%; padding: 8px 0 6px; display: flex; align-items: center; justify-content: center; }
-  .ed-peel-card {
-    width: 100%; max-width: 312px; padding: 13px 13px 16px; border-radius: 4px;
-    background-color: #F4F1E9; background-image: url("assets/ed_paper_grain.png"); background-size: 240px 240px;
-    color: #262522; box-shadow: 0 22px 46px rgba(0, 0, 0, 0.28);
-  }
+  .ed-peel-card { width: 100%; max-width: 312px; padding: 13px 13px 16px; border-radius: 4px; background-color: #F4F1E9; background-image: url("assets/ed_paper_grain.png"); background-size: 240px 240px; color: #262522; box-shadow: 0 22px 46px rgba(0, 0, 0, 0.28); }
   .ed-peel-card.stock-black { background-color: #16171A; color: #ECE9E0; }
   .ed-peel-card.stock-teal  { background-color: #1A2C2F; color: #EAE6DA; }
   .ed-peel-frame { width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: #0E0E10; }
   .ed-peel-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ed-peel-chin { padding: 14px 3px 2px; display: flex; flex-direction: column; gap: 7px; }
-  .ed-peel-line { font-family: "Songti SC", "STSong", Georgia, serif; font-size: 13.5px; letter-spacing: 1px; cursor: pointer; }
+  .ed-peel-line { font-family: "Songti SC", Georgia, serif; font-size: 13.5px; letter-spacing: 1px; cursor: pointer; }
   .ed-peel-meta { display: flex; justify-content: space-between; font-family: Menlo, monospace; font-size: 9px; letter-spacing: 1.2px; opacity: 0.52; }
   .ed-ctrl-bar { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.7); border: 1px solid rgba(26,26,28,0.08); border-radius: 13px; padding: 8px 11px; }
   .ed-swatches { display: flex; align-items: center; gap: 8px; }
@@ -39758,33 +39607,15 @@ button.dock-center span.dock-center-txt,
   .ed-mini-btn { border: 1px solid rgba(26,26,28,0.16); background: transparent; color: #2A2926; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
 
   /* 底部导出 CTA */
-  .m9-cta-bar {
-    padding: 10px 15px 24px; display: flex; gap: 9px; flex-shrink: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(16, 17, 19, 0.96);
-  }
-  #zyMomentsKitOverlay.theme-light .m9-cta-bar {
-    border-top-color: rgba(26, 26, 28, 0.08); background: rgba(244, 242, 236, 0.96);
-  }
-  .m9-btn-sub {
-    height: 45px; padding: 0 16px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2); background: transparent;
-    color: #F5F2EB; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-  }
+  .m9-cta-bar { padding: 10px 15px 24px; display: flex; gap: 9px; flex-shrink: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(16, 17, 19, 0.96); }
+  #zyMomentsKitOverlay.theme-light .m9-cta-bar { border-top-color: rgba(26, 26, 28, 0.08); background: rgba(244, 242, 236, 0.96); }
+  .m9-btn-sub { height: 45px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; color: #F5F2EB; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   #zyMomentsKitOverlay.theme-light .m9-btn-sub { border-color: rgba(26, 26, 28, 0.18); color: #1A1A1C; }
-  .m9-btn-main {
-    flex: 1; height: 45px; border-radius: 999px; border: none;
-    background: #FFE07A; color: #161410; font-size: 13.5px; font-weight: 900;
-    cursor: pointer; box-shadow: 0 8px 20px rgba(255, 224, 122, 0.22);
-  }
-  #zyMomentsKitOverlay.theme-light .m9-btn-main {
-    background: #161618; color: #F5F2EB; box-shadow: 0 8px 20px rgba(22, 22, 24, 0.18);
-  }
+  .m9-btn-main { flex: 1; height: 45px; border-radius: 999px; border: none; background: #FFE07A; color: #161410; font-size: 13.5px; font-weight: 900; cursor: pointer; box-shadow: 0 8px 20px rgba(255, 224, 122, 0.22); }
+  #zyMomentsKitOverlay.theme-light .m9-btn-main { background: #161618; color: #F5F2EB; box-shadow: 0 8px 20px rgba(22, 22, 24, 0.18); }
 
   /* 轻量「发给队友」弹窗 */
-  #zyTeammateShareMask {
-    position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.72);
-    display: none; align-items: flex-end; justify-content: center; padding: 14px; backdrop-filter: blur(5px);
-  }
+  #zyTeammateShareMask { position: absolute; inset: 0; z-index: 99999; background: rgba(8, 8, 10, 0.72); display: none; align-items: flex-end; justify-content: center; padding: 14px; backdrop-filter: blur(5px); }
   #zyTeammateShareMask.open { display: flex; }
   .ts-sheet { width: 100%; background: #FAF8F4; color: #161618; border-radius: 22px; padding: 16px 15px 18px; }
   .ts-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
@@ -39800,21 +39631,33 @@ button.dock-center span.dock-center-txt,
   .ts-go { width: 100%; height: 44px; border-radius: 999px; border: none; background: #07C160; color: #FFF; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 </style>
 
-<script id="zy-ny2027-v2460-js">
+<script id="zy-ny2027-v2470-js">
 (function() {
   const CARD_ID_MAP = { cinema: 'p_cinema', bjd: 'p_bjd', y2k: 'p_comic', q: 'p_qver' };
-  const PHOTO_POOL = [
+  const MY_PHOTOS = [
     { key: 'cinema', styleKey: 'cinema', label: '真人电影', img: 'assets/ny_tpl_jiulong_cinema.jpg' },
     { key: 'y2k',    styleKey: 'y2k',    label: '唯美漫改', img: 'assets/ed_y2k_wide.webp' },
     { key: 'q',      styleKey: 'q',      label: '软萌Q版',  img: 'assets/ny_tpl_jiulong_q.jpg' },
     { key: 'bjd',    styleKey: 'bjd',    label: '立体公仔', img: 'assets/ny_tpl_jiulong_bjd.jpg' },
-    { key: 'raw',    styleKey: null,     label: '本场原图', img: 'assets/ny_raw_group_1.jpg' }
+    { key: 'raw1',   styleKey: null,     label: '本场原图', img: 'assets/ny_raw_group_1.jpg' }
+  ];
+  const ERQI_STOCK = [
+    { key: 'erqi1', styleKey: null, label: '二七塔烟花', img: 'assets/erqi_tower_real.webp' },
+    { key: 'erqi2', styleKey: null, label: '二七街景',   img: 'assets/erqi_street_real.webp' },
+    { key: 'erqi3', styleKey: null, label: '二七倒数',   img: 'assets/erqi_crowd_back.webp' },
+    { key: 'erqi4', styleKey: null, label: '胶片烟花',   img: 'assets/erqi_film_fw.webp' },
+    { key: 'clk0',  styleKey: null, label: '00:00',      img: 'assets/ed_clk_0000.webp' }
   ];
 
   const CAPTIONS = {
+    erqi: [
+      '在郑州二七广场跨的年 🎆 2027，祝我们都好在新的一年！',
+      '二七塔的零点钟声＋通关合照，2026 圆满杀青，2027 冲！',
+      '今年跨年没白来，在二七和这群人把 2027 接住了 ✨'
+    ],
     film: [
       '2026 杀青 🎞️ 下一场 2027，还是和这群人一起。',
-      '把这一年的光影，留在零点暗房里。Happy New Year 2027 ✨',
+      '把二七的烟火和光影，留在零点暗房里。Happy New Year 2027 ✨',
       '00:00 · 跨年夜第一场通关，今年只接好事。'
     ],
     minimal: [
@@ -39823,13 +39666,13 @@ button.dock-center span.dock-center-txt,
       '2026 零零落落，却也满满当当。2027 见 🤍'
     ],
     days: [
-      'Days Matter · 距离 2027 还有 0 天。新年快乐 🎆',
+      'Days Matter · 距离 2027 还有 0 天。郑州二七新年快乐 🎆',
       '地球 Online 2027 版本已更新，祝我们顶峰相见！',
       '23:59 → 00:00｜跨年第一张合照，2027 顺颂时祺。'
     ]
   };
 
-  const PEEL_LINES = ['二零二七 · 跨年夜第一场', '岁末暗房 · 与旧友同行', '零点烟火 · 此时此刻'];
+  const PEEL_LINES = ['二零二七 · 郑州二七跨年夜', '岁末暗房 · 与旧友同行', '零点烟火 · 此时此刻'];
   const PEEL_STOCKS = {
     ivory: { bg: '#F4F1E9', fg: '#262522', meta: 'rgba(38,37,34,0.52)', name: '象牙相纸' },
     black: { bg: '#16171A', fg: '#ECE9E0', meta: 'rgba(236,233,224,0.52)', name: '暗房炭黑' },
@@ -39837,21 +39680,36 @@ button.dock-center span.dock-center-txt,
   };
 
   let activeTab = 'grid9'; // 'grid9' | 'peel'
-  let gridStyle = 'film';  // 'film' (电影胶片) | 'minimal' (极简留白) | 'days' (倒数日)
+  let gridStyle = 'erqi';  // DEFAULT: 'erqi' (二七实拍，9格全真人感且全可点换！) | 'film' | 'minimal' | 'days'
+  let pickerTab = 'mine';  // 'mine' (我的合照/大片) | 'erqi' (二七氛围库)
   let capIdx = 0;
-  let selSlotKey = 'hero'; // which editable photo slot is active
+  let selCellIdx = 1;      // 0..8 for erqi (all 9 editable!); for other styles maps to editable slots
+  let selSlotKey = 'hero';
   let pendingReturnAfterGen = false;
 
-  // User-editable photo slots across the 3 viral 9-grid templates (only 1 photo required to look 10/10!)
-  const slots = {
-    hero: 'assets/ny_tpl_jiulong_cinema.jpg',   // primary group photo (Film top 3-tile pano / Minimal slot 2 / Days C-slot)
-    sub1: 'assets/ny_raw_group_1.jpg',          // real group photo #1 (cohesive photographic tone!)
-    sub2: 'assets/ed_sparkler_wide.webp'        // golden night sparkler atmosphere
+  // All 9 cells of 「二七实拍九宫格」 — 100% authentic photography, zero template words, zero stranger faces, EVERY SINGLE CELL replaceable!
+  const erqiCells = [
+    'assets/erqi_street_real.webp',        // 1: 郑州二七冬夜街头暖灯
+    'assets/ny_tpl_jiulong_cinema.jpg',    // 2: 玩家跨年大片（主合照）
+    'assets/ed_clk_2359.webp',             // 3: 手机实拍 23:59
+    'assets/erqi_crowd_back.webp',         // 4: 二七广场人群举绿荧光棒背影倒数
+    'assets/erqi_tower_real.webp',         // 5: 正中 C 位 · 仰拍郑州二七纪念塔夜景＋烟花！
+    'assets/erqi_film_fw.webp',            // 6: 35mm 胶片二七塔零点烟花与仙女棒
+    'assets/ed_clk_0000.webp',             // 7: 手机实拍 00:00
+    'assets/ny_raw_group_1.jpg',           // 8: 玩家门店合照（可换第2张大片或自己照片）
+    'assets/ed_sparkler_sq.webp'           // 9: 夜空手持金色仙女棒
+  ];
+
+  // Editable slots for alternate 3 styles
+  const altSlots = {
+    hero: 'assets/ny_tpl_jiulong_cinema.jpg',
+    sub1: 'assets/erqi_tower_real.webp',
+    sub2: 'assets/ny_raw_group_1.jpg'
   };
 
   let peelStock = 'ivory';
   let peelLineIdx = 0;
-  let peelPhoto = slots.hero;
+  let peelPhoto = 'assets/ny_tpl_jiulong_cinema.jpg';
   let uploadTarget = 'grid9';
 
   function notify(txt) { if (typeof toast === 'function') toast(txt); else alert(txt); }
@@ -39869,12 +39727,12 @@ button.dock-center span.dock-center-txt,
       mask.id = 'zyTeammateShareMask';
       mask.innerHTML = `
         <div class="ts-sheet">
-          <div class="ts-hd"><b>发给同车队友 · 一起发跨年九宫格</b><button type="button" class="ts-x" id="tsCloseBtn">×</button></div>
+          <div class="ts-hd"><b>发给同车队友 · 一起发二七跨年九宫格</b><button type="button" class="ts-x" id="tsCloseBtn">×</button></div>
           <div class="ts-wx">
-            <div class="ts-wx-app"><i></i><span>智游密室 · 2027跨年合照</span></div>
-            <div class="ts-wx-tit">咱们刚通关《九龙肉铺》的跨年大片和九宫格做好了，点开直接存图！</div>
+            <div class="ts-wx-app"><i></i><span>智游密室 · 郑州二七跨年合照</span></div>
+            <div class="ts-wx-tit">咱们刚通关《九龙肉铺》的跨年大片和二七塔九宫格做好了，点开直接存图换照片！</div>
             <div class="ts-wx-thumb"><img id="tsWxImg" src="assets/ny_tpl_jiulong_cinema.jpg" alt="" /></div>
-            <div class="ts-wx-foot">小程序 · 队友点开免操作直达本场合照与九宫格模板</div>
+            <div class="ts-wx-foot">小程序 · 队友点开免操作直达本场合照与二七跨年九宫格</div>
           </div>
           <button type="button" class="ts-go" id="tsSendBtn">转发给微信好友 / 同车群</button>
         </div>
@@ -39885,151 +39743,110 @@ button.dock-center span.dock-center-txt,
       document.getElementById('tsSendBtn').onclick = () => { mask.classList.remove('open'); notify('✓ 已拉起微信转发卡（已记 share_click）'); };
     }
     const im = document.getElementById('tsWxImg');
-    if (im) im.src = imgSrc || slots.hero;
+    if (im) im.src = imgSrc || erqiCells[1];
     mask.classList.add('open');
   }
 
   function build9GridCellsHtml() {
-    if (gridStyle === 'film') {
-      // Style 1: 电影胶片九宫格（小红书 8,257 赞暗黑无缝风：上排 3 格巨幕全景切图 + 中排 23:59 / 2027 / 00:00 + 下排烟花与抓拍）
+    if (gridStyle === 'erqi') {
+      // ALL 9 CELLS are authentic, borderless real photographs — every single cell is clickable & replaceable!
+      return erqiCells.map((src, i) => `
+        <div class="m9-cell ${selCellIdx === i ? 'sel' : ''}" data-cidx="${i}">
+          <img class="m9-img" src="${src}" alt="第${i + 1}格" />
+          ${selCellIdx === i ? `<span class="m9-sel-pill">第 ${i + 1} 格</span>` : ''}
+        </div>
+      `).join('');
+    } else if (gridStyle === 'film') {
       return `
         <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero">
-          <div class="m9-pano-bg m9-pano-0" style="background-image:url('${slots.hero}')"></div>
-          <span class="m9-slot-tag">全景 1/3</span>
+          <div class="m9-pano-bg m9-pano-0" style="background-image:url('${altSlots.hero}')"></div>
+          ${selSlotKey === 'hero' ? '<span class="m9-sel-pill">全景主图</span>' : ''}
         </div>
-        <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero">
-          <div class="m9-pano-bg m9-pano-1" style="background-image:url('${slots.hero}')"></div>
-        </div>
-        <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero">
-          <div class="m9-pano-bg m9-pano-2" style="background-image:url('${slots.hero}')"></div>
-        </div>
+        <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero"><div class="m9-pano-bg m9-pano-1" style="background-image:url('${altSlots.hero}')"></div></div>
+        <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero"><div class="m9-pano-bg m9-pano-2" style="background-image:url('${altSlots.hero}')"></div></div>
         <div class="m9-cell"><img class="m9-img" src="assets/ed_clk_2359.webp" alt="23:59" /></div>
-        <div class="m9-cell">
-          <div class="m9-dark-card">
-            <div class="dc-yr">2027</div>
-            <div class="dc-en">HAPPY NEW YEAR</div>
-            <div class="dc-dot">✦ ZHIYOU 400 ✦</div>
-          </div>
-        </div>
+        <div class="m9-cell"><div class="m9-dark-card"><div class="dc-yr">2027</div><div class="dc-en">ZHENGZHOU ERQI</div><div class="dc-dot">✦ HAPPY NEW YEAR ✦</div></div></div>
         <div class="m9-cell"><img class="m9-img" src="assets/ed_clk_0000.webp" alt="00:00" /></div>
-        <div class="m9-cell"><img class="m9-img" src="assets/ed_sparkler_sq.webp" alt="烟花" /></div>
         <div class="m9-cell ${selSlotKey === 'sub1' ? 'sel' : ''}" data-slot="sub1">
-          <img class="m9-img" src="${slots.sub1}" alt="配图" />
-          <span class="m9-slot-tag">点换图</span>
+          <img class="m9-img" src="${altSlots.sub1}" alt="二七塔" />
+          ${selSlotKey === 'sub1' ? '<span class="m9-sel-pill">第 7 格</span>' : ''}
         </div>
+        <div class="m9-cell"><img class="m9-img" src="assets/erqi_film_fw.webp" alt="二七烟花" /></div>
         <div class="m9-cell ${selSlotKey === 'sub2' ? 'sel' : ''}" data-slot="sub2">
-          <img class="m9-img" src="${slots.sub2}" alt="配图" />
-          <span class="m9-slot-tag">点换图</span>
+          <img class="m9-img" src="${altSlots.sub2}" alt="合照" />
+          ${selSlotKey === 'sub2' ? '<span class="m9-sel-pill">第 9 格</span>' : ''}
         </div>
       `;
     } else if (gridStyle === 'minimal') {
-      // Style 2: 极简留白九宫格（INS 淡人美术馆纯白呼吸感，只要 1~3 张照瞬间高级！）
       return `
-        <div class="m9-cell">
-          <div class="m9-min-card">
-            <div class="mc-red">01.01</div>
-            <div class="mc-poem">旧页泛黄<br/>新章滚烫</div>
-            <div class="mc-sub">FINALE 2026</div>
-          </div>
-        </div>
+        <div class="m9-cell"><div class="m9-min-card"><div class="mc-red">01.01</div><div class="mc-poem">旧页泛黄<br/>新章滚烫</div><div class="mc-sub">ERQI · 2027</div></div></div>
         <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero">
-          <div class="m9-min-photo"><img src="${slots.hero}" alt="主合照" /><i>ZHIYOU · 01</i></div>
-          <span class="m9-slot-tag">主图</span>
+          <div class="m9-min-photo"><img src="${altSlots.hero}" alt="主图" /><i>ZHIYOU · 01</i></div>
+          ${selSlotKey === 'hero' ? '<span class="m9-sel-pill">主图</span>' : ''}
         </div>
-        <div class="m9-cell">
-          <div class="m9-min-card">
-            <div class="mc-poem">归零<br/>更新<br/>重启</div>
-            <div class="mc-sub">NEW YEAR</div>
-          </div>
-        </div>
+        <div class="m9-cell"><div class="m9-min-card"><div class="mc-poem">归零<br/>更新<br/>重启</div><div class="mc-sub">NEW YEAR</div></div></div>
         <div class="m9-cell ${selSlotKey === 'sub1' ? 'sel' : ''}" data-slot="sub1">
-          <div class="m9-min-photo"><img src="${slots.sub1}" alt="配图1" /><i>ZHIYOU · 02</i></div>
-          <span class="m9-slot-tag">点换图</span>
+          <div class="m9-min-photo"><img src="${altSlots.sub1}" alt="二七塔" /><i>ERQI TOWER</i></div>
+          ${selSlotKey === 'sub1' ? '<span class="m9-sel-pill">配图 1</span>' : ''}
         </div>
-        <div class="m9-cell">
-          <div class="m9-min-card">
-            <div class="mc-red">HELLO</div>
-            <div class="mc-big">2027</div>
-            <div class="mc-sub">KEEP LOVING · 00:00</div>
-          </div>
-        </div>
+        <div class="m9-cell"><div class="m9-min-card"><div class="mc-red">HELLO</div><div class="mc-big">2027</div><div class="mc-sub">ZHENGZHOU · 00:00</div></div></div>
         <div class="m9-cell"><div class="m9-min-photo"><img src="assets/ed_sparkler_sq.webp" alt="烟花" /><i>23:59</i></div></div>
-        <div class="m9-cell">
-          <div class="m9-min-card">
-            <div class="mc-poem">岁末将至<br/>顺颂时祺</div>
-            <div class="mc-sub">2027.01.01</div>
-          </div>
-        </div>
+        <div class="m9-cell"><div class="m9-min-card"><div class="mc-poem">岁末将至<br/>顺颂时祺</div><div class="mc-sub">2027.01.01</div></div></div>
         <div class="m9-cell ${selSlotKey === 'sub2' ? 'sel' : ''}" data-slot="sub2">
-          <div class="m9-min-photo"><img src="${slots.sub2}" alt="配图2" /><i>ZHIYOU · 03</i></div>
-          <span class="m9-slot-tag">点换图</span>
+          <div class="m9-min-photo"><img src="${altSlots.sub2}" alt="配图2" /><i>ZHIYOU · 02</i></div>
+          ${selSlotKey === 'sub2' ? '<span class="m9-sel-pill">配图 2</span>' : ''}
         </div>
-        <div class="m9-cell">
-          <div class="m9-min-card">
-            <div class="mc-red">✦</div>
-            <div class="mc-poem">祝我们都好<br/>在新的一年</div>
-          </div>
-        </div>
+        <div class="m9-cell"><div class="m9-min-card"><div class="mc-red">✦</div><div class="mc-poem">祝我们都好<br/>在新的一年</div></div></div>
       `;
     } else {
-      // Style 3: 倒数日九宫格（小红书 3,067 赞 Apple iOS Days Matter 0天风 + C位高清合照！）
       return `
-        <div class="m9-cell">
-          <div class="m9-ios-card c-red"><div class="m9-ios-inner"><div class="m9-ios-bar">距离 2027 跨年</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">DAYS · 2027</div></div></div>
-        </div>
-        <div class="m9-cell">
-          <div class="m9-ios-card c-red"><div class="m9-ios-inner"><div class="m9-ios-bar">BYE 2026</div><div class="m9-ios-num sm">23:59</div><div class="m9-ios-ft">DEC 31</div></div></div>
-        </div>
-        <div class="m9-cell">
-          <div class="m9-ios-card c-red"><div class="m9-ios-inner"><div class="m9-ios-bar">距离 2027 跨年</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">IN 2027</div></div></div>
-        </div>
-        <div class="m9-cell">
-          <div class="m9-ios-card c-gray"><div class="m9-ios-inner"><div class="m9-ios-bar">HAPPY NEW YEAR</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">2027.01.01</div></div></div>
-        </div>
+        <div class="m9-cell"><div class="m9-ios-card c-red"><div class="m9-ios-inner"><div class="m9-ios-bar">距离 2027 跨年</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">DAYS · 2027</div></div></div></div>
+        <div class="m9-cell"><div class="m9-ios-card c-red"><div class="m9-ios-inner"><div class="m9-ios-bar">BYE 2026</div><div class="m9-ios-num sm">23:59</div><div class="m9-ios-ft">DEC 31</div></div></div></div>
+        <div class="m9-cell"><div class="m9-ios-card c-red"><div class="m9-ios-inner"><div class="m9-ios-bar">距离 2027 跨年</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">IN 2027</div></div></div></div>
+        <div class="m9-cell"><div class="m9-ios-card c-gray"><div class="m9-ios-inner"><div class="m9-ios-bar">HAPPY NEW YEAR</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">2027.01.01</div></div></div></div>
         <div class="m9-cell ${selSlotKey === 'hero' ? 'sel' : ''}" data-slot="hero">
-          <img class="m9-img" src="${slots.hero}" alt="C位合照" />
-          <span class="m9-slot-tag">C位合照</span>
+          <img class="m9-img" src="${altSlots.hero}" alt="C位合照" />
+          ${selSlotKey === 'hero' ? '<span class="m9-sel-pill">C位合照</span>' : ''}
         </div>
-        <div class="m9-cell">
-          <div class="m9-ios-card c-gray"><div class="m9-ios-inner"><div class="m9-ios-bar">HELLO 2027</div><div class="m9-ios-num sm">00:00</div><div class="m9-ios-ft">JAN 01</div></div></div>
-        </div>
+        <div class="m9-cell"><div class="m9-ios-card c-gray"><div class="m9-ios-inner"><div class="m9-ios-bar">HELLO 2027</div><div class="m9-ios-num sm">00:00</div><div class="m9-ios-ft">JAN 01</div></div></div></div>
         <div class="m9-cell ${selSlotKey === 'sub1' ? 'sel' : ''}" data-slot="sub1">
-          <img class="m9-img" src="${slots.sub1}" alt="配图1" />
-          <span class="m9-slot-tag">点换图</span>
+          <img class="m9-img" src="${altSlots.sub1}" alt="二七塔" />
+          ${selSlotKey === 'sub1' ? '<span class="m9-sel-pill">第 7 格</span>' : ''}
         </div>
-        <div class="m9-cell">
-          <div class="m9-ios-card c-dark"><div class="m9-ios-inner"><div class="m9-ios-bar">ZHIYOU · 2027</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">ALL THE BEST</div></div></div>
-        </div>
+        <div class="m9-cell"><div class="m9-ios-card c-dark"><div class="m9-ios-inner"><div class="m9-ios-bar">ERQI · 2027</div><div class="m9-ios-num">0</div><div class="m9-ios-ft">ALL THE BEST</div></div></div></div>
         <div class="m9-cell ${selSlotKey === 'sub2' ? 'sel' : ''}" data-slot="sub2">
-          <img class="m9-img" src="${slots.sub2}" alt="配图2" />
-          <span class="m9-slot-tag">点换图</span>
+          <img class="m9-img" src="${altSlots.sub2}" alt="配图2" />
+          ${selSlotKey === 'sub2' ? '<span class="m9-sel-pill">第 9 格</span>' : ''}
         </div>
       `;
     }
   }
 
-  function syncPickers() {
-    ['m9GridPicker', 'm9PeelPicker'].forEach(pid => {
-      const box = document.getElementById(pid);
-      if (!box) return;
-      const activeSrc = pid === 'm9GridPicker' ? slots[selSlotKey] : peelPhoto;
-      box.querySelectorAll('.m9-pk-it[data-src]').forEach(el => {
-        const sk = el.dataset.stkey;
-        const done = !sk || (window.__zyHasStyleGenerated ? window.__zyHasStyleGenerated(sk) : sk === 'cinema');
-        el.classList.toggle('need-gen', !done);
-        el.classList.toggle('on', el.dataset.src === activeSrc);
-        let badge = el.querySelector('.m9-pk-badge');
-        if (!done) {
-          if (!badge) {
-            badge = document.createElement('i');
-            badge.className = 'm9-pk-badge';
-            badge.style.fontStyle = 'normal';
-            badge.textContent = '去生成';
-            el.querySelector('.m9-pk-th').appendChild(badge);
-          }
-        } else if (badge) badge.remove();
-      });
+  function renderPicker(containerId, uploadId, targetMode) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    const pool = (targetMode === 'grid9' && pickerTab === 'erqi') ? ERQI_STOCK : MY_PHOTOS;
+    const activeSrc = targetMode === 'grid9'
+      ? (gridStyle === 'erqi' ? erqiCells[selCellIdx] : altSlots[selSlotKey])
+      : peelPhoto;
+
+    box.innerHTML = pool.map(s => {
+      const done = !s.styleKey || (window.__zyHasStyleGenerated ? window.__zyHasStyleGenerated(s.styleKey) : s.styleKey === 'cinema');
+      return `
+        <div class="m9-pk-it ${s.img === activeSrc ? 'on' : ''} ${!done ? 'need-gen' : ''}" data-src="${s.img}" data-stkey="${s.styleKey || ''}">
+          <div class="m9-pk-th">
+            <img src="${s.img}" alt="${s.label}" />
+            ${!done ? '<i class="m9-pk-badge" style="font-style:normal;">去生成</i>' : ''}
+          </div>
+          <span>${s.label}</span>
+        </div>`;
+    }).join('') + `<div class="m9-pk-it" id="${uploadId}"><div class="m9-pk-up">＋</div><span>传相册</span></div>`;
+
+    box.querySelectorAll('.m9-pk-it[data-src]').forEach(el => {
+      el.onclick = () => handlePhotoPick(el, targetMode);
     });
+    const upEl = document.getElementById(uploadId);
+    if (upEl) upEl.onclick = () => { uploadTarget = targetMode; document.getElementById('m9FileInput').click(); };
   }
 
   function render9Grid() {
@@ -40043,19 +39860,26 @@ button.dock-center span.dock-center-txt,
     document.getElementById('m9PanePeel').classList.toggle('on', activeTab === 'peel');
 
     ov.querySelectorAll('#m9StylePills .m9-sp').forEach(b => b.classList.toggle('on', b.dataset.gs === gridStyle));
-    const capArr = CAPTIONS[gridStyle] || CAPTIONS.film;
+    ov.querySelectorAll('#m9PkSrcTabs .m9-pk-stab').forEach(b => b.classList.toggle('on', b.dataset.pt === pickerTab));
+
+    const capArr = CAPTIONS[gridStyle] || CAPTIONS.erqi;
     document.getElementById('m9WxCap').textContent = capArr[capIdx % capArr.length];
 
     const gridEl = document.getElementById('m9GridBox');
     gridEl.innerHTML = build9GridCellsHtml();
-    gridEl.querySelectorAll('.m9-cell[data-slot]').forEach(c => {
-      c.onclick = () => { selSlotKey = c.dataset.slot; render9Grid(); };
-    });
+    if (gridStyle === 'erqi') {
+      gridEl.querySelectorAll('.m9-cell[data-cidx]').forEach(c => {
+        c.onclick = () => { selCellIdx = Number(c.dataset.cidx); render9Grid(); };
+      });
+      document.getElementById('m9SlotHint').textContent = `点中第 ${selCellIdx + 1} 格 · 9 格均可替换`;
+    } else {
+      gridEl.querySelectorAll('.m9-cell[data-slot]').forEach(c => {
+        c.onclick = () => { selSlotKey = c.dataset.slot; render9Grid(); };
+      });
+      const names = { hero: gridStyle === 'film' ? '上排全景主图' : '主合照位', sub1: '二七塔配图位', sub2: '配图位' };
+      document.getElementById('m9SlotHint').textContent = `当前替换：${names[selSlotKey]}`;
+    }
 
-    const slotNames = { hero: gridStyle === 'film' ? '上排 3 格全景主图' : (gridStyle === 'days' ? '正中 C 位合照' : '主图位'), sub1: '配图位 1', sub2: '配图位 2' };
-    document.getElementById('m9SlotHint').textContent = `当前替换：${slotNames[selSlotKey]}`;
-
-    // Peel tab sync
     const card = document.getElementById('edPeelCard');
     if (card) {
       card.className = `ed-peel-card stock-${peelStock}`;
@@ -40065,14 +39889,16 @@ button.dock-center span.dock-center-txt,
     }
 
     document.getElementById('m9MainCta').textContent = activeTab === 'grid9' ? '一键保存 9 张图发朋友圈' : '保存撕拉片发朋友圈';
-    syncPickers();
+    renderPicker('m9GridPicker', 'm9GridUpBtn', 'grid9');
+    renderPicker('m9PeelPicker', 'm9PeelUpBtn', 'peel');
   }
 
   window.__zyOnGenFinished = function(styleKey, imgSrc) {
-    syncPickers();
+    render9Grid();
     if (pendingReturnAfterGen) {
       pendingReturnAfterGen = false;
-      slots[selSlotKey] = imgSrc;
+      if (gridStyle === 'erqi') erqiCells[selCellIdx] = imgSrc;
+      else altSlots[selSlotKey] = imgSrc;
       peelPhoto = imgSrc;
       setTimeout(() => window.__zyOpenMomentsKit && window.__zyOpenMomentsKit(activeTab, imgSrc), 280);
     }
@@ -40093,8 +39919,12 @@ button.dock-center span.dock-center-txt,
       return;
     }
     const src = el.dataset.src;
-    if (targetMode === 'grid9') slots[selSlotKey] = src;
-    else peelPhoto = src;
+    if (targetMode === 'grid9') {
+      if (gridStyle === 'erqi') erqiCells[selCellIdx] = src;
+      else altSlots[selSlotKey] = src;
+    } else {
+      peelPhoto = src;
+    }
     render9Grid();
   }
 
@@ -40113,50 +39943,52 @@ button.dock-center span.dock-center-txt,
     g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
   }
 
-  function export9GridPreviewSheet() {
-    // Export a crisp 1080x1080 3x3 Moments sheet (in mini-program production, calls wx.saveImageToPhotosAlbum x9 in order 1..9)
+  function export9GridSheet() {
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
     const g = c.getContext('2d');
     const bg = gridStyle === 'minimal' ? '#FFFFFF' : '#111215';
     g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080);
     const gap = 12, sz = (1080 - gap * 2) / 3;
+    const pos = (i) => [(i % 3) * (sz + gap), Math.floor(i / 3) * (sz + gap)];
+
+    if (gridStyle === 'erqi') {
+      Promise.all(erqiCells.map(loadImg)).then(imgs => {
+        imgs.forEach((im, i) => drawCover(g, im, ...pos(i), sz, sz));
+        const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+        a.download = '智游2027_郑州二七跨年实拍九宫格.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        notify('✓ 9 张郑州二七跨年实拍图已按顺序保存至相册，直接发朋友圈！');
+      });
+      return;
+    }
+
     Promise.all([
-      loadImg(slots.hero), loadImg(slots.sub1), loadImg(slots.sub2),
-      loadImg('assets/ed_clk_2359.webp'), loadImg('assets/ed_clk_0000.webp'), loadImg('assets/ed_sparkler_sq.webp')
-    ]).then(([imHero, imSub1, imSub2, im2359, im0000, imSpark]) => {
-      const pos = (i) => [(i % 3) * (sz + gap), Math.floor(i / 3) * (sz + gap)];
+      loadImg(altSlots.hero), loadImg(altSlots.sub1), loadImg(altSlots.sub2),
+      loadImg('assets/ed_clk_2359.webp'), loadImg('assets/ed_clk_0000.webp'), loadImg('assets/erqi_film_fw.webp'), loadImg('assets/ed_sparkler_sq.webp')
+    ]).then(([imHero, imSub1, imSub2, im2359, im0000, imFw, imSpark]) => {
       if (gridStyle === 'film') {
-        // Row 1: 3-tile seamless panoramic slice of hero photo
         if (imHero) {
-          const sw = imHero.width / 3, sh = Math.min(imHero.height, sw);
-          const sy = Math.max(0, (imHero.height - sh) * 0.42);
-          for (let i = 0; i < 3; i++) {
-            const [x, y] = pos(i);
-            g.drawImage(imHero, i * sw, sy, sw, sh, x, y, sz, sz);
-          }
+          const sw = imHero.width / 3, sh = Math.min(imHero.height, sw), sy = Math.max(0, (imHero.height - sh) * 0.42);
+          for (let i = 0; i < 3; i++) { const [x, y] = pos(i); g.drawImage(imHero, i * sw, sy, sw, sh, x, y, sz, sz); }
         }
         drawCover(g, im2359, ...pos(3), sz, sz);
-        const [cx, cy] = pos(4);
-        g.fillStyle = '#141519'; g.fillRect(cx, cy, sz, sz);
-        g.fillStyle = '#F7F1E2'; g.textAlign = 'center';
-        g.font = '500 72px "Songti SC", Georgia, serif'; g.fillText('2027', cx + sz / 2, cy + sz / 2 + 12);
-        g.fillStyle = '#E8C97F'; g.font = '22px Menlo, monospace'; g.fillText('HAPPY NEW YEAR', cx + sz / 2, cy + sz / 2 + 56);
+        const [cx, cy] = pos(4); g.fillStyle = '#141519'; g.fillRect(cx, cy, sz, sz);
+        g.fillStyle = '#F7F1E2'; g.textAlign = 'center'; g.font = '500 72px "Songti SC", serif'; g.fillText('2027', cx + sz / 2, cy + sz / 2 + 12);
+        g.fillStyle = '#E8C97F'; g.font = '20px Menlo, monospace'; g.fillText('ZHENGZHOU ERQI', cx + sz / 2, cy + sz / 2 + 54);
         drawCover(g, im0000, ...pos(5), sz, sz);
-        drawCover(g, imSpark, ...pos(6), sz, sz);
-        drawCover(g, imSub1, ...pos(7), sz, sz);
+        drawCover(g, imSub1, ...pos(6), sz, sz);
+        drawCover(g, imFw, ...pos(7), sz, sz);
         drawCover(g, imSub2, ...pos(8), sz, sz);
       } else if (gridStyle === 'minimal') {
-        const minTexts = { 0: ['01.01', '旧页泛黄', '新章滚烫'], 2: ['', '归零 · 更新', '重启 · 向上'], 4: ['HELLO', '2027', 'KEEP LOVING'], 6: ['', '岁末将至', '顺颂时祺'], 8: ['✦', '祝我们都好', '在新的一年'] };
+        const mt = { 0: ['01.01', '旧页泛黄', '新章滚烫'], 2: ['', '归零 · 更新', '重启 · 向上'], 4: ['HELLO', '2027', 'ZHENGZHOU'], 6: ['', '岁末将至', '顺颂时祺'], 8: ['✦', '祝我们都好', '在新的一年'] };
         for (let i = 0; i < 9; i++) {
-          const [x, y] = pos(i);
-          g.fillStyle = '#F6F4EE'; g.fillRect(x, y, sz, sz);
+          const [x, y] = pos(i); g.fillStyle = '#F6F4EE'; g.fillRect(x, y, sz, sz);
           if (i === 1) drawCover(g, imHero, x + 16, y + 16, sz - 32, sz - 48);
           else if (i === 3) drawCover(g, imSub1, x + 16, y + 16, sz - 32, sz - 48);
           else if (i === 5) drawCover(g, imSpark, x + 16, y + 16, sz - 32, sz - 48);
           else if (i === 7) drawCover(g, imSub2, x + 16, y + 16, sz - 32, sz - 48);
-          else if (minTexts[i]) {
-            const [t1, t2, t3] = minTexts[i];
-            g.textAlign = 'center';
+          else if (mt[i]) {
+            const [t1, t2, t3] = mt[i]; g.textAlign = 'center';
             if (t1) { g.fillStyle = '#A62C2B'; g.font = '600 24px Menlo, monospace'; g.fillText(t1, x + sz / 2, y + sz / 2 - 44); }
             g.fillStyle = '#1E1D1B'; g.font = i === 4 ? '500 72px "Songti SC", serif' : '500 32px "Songti SC", serif';
             g.fillText(t2, x + sz / 2, y + sz / 2 + (i === 4 ? 18 : 2));
@@ -40164,26 +39996,18 @@ button.dock-center span.dock-center-txt,
           }
         }
       } else {
-        const iosCfg = {
-          0: ['#A82D2B', '距离 2027 跨年', '0'], 1: ['#A82D2B', 'BYE 2026', '23:59'], 2: ['#A82D2B', '距离 2027 跨年', '0'],
-          3: ['#ECEEF2', 'HAPPY NEW YEAR', '0'], 5: ['#ECEEF2', 'HELLO 2027', '00:00'], 7: ['#191B1F', 'ZHIYOU 2027', '0']
-        };
+        const ic = { 0: ['#A82D2B', '距离 2027 跨年', '0'], 1: ['#A82D2B', 'BYE 2026', '23:59'], 2: ['#A82D2B', '距离 2027 跨年', '0'], 3: ['#ECEEF2', 'HAPPY NEW YEAR', '0'], 5: ['#ECEEF2', 'HELLO 2027', '00:00'], 7: ['#191B1F', 'ERQI · 2027', '0'] };
         for (let i = 0; i < 9; i++) {
           const [x, y] = pos(i);
           if (i === 4) drawCover(g, imHero, x, y, sz, sz);
           else if (i === 6) drawCover(g, imSub1, x, y, sz, sz);
           else if (i === 8) drawCover(g, imSub2, x, y, sz, sz);
-          else if (iosCfg[i]) {
-            const [cbg, hdr, num] = iosCfg[i];
-            g.fillStyle = cbg; g.fillRect(x, y, sz, sz);
-            g.fillStyle = cbg === '#191B1F' ? '#24262C' : '#FFFFFF';
-            g.fillRect(x + 22, y + 22, sz - 44, sz - 44);
-            g.fillStyle = cbg === '#ECEEF2' ? '#3A3D45' : (cbg === '#191B1F' ? '#141519' : '#A82D2B');
-            g.fillRect(x + 22, y + 22, sz - 44, 52);
-            g.textAlign = 'center'; g.fillStyle = '#FFFFFF'; g.font = '700 22px -apple-system, sans-serif';
-            g.fillText(hdr, x + sz / 2, y + 56);
-            g.fillStyle = cbg === '#191B1F' ? '#F5F6F8' : '#18191C';
-            g.font = num.length > 2 ? '800 58px -apple-system, sans-serif' : '800 112px -apple-system, sans-serif';
+          else if (ic[i]) {
+            const [cbg, hdr, num] = ic[i]; g.fillStyle = cbg; g.fillRect(x, y, sz, sz);
+            g.fillStyle = cbg === '#191B1F' ? '#24262C' : '#FFF'; g.fillRect(x + 22, y + 22, sz - 44, sz - 44);
+            g.fillStyle = cbg === '#ECEEF2' ? '#3A3D45' : (cbg === '#191B1F' ? '#141519' : '#A82D2B'); g.fillRect(x + 22, y + 22, sz - 44, 52);
+            g.textAlign = 'center'; g.fillStyle = '#FFF'; g.font = '700 22px -apple-system, sans-serif'; g.fillText(hdr, x + sz / 2, y + 56);
+            g.fillStyle = cbg === '#191B1F' ? '#F5F6F8' : '#18191C'; g.font = num.length > 2 ? '800 58px sans-serif' : '800 112px sans-serif';
             g.fillText(num, x + sz / 2, y + sz / 2 + 52);
           }
         }
@@ -40191,7 +40015,7 @@ button.dock-center span.dock-center-txt,
       const a = document.createElement('a'); a.href = c.toDataURL('image/png');
       a.download = `智游2027_朋友圈九宫格_${gridStyle}.png`;
       document.body.appendChild(a); a.click(); a.remove();
-      notify('✓ 9 张高清九宫格已按顺序保存到相册，直接打开微信发朋友圈！');
+      notify('✓ 9 张高清九宫格已按顺序保存至相册，直接发朋友圈！');
     });
   }
 
@@ -40220,13 +40044,6 @@ button.dock-center span.dock-center-txt,
     const vp = document.getElementById('phoneViewport') || document.body;
     if (document.getElementById('zyMomentsKitOverlay')) return;
 
-    const pickerHtml = (id, upId) => `
-      <div class="m9-pk-grid" id="${id}">
-        ${PHOTO_POOL.map(s => `<div class="m9-pk-it" data-src="${s.img}" data-stkey="${s.styleKey || ''}"><div class="m9-pk-th"><img src="${s.img}" /></div><span>${s.label}</span></div>`).join('')}
-        <div class="m9-pk-it" id="${upId}"><div class="m9-pk-up">＋</div><span>传相册</span></div>
-      </div>
-    `;
-
     const ov = document.createElement('div');
     ov.id = 'zyMomentsKitOverlay';
     ov.innerHTML = `
@@ -40241,12 +40058,12 @@ button.dock-center span.dock-center-txt,
       </div>
 
       <div class="m9-body">
-        <!-- TAB 1: 3套小红书爆款九宫格 + 真实朋友圈预览 -->
         <div class="m9-pane on" id="m9PaneGrid">
           <div class="m9-style-pills" id="m9StylePills">
-            <button type="button" class="m9-sp on" data-gs="film">电影胶片风</button>
-            <button type="button" class="m9-sp" data-gs="minimal">极简留白风</button>
-            <button type="button" class="m9-sp" data-gs="days">0天倒数日</button>
+            <button type="button" class="m9-sp on" data-gs="erqi">二七实拍</button>
+            <button type="button" class="m9-sp" data-gs="film">电影胶片</button>
+            <button type="button" class="m9-sp" data-gs="minimal">极简留白</button>
+            <button type="button" class="m9-sp" data-gs="days">0天倒数</button>
           </div>
 
           <div class="m9-wx-feed">
@@ -40264,18 +40081,23 @@ button.dock-center span.dock-center-txt,
             <div class="m9-grid" id="m9GridBox"></div>
 
             <div class="m9-wx-foot">
-              <span>郑州 · 智游密室</span>
-              <span>刚刚 · 朋友圈效果实时预览</span>
+              <span>郑州 · 二七广场</span>
+              <span>刚刚 · 点击任意格可替换照片</span>
             </div>
           </div>
 
           <div class="m9-picker-box">
-            <div class="m9-pk-hd"><span id="m9SlotHint">当前替换：上排 3 格全景主图</span><span style="opacity:0.65;">点带标格可换图</span></div>
-            ${pickerHtml('m9GridPicker', 'm9GridUpBtn')}
+            <div class="m9-pk-hd">
+              <span id="m9SlotHint">点中第 2 格 · 9 格均可替换</span>
+              <div class="m9-pk-src-tabs" id="m9PkSrcTabs">
+                <button type="button" class="m9-pk-stab on" data-pt="mine">我的合照</button>
+                <button type="button" class="m9-pk-stab" data-pt="erqi">二七实拍库</button>
+              </div>
+            </div>
+            <div class="m9-pk-grid" id="m9GridPicker"></div>
           </div>
         </div>
 
-        <!-- TAB 2: 单图撕拉片 -->
         <div class="m9-pane" id="m9PanePeel">
           <div class="ed-peel-stage">
             <div class="ed-peel-card stock-ivory" id="edPeelCard">
@@ -40296,7 +40118,7 @@ button.dock-center span.dock-center-txt,
           </div>
           <div class="m9-picker-box">
             <div class="m9-pk-hd"><span>换照片（大片 / 原图 / 相册）</span><span>1张直出</span></div>
-            ${pickerHtml('m9PeelPicker', 'm9PeelUpBtn')}
+            <div class="m9-pk-grid" id="m9PeelPicker"></div>
           </div>
         </div>
       </div>
@@ -40309,39 +40131,31 @@ button.dock-center span.dock-center-txt,
     vp.appendChild(ov);
 
     document.getElementById('m9CloseBtn').onclick = () => ov.classList.remove('open');
-    document.getElementById('m9ShareBtn').onclick = () => openTeammateShare(activeTab === 'grid9' ? slots.hero : peelPhoto);
-    ov.querySelectorAll('.m9-tab').forEach(b => {
-      b.onclick = () => { activeTab = b.dataset.tab; render9Grid(); };
-    });
+    document.getElementById('m9ShareBtn').onclick = () => openTeammateShare(activeTab === 'grid9' ? erqiCells[1] : peelPhoto);
+    ov.querySelectorAll('.m9-tab').forEach(b => { b.onclick = () => { activeTab = b.dataset.tab; render9Grid(); }; });
     ov.querySelectorAll('#m9StylePills .m9-sp').forEach(b => {
-      b.onclick = () => { gridStyle = b.dataset.gs; selSlotKey = 'hero'; capIdx = 0; render9Grid(); };
+      b.onclick = () => { gridStyle = b.dataset.gs; selCellIdx = 1; selSlotKey = 'hero'; capIdx = 0; render9Grid(); };
+    });
+    ov.querySelectorAll('#m9PkSrcTabs .m9-pk-stab').forEach(b => {
+      b.onclick = () => { pickerTab = b.dataset.pt; render9Grid(); };
     });
     document.getElementById('m9RollCapBtn').onclick = () => { capIdx++; render9Grid(); };
 
-    ov.querySelectorAll('#m9GridPicker .m9-pk-it[data-src]').forEach(el => {
-      el.onclick = () => handlePhotoPick(el, 'grid9');
-    });
-    ov.querySelectorAll('#m9PeelPicker .m9-pk-it[data-src]').forEach(el => {
-      el.onclick = () => handlePhotoPick(el, 'peel');
-    });
-
-    ov.querySelectorAll('#edSwatches .ed-sw').forEach(s => {
-      s.onclick = () => { peelStock = s.dataset.st; render9Grid(); };
-    });
+    ov.querySelectorAll('#edSwatches .ed-sw').forEach(s => { s.onclick = () => { peelStock = s.dataset.st; render9Grid(); }; });
     const rollPeel = () => { peelLineIdx = (peelLineIdx + 1) % PEEL_LINES.length; render9Grid(); };
     document.getElementById('edPeelRollBtn').onclick = rollPeel;
     document.getElementById('edPeelLine').onclick = rollPeel;
 
     const fileIn = document.getElementById('m9FileInput');
-    document.getElementById('m9GridUpBtn').onclick = () => { uploadTarget = 'grid9'; fileIn.click(); };
-    document.getElementById('m9PeelUpBtn').onclick = () => { uploadTarget = 'peel'; fileIn.click(); };
     fileIn.onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        if (uploadTarget === 'grid9') slots[selSlotKey] = r.result;
-        else peelPhoto = r.result;
+        if (uploadTarget === 'grid9') {
+          if (gridStyle === 'erqi') erqiCells[selCellIdx] = r.result;
+          else altSlots[selSlotKey] = r.result;
+        } else peelPhoto = r.result;
         render9Grid();
         notify('✓ 已换上你的相册照片');
       };
@@ -40349,12 +40163,12 @@ button.dock-center span.dock-center-txt,
     };
 
     document.getElementById('m9CopyBtn').onclick = () => {
-      const capArr = CAPTIONS[gridStyle] || CAPTIONS.film;
+      const capArr = CAPTIONS[gridStyle] || CAPTIONS.erqi;
       const txt = activeTab === 'grid9' ? capArr[capIdx % capArr.length] : `${PEEL_LINES[peelLineIdx]}｜2027.01.01`;
       copyText(txt, '✓ 朋友圈文案已复制');
     };
     document.getElementById('m9MainCta').onclick = () => {
-      if (activeTab === 'grid9') export9GridPreviewSheet();
+      if (activeTab === 'grid9') export9GridSheet();
       else exportPeel();
     };
 
@@ -40364,7 +40178,8 @@ button.dock-center span.dock-center-txt,
   window.__zyOpenMomentsKit = function(defaultTab, initialPhotoSrc) {
     mountMomentsKit();
     if (initialPhotoSrc) {
-      slots.hero = initialPhotoSrc;
+      erqiCells[1] = initialPhotoSrc;
+      altSlots.hero = initialPhotoSrc;
       peelPhoto = initialPhotoSrc;
     }
     activeTab = defaultTab || 'grid9';
