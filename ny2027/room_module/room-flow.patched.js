@@ -1378,26 +1378,27 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         "一脚踹飞 2026!!",
         "2027 我们要来财!!"
       ];
-      nySparklerPartyUntil = nowSec + 5.6;
+      nySparklerPartyUntil = nowSec + 6.2;
       const nonMe = actors.filter(a => !a.me);
       const midSlot = Math.floor(nonMe.length / 2);
       const ordered = nonMe.slice(0, midSlot).concat(actors.filter(a => a.me), nonMe.slice(midSlot));
       const nAct = Math.max(1, ordered.length);
-      const centerY = Math.min(maxY - 28, Math.max(minY + 52, H * 0.68));
+      const centerY = Math.min(maxY - 34, Math.max(minY + 58, H * 0.67));
+      // Clear noisy idle bubbles so full blooming fireworks shine unobstructed above everyone!
+      actors.forEach(a => { a.chatUntil = 0; a.chatText = ""; });
       ordered.forEach((a, idx) => {
         const ratio = nAct === 1 ? 0.5 : idx / (nAct - 1);
-        const slotX = W * (0.18 + 0.64 * ratio);
-        const slotY = centerY + (idx === Math.floor(nAct / 2) ? 6 : (idx % 2 === 0 ? -8 : 2));
+        const slotX = W * (0.15 + 0.70 * ratio);
+        const slotY = centerY + (idx === Math.floor(nAct / 2) ? 4 : (idx % 2 === 0 ? -4 : 0));
         a.walkTo = { x: slotX, y: slotY };
-        a.facing = idx < Math.ceil(nAct / 2) ? 1 : -1;
-        a.vz = 92 + (idx % 3) * 14;
+        // Left-side actors angle sparklers outward-left, right-side outward-right, center slight right (zero overlap!)
+        a.facing = idx < Math.floor(nAct / 2) ? -1 : 1;
+        a.vz = 86 + (idx % 3) * 12;
         a.z = 4;
-        a.squashX = 0.90;
-        a.squashY = 1.14;
-        a.chatUntil = 0;
-        if (idx === 0 || idx === 2 || idx === nAct - 1) {
-          const qi = idx === 0 ? 0 : (idx === 2 ? 1 : 2);
-          later(() => { setSpeech(a, watchQuotes[qi], 2.2, idx === 0); }, 140 + qi * 220);
+        a.squashX = 0.92;
+        a.squashY = 1.12;
+        if (idx === Math.floor(nAct / 2)) {
+          later(() => { setSpeech(a, "2027 一起发大财!!", 2.4, false); }, 180);
         }
       });
 
@@ -1912,40 +1913,51 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       drawHammer(handX, handY + 2, dir, swing);
     }
     if (nySparklerPartyUntil > nowSec || livePhotoBoothPose === "snowfight") {
-      const spIm = XMAS_ROOM_IMGS.sparkler;
-      const wave = Math.sin(nowSec * 14.5 + (p.x || 0) * 0.08) * 0.26;
-      const sx = handX + dir * 2;
-      const sy = handY + 2;
-      if (spIm && spIm.complete && spIm.naturalWidth > 0) {
-        ctx.save();
-        ctx.translate(sx, sy);
-        if (dir < 0) ctx.scale(-1, 1);
-        ctx.rotate(-0.18 + wave);
-        const sw = 56, sh = 56;
-        ctx.drawImage(spIm, -sw * 0.05, -sh * 0.94, sw, sh);
-        const tipX = sw * 0.74, tipY = -sh * 0.70;
-        const fl = 0.78 + 0.36 * Math.sin(nowSec * 40 + (p.x || 0));
-        ctx.globalCompositeOperation = "lighter";
-        const g = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, 24 * fl);
-        g.addColorStop(0, "rgba(255, 252, 236, 0.96)");
-        g.addColorStop(0.38, "rgba(255, 206, 102, 0.68)");
-        g.addColorStop(1, "rgba(255, 148, 40, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(tipX, tipY, 24 * fl, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "rgba(255, 238, 178, 0.95)";
-        ctx.lineWidth = 1.15;
-        ctx.lineCap = "round";
-        for (let k = 0; k < 8; k++) {
-          const ang = (k / 8) * Math.PI * 2 + nowSec * 8.4 + (p.x || 0);
-          const r0 = 3 + ((k * 5) % 4);
-          const r1 = r0 + 8 + ((Math.sin(nowSec * 32 + k * 2.9) + 1) * 5.6);
-          ctx.beginPath();
-          ctx.moveTo(tipX + Math.cos(ang) * r0, tipY + Math.sin(ang) * r0);
-          ctx.lineTo(tipX + Math.cos(ang) * r1, tipY + Math.sin(ang) * r1);
-          ctx.stroke();
-        }
-        ctx.restore();
+      // V26.40: Every character cleanly holds an outward-angled golden sparkler (ZERO face overlap!)
+      const holdDir = (typeof dir === "number" && dir !== 0) ? dir : ((p.facing || 1) >= 0 ? 1 : -1);
+      const wave = Math.sin(nowSec * 11.5 + (p.x || 0) * 0.09) * 0.14;
+      const baseX = handX + holdDir * 2;
+      const baseY = handY + 2;
+      ctx.save();
+      ctx.translate(baseX, baseY);
+      ctx.rotate(holdDir * (0.56 + wave));
+
+      // Crisp metallic sparkler wand stick
+      ctx.strokeStyle = "#C8CCD4";
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, 2);
+      ctx.lineTo(0, -34);
+      ctx.stroke();
+
+      // Glowing hot tip + delicate golden star-burst sparks (never blocks faces!)
+      const tipX = 0, tipY = -35;
+      const fl = 0.84 + 0.28 * Math.sin(nowSec * 36 + (p.x || 0));
+      ctx.globalCompositeOperation = "lighter";
+
+      const halo = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, 17 * fl);
+      halo.addColorStop(0, "rgba(255, 253, 236, 0.96)");
+      halo.addColorStop(0.35, "rgba(255, 212, 92, 0.62)");
+      halo.addColorStop(1, "rgba(255, 130, 32, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(tipX, tipY, 17 * fl, 0, Math.PI * 2); ctx.fill();
+
+      // 14 razor-fine sparkling golden rays radiating from the sparkler tip
+      const rayCnt = 14;
+      for (let ri = 0; ri < rayCnt; ri++) {
+        const ra = (ri / rayCnt) * Math.PI * 2 + nowSec * 2.2;
+        const rl = (ri % 2 === 0 ? 14.5 : 8.5) * fl * (0.8 + 0.35 * Math.sin(nowSec * 29 + ri * 1.9));
+        ctx.strokeStyle = ri % 3 === 0 ? "#FFFDF2" : "#FFD466";
+        ctx.lineWidth = ri % 2 === 0 ? 1.2 : 0.85;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(tipX + Math.cos(ra) * rl, tipY + Math.sin(ra) * rl);
+        ctx.stroke();
       }
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.arc(tipX, tipY, 2.5 * fl, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
     if (p.talismanUntil > nowSec) {
       ctx.save();
@@ -4916,7 +4928,7 @@ function bindSigCanvas(scrEl, stObj){
         const cropH = cropW * (outH / outW);
         // Place group center DEAD CENTER horizontally (50%) and golden-centered vertically (66% down so sky fireworks shine above!)
         const cropX = Math.max(0, Math.min(sW - cropW, fx - cropW * 0.50));
-        const cropY = Math.max(0, Math.min(sH - cropH, fy - cropH * 0.66));
+        const cropY = Math.max(0, Math.min(sH - cropH, fy - cropH * 0.62));
         const mapX = (x) => (x - cropX) * (outW / cropW);
         const mapY = (y) => (y - cropY) * (outH / cropH);
         const mapS = (v) => v * (outW / cropW);
@@ -4925,8 +4937,78 @@ function bindSigCanvas(scrEl, stObj){
           const bgR = bgImg.getBoundingClientRect();
           cctx.drawImage(bgImg, mapX(bgR.left - scrRect.left), mapY(bgR.top - scrRect.top), mapS(bgR.width), mapS(bgR.height));
         }
+        // V26.40: Render 3 COMPLETE 360° blooming golden & crimson fireworks cleanly inside the upper sky (NEVER clipped tails!)
+        const drawFullBloomFirework = (cx, cy, maxR, pal) => {
+          cctx.save();
+          cctx.globalCompositeOperation = "lighter";
+          // Warm atmospheric burst halo
+          const halo = cctx.createRadialGradient(cx, cy, 4, cx, cy, maxR * 1.15);
+          halo.addColorStop(0, "rgba(255, 252, 224, 0.58)");
+          halo.addColorStop(0.32, pal.halo);
+          halo.addColorStop(1, "rgba(255, 110, 30, 0)");
+          cctx.fillStyle = halo;
+          cctx.beginPath(); cctx.arc(cx, cy, maxR * 1.15, 0, Math.PI * 2); cctx.fill();
+
+          // Outer 360° weeping chrysanthemum filaments (complete full circle!)
+          const rays = pal.rays || 64;
+          for (let i = 0; i < rays; i++) {
+            const ang = (i / rays) * Math.PI * 2 + (i % 3) * 0.025;
+            const len = maxR * (0.72 + ((i * 37) % 100) / 340);
+            const droop = len * 0.20;
+            const ex = cx + Math.cos(ang) * len;
+            const ey = cy + Math.sin(ang) * len + droop;
+            const mx = cx + Math.cos(ang) * len * 0.54;
+            const my = cy + Math.sin(ang) * len * 0.54 + droop * 0.25;
+
+            const grad = cctx.createLinearGradient(cx, cy, ex, ey);
+            grad.addColorStop(0, "rgba(255,250,220,0.08)");
+            grad.addColorStop(0.45, pal.mid);
+            grad.addColorStop(1, pal.tip);
+            cctx.strokeStyle = grad;
+            cctx.lineWidth = (i % 3 === 0) ? 2.1 : 1.35;
+            cctx.lineCap = "round";
+            cctx.beginPath();
+            cctx.moveTo(cx + Math.cos(ang) * (maxR * 0.10), cy + Math.sin(ang) * (maxR * 0.10));
+            cctx.quadraticCurveTo(mx, my, ex, ey);
+            cctx.stroke();
+
+            // Sparkling bright star tip at outer ring
+            cctx.fillStyle = "#FFFDF4";
+            cctx.beginPath(); cctx.arc(ex, ey, (i % 4 === 0) ? 2.4 : 1.5, 0, Math.PI * 2); cctx.fill();
+          }
+
+          // Inner dense champagne pistil ring
+          const coreRays = 32;
+          for (let i = 0; i < coreRays; i++) {
+            const ang = (i / coreRays) * Math.PI * 2 + 0.08;
+            const len = maxR * (0.34 + ((i * 53) % 100) / 500);
+            const ex = cx + Math.cos(ang) * len;
+            const ey = cy + Math.sin(ang) * len + len * 0.08;
+            cctx.strokeStyle = pal.core;
+            cctx.lineWidth = 1.5;
+            cctx.beginPath();
+            cctx.moveTo(cx, cy);
+            cctx.lineTo(ex, ey);
+            cctx.stroke();
+            cctx.fillStyle = "#FFFFFF";
+            cctx.beginPath(); cctx.arc(ex, ey, 1.4, 0, Math.PI * 2); cctx.fill();
+          }
+          cctx.restore();
+        };
+
+        // 3 complete full-circle blooms framed strictly inside upper sky (y=22%..28%) above characters
+        drawFullBloomFirework(outW * 0.21, outH * 0.25, 112, {
+          halo: "rgba(255, 185, 65, 0.28)", mid: "rgba(255, 206, 92, 0.78)", tip: "rgba(255, 248, 214, 0.96)", core: "rgba(255, 244, 198, 0.85)", rays: 58
+        });
+        drawFullBloomFirework(outW * 0.51, outH * 0.22, 134, {
+          halo: "rgba(255, 110, 75, 0.26)", mid: "rgba(255, 166, 86, 0.82)", tip: "rgba(255, 232, 152, 0.98)", core: "rgba(255, 250, 224, 0.90)", rays: 68
+        });
+        drawFullBloomFirework(outW * 0.80, outH * 0.26, 108, {
+          halo: "rgba(255, 196, 80, 0.26)", mid: "rgba(255, 220, 112, 0.80)", tip: "rgba(255, 252, 232, 0.96)", core: "rgba(255, 242, 192, 0.85)", rays: 54
+        });
+
         cctx.drawImage(cv, 0, 0, cv.width, cv.height, mapX(cvRect.left - scrRect.left), mapY(cvRect.top - scrRect.top), mapS(cvRect.width), mapS(cvRect.height));
-        liveCanvasUrl = comp.toDataURL("image/jpeg", 0.92);
+        liveCanvasUrl = comp.toDataURL("image/jpeg", 0.93);
         compositeReady = true;
       } catch (e) {
         try { liveCanvasUrl = cv.toDataURL("image/png"); } catch (e2) { liveCanvasUrl = ""; }
@@ -4951,22 +5033,25 @@ function bindSigCanvas(scrEl, stObj){
                 <span style="padding:2px 7px;border-radius:999px;background:rgba(12,14,14,0.58);color:#FFE299;font-size:9px;font-weight:800;font-family:monospace;backdrop-filter:blur(4px);">'26 12 31</span>
               </div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding:0 3px 2px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding:0 3px 8px;">
               <div style="display:flex;align-items:center;gap:8px;min-width:0;">
                 <img src="${(a && a.poster) || roomBgSrc.replace('04_2.5D房间内景.webp','01_海报.jpg')}" alt="" style="width:28px;height:36px;border-radius:5px;object-fit:cover;flex-shrink:0;border:1px solid rgba(16,26,20,0.12);" />
                 <div style="min-width:0;text-align:left;">
                   <div style="font-size:14px;font-weight:900;color:#141A16;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">《${t.name}》</div>
-                  <div style="font-size:10.5px;font-weight:700;color:#66756D;margin-top:2px;">${sess.time}场 · ${st.short} · 手拿烟花</div>
+                  <div style="font-size:10px;font-weight:700;color:#6E7D75;margin-top:2px;">2026.12.31 · ${st.short} · ${sess.time}场</div>
                 </div>
               </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;">
-                <span style="padding:2.5px 9px;border-radius:999px;background:#FFF0F0;border:1px solid #F7B5B8;color:#C81E27;font-size:10px;font-weight:900;">2027跨年</span>
-                <span style="font-size:8.5px;font-weight:800;color:#9BA8A1;letter-spacing:0.12em;">LIVE · SNAP</span>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2.5px;flex-shrink:0;">
+                <span style="padding:2.5px 9px;border-radius:999px;background:linear-gradient(135deg,#FFF2EE,#FFE6E2);border:1px solid #F4B4B8;color:#C81E27;font-size:10px;font-weight:900;">2027 跨年纪念</span>
+                <span style="font-size:8.5px;font-weight:800;color:#9BA8A1;letter-spacing:0.1em;">ZHIYOU · NO.01</span>
               </div>
+            </div>
+            <div style="border-top:1px dashed rgba(20,26,22,0.13);padding-top:8px;text-align:center;font-size:11px;font-weight:700;color:#3B4640;letter-spacing:0.03em;line-height:1.45;">
+              ✦ 把尖叫留在 2026，和搭子接住 2027 第一场烟花
             </div>
           </div>
           <div class="v53-gp-acts">
-            <button type="button" class="v53-gp-btn sec tap" data-gp-close>关闭</button>
+            <button type="button" class="v53-gp-btn sec tap" data-gp-close style="text-align:center;justify-content:center;">关闭</button>
             <button type="button" class="v53-gp-btn pri tap" data-gp-keep>✓ 保存到成品库</button>
           </div>
         </div>`);
