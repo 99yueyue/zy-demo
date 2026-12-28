@@ -4943,24 +4943,26 @@ function bindSigCanvas(scrEl, stObj){
             </div>
             <button type="button" class="v53-gp-x tap" data-gp-close aria-label="关闭">×</button>
           </div>
-          <div class="ny-real-room-pol">
-            <div class="ny-rrp-stage">
-              ${compositeReady ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" />` : `<img class="ny-rrp-bg" src="${roomBgSrc}" alt="${t.name} 房间实景" />${liveCanvasUrl ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" />` : ""}`}
-              <div class="ny-rrp-top">
-                <span class="ny-rrp-brand">ZHIYOU · 2027跨年实景</span>
-                <span class="ny-rrp-date">'26 12 31</span>
-              </div>
-              <div class="ny-rrp-tags">
-                <span class="ny-rrp-t1"><i>2027</i> 跨年元旦限定</span>
-                <span class="ny-rrp-t2">🎇 手拿烟花</span>
+          <div class="ny-real-room-pol ny-polaroid-v2639" style="background:#FFFDF9;border-radius:14px;padding:10px 10px 14px;box-shadow:0 16px 38px rgba(0,0,0,0.48),inset 0 0 0 1px rgba(16,26,20,0.08);margin:4px 0 10px;">
+            <div class="ny-rrp-stage" style="position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid rgba(16,26,20,0.12);background:#141010;">
+              ${compositeReady ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" />` : `<img class="ny-rrp-bg" src="${roomBgSrc}" alt="${t.name} 房间实景" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />${liveCanvasUrl ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />` : ""}`}
+              <div style="position:absolute;left:8px;right:8px;top:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;pointer-events:none;">
+                <span style="padding:2px 8px;border-radius:999px;background:rgba(12,14,14,0.58);color:#FFF8E8;font-size:9px;font-weight:800;letter-spacing:0.04em;backdrop-filter:blur(4px);">ZHIYOU · 2027跨年</span>
+                <span style="padding:2px 7px;border-radius:999px;background:rgba(12,14,14,0.58);color:#FFE299;font-size:9px;font-weight:800;font-family:monospace;backdrop-filter:blur(4px);">'26 12 31</span>
               </div>
             </div>
-            <div class="ny-rrp-foot">
-              <div>
-                <strong>${t.name}</strong>
-                <span>${st.short} · ${sess.time}场 · 2027跨年实景</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding:0 3px 2px;">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <img src="${(a && a.poster) || roomBgSrc.replace('04_2.5D房间内景.webp','01_海报.jpg')}" alt="" style="width:28px;height:36px;border-radius:5px;object-fit:cover;flex-shrink:0;border:1px solid rgba(16,26,20,0.12);" />
+                <div style="min-width:0;text-align:left;">
+                  <div style="font-size:14px;font-weight:900;color:#141A16;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">《${t.name}》</div>
+                  <div style="font-size:10.5px;font-weight:700;color:#66756D;margin-top:2px;">${sess.time}场 · ${st.short} · 手拿烟花</div>
+                </div>
               </div>
-              <span class="ny-rrp-chip">2027 来财</span>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;">
+                <span style="padding:2.5px 9px;border-radius:999px;background:#FFF0F0;border:1px solid #F7B5B8;color:#C81E27;font-size:10px;font-weight:900;">2027跨年</span>
+                <span style="font-size:8.5px;font-weight:800;color:#9BA8A1;letter-spacing:0.12em;">LIVE · SNAP</span>
+              </div>
             </div>
           </div>
           <div class="v53-gp-acts">
