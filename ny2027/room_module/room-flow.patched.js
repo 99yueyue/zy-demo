@@ -869,43 +869,74 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       });
     }
     
-  // V22.40: Continuous slow realistic weeping-willow fireworks in upper room sky
+  // V26.38: Big realistic multi-layered golden weeping-willow & chrysanthemum fireworks
   const nySkyShells = [];
   const nySkySparks = [];
   const nySkyFlashes = [];
-  let nySkyNextAt = 0.45;
+  let nySkyNextAt = 0.18;
+  let nySkyBootBurstDone = false;
   const NY_FW_PALETTES = [
-    ["#FFE78A", "#FFB830", "#FFF9DC"],
-    ["#FF6B6B", "#FFD166", "#FFF0F0"],
-    ["#7CFFB2", "#FFE066", "#E8FFF1"],
-    ["#FF9F43", "#FF4757", "#FFF3D1"]
+    ["#FFE794", "#FFAE2B", "#FFFBF0", "#FF7B29"],
+    ["#FF6B6B", "#FFD36E", "#FFF5EB", "#FF3B4E"],
+    ["#FFD97D", "#FF9A3C", "#FFF9E6", "#FFB84D"],
+    ["#FFE699", "#7CFFB2", "#FFFDF2", "#FFB830"]
   ];
-  function launchNySkyFirework(forcedX, forcedY) {
+  function launchNySkyFirework(forcedX, forcedY, sizeScale) {
+    const sc = sizeScale != null ? sizeScale : (1.05 + Math.random() * 0.35);
     const startX = forcedX != null ? forcedX : (W * (0.18 + Math.random() * 0.64));
-    const targetY = forcedY != null ? forcedY : (H * (0.20 + Math.random() * 0.22));
+    const targetY = forcedY != null ? forcedY : (H * (0.24 + Math.random() * 0.14));
     const pal = NY_FW_PALETTES[Math.floor(Math.random() * NY_FW_PALETTES.length)];
     nySkyShells.push({
-      x: startX, y: H * 0.54,
-      vx: (Math.random() - 0.5) * 16,
-      vy: -(H * 0.54 - targetY) / 0.72,
-      targetY, pal, trail: []
+      x: startX, y: H * 0.58,
+      vx: (Math.random() - 0.5) * 18,
+      vy: -(H * 0.58 - targetY) / 0.52,
+      targetY, pal, sc, trail: []
     });
   }
   function burstNySkyShell(sh) {
-    const cnt = 44 + Math.floor(Math.random() * 14);
-    nySkyFlashes.push({ x: sh.x, y: sh.y, col: sh.pal[0], age: 0, life: 0.42 });
-    for (let i = 0; i < cnt; i++) {
-      const ang = (i / cnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
-      const spd = 34 + Math.random() * 68;
+    const sc = sh.sc || 1.15;
+    const outerCnt = Math.round((112 + Math.floor(Math.random() * 24)) * Math.min(1.25, sc));
+    const coreCnt = 42 + Math.floor(Math.random() * 14);
+    nySkyFlashes.push({ x: sh.x, y: sh.y, col: sh.pal[0], glow: sh.pal[1], sc, age: 0, life: 0.68 });
+    // Delicate photographic weeping-willow filaments (hair-thin luminous trails, wide majestic canopy!)
+    for (let i = 0; i < outerCnt; i++) {
+      const ang = (i / outerCnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+      const radialJit = 0.62 + Math.random() * 0.52;
+      const spd = (120 + Math.random() * 115) * sc * radialJit;
+      nySkySparks.push({
+        x: sh.x, y: sh.y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 18,
+        col: sh.pal[i % sh.pal.length],
+        life: 2.15 + Math.random() * 1.05,
+        age: 0,
+        r: 0.95 + Math.random() * 0.85,
+        drag: 0.24 + Math.random() * 0.08,
+        grav: 48 + Math.random() * 22,
+        twinkle: Math.random() * 14,
+        trail: [{ x: sh.x, y: sh.y }],
+        maxTrail: 12,
+        glitter: Math.random() < 0.58
+      });
+    }
+    // Inner hot champagne-gold pistil core
+    for (let i = 0; i < coreCnt; i++) {
+      const ang = (i / coreCnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.24;
+      const spd = (38 + Math.random() * 62) * sc;
       nySkySparks.push({
         x: sh.x, y: sh.y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd - 10,
-        col: sh.pal[i % sh.pal.length],
-        life: 1.65 + Math.random() * 0.85,
+        col: sh.pal[2] || "#FFFBF0",
+        life: 1.35 + Math.random() * 0.55,
         age: 0,
-        r: 1.8 + Math.random() * 1.6,
-        twinkle: Math.random() * 10
+        r: 0.85 + Math.random() * 0.65,
+        drag: 0.30,
+        grav: 32,
+        twinkle: Math.random() * 10,
+        trail: [{ x: sh.x, y: sh.y }],
+        maxTrail: 7,
+        glitter: true
       });
     }
   }
@@ -1347,11 +1378,16 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         "一脚踹飞 2026!!",
         "2027 我们要来财!!"
       ];
-      const nAct = Math.max(1, actors.length);
-      const centerY = Math.min(maxY - 16, Math.max(minY + 46, H * 0.72));
-      actors.forEach((a, idx) => {
-        const slotX = W * (0.14 + (0.72 * (idx + 0.5)) / nAct);
-        const slotY = centerY + (idx % 2 === 0 ? -12 : 16);
+      nySparklerPartyUntil = nowSec + 5.6;
+      const nonMe = actors.filter(a => !a.me);
+      const midSlot = Math.floor(nonMe.length / 2);
+      const ordered = nonMe.slice(0, midSlot).concat(actors.filter(a => a.me), nonMe.slice(midSlot));
+      const nAct = Math.max(1, ordered.length);
+      const centerY = Math.min(maxY - 28, Math.max(minY + 52, H * 0.68));
+      ordered.forEach((a, idx) => {
+        const ratio = nAct === 1 ? 0.5 : idx / (nAct - 1);
+        const slotX = W * (0.18 + 0.64 * ratio);
+        const slotY = centerY + (idx === Math.floor(nAct / 2) ? 6 : (idx % 2 === 0 ? -8 : 2));
         a.walkTo = { x: slotX, y: slotY };
         a.facing = idx < Math.ceil(nAct / 2) ? 1 : -1;
         a.vz = 92 + (idx % 3) * 14;
@@ -1365,7 +1401,10 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
         }
       });
 
-      launchNySkyFirework(W * 0.24, H * 0.16); later(() => launchNySkyFirework(W * 0.76, H * 0.14), 320); later(() => launchNySkyFirework(W * 0.50, H * 0.12), 680);
+      launchNySkyFirework(W * 0.26, H * 0.33, 1.25);
+      later(() => launchNySkyFirework(W * 0.74, H * 0.31, 1.22), 240);
+      later(() => launchNySkyFirework(W * 0.50, H * 0.29, 1.32), 520);
+      later(() => launchNySkyFirework(W * 0.42, H * 0.36, 1.18), 960);
       if (window.__zyPlayNYChime) window.__zyPlayNYChime();
       else playRoomSfx("morph");
       updateTicker(me.disp, "点亮了 2027 手拿烟花，全员挥舞仙女棒迎新年！", "gl");
@@ -1872,7 +1911,7 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       const swing = prog < 0.25 ? (-0.35 + prog * 1.2) : (-0.05 + Math.sin((prog - 0.25) * Math.PI) * 1.15);
       drawHammer(handX, handY + 2, dir, swing);
     }
-    if (nySparklerPartyUntil > nowSec) {
+    if (nySparklerPartyUntil > nowSec || livePhotoBoothPose === "snowfight") {
       const spIm = XMAS_ROOM_IMGS.sparkler;
       const wave = Math.sin(nowSec * 14.5 + (p.x || 0) * 0.08) * 0.26;
       const sx = handX + dir * 2;
@@ -2060,17 +2099,24 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
 
     
     nySkyNextAt -= dt;
-    if (nySkyNextAt <= 0 && !livePhotoBoothPose) {
-      launchNySkyFirework();
-      nySkyNextAt = 2.1 + Math.random() * 1.3;
+    if (nySkyNextAt <= 0) {
+      if (!nySkyBootBurstDone) {
+        nySkyBootBurstDone = true;
+        launchNySkyFirework(W * 0.34, H * 0.28, 1.25);
+        later(() => launchNySkyFirework(W * 0.68, H * 0.26, 1.18), 380);
+        nySkyNextAt = 1.9;
+      } else {
+        launchNySkyFirework();
+        nySkyNextAt = 1.55 + Math.random() * 1.05;
+      }
     }
     for (let i = nySkyShells.length - 1; i >= 0; i--) {
       const sh = nySkyShells[i];
       sh.trail.push({ x: sh.x, y: sh.y });
-      if (sh.trail.length > 7) sh.trail.shift();
+      if (sh.trail.length > 10) sh.trail.shift();
       sh.x += sh.vx * dt;
       sh.y += sh.vy * dt;
-      sh.vy *= (1 - 0.45 * dt);
+      sh.vy *= (1 - 0.40 * dt);
       if (sh.y <= sh.targetY || sh.vy > -18) {
         burstNySkyShell(sh);
         nySkyShells.splice(i, 1);
@@ -2085,8 +2131,13 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       sp.age += dt;
       if (sp.age >= sp.life) { nySkySparks.splice(i, 1); continue; }
       sp.px = sp.x; sp.py = sp.y;
-      sp.vx *= Math.pow(0.28, dt);
-      sp.vy = sp.vy * Math.pow(0.32, dt) + 26 * dt;
+      if (sp.trail) {
+        sp.trail.push({ x: sp.x, y: sp.y });
+        if (sp.trail.length > (sp.maxTrail || 7)) sp.trail.shift();
+      }
+      const dg = sp.drag || 0.24;
+      sp.vx *= Math.pow(dg, dt);
+      sp.vy = sp.vy * Math.pow(dg + 0.04, dt) + (sp.grav || 54) * dt;
       sp.x += sp.vx * dt;
       sp.y += sp.vy * dt;
     }
@@ -2628,39 +2679,70 @@ function bindRoomBallStage(scrEl, stObj, isStatic=false){
       ctx.globalCompositeOperation = "lighter";
       nySkyFlashes.forEach(fl => {
         const p = fl.age / fl.life;
-        const rad = 22 + p * 70;
+        const sc = fl.sc || 1.1;
+        const rad = (52 + p * 145) * sc;
         const g = ctx.createRadialGradient(fl.x, fl.y, 2, fl.x, fl.y, rad);
-        g.addColorStop(0, "rgba(255,250,210," + ((1 - p) * 0.65).toFixed(2) + ")");
-        g.addColorStop(0.45, "rgba(255,190,70," + ((1 - p) * 0.26).toFixed(2) + ")");
-        g.addColorStop(1, "rgba(255,120,40,0)");
+        g.addColorStop(0, "rgba(255,252,226," + ((1 - p) * 0.78).toFixed(2) + ")");
+        g.addColorStop(0.32, "rgba(255,200,82," + ((1 - p) * 0.38).toFixed(2) + ")");
+        g.addColorStop(0.68, "rgba(255,112,48," + ((1 - p) * 0.14).toFixed(2) + ")");
+        g.addColorStop(1, "rgba(255,80,30,0)");
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(fl.x, fl.y, rad, 0, Math.PI * 2); ctx.fill();
       });
       nySkyShells.forEach(sh => {
-        for (let k = 0; k < sh.trail.length; k++) {
-          const pt = sh.trail[k];
-          const a = (k + 1) / (sh.trail.length + 1);
-          ctx.fillStyle = sh.pal[0];
-          ctx.globalAlpha = a * 0.65;
-          ctx.beginPath(); ctx.arc(pt.x, pt.y, 1.4 + a * 1.4, 0, Math.PI * 2); ctx.fill();
+        for (let k = 1; k < sh.trail.length; k++) {
+          const p0 = sh.trail[k - 1], p1 = sh.trail[k];
+          const a = k / sh.trail.length;
+          ctx.strokeStyle = sh.pal[0];
+          ctx.globalAlpha = a * 0.75;
+          ctx.lineWidth = 1.6 + a * 2.2;
+          ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
         }
-        ctx.globalAlpha = 0.95;
-        ctx.fillStyle = "#FFFBE6";
-        ctx.beginPath(); ctx.arc(sh.x, sh.y, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.98;
+        ctx.fillStyle = "#FFFDF2";
+        ctx.beginPath(); ctx.arc(sh.x, sh.y, 3.6, 0, Math.PI * 2); ctx.fill();
       });
       nySkySparks.forEach(sp => {
         const prog = sp.age / sp.life;
-        const fade = prog < 0.6 ? 1 : Math.max(0, (1 - prog) / 0.4);
-        const twk = 0.68 + 0.32 * Math.sin(nowSec * 22 + sp.twinkle);
-        ctx.globalAlpha = fade * twk * 0.88;
-        ctx.strokeStyle = sp.col;
-        ctx.lineWidth = Math.max(0.8, sp.r * (1 - prog * 0.45));
-        ctx.lineCap = "round";
-        if (sp.px != null) {
-          ctx.beginPath(); ctx.moveTo(sp.px, sp.py); ctx.lineTo(sp.x, sp.y); ctx.stroke();
+        const fade = prog < 0.55 ? 1 : Math.max(0, (1 - prog) / 0.45);
+        const twk = sp.glitter && prog > 0.42
+          ? (0.35 + 0.65 * Math.abs(Math.sin(nowSec * 34 + sp.twinkle)))
+          : (0.76 + 0.24 * Math.sin(nowSec * 18 + sp.twinkle));
+        const alpha = fade * twk;
+        if (alpha <= 0.02) return;
+        const tr = sp.trail;
+        if (tr && tr.length >= 2) {
+          // Tapered photographic golden-willow filament (hair-thin tail -> luminous tip)
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          for (let k = 1; k < tr.length; k++) {
+            const frac = k / tr.length;
+            const p0 = tr[k - 1], p1 = tr[k];
+            ctx.strokeStyle = sp.col;
+            ctx.globalAlpha = alpha * frac * 0.62;
+            ctx.lineWidth = Math.max(0.45, sp.r * (0.35 + frac * 1.15) * (1 - prog * 0.35));
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+          // Subtle warm glow on final leading segment
+          const last = tr[tr.length - 1];
+          ctx.strokeStyle = "#FFF9E0";
+          ctx.globalAlpha = alpha * 0.85;
+          ctx.lineWidth = Math.max(0.65, sp.r * 0.95);
+          ctx.beginPath();
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(sp.x, sp.y);
+          ctx.stroke();
         }
-        ctx.fillStyle = "#FFFDF2";
-        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r * (1 - prog * 0.5) * 0.72, 0, Math.PI * 2); ctx.fill();
+        // Pinpoint realistic bright star core
+        ctx.globalAlpha = alpha * 0.96;
+        ctx.fillStyle = "#FFFDF6";
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, Math.max(0.75, sp.r * (1 - prog * 0.4) * 0.95), 0, Math.PI * 2);
+        ctx.fill();
       });
       ctx.restore();
     }
@@ -4800,10 +4882,55 @@ function bindSigCanvas(scrEl, stObj){
       setTimeout(() => { flash.style.opacity = "0"; flash.style.background = ""; }, 220);
     }
 
-    // Try capturing actual live 2.5D canvas layer (works cleanly on HTTPS; graceful fallback on local file://)
+    // V26.38: Mathematically center ALL sparkler-holding characters + big sky fireworks in crisp 800x600 (4:3) frame!
     let liveCanvasUrl = "";
-    if (cv) {
-      try { liveCanvasUrl = cv.toDataURL("image/png"); } catch (e) { liveCanvasUrl = ""; }
+    let compositeReady = false;
+    if (cv && cv.width > 0 && cv.height > 0) {
+      try {
+        const outW = 800, outH = 600;
+        const comp = document.createElement("canvas");
+        comp.width = outW; comp.height = outH;
+        const cctx = comp.getContext("2d");
+        cctx.fillStyle = "#141010";
+        cctx.fillRect(0, 0, outW, outH);
+
+        const scrRect = scrEl.getBoundingClientRect();
+        const cvRect = cv.getBoundingClientRect();
+        const sW = scrRect.width || 390;
+        const sH = scrRect.height || 844;
+
+        // Compute exact bounding box of ALL characters in screen coordinates
+        const focus = (typeof window.__ZY_GET_SNAP_FOCUS === "function") ? window.__ZY_GET_SNAP_FOCUS() : null;
+        let fx = sW * 0.50, fy = sH * 0.64;
+        let cropW = sW * 0.96;
+        if (focus && focus.W > 0 && focus.H > 0) {
+          const toScrX = (lx) => (cvRect.left - scrRect.left) + (lx / focus.W) * cvRect.width;
+          const toScrY = (ly) => (cvRect.top - scrRect.top) + (ly / focus.H) * cvRect.height;
+          const sxMin = toScrX(focus.minX), sxMax = toScrX(focus.maxX);
+          const syMin = toScrY(focus.minY), syMax = toScrY(focus.maxY);
+          const grpW = Math.max(180, sxMax - sxMin);
+          cropW = Math.max(sW * 0.80, Math.min(sW, grpW * 1.18));
+          fx = (sxMin + sxMax) / 2;
+          fy = (syMin + syMax) / 2;
+        }
+        const cropH = cropW * (outH / outW);
+        // Place group center DEAD CENTER horizontally (50%) and golden-centered vertically (66% down so sky fireworks shine above!)
+        const cropX = Math.max(0, Math.min(sW - cropW, fx - cropW * 0.50));
+        const cropY = Math.max(0, Math.min(sH - cropH, fy - cropH * 0.66));
+        const mapX = (x) => (x - cropX) * (outW / cropW);
+        const mapY = (y) => (y - cropY) * (outH / cropH);
+        const mapS = (v) => v * (outW / cropW);
+
+        if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+          const bgR = bgImg.getBoundingClientRect();
+          cctx.drawImage(bgImg, mapX(bgR.left - scrRect.left), mapY(bgR.top - scrRect.top), mapS(bgR.width), mapS(bgR.height));
+        }
+        cctx.drawImage(cv, 0, 0, cv.width, cv.height, mapX(cvRect.left - scrRect.left), mapY(cvRect.top - scrRect.top), mapS(cvRect.width), mapS(cvRect.height));
+        liveCanvasUrl = comp.toDataURL("image/jpeg", 0.92);
+        compositeReady = true;
+      } catch (e) {
+        try { liveCanvasUrl = cv.toDataURL("image/png"); } catch (e2) { liveCanvasUrl = ""; }
+      }
     }
 
     setTimeout(() => {
@@ -4818,8 +4945,7 @@ function bindSigCanvas(scrEl, stObj){
           </div>
           <div class="ny-real-room-pol">
             <div class="ny-rrp-stage">
-              <img class="ny-rrp-bg" src="${roomBgSrc}" alt="${t.name} 房间实景" />
-              ${liveCanvasUrl ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" />` : ""}
+              ${compositeReady ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" />` : `<img class="ny-rrp-bg" src="${roomBgSrc}" alt="${t.name} 房间实景" />${liveCanvasUrl ? `<img class="ny-rrp-live" src="${liveCanvasUrl}" alt="全员手拿烟花" />` : ""}`}
               <div class="ny-rrp-top">
                 <span class="ny-rrp-brand">ZHIYOU · 2027跨年实景</span>
                 <span class="ny-rrp-date">'26 12 31</span>
